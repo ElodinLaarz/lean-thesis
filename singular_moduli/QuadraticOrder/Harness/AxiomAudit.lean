@@ -9,6 +9,7 @@ import QuadraticOrder.Discriminant
 import QuadraticOrder.Conj
 import QuadraticOrder.Domain
 import QuadraticOrder.RootCounting
+import QuadraticOrder.IdealCount
 
 /-!
 # Axiom audit (build-time gate)
@@ -37,7 +38,7 @@ the allowed list.
 headline names to a block below in the same pull request.  A name listed here
 that still depends on `sorry` breaks the build; that is the point.
 
-**Status.** Covers WP-0 foundations, WP-A, WP-A2, WP-B and WP-C.  WP-D … WP-H
+**Status.** Covers WP-0 foundations, WP-A, WP-A2, WP-B, WP-C and WP-F.  WP-D … WP-H
 add their headlines as they land.
 -/
 
@@ -107,5 +108,40 @@ assert_standard_axioms
   canonicalParamIdeal coe_canonicalParamIdeal canonicalParamIdeal_bijective
   canonicalIdealEquiv coe_canonicalIdealEquiv_apply
   idealCount_prime_pow_eq_sum_rootCount_of_prime
+
+/-! ## WP-F: Theorem 3.1.2* (headline #1) and the root-count table (F0–F2) -/
+
+assert_standard_axioms
+  idealCount_prime_pow_of_le idealCount_prime_pow_ramified idealCount_prime_pow_inert
+  idealCount_prime_pow_split
+
+assert_standard_axioms
+  idealCount_prime_pow_eq_sum_range
+  rootCountMod_eq_card_filter rootCountMod_one rootCountMod_eq_cardSqrts_of_odd
+  rootCountMod_eq_cardSqrts_of_four_dvd rootCountMod_prime_pow_eq_cardSqrts
+  rootCountMod_two_pow_eq_cardSqrts
+  kroneckerAtPrime_of_ne_two kroneckerAtPrime_two kroneckerAtPrime_eq_zero_iff_of_ne_two
+  kroneckerAtPrime_two_eq_one_iff kroneckerAtPrime_two_eq_neg_one_iff
+  kroneckerAtPrime_two_eq_zero_iff
+  IsFundamentalDiscriminant.emod_four IsFundamentalDiscriminant.emod_eight_cases
+  IsFundamentalDiscriminant.not_sq_dvd_of_ne_two
+  ConductorPrimeSetup.emod_four ConductorPrimeSetup.padicValNat_pos
+  ConductorPrimeSetup.exists_eq_pow_mul ConductorPrimeSetup.four_dvd_of_two
+  exists_eq_pow_mul_of_not_dvd exists_eq_pow_mul_of_ne_two_of_dvd exists_div_four_eq_pow_mul
+  exists_div_four_eq_pow_mul_of_four_mod_eight exists_div_four_eq_pow_mul_of_zero_mod_eight
+  valD4_of_ne_two valD4_two exists_eq_pow_valD4_mul_of_ne_two exists_div_four_eq_pow_valD4_mul
+  valD4_of_ne_two_of_not_dvd valD4_of_ne_two_of_dvd valD4_two_of_odd
+  valD4_two_of_four_mod_eight valD4_two_of_zero_mod_eight
+  two_mul_padicValNat_le_valD4_add_two two_mul_padicValNat_le_valD4_of_ramified
+  exists_rootCountMod_eq_cardSqrts_pow_valD4_mul
+  rootCountMod_prime_pow_of_le_valD4 rootCountMod_prime_pow_eq_zero_of_odd_valD4
+  rootCountMod_prime_pow_eq_zero_of_ne_two_of_inert rootCountMod_prime_pow_of_ne_two_of_split
+  rootCountMod_two_pow_valD4_add_one_of_four_mod_eight
+  rootCountMod_two_pow_eq_zero_of_four_mod_eight
+  rootCountMod_two_pow_valD4_add_one_of_odd rootCountMod_two_pow_valD4_add_two_of_odd
+  rootCountMod_two_pow_eq_zero_of_five_mod_eight rootCountMod_two_pow_of_one_mod_eight
+  rootCountMod_prime_pow_of_le_two_mul rootCountMod_prime_pow_two_mul_add_one_of_ramified
+  rootCountMod_prime_pow_eq_zero_of_ramified rootCountMod_prime_pow_eq_zero_of_inert
+  rootCountMod_prime_pow_of_split
 
 end QuadraticOrder

@@ -39,6 +39,10 @@ proper-ideal criterion for quadratic orders; see
 four generator products and their `τ`-multiples, reduced to Hermite form by
 integer column reduction (`euc`, fuel-bounded Euclid).
 
+**Root counts.** `rootCountBrute d N` counts the residues `0 ≤ A < N` with
+`N ∣ g(A)`, `g(x) = x² − d·x + q`; it mirrors `QuadraticOrder.rootCountMod` and
+pins the root-count table of `proofs/thm-3-1-2.md` (Lemma T).
+
 All arithmetic uses `Int.ediv`/`Int.emod` (Euclidean convention) so the
 divisor-positive cases agree with the mathematical floor convention.
 
@@ -78,6 +82,13 @@ def idealsHNF (d : ℤ) (n : ℕ) : List (ℤ × ℤ × ℤ) :=
 of `QuadraticOrder.idealCount`. -/
 def idealCountBrute (d : ℤ) (n : ℕ) : ℕ :=
   (idealsHNF d n).length
+
+/-- Brute-force count of the roots of the defining polynomial
+`g(x) = x² − d·x + (d² − d)/4` modulo `N`: the residues `0 ≤ A < N` with
+`N ∣ g(A)` — the computable mirror of `QuadraticOrder.rootCountMod`. -/
+def rootCountBrute (d : ℤ) (N : ℕ) : ℕ :=
+  ((List.range N).filter fun (A : ℕ) =>
+    ((A : ℤ) ^ 2 - d * (A : ℤ) + qterm d).emod (N : ℤ) == 0).length
 
 /-- Multiplication of `x₁ + y₁τ` and `x₂ + y₂τ` in coordinates, via
 `τ² = d·τ − q`. -/
