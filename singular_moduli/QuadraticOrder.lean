@@ -14,6 +14,11 @@ import QuadraticOrder.Index.Primary
 import QuadraticOrder.Index.Invertible
 import QuadraticOrder.Units
 import QuadraticOrder.CanonicalForm
+import QuadraticOrder.CanonicalForm.Membership
+import QuadraticOrder.CanonicalForm.Index
+import QuadraticOrder.CanonicalForm.Uniqueness
+import QuadraticOrder.CanonicalForm.Existence
+import QuadraticOrder.CanonicalForm.Count
 import QuadraticOrder.CanonicalForm.Bijection
 import QuadraticOrder.Localization
 import QuadraticOrder.MaximalCase

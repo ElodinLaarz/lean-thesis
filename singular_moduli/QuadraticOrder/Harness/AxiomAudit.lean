@@ -4,6 +4,7 @@ import QuadraticOrder.Index.Basic
 import QuadraticOrder.Index.Primary
 import QuadraticOrder.Units
 import QuadraticOrder.CanonicalForm
+import QuadraticOrder.CanonicalForm.Bijection
 import QuadraticOrder.Discriminant
 import QuadraticOrder.Conj
 import QuadraticOrder.Domain
@@ -36,8 +37,8 @@ the allowed list.
 headline names to a block below in the same pull request.  A name listed here
 that still depends on `sorry` breaks the build; that is the point.
 
-**Status.** Covers WP-0 foundations, WP-A, WP-A2 and WP-B.  WP-C … WP-H add
-their headlines as they land.
+**Status.** Covers WP-0 foundations, WP-A, WP-A2, WP-B and WP-C.  WP-D … WP-H
+add their headlines as they land.
 -/
 
 open Lean Elab Command in
@@ -85,5 +86,26 @@ assert_standard_axioms
   cardSqrts_prime_pow_even_val cardSqrts_odd_val_eq_zero cardSqrts_zero
   cardSqrts_two cardSqrts_four_odd cardSqrts_eight cardSqrts_two_pow_even_val
   ZMod.sqrtCard_two_pow_unit
+
+/-! ## WP-C: the normal form (Lemma 3.2.4), every prime and every `d`
+
+The first block lists the five statements frozen by WP-0
+(`CanonicalForm/Bijection.lean`); the second the general lemmas C1–C6 they
+specialize (`CanonicalForm/{Membership,Index,Uniqueness,Existence,Count}.lean`). -/
+
+assert_standard_axioms
+  idealIndex_canonicalIdeal canonicalIdeal_minimal_pow exists_canonicalIdeal_eq
+  canonicalIdeal_inj idealCount_prime_pow_eq_sum_rootCount
+
+assert_standard_axioms
+  add_smul_tau_mem_canonicalIdeal_iff intCast_mem_canonicalIdeal_iff
+  natCast_pow_mem_canonicalIdeal_iff_of_prime canonicalIdeal_minimal_pow_of_prime
+  idealIndex_canonicalIdeal_eq_pow
+  canonicalAdmissible_congr canonicalIdeal_eq_of_modEq canonicalIdeal_eq_iff_of_prime
+  exists_canonicalIdeal_eq_of_prime
+  eval_map_poly_intCast_eq_zero_iff canonicalAdmissible_iff_eval_eq_zero
+  canonicalParamIdeal coe_canonicalParamIdeal canonicalParamIdeal_bijective
+  canonicalIdealEquiv coe_canonicalIdealEquiv_apply
+  idealCount_prime_pow_eq_sum_rootCount_of_prime
 
 end QuadraticOrder

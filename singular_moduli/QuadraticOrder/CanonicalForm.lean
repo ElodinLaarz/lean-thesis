@@ -28,9 +28,11 @@ divides `A² - dA + (d²-d)/4` — equivalently, if `poly d` evaluated at
   the underlying additive subgroup of `canonicalIdeal` coincides with
   `canonicalZSpan`. The proof goes via τ-stability of `canonicalZSpan`.
 
-The arithmetic content (index `= p^m`, existence and uniqueness of
-canonical forms) is developed in subsequent PRs on top of this
-scaffolding.
+The arithmetic content (membership criterion, index `= p^m`, existence
+and uniqueness of canonical forms, the counting formula) is developed on
+top of this scaffolding in `CanonicalForm/{Membership, Index, Uniqueness,
+Existence, Count}.lean`, for every prime `p`; the frozen statements of
+Lemma 3.2.4 are in `CanonicalForm/Bijection.lean`.
 -/
 
 namespace QuadraticOrder
