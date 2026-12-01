@@ -31,6 +31,7 @@ import QuadraticOrder.MaximalCase
 import QuadraticOrder.IdealCount
 import QuadraticOrder.InvertibleCount
 import QuadraticOrder.Glue
+import QuadraticOrder.Extensions.LocalFactor
 import QuadraticOrder.Harness.Enumerate
 import QuadraticOrder.Harness.Regression
 import QuadraticOrder.Harness.AxiomAudit
