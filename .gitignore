@@ -21,3 +21,6 @@ singular_moduli/docbuild/.lake/
 
 # LLMs
 GEMINI.md
+
+# Python
+__pycache__/
