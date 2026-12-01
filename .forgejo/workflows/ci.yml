@@ -39,6 +39,8 @@ jobs:
           apt-get install -y elan python3 python3-pip graphviz libgraphviz-dev \
             build-essential texlive-binaries
           python3 -m pip install --break-system-packages -r blueprint/requirements.txt
+      - name: Independent statement audit
+        run: python3 scripts/audit_counts.py
       - name: Build the declaration-check workspace
         run: |
           cd singular_moduli

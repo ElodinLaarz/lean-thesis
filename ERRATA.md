@@ -10,6 +10,16 @@ claimed counterexample below was checked by explicit enumeration, and the correc
 formulas are what the Lean blueprint should target. This is exactly the kind of thing the
 formalization is for — each correction becomes a `decide`/`#eval` test vector in Lean.
 
+**Reproduce it.** `python3 scripts/audit_counts.py` (pure Python, ~30 s) is a third,
+independently written enumerator. It checks the corrected statements below, as frozen in
+Lean, on 7,839 cases `(d, p, m)` — every fundamental `−120 ≤ D < 0`, conductor `f ≤ 18`,
+prime `p ≤ 13`, `p^m ≤ 4200` — and also evaluates the thesis's printed formulas on the
+same grid. Result (2026-12-01): the corrected statements agree everywhere; the printed
+Theorem 3.1.2 fails at 636 points, all with `p = 2` and `D ≡ 4` or `5 (mod 8)` (E2, E1);
+the printed Corollary 3.1.3 fails at 234 points, all with `p = 2` and `D` odd (E5). There
+is no failure for odd `p`, and none for `D ≡ 0 (mod 8)`: on this grid E1, E2 and E5 are
+the complete list.
+
 ---
 
 ## E1. Theorem 3.1.2, 2-adic inert case (D ≡ 5 mod 8), w = v₂(f) ≥ 2 — FALSE as stated
@@ -121,9 +131,11 @@ This regime also fixes the m = 0 corner automatically (gives 1).
    (a) every ideal of index p^m is automatically p-primary when p | f (unique prime above p);
    (b) Lemma 3.2.4's converse needs "the constructed ideal has minimal integer exactly p^k"
    so (k, [A]) ↔ a is a bijection (no double-counting across k).
-5. **Lemma 3.2.6 statement**: first display line prints "2p^r when p = 2" — condition is
-   p ≠ 2 (glyph loss). "u is a QR mod p^{s-2r}" for p = 2 means u ≡ 1 mod min(2^{s-2r}, 8).
-   State the solution *count* directly rather than via a chosen square root of u.
+5. **Lemma 3.2.6 statement**: "u is a QR mod p^{s-2r}" for p = 2 means
+   u ≡ 1 mod min(2^{s-2r}, 8). State the solution *count* directly rather than via a
+   chosen square root of u. (An earlier version of this note said the first display line
+   prints "2p^r when p = 2". It does not: the PDF prints "p ≠ 2" correctly; only the
+   extracted text layer shows `p 6= 2`. See E7.)
 6. **ε convention**: ε = 0/1 for m odd/even — the *reverse* of the natural parity indicator.
    Consistent in the thesis, but rename in the blueprint (e.g. `ε := 1 - m % 2` or use
    `Even m` case splits).
@@ -136,19 +148,92 @@ This regime also fixes the m = 0 corner automatically (gives 1).
 9. **Minor proof typos**: Cor 3.1.3 split p ≠ 2 m-even final sum's first term prints p^w,
    should be p^{w-1}; trivial-branch sum prints φ(p^{2k-m}), means φ(p^{k-m/2}); sign slips
    in Lemma 3.2.4's two-generator reduction; Prop 3.1.1 holds for any quadratic field
-   (imaginary not needed).
+   (imaginary not needed). Two more in the proof of Cor 3.1.3 (p. 25), neither affecting
+   the final formulas: in the split p ≠ 2, m even case, "2p^w roots mod p^{2w+1}, giving
+   p^{w-1} reductions" should read 2p^{w-1} reductions (the next clause, "we gain
+   p^w − 2p^{w-1}", is right); and in the 2-split, m odd case the displayed product
+   `2(2^w − 2^{w-1})(m − (w + 1 + (m+1)/2) + 1)` evaluates to `(2^w − 2^{w-1})(m − 1 − 2w)`,
+   not the claimed `(2^w − 2^{w-1})(m + 1 − 2w)` — the sum must start at `k = w + (m+1)/2`
+   (first exponent `2k − m = 2w + 1`), which gives the claimed value.
+10. **Lemma 3.2.2 scope**: the thesis states it for every prime that is *not split in O*
+   (so also for inert and ramified primes not dividing f). The frozen Lean statements
+   cover conductor primes only (`ConductorPrimeSetup`), which is all Chapter 3 uses.
+11. **Proposition 3.1.1 at D = 1**: the frozen Lean statement asks only that D be a
+   fundamental discriminant in the sense of `IsFundamentalDiscriminant`, which admits
+   D = 1, where the "order" is ℤ × ℤ. The counts m + 1 are still correct there (audited),
+   but the thesis's unique-factorization proof does not apply; the root-counting proof
+   (WORKPLAN R2) does.
 
-## E7. Chapter 2 transcription gaps (PDF text-layer damage — re-transcribe from sources)
+## E7. Chapter 2: the PDF renders correctly; only its text layer is damaged
 
-The extracted text loses ≠, ∤, ≤, ≥ glyphs and scrambles `cases` environments. Before any
-Chapter 2 blueprint node is written, transcribe verbatim from the original papers:
+**Correction (2026-12-01).** An earlier version of this section said the Chapter 2
+statements were unreadable. That is true of the *extracted text layer* only (`pdftotext`
+turns ∤ into `-`, ≠ into `6=`, and scrambles `cases` environments). The **rendered pages
+are clean**. The thesis's own statements, read from the rendered pages 5–10, are:
 
-- **[GZ85]**: Thm 1.3 exponent normalization (8/(w₁w₂)) and Cor 1.6 inequalities
-  (ℓ ≤ D/4; D ≡ 1 mod 8 ⇒ ℓ < D/8; D₁ ≡ D₂ ≡ 5 mod 8 ⇒ ℓ < D/16 — strictness unclear).
-- **[Dor88]**: Thm 1.2 uses 4/(w₁w₂) with compensating 1/(2e) — reconcile normalization
-  with GZ85; the genus-character definition block (pp. 6-7) is badly garbled.
-- **[LV15b]**: Thm 1.5 = thesis (2.4.1)/(2.4.2) — the r-sum start index, ρ(m)'s condition
-  sets, A(N)'s `p ∤ b` / `p³ ∤ b` constraints; and **all of Conj 1.7** (thesis Conj 2.4.3),
-  whose two case-functions are unreadable in the text layer, including whether one case
-  needs v_p(m) = 2 or ≥ 2. Also §2.1 integrality exponents (4/(w₁w₂) generically vs
-  8/(w₁w₂) when some Dᵢ = -4 is the only arithmetically sensible reading).
+- **§2.1** For fundamental `D_i`: `J(D₁,D₂)^{4/(w₁w₂)}` is an integer unless some
+  `D_i = −4`, in which case `J(D₁,D₂)^{8/(w₁w₂)}` is.
+- **§2.2** `D₁, D₂` coprime fundamental, `w_i = |O_{D_i}^×|`, `D = D₁D₂`. For primes `ℓ`
+  with `(D/ℓ) ≠ 1`: `ε(ℓ) = (D₁/ℓ)` if `(ℓ, D₁) = 1`, `(D₂/ℓ)` if `(ℓ, D₂) = 1`; extended
+  multiplicatively.
+- **Thm 2.2.1** [GZ85, Thm 1.3]:
+  `J(D₁,D₂)^{8/(w₁w₂)} = ± ∏_{n, n′ > 0, x² + 4nn′ = D} n^{ε(n′)}`. With
+  `F(m) = ∏_{nn′ = m, n, n′ > 0} n^{ε(n′)}` this is `± ∏_{x² < D, x² ≡ D mod 4} F((D − x²)/4)`.
+- **Cor 2.2.2** [GZ85, Cor 1.6]: if `ℓ` divides `J(D₁,D₂)^{8/(w₁w₂)}` then `(D₁/ℓ) ≠ 1`,
+  `(D₂/ℓ) ≠ 1`, and `ℓ` divides a positive integer of the form `(D − x²)/4`. In
+  particular `ℓ ≤ D/4`; if `D ≡ 1 mod 8` then `ℓ < D/8`; if `D₁ ≡ D₂ ≡ 5 mod 8` then
+  `ℓ < D/16`.
+- **§2.3** `K = ℚ(√D₁)`, `R(n) = #{𝔞 ⊆ O_K : |O_K/𝔞| = n}`, `R(x) = 0` off the positive
+  integers. For `n = u·p^{a_p}`, `gcd(p, u) = 1`: `ε_p(n) = sgn(n)` if `p = ∞`;
+  `Frob(p)^{a_p}` if `p ∤ D₁` (`Frob(p) = 1` split, `−1` inert);
+  `χ_p(u)·χ_{D₁/p}(p)^{a_p}` if `p ∣ D₁`.
+- **Thm 2.3.1** [Dor88, Thm 1.2]: for `ℓ` with ramification index `e` in `K`,
+  `ord_ℓ(J(D₁,D₂)^{4/(w₁w₂)}) = (1/(2e)) Σ_{x ∈ ℤ} Σ_{n ≥ 1} ρ_ℓ(x)·R((D₁D₂ − x²)/(4ℓⁿ))`,
+  where `ρ_ℓ(x) = 0` if some `p ∣ D₁`, `p ≠ ℓ`, has `ε_p(x² − D₁D₂) = −1`, and
+  `2^{#{p : p ∣ gcd(x, D₁)}}` otherwise.
+- **Thm 2.4.1** [LV15b, Thm 1.1]: for distinct discriminants `d₁, d₂` there is `F`, from
+  non-negative integers of the form `m = (d₁d₂ − x²)/4` to (possibly fractional) prime
+  powers, with `J(d₁,d₂)^{8/(w₁w₂)} = ± ∏_{x² ≤ d₁d₂, x² ≡ d₁d₂ mod 4} F((d₁d₂ − x²)/4)`.
+  `F(m) = 1` unless (i) `m = 0` and `d₂ = d₁ℓ^{2k}` for a prime `ℓ`, or (ii) the Hilbert
+  symbol `(d₁, −m)_ℓ = −1` at a unique finite prime `ℓ` and `ℓ ∣ m`; then `F(m)` is a
+  power of `ℓ`.
+- **Thm 2.4.2** [LV15b, Thm 1.5]: `ℓ` coprime to `f₁ = cond(d₁)`. If `m > 0` and (`ℓ > 2`
+  or 2 does not ramify in both `ℚ(√d₁)` and `ℚ(√d₂)`), `v_ℓ(F(m))` is a weighted count of
+  invertible ideals of `O_{d₁}` of norm `m/ℓ^r`, `r > 0`. If moreover `m` is coprime to
+  `f₁`:
+  `v_ℓ(F(m)) = (1/e)·ρ(m)·Σ_{r ≥ 1} 𝔄(m/ℓ^r)` if `ℓ ∤ cond(d₂)`, and
+  `ρ(m)·𝔄(m/ℓ^{1+v(cond(d₂))})` if `ℓ ∣ cond(d₂)`, with `e` the ramification degree of `ℓ`
+  in `ℚ(√d₁)`;
+  `ρ(m) = 0` if `(d₁, −m)_p = −1` for `p ∣ d₁`, `p ∤ f₁ℓ`, and
+  `2^{#{p ∣ (m, d₁) : p ∤ f₂ or p = ℓ}}` otherwise;
+  `𝔄(N) = #{𝔟 ⊆ O_{d₁} : N(𝔟) = N, 𝔟 invertible, p ∤ 𝔟 for all p ∣ (N, f₂) with p ∤ ℓd₁,
+  𝔭³ ∤ 𝔟 for all 𝔭 ∣ p ∣ (N, f₂, d₁) with p ≠ ℓ}`.
+  If `m = 0`: `v_ℓ(F(0)) = 0`, or `d₂ = d₁ℓ^{2k}` and `v_ℓ(F(0)) = (2/w₁)·#Pic(O_{d₁})`.
+- **Conj 2.4.3** [LV15b, Conj 1.7]: `d₁, d₂` distinct with coprime conductors, `f` the
+  product of the conductors, `d_(p) ∈ {d₁, d₂}` chosen with `p ∤ cond(d_(p))`,
+  `m_x = (d₁d₂ − x²)/4`. For every prime `ℓ`:
+  `v_ℓ(J(d₁,d₂)^{8/(w₁w₂)}) = H + Σ_{x² < d₁d₂, x² ≡ d₁d₂ mod 4} ε_ℓ(x)·∏_{p ∣ m_x, p ≠ ℓ} c_p`,
+  where `c_p` is
+  `1 + v_p(m)` if `(d_(p)/p) = 1`, `p ∤ f`;
+  `2` if `(d_(p)/p) = 1`, `p ∣ f`, or if `p ∣ d_(p)`, `(d_(p), −m)_p = 1`, `p ∤ f`;
+  `1` if `(d_(p)/p) = −1`, `p ∤ f`, `v_p(m)` even, or if `p ∣ d_(p)`,
+  `(d_(p), −m)_p = 1`, `p ∣ f`, `v_p(m) = 2`;
+  `0` otherwise.
+  `H = 0` unless `d₂ = d₁ℓ^{2k}` for some `k > 0`, when `H = (2/w₁)·#Pic(O_{d₁})`.
+  `ε_ℓ(x)` is `v_ℓ(m_x)` if `ℓ ∤ f`, `ℓ ∣ d_ℓ`; `½(v_ℓ(m_x) + 1)` if `ℓ ∤ f·d_(p)`,
+  `v_ℓ(m)` odd; `0` if `ℓ ∤ d_(p)`, `v_ℓ(m)` even; `1` otherwise.
+
+**What still needs the source papers** (`papers/`, not in the repository). The above is
+what the thesis prints, slips included. Before any Chapter 2 blueprint node is written,
+check against the originals:
+
+- **Conj 2.4.3** as printed is not self-consistent: inside `ε_ℓ(x)` the symbols `d_ℓ` and
+  `d_(p)` appear with no `p` in scope (presumably `d_(ℓ)`), and `m` appears unsubscripted
+  in `v_p(m)`, `v_ℓ(m)` and `(d_(p), −m)_p` (presumably `m_x`). Whether the last "1" case
+  needs `v_p(m) = 2` or `≥ 2` must come from LV15b.
+- **Thm 2.4.2**: the quantifier in `ρ(m)` ("for `p ∣ d₁`": some such `p`), and the
+  `p ∤ 𝔟` / `𝔭³ ∤ 𝔟` conditions in `𝔄(N)`.
+- **[GZ85] vs [Dor88] normalization**: Thm 2.2.1 uses `8/(w₁w₂)`; Thm 2.3.1 uses
+  `4/(w₁w₂)` with a compensating `1/(2e)`; §2.1 says `4/(w₁w₂)` suffices unless some
+  `D_i = −4`.
+- **Thm 2.3.1**: the meaning of `χ_{D₁/p}` and the range of the `x`-sum.

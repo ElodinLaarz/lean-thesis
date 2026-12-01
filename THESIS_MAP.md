@@ -1,102 +1,100 @@
-# Thesis ↔ Lean map & commenting convention
+# Thesis ↔ Lean coverage ledger
 
-This is the durable index tying the Lean formalization in `singular_moduli/`
-to **`thesis.pdf`** (*Singular Moduli and the Ideal Class Group*, C. Geiger,
-2020). Read this alongside the PDF to navigate the code.
+The durable index tying each numbered statement of *Singular Moduli and the Ideal Class
+Group* (C. Geiger, University of Washington, 2020; `thesis.pdf`, gitignored) to its Lean
+declarations under `singular_moduli/QuadraticOrder/`, with an honest note wherever the
+Lean form is narrower, wider, or corrected.
 
-For the forward-looking roadmap (what to build next, in what order), see
-`NEXT_STEPS.md`. This file is the *reference*: where each thesis statement
-lives, and the conventions every source file follows.
+What to build next lives in [WORKPLAN.md](WORKPLAN.md); the binding write-up and
+file-header rules live in [AGENTS.md](AGENTS.md) §3. This file is the *reference*.
+
+Last synchronized with the tree: 2026-12-01, after WP-A2 (25 `sorry`s, all frozen
+statement stubs).
+
+Legend: ✅ proved · 🧊 statement frozen, proof is a `sorry` stub · ⚠️ partially covered ·
+⛔ no Lean declaration yet. "WP-x" names the owning work package.
 
 ---
 
-## File-header convention
+## Chapter 1 — Introduction
 
-Every Lean source file under `QuadraticOrder/` opens with a module docstring
-(`/-! … -/`) containing, in order:
+| Thesis | Lean | File | Status |
+|--------|------|------|:--:|
+| Def 1.1.1 `J(d₁,d₂)` | — | — | ⛔ WP-I |
+| §1.2 order `O_d = ℤ[τ]`, `τ = (d+√d)/2` | `QuadraticOrder d`, `poly`, `tau`, `tau_minimal_poly`, `basis`; coordinates `exists_eq_add_smul_tau`, `add_smul_tau_inj`, `add_smul_tau_mul`, `coordEquiv` | `Basic.lean`, `Coords.lean` | ✅ |
+| §1.2 norm, conjugate | `normForm`, `normForm_mul`, `tauConj`, `tau_add_tauConj`, `tau_mul_tauConj`, `normForm_eq_mul_conj`; the automorphism `conj` with `conj_conj`, `conj_add_smul_tau`, `mul_conj_add_smul_tau` | `Norm.lean`, `Conj.lean` | ✅ |
+| §1.2 `(τ − τ̄)² = d` | `tau_sub_tauConj_sq_of_valid_disc` | `Discriminant.lean` | ✅ |
+| §1.2 `d = Df²`, conductor, `w = v_p(f)` | `IsDiscriminant`, `IsFundamentalDiscriminant`, `ConductorPrimeSetup` | `Defs/Setup.lean` | ✅ (hypothesis bundle) |
+| §1.2 `O_d = ℤ[f·(D+√D)/2] ⊆ O_D` | — | — | ⛔ no embedding `O_d ↪ O_D` (not needed before WP-K; WORKPLAN R4) |
+| §1.2 ideal norm `= [O : 𝔞]` | `idealIndex`, `idealCount`, `invertibleIdealCount` | `Defs/Counting.lean` | ✅ (definitions) |
+| §1.2 `Cl(O_d)`, `h_d` | — | — | ⛔ WP-K |
+| §1.2 units `w_i = #O^×` | `units_eq_one_or_neg_one`, `card_units_eq_two` | `Units.lean` | ⚠️ `d < −4` only; `w(−4) = 4`, `w(−3) = 6` not formalized |
 
-1. **`# Title`** — the file's single subject.
-2. **`**Thesis.**`** — the exact section + numbered statement it formalizes
-   (e.g. "§3.2, Proposition 3.2.1"), with a one-line restatement.
-3. **`**This file proves:**`** — a bullet list of the public declarations.
-4. **`**Divergence from thesis.**`** — *only when the Lean proof differs from
-   the thesis argument.* States what was done instead and why. Omit this
-   section entirely when the proof follows the thesis.
+## Chapter 2 — Previous results (state, don't prove)
 
-One thesis *result* per file (the lemma/proposition + its private helpers).
-Definitions and their immediate structural lemmas may share a file.
+| Thesis | Lean | Status |
+|--------|------|:--:|
+| §2.1 `j`, singular moduli, CM facts, integrality of `J` | — | ⛔ WP-I (axiom layer), WP-J (honest `j`) |
+| Thm 2.2.1 (Gross–Zagier) | — | ⛔ WP-I |
+| Cor 2.2.2 (prime bounds) | — | ⛔ WP-I (to be *proved* from 2.2.1) |
+| Thm 2.3.1 (Dorman), genus characters `ε_p` | — | ⛔ WP-I |
+| Thm 2.4.1, Thm 2.4.2, `𝔄(N)`, `ρ` (Lauter–Viray) | — | ⛔ WP-I |
+| Conj 2.4.3 (LV Conj 1.7) | — | ⛔ WP-I |
 
-## Where divergences are flagged
+The thesis's statements are transcribed in [ERRATA.md](ERRATA.md) E7, with the places
+that must be checked against the source papers.
 
-Major reformulations that are **not** in the thesis, called out at their site:
+## Chapter 3 — Results
+
+### §3.1 Ideal counting
+
+| Thesis | Lean | File | Status |
+|--------|------|------|:--:|
+| Question 3.0.1 | — | — | research (WP-L) |
+| Prop 3.1.1 (maximal order) | `maximalIdealCount_split`, `_inert`, `_ramified` | `MaximalCase.lean` | 🧊 WP-E. Stated for any fundamental `D` (no `D < 0`), `p`-uniformly via `kroneckerAtPrime` |
+| **Thm 3.1.2** (all ideals of norm `p^m`) | `idealCount_prime_pow_of_le`, `_ramified`, `_inert`, `_split` | `IdealCount.lean` | 🧊 WP-F. **Corrected** `p`-uniform statement (ERRATA E1, E2, E4) |
+| **Cor 3.1.3** (invertible ideals) | `invertibleIdealCount_prime_pow_trivial`, `_ramified`, `_inert`, `_split` | `InvertibleCount.lean` | 🧊 WP-G. **Corrected** regime, inert-odd case added (ERRATA E5, E6.1) |
+
+### §3.2 Preliminary results
+
+| Thesis | Lean | File | Status |
+|--------|------|------|:--:|
+| Prop 3.2.1 (primes of `O` over `p` ↔ irreducible factors of `ḡ`) | `polyMod*`, `quadraticOrderModP_equiv_polyModQuot`, `prime_inert_iff`, `prime_ramified_iff`, `prime_split_iff`, `existsUnique_isPrime_mem_of_dvd_conductor` | `Prime/*` | ⚠️ The quotient isomorphism `O/(p) ≅ 𝔽_p[X]/(ḡ)` is proved for every `p`; the inert/ramified/split criteria only for **odd** `p`; uniqueness of the prime over `p ∣ f` for every `p`. The proposition *as stated* (explicit list of primes over `p`) has no declaration |
+| Lemma 3.2.2 (`O_𝔭 = ℤ_(p)[τ]`, unit criterion) | `exists_int_denominator`, `isUnit_algebraMap_atPrime_iff_not_dvd_norm` | `Localization/Basic.lean` | 🧊 WP-D. **Narrower than the thesis**: frozen for `p ∣ f`; the thesis states it for every non-split prime (ERRATA E6.10) |
+| Remark 3.2.3 (split in `O` ⇔ split in `O_K` and `p ∤ f`) | — | — | ⛔ Only its consequence used in Ch. 3 (unique prime over `p ∣ f`) is proved |
+| Lemma 3.2.4 (normal form) | `canonicalIdeal`, `CanonicalAdmissible`; `idealIndex_canonicalIdeal`, `canonicalIdeal_minimal_pow`, `exists_canonicalIdeal_eq`, `canonicalIdeal_inj`, `idealCount_prime_pow_eq_sum_rootCount` | `CanonicalForm.lean`, `CanonicalForm/Bijection.lean` | 🧊 WP-C (definitions ✅). **Stronger than the thesis**: adds the minimality clause (ERRATA E6.4b) and the summation formula |
+| Remark 3.2.5 (ℤ-spans suffice) | `canonicalZSpan`, `canonicalIdeal_eq_zSpan` | `CanonicalForm.lean` | ✅ |
+| Lemma 3.2.6 (roots of `x² ≡ p^{2r}u mod p^s`) | `cardSqrts`, `cardSqrts_prime`, `cardSqrts_prime_pow_coprime`, `cardSqrts_prime_pow_even_val_reduction`, `cardSqrts_prime_pow_even_val`, `cardSqrts_odd_val_eq_zero`, `cardSqrts_zero`, `cardSqrts_two`, `cardSqrts_four_odd`, `cardSqrts_eight`, `cardSqrts_two_pow_even_val`; `ZMod.sqrtCard_two_pow_unit` | `RootCounting/*`, `ForMathlib/Data/ZMod/SqrtCard.lean` | ✅ every `p`. States the count directly; the `p = 2` condition is on `s − 2r` (ERRATA E3, E6.5) |
+| Lemma 3.2.7 (minimal `p`-power in `(p^r(τ − s))O_𝔭`) | `comap_map_span_tau_sub_eq_canonicalIdeal` | `Localization/PrincipalMin.lean` | 🧊 WP-D. Stated as the full contraction identity; shift variable renamed `a` (ERRATA E6.7) |
+| Lemma 3.2.8 (equality of principal local ideals) | `map_span_tau_sub_eq_iff` | `Localization/PrincipalEq.lean` | 🧊 WP-D |
+
+### §3.3 Proofs, §3.4 Conclusion
+
+| Thesis | Lean | Status |
+|--------|------|:--:|
+| §3.3 `𝔯(p^m) = Σ_k 𝔯_k(p^m)` | `idealCount_prime_pow_eq_sum_rootCount` | 🧊 WP-C |
+| §3.3 completing the square, the `κ` split | — | ⛔ WP-F (root-count table F1–F2) |
+| §3.3 `ℜ(p^m)`, exact-valuation count | — | ⛔ WP-G (criterion G1, summation G3) |
+| §3.4 `G_a`, `G_m`, `P¹(ℤ/p^r)` observation | — | research (WP-M) |
+
+## Infrastructure not in the thesis
+
+| What | Lean | File | Status |
+|------|------|------|:--:|
+| Positive definiteness of the norm; `O_d` is an integral domain | `four_mul_normForm`, `normForm_nonneg`, `normForm_eq_zero_iff`, `isDomain_of_isDiscriminant` | `Domain.lean` | ✅ |
+| CRT multiplicativity of the index; finiteness; multiplicativity of the count | `idealIndex_mul_of_codisjoint`, `finite_setOf_idealIndex_eq`, `idealCount_multiplicative` | `Index/Basic.lean` | ✅ |
+| Bridge: index `p^m` ⇒ primary, for `p ∣ f` (ERRATA E6.4a) | `isPrimary_of_idealIndex_prime_pow` | `Index/Primary.lean` | ✅ |
+| Invertible ⇔ locally principal; coprime to conductor ⇒ invertible | `IsLocallyPrincipal`, `isInvertibleIdeal_iff_isLocallyPrincipal`, `isInvertibleIdeal_of_coprime_conductor` | `Index/Invertible.lean` | 🧊 WP-D, WP-G |
+| Counts for arbitrary `n`; transfer to the maximal order | `idealCount_eq_prod_primeFactors`, `idealCount_eq_of_coprime_conductor`, `invertibleIdealCount_eq_prod_primeFactors` | `Glue.lean` | 🧊 WP-H |
+| Brute-force enumerator and regression vectors | `Harness.idealCountBrute`, `Harness.invertibleIdealCountBrute` | `Harness/*` | ✅ (test oracle, `native_decide`) |
+| Independent audit of every frozen statement | — | `scripts/audit_counts.py` | ✅ (Python oracle, outside Lean) |
+
+## Where the Lean route diverges from the thesis
 
 | Lean | Divergence |
 |------|-----------|
-| `QuadraticOrder/Basic.lean` | `O_d` defined for **all** `d`, not just discriminants; congruence hypothesis introduced only where needed. |
-| `QuadraticOrder/Norm.lean` | Norm form *derived* via the conjugate `τ̄` + Vieta, shown multiplicative as `α ↦ α·ᾱ`, rather than stated as a form. |
-| `QuadraticOrder/Discriminant.lean` | General identity `(τ−τ̄)² = (d²−4⌊(d²−d)/4⌋)` (Lean-only artifact) collapsing to `d` under `d ≡ 0,1 mod 4`. |
-| `QuadraticOrder/Prime/QuotientIso.lean` | **Central reorganisation.** The whole split/inert/ramified trichotomy is transported across one ring iso `O/(p) ≅ 𝔽ₚ[X]/(g)`, replacing the thesis's `ℤ/pᵏ[x]/g(x)` index computations. |
-
----
-
-## Statement-by-statement map
-
-Legend: ✅ done · ⚠️ partial · ⛔ stub/not started
-
-### Foundations (thesis §1.2, §3.2 preliminaries)
-
-| Thesis | Lean | File | Status |
-|--------|------|------|:--:|
-| Order `O_d = ℤ[(d+√d)/2]` | `QuadraticOrder d`, `poly`, `tau`, `basis` | `Basic.lean` | ✅ |
-| `τ` minimal polynomial | `tau_minimal_poly`, `poly_aeval_tau` | `Basic.lean` | ✅ |
-| Norm form `N(a+bτ)` | `normForm`, `normForm_mul`, `normForm_eq_mul_conj` | `Norm.lean` | ✅ |
-| Conjugate, Vieta `τ+τ̄=d`, `ττ̄=(d²−d)/4` | `tauConj`, `tau_add_tauConj`, `tau_mul_tauConj` | `Norm.lean` | ✅ |
-| `(τ−τ̄)² = d` (for `d ≡ 0,1 mod 4`) | `tau_sub_tauConj_sq_of_valid_disc` | `Discriminant.lean` | ✅ |
-
-### Prime classification (thesis §3.2, Prop 3.2.1, Remark 3.2.3)
-
-| Thesis | Lean | File | Status |
-|--------|------|------|:--:|
-| Reduced poly `g = polyMod d p`, root ↔ `(d/p)` | `polyMod*`, `polyMod_*_legendreSym_*` | `Prime/PolyMod.lean` | ✅ |
-| `O/(p) ≅ 𝔽ₚ[X]/(g)` (proof device) | `quadraticOrderModP_equiv_polyModQuot` | `Prime/QuotientIso.lean` | ✅ |
-| Prime **inert** iff `(d/p) = -1` | `prime_inert_iff` | `Prime/Inert.lean` | ✅ |
-| Prime **ramified** iff `p ∣ d` | `prime_ramified_iff` | `Prime/Ramified.lean` | ✅ |
-| Prime **split** iff `(d/p) = 1` | `prime_split_iff` | `Prime/Split.lean` | ✅ |
-
-### Root counting (thesis §3.2, Lemma 3.2.6)
-
-| Thesis | Lean | File | Status |
-|--------|------|------|:--:|
-| `#√` of `x² ≡ c (mod pⁿ)`, **odd `p`** | `cardSqrts_prime_pow_even_val` etc. | `RootCounting.lean` | ✅ |
-| same, **`p = 2`** | — | `RootCounting.lean` | ⛔ |
-
-### Ideal counting (thesis §3.1, §3.3)
-
-| Thesis | Lean | File | Status |
-|--------|------|------|:--:|
-| Lemma 3.2.4 (canonical form — keystone) | `canonicalIdeal`, `CanonicalAdmissible`, `canonicalIdeal_eq_zSpan` | `CanonicalForm.lean` | ⚠️ scaffolding (#37) |
-| Lemma 3.2.2 / 3.2.7 / 3.2.8 (localisation) | — | `Localization.lean` | ⛔ |
-| Proposition 3.1.1 (count in `O_K`, maximal) | — | `MaximalCase.lean` | ⛔ |
-| Theorem 3.1.2 (count in `O_d`) | — | `IdealCount.lean` | ⛔ |
-| Corollary 3.1.3 (invertible-ideal count) | — | `InvertibleCount.lean` | ⛔ |
-
----
-
-## Remaining reorg work (after the Basic + Prime pass)
-
-The one-result-per-file split has been applied to the two finished, oversized
-files' source (`Basic` → `Basic`/`Norm`/`Discriminant`; `Prime` →
-`Prime/{PolyMod,QuotientIso,Inert,Ramified}`). Still to do:
-
-- **`RootCounting.lean` (838 lines)** → split into `RootCounting/`:
-  `Defs`, `OddPrimeCoprime` (the ~320-line Hensel lift), `OddPrimeEvenVal`,
-  `ZeroCase`, `TwoPower`. Add interior comments to the Hensel-lift proof
-  (currently very dense). Plus fill the **`p = 2` gap** (Lemma 3.2.6).
-- **Stub files** (`CanonicalForm`, `Localization`, `IdealCount`,
-  `InvertibleCount`, `MaximalCase`): already carry headers; will follow the
-  convention as they are implemented.
-- **`Thermodynamics.lean`**: unrelated to the thesis — should be removed (and
-  its `lean_lib` entry dropped from `lakefile.toml`), or moved to a separate
-  scratch repo.
-- **`README.md`**: currently generic boilerplate; rewrite to describe the
-  thesis, the layer structure, and point here.
+| `Basic.lean` | `O_d` is defined for **all** `d ∈ ℤ` as `ℤ[x]/(x² − dx + ⌊(d² − d)/4⌋)`; the congruence `d ≡ 0, 1 (mod 4)` is introduced only where needed. |
+| `Norm.lean` | The norm form is *derived* from the conjugate and Vieta, and shown multiplicative. |
+| `Prime/QuotientIso.lean` | The split/inert/ramified trichotomy is transported across one ring isomorphism `O/(p) ≅ 𝔽_p[X]/(ḡ)`, replacing the thesis's index computations. |
+| `IdealCount.lean`, `InvertibleCount.lean` | Statements follow ERRATA, not the thesis: one `p`-uniform theorem, corrected 2-adic values, corrected boundary regime. |
+| WP-C, WP-E, WP-G, WP-H (planned) | Proof routes R1–R4 of WORKPLAN §3: coordinates instead of `ℤ/p^k[x]/(g)`; root counts instead of unique factorization; an elementary invertibility criterion instead of localization; a root bijection instead of an ideal correspondence. |

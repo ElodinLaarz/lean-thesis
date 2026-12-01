@@ -156,7 +156,11 @@ well-definedness checks that the definitions silently use.
 **(N1)/(N3): integrality of $g$.** $\frac{d^2 - d}{4} \in \mathbb{Z}$ iff
 $d^2 \equiv d \pmod 4$, i.e. iff $d \equiv 0, 1 \pmod 4$ (squares mod $4$ are $0, 1$; check
 the four residues directly). Thus $g \in \mathbb{Z}[x]$ exactly for discriminants, and
-$\mathbb{Z}[\tau] = \mathbb{Z} \oplus \mathbb{Z}\tau$ is a ring. Moreover
+$\mathbb{Z}[\tau] = \mathbb{Z} \oplus \mathbb{Z}\tau$ is a ring: since $g$ is monic of
+degree $2$, every element is $x + y\tau$ for a unique $(x, y) \in \mathbb{Z}^2$, and
+$\tau^2 = d\tau - \tfrac{d^2-d}{4}$ gives
+$(x + y\tau)(x' + y'\tau) = \bigl(xx' - \tfrac{d^2-d}{4}\,yy'\bigr) + (xy' + yx' + d\,yy')\,\tau$.
+(These coordinate facts are spelled out, with their Lean names, in [infra-units].) Moreover
 $\operatorname{disc}(g) = d^2 - 4 \cdot \frac{d^2-d}{4} = d$, and
 $\tau = \frac{d + \sqrt d}{2}$, $\bar\tau = \frac{d - \sqrt d}{2}$ are precisely the two
 roots of $g$, so $(\tau - \bar\tau)^2 = (\sqrt d)^2 = d$.
@@ -302,8 +306,8 @@ notions also have working precursors from the previous pass (final column).
 |---|---|---|---|---|
 | N1 | $d$ is an (imaginary quadratic) discriminant | `QuadraticOrder.IsDiscriminant` | `Defs/Setup.lean` | **exists** (statement freeze); precursor: congruence hypotheses inlined in `Discriminant.lean` |
 | N2 | $D$ fundamental (and $d = Df^2$, conductor) | `QuadraticOrder.IsFundamentalDiscriminant` | `Defs/Setup.lean` | **exists** (statement freeze) |
-| N3 | $\mathcal{O}_d$, $\tau$, $g$ | (context) `QuadraticOrder`, `QuadraticOrder.poly`, `QuadraticOrder.tau`, `QuadraticOrder.basis` | `Basic.lean` | **exists** (previous pass, sorry-free); not part of this batch's frozen list |
-| N4 | norm form $N(x + y\tau)$; conjugation | `QuadraticOrder.normForm`, `QuadraticOrder.tauConj` (with `normForm_mul`); one-variable specialization $g(a) = N(\tau - a)$ is `QuadraticOrder.normEval` | `Norm.lean`; `Defs/Setup.lean` (`normEval`) | **exist** (`Norm.lean` items proved; `normEval` statement freeze) |
+| N3 | $\mathcal{O}_d$, $\tau$, $g$; coordinates $x + y\tau$ | (context) `QuadraticOrder`, `QuadraticOrder.poly`, `QuadraticOrder.tau`, `QuadraticOrder.basis`; coordinates `QuadraticOrder.exists_eq_add_smul_tau`, `QuadraticOrder.add_smul_tau_inj`, `QuadraticOrder.coordEquiv` | `Basic.lean`; `Coords.lean` | **exists** (sorry-free); not part of the frozen list |
+| N4 | norm form $N(x + y\tau)$; conjugation | `QuadraticOrder.normForm`, `QuadraticOrder.tauConj` (with `normForm_mul`); the involution $\alpha \mapsto \bar\alpha$ is `QuadraticOrder.conj` (`Conj.lean`); positive definiteness is `QuadraticOrder.normForm_eq_zero_iff` (`Domain.lean`); one-variable specialization $g(a) = N(\tau - a)$ is `QuadraticOrder.normEval` | `Norm.lean`; `Defs/Setup.lean` (`normEval`) | **exist** (`Norm.lean` items proved; `normEval` statement freeze) |
 | N5 | $[\mathcal{O}_d : \mathfrak{a}]$ | `QuadraticOrder.idealIndex` | `Defs/Counting.lean` | **exists** (statement freeze) — defined as `Nat.card` of the quotient (Mathlib's `Submodule.cardQuot` convention), not via `Ideal.absNorm` |
 | N6 | invertible ideal | `QuadraticOrder.IsInvertibleIdeal` | `Defs/Counting.lean` | **exists** (statement freeze) |
 | N7 | $r_d(n)$ | `QuadraticOrder.idealCount` | `Defs/Counting.lean` | **exists** (statement freeze) |
@@ -312,7 +316,7 @@ notions also have working precursors from the previous pass (final column).
 | N9 | $v = v_p(d/4)$ | `QuadraticOrder.valD4` | `Defs/Setup.lean` | **exists** (statement freeze) |
 | N10 | $\varepsilon(m)$ | `QuadraticOrder.epsilonEven` | `Defs/Setup.lean` | **exists** (statement freeze) |
 | N11 | $\chi_p(D)$ | `QuadraticOrder.kroneckerAtPrime` | `Defs/Setup.lean` | **exists** (statement freeze; odd-$p$ branch = Mathlib `legendreSym p D`) |
-| N12 | $\mathrm{rc}(c; n)$ | `QuadraticOrder.cardSqrts` | `RootCounting.lean` | **exists**; odd-$p$ API proved, general $p = 2$ case stated in `RootCounting/TwoPower.lean` (proof pending, WP-B) |
+| N12 | $\mathrm{rc}(c; n)$ | `QuadraticOrder.cardSqrts` | `RootCounting/Defs.lean` | **exists**; closed forms proved for every prime, including the corrected $p = 2$ case in `RootCounting/TwoPower.lean` (WP-B) |
 | N12 | roots of $g$ mod $N$ | `QuadraticOrder.rootCountMod` | `Defs/Counting.lean` | **exists** (statement freeze) |
 | N13 | name-collision conventions | — (blueprint-level convention, no Lean object) | — | n/a |
 

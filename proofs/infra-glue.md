@@ -426,15 +426,15 @@ $t_2(5) = 7$ for $d = -192$; $t_2(3) = 3$ for $d = -16$; $u_2(2) = 2$ for $d = -
 $d = -112$; $u_2(4) = 4$ for $d = -192$; $u_3(2) = 2$ for $d = -72$; $u_3(2) = 4$ for
 $d = -36$; $u_3(3) = 3$ for $d = -27$. Composite check: $r_{-12}(6) = t_2(1)\,t_3(1) = 1 \cdot 1 = 1$
 (the ideal $\mathfrak{p} \cdot \sqrt{-3}\,\mathcal{O}$). These belong in
-`Examples.lean` as `decide`/`#eval` guards.
+`Harness/Regression.lean` as `native_decide` guards.
 
 ## Lean correspondence
 
 | Statement | Intended Lean declaration | File | Status |
 |---|---|---|---|
-| Proposition 1 (total counts) | `QuadraticOrder.idealCount_eq_prod_primeFactors` | `singular_moduli/QuadraticOrder/Glue.lean` | **new stub** — file does not exist yet (WORKPLAN WP-H) |
-| Proposition 1 (invertible counts) | `QuadraticOrder.invertibleIdealCount_eq_prod_primeFactors` | `singular_moduli/QuadraticOrder/Glue.lean` | **new stub** — file does not exist yet |
-| Theorem 2 | `QuadraticOrder.idealCount_eq_of_coprime_conductor` | `singular_moduli/QuadraticOrder/Glue.lean` | **new stub** — file does not exist yet |
+| Proposition 1 (total counts) | `QuadraticOrder.idealCount_eq_prod_primeFactors` | `singular_moduli/QuadraticOrder/Glue.lean` | statement frozen (WP-0); proof is a `sorry` stub (WP-H) |
+| Proposition 1 (invertible counts) | `QuadraticOrder.invertibleIdealCount_eq_prod_primeFactors` | `singular_moduli/QuadraticOrder/Glue.lean` | statement frozen (WP-0); proof is a `sorry` stub (WP-H) |
+| Theorem 2 | `QuadraticOrder.idealCount_eq_of_coprime_conductor` | `singular_moduli/QuadraticOrder/Glue.lean` | statement frozen (WP-0); proof is a `sorry` stub (WP-H) |
 | Theorem 3 | no dedicated declaration: obtained by rewriting `idealCount_eq_prod_primeFactors` / `invertibleIdealCount_eq_prod_primeFactors` with `idealCount_eq_of_coprime_conductor` and the closed forms of [prop-3-1-1], [thm-3-1-2], [cor-3-1-3] | — | derived |
 
 Notes: in the PLAN §9 target layout the file is `SingularModuli/Counting/Glue.lean`; in

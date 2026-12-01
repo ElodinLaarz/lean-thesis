@@ -41,6 +41,13 @@ $w(d) := \#\mathcal{O}_d^\times$.
 > $\mathcal{O}_d$ is a root of unity, so $w(d)$ equals the number of roots of unity in
 > $\mathcal{O}_d$.
 
+> **Lemma (infra-units, domain).** For every negative discriminant $d$, the ring
+> $\mathcal{O}_d$ is an integral domain.
+
+The lemma is recorded here because it is proved from the same positive-definiteness
+computation (Lemma 1 below); it is what lets every later invertibility argument cancel a
+nonzero element.
+
 ## Role in the development
 
 This is pure infrastructure (layer L0 of the plan): the thesis uses the numbers
@@ -56,10 +63,21 @@ nothing from Chapter 3.
 
 ### Preliminaries: conjugation and multiplicativity of the norm
 
-Since $d < 0$ is not a perfect square, $g$ has no rational root and is irreducible over
-$\mathbb{Q}$; hence $\mathcal{O}_d$ is an integral domain of characteristic $0$, and
-$\{1, \tau\}$ is a $\mathbb{Z}\text{-basis}$, so an element $x + y\tau$ determines $(x,y)$
-uniquely and $1 \neq -1$.
+**Coordinates.** Because $g$ is monic of degree $2$, $\{1, \tau\}$ is a
+$\mathbb{Z}\text{-basis}$ of $\mathcal{O}_d \cong \mathbb{Z}[x]/(g)$: every element is
+$x + y\tau$ for a *unique* pair $(x, y) \in \mathbb{Z}^2$. In particular the
+characteristic is $0$ and $1 \neq -1$. Writing $q := \tfrac{d^2-d}{4}$, the relation
+$\tau^2 = d\tau - q$ gives the product formula
+
+$$(x + y\tau)(x' + y'\tau) \;=\; (xx' - q\,yy') \;+\; (xy' + yx' + d\,yy')\,\tau , \tag{0}$$
+
+and an integer $n$ divides $x + y\tau$ in $\mathcal{O}_d$ if and only if $n \mid x$ and
+$n \mid y$ (compare coordinates in $n\,(a + b\tau) = na + nb\,\tau$). These facts —
+existence, uniqueness, the product formula $(0)$, and divisibility by an integer — are the
+whole coordinate interface used in this development. (That $\mathcal{O}_d$ is an integral
+domain is Lemma 3 below; it also follows from the irreducibility of $g$ over
+$\mathbb{Q}$, $d < 0$ not being a square, but the argument given there is the one the Lean
+proof follows.)
 
 Set $\bar\tau := d - \tau$. Then $\bar\tau$ is the other root of $g$:
 $$g(d - \tau) = (d-\tau)^2 - d(d-\tau) + \tfrac{d^2-d}{4} = \tau^2 - d\tau + \tfrac{d^2-d}{4} = g(\tau) = 0 .$$
@@ -102,6 +120,26 @@ $N(\alpha) = 1$.
 ($\Leftarrow$) If $N(\alpha) = 1$ then $\alpha\,\sigma(\alpha) = 1$ with
 $\sigma(\alpha) \in \mathcal{O}_d$, so $\alpha$ is a unit with inverse $\sigma(\alpha)$.
 $\square$
+
+### Lemma 3 ($\mathcal{O}_d$ is an integral domain)
+
+*Let $d < 0$, $d \equiv 0, 1 \pmod 4$. If $\alpha\beta = 0$ in $\mathcal{O}_d$, then
+$\alpha = 0$ or $\beta = 0$. Since moreover $1 \neq 0$, $\mathcal{O}_d$ is an integral
+domain.*
+
+**Proof.** Write $\alpha = x + y\tau$ and $\beta = x' + y'\tau$. By the product formula
+$(0)$ and uniqueness of coordinates, $\alpha\beta = 0$ says that both coordinates
+$xx' - q\,yy'$ and $xy' + yx' + d\,yy'$ of the product vanish. The norm form is
+multiplicative *as a polynomial identity in the coordinates*,
+
+$$N\bigl(xx' - q\,yy',\; xy' + yx' + d\,yy'\bigr) \;=\; N(x, y)\,N(x', y'),$$
+
+so $N(\alpha)\,N(\beta) = N(0, 0) = 0$ in $\mathbb{Z}$. Hence $N(\alpha) = 0$ or
+$N(\beta) = 0$, and by Lemma 1 the corresponding element is $0$. Finally $1 \neq 0$
+because $\mathcal{O}_d$ is free of rank $2$ over $\mathbb{Z}$. $\square$
+
+*(This uses only Lemma 1 and the coordinate facts; it does not use the conjugation
+$\sigma$, nor any property of $\mathbb{Q}[x]$.)*
 
 ### Proof of part 1 ($d < -4$)
 
@@ -220,12 +258,15 @@ enumeration needs the case split on $d$.
 
 | Statement | Intended Lean declaration | File | Status |
 |---|---|---|---|
-| Norm form $N(x+y\tau)$, conjugation, $N(\alpha)=\alpha\bar\alpha$, multiplicativity (preliminaries) | `QuadraticOrder.normForm`, `QuadraticOrder.tauConj`, `QuadraticOrder.normForm_eq_mul_conj`, `QuadraticOrder.normForm_mul` | `singular_moduli/QuadraticOrder/Norm.lean` | formalized (exists, sorry-free) |
-| Lemma 1 (completed square, positive definiteness) | private helpers `four_mul_normForm`, `normForm_nonneg` | `singular_moduli/QuadraticOrder/Units.lean` | **Proved** (WP-A; private implementation lemmas). |
+| Coordinates: existence, uniqueness, product formula $(0)$, divisibility by an integer | `QuadraticOrder.exists_eq_add_smul_tau`, `QuadraticOrder.add_smul_tau_inj`, `QuadraticOrder.add_smul_tau_mul`, `QuadraticOrder.intCast_dvd_add_smul_tau_iff`; packaged as `QuadraticOrder.coordEquiv` | `singular_moduli/QuadraticOrder/Coords.lean` | **Proved** (WP-A2). |
+| Norm form $N(x+y\tau)$, Vieta, multiplicativity (preliminaries) | `QuadraticOrder.normForm`, `QuadraticOrder.tauConj`, `QuadraticOrder.normForm_eq_mul_conj`, `QuadraticOrder.normForm_mul` | `singular_moduli/QuadraticOrder/Norm.lean` | formalized (exists, sorry-free) |
+| Conjugation $\sigma$ as an involutive ring automorphism; $\alpha\,\sigma(\alpha) = N(\alpha)$ | `QuadraticOrder.conj`, `QuadraticOrder.conj_tau`, `QuadraticOrder.conj_conj`, `QuadraticOrder.conj_add_smul_tau`, `QuadraticOrder.mul_conj_add_smul_tau` | `singular_moduli/QuadraticOrder/Conj.lean` | **Proved** (WP-A2). |
+| Lemma 1 (completed square, positive definiteness) | `QuadraticOrder.four_mul_normForm`, `QuadraticOrder.normForm_nonneg`, `QuadraticOrder.normForm_eq_zero_iff` | `singular_moduli/QuadraticOrder/Domain.lean` | **Proved** (WP-A; made public and moved by WP-A2). |
 | Lemma 2 (unit $\iff$ $N=1$) | private helper `normForm_eq_one_of_unit` (forward direction used here) | `singular_moduli/QuadraticOrder/Units.lean` | **Proved** (WP-A; private implementation lemma). |
+| Lemma 3 ($\mathcal{O}_d$ is an integral domain) | `QuadraticOrder.isDomain_of_isDiscriminant` | `singular_moduli/QuadraticOrder/Domain.lean` | **Proved** (WP-A2). Not a global instance: it needs the hypothesis `IsDiscriminant d`. |
 | Theorem, part 1 ($\mathcal{O}_d^\times = \{\pm 1\}$ for $d<-4$) | `QuadraticOrder.units_eq_one_or_neg_one` | `singular_moduli/QuadraticOrder/Units.lean` | **Proved** (WP-A; sorry-free). |
 | Corollary ($w(d) = 2$ for $d<-4$) | `QuadraticOrder.card_units_eq_two` | `singular_moduli/QuadraticOrder/Units.lean` | **Proved** (WP-A; sorry-free). |
-| Parts 2–3 ($w(-4)=4$, $w(-3)=6$) and the trichotomy | none assigned; natural candidates for `decide`/`#eval` regression vectors in `Examples.lean` per PLAN §6.6 | — | not started |
+| Parts 2–3 ($w(-4)=4$, $w(-3)=6$) and the trichotomy | none assigned; natural candidates for `decide`/`#eval` regression vectors in `Harness/Regression.lean` per PLAN §6.6 | — | not started |
 
 Stub signatures as frozen in `Units.lean` (hypotheses per Remarks 2–3):
 

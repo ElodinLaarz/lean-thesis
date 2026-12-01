@@ -18,7 +18,55 @@
   $w(d)$ means the unit count.)
 \end{definition}
 
+\begin{lemma}[Coordinates in $\mathcal{O}_d$]\label{infra-units-coords}
+  \lean{QuadraticOrder.exists_eq_add_smul_tau, QuadraticOrder.add_smul_tau_inj,
+    QuadraticOrder.add_smul_tau_mul, QuadraticOrder.intCast_dvd_add_smul_tau_iff,
+    QuadraticOrder.coordEquiv}
+  \leanok
+  \uses{notation}
+  Let $q := \tfrac{d^2-d}{4}$. Every element of $\mathcal{O}_d$ is $x + y\tau$ for a
+  \emph{unique} pair $(x, y) \in \mathbb{Z}^2$, and
+  \[
+    (x + y\tau)(x' + y'\tau) \;=\; (xx' - q\,yy') + (xy' + yx' + d\,yy')\,\tau .
+  \]
+  An integer $n$ divides $x + y\tau$ in $\mathcal{O}_d$ if and only if $n \mid x$ and
+  $n \mid y$. In particular $\mathcal{O}_d$ has characteristic $0$.
+\end{lemma}
+
+\begin{proof}
+  \uses{notation}
+  $g$ is monic of degree $2$, so $\{1, \tau\}$ is a $\mathbb{Z}$-basis of
+  $\mathcal{O}_d \cong \mathbb{Z}[x]/(g)$; this is existence and uniqueness. The product
+  formula is the relation $\tau^2 = d\tau - q$. For divisibility, compare coordinates in
+  $n\,(a + b\tau) = na + nb\,\tau$.
+\end{proof}
+
+\begin{lemma}[Conjugation]\label{infra-units-conj}
+  \lean{QuadraticOrder.conj, QuadraticOrder.conj_tau, QuadraticOrder.conj_conj,
+    QuadraticOrder.conj_add_smul_tau, QuadraticOrder.mul_conj_add_smul_tau}
+  \leanok
+  \uses{notation, infra-units-coords}
+  There is a ring automorphism $\sigma$ of $\mathcal{O}_d$ fixing $\mathbb{Z}$ with
+  $\sigma(\tau) = \bar\tau := d - \tau$; explicitly
+  $\sigma(x + y\tau) = (x + dy) - y\tau$. It is an involution, and
+  $\alpha\,\sigma(\alpha) = N(\alpha)$ for every $\alpha \in \mathcal{O}_d$.
+\end{lemma}
+
+\begin{proof}
+  \uses{infra-units-coords}
+  $\bar\tau$ is a root of $g$, since
+  $g(d - \tau) = \tau^2 - d\tau + q = 0$; the universal property of
+  $\mathbb{Z}[x]/(g)$ gives a ring endomorphism $\sigma$ with $\sigma(\tau) = \bar\tau$.
+  Then $\sigma(\bar\tau) = d - \bar\tau = \tau$, so in coordinates
+  $\sigma(\sigma(x + y\tau)) = x + y\tau$. Vieta ($\tau + \bar\tau = d$,
+  $\tau\bar\tau = q$) gives
+  $(x + y\tau)(x + y\bar\tau) = x^2 + d\,xy + q\,y^2 = N(x + y\tau)$.
+\end{proof}
+
 \begin{lemma}[Completed square; positive definiteness of the norm]\label{infra-units-norm-pos}
+  \lean{QuadraticOrder.four_mul_normForm, QuadraticOrder.normForm_nonneg,
+    QuadraticOrder.normForm_eq_zero_iff}
+  \leanok
   \uses{notation}
   Let $d < 0$ with $d \equiv 0, 1 \pmod 4$, and let
   $N(x + y\tau) = x^2 + d\,xy + \tfrac{d^2-d}{4}\,y^2$ be the norm form of
@@ -47,6 +95,28 @@
   $|d|\,y^2 = 0$ and $(2x+dy)^2 = 0$; since $|d| \ge 3 > 0$, the first equation
   forces $y = 0$ and then the second forces $x = 0$. As $\{1, \tau\}$ is a
   $\mathbb{Z}$-basis of $\mathcal{O}_d$, this means $\alpha = 0$.
+\end{proof}
+
+\begin{lemma}[$\mathcal{O}_d$ is an integral domain]\label{infra-units-domain}
+  \lean{QuadraticOrder.isDomain_of_isDiscriminant}
+  \leanok
+  \uses{infra-units-coords, infra-units-norm-pos}
+  Let $d < 0$ with $d \equiv 0, 1 \pmod 4$. If $\alpha\beta = 0$ in $\mathcal{O}_d$, then
+  $\alpha = 0$ or $\beta = 0$; hence $\mathcal{O}_d$ is an integral domain.
+\end{lemma}
+
+\begin{proof}
+  \uses{infra-units-coords, infra-units-norm-pos}
+  Write $\alpha = x + y\tau$, $\beta = x' + y'\tau$. By the product formula and
+  uniqueness of coordinates (Lemma~\ref{infra-units-coords}), $\alpha\beta = 0$ means
+  that both $xx' - q\,yy'$ and $xy' + yx' + d\,yy'$ vanish. The norm form is
+  multiplicative as a polynomial identity in the coordinates,
+  \[
+    N\bigl(xx' - q\,yy',\; xy' + yx' + d\,yy'\bigr) = N(x, y)\,N(x', y'),
+  \]
+  so $N(\alpha)N(\beta) = N(0,0) = 0$ in $\mathbb{Z}$. Hence one of the two norms is
+  $0$, and by Lemma~\ref{infra-units-norm-pos} the corresponding element is $0$.
+  Finally $1 \neq 0$ because $\mathcal{O}_d$ is free of rank $2$ over $\mathbb{Z}$.
 \end{proof}
 
 \begin{lemma}[Units have norm one]\label{infra-units-norm-unit}
