@@ -10,15 +10,20 @@ Formalization of *Singular Moduli and the Ideal Class Group*
   a conductor prime (all `p`); the index layer
   (finiteness, CRT multiplicativity, the primary bridge); units for `d < −4`; and
   Lemma 3.2.6 — square-root counts mod `p^s` for **every** prime, in the corrected
-  2-adic form.
-- **Frozen, not yet proved:** 25 statement stubs in 9 files — Lemma 3.2.4's bijection,
-  Lemmas 3.2.2/3.2.7/3.2.8, Proposition 3.1.1, **Theorem 3.1.2\***, **Corollary 3.1.3\***,
-  the invertibility interface, and the glue for arbitrary norms.
+  2-adic form; Lemma 3.2.4's normal form, for every prime; Proposition 3.1.1; and
+  **Theorem 3.1.2\*** — the number of ideals of norm `p^m` at a conductor prime, in the
+  corrected `p`-uniform form.
+- **Frozen, not yet proved:** 11 statement stubs in 6 files — **Corollary 3.1.3\***,
+  the invertibility interface, Lemmas 3.2.2/3.2.7/3.2.8, and the invertible half of the
+  glue for arbitrary norms.
+- **Question 3.0.1 has an answer** ([proofs/q-3-0-1.md](proofs/q-3-0-1.md)): the count in
+  Lauter–Viray's theorem without `gcd(m, cond(d₁)) = 1`, as a product of local factors
+  counted in the Bruhat–Tits tree. Prose proof (given [LV15b]'s geometric input) and a
+  numerical audit against class-polynomial resultants; not formalized, not refereed.
 - **Audited:** every frozen counting statement agrees with an independent brute-force
   enumeration on 7,839 cases; the thesis's printed formulas fail exactly where
   [ERRATA.md](ERRATA.md) says they do.
-- **Next:** WP-C (the normal form of Lemma 3.2.4, for every prime), then the two
-  headline theorems. See [WORKPLAN.md](WORKPLAN.md).
+- **Next:** WP-G (Corollary 3.1.3\*, the second headline). See [WORKPLAN.md](WORKPLAN.md).
 
 ## Orientation
 
@@ -36,7 +41,9 @@ Formalization of *Singular Moduli and the Ideal Class Group*
 - [blueprint/](blueprint/) — the LaTeX blueprint; [docs/blueprint.pdf](docs/blueprint.pdf)
   is the compiled copy, [docs/proof-map.html](docs/proof-map.html) the dependency graph.
 - `singular_moduli/` — the Lean code (lake project, Mathlib `v4.28.0`).
-- `scripts/audit_counts.py` — the independent enumeration oracle.
+- `scripts/audit_counts.py` — the independent enumeration oracle for Chapter 3.
+- `scripts/audit_singular_moduli.py` — the oracle for Chapter 2 and Question 3.0.1:
+  `J(d₁, d₂)` from Hilbert class polynomials (needs `cypari2`).
 - `thesis.pdf`, `papers/` — not tracked (gitignored).
 
 ## Build and check
@@ -47,6 +54,10 @@ cd singular_moduli && lake exe cache get && lake build
 
 ```bash
 python3 scripts/audit_counts.py
+```
+
+```bash
+python3 scripts/audit_singular_moduli.py --quick
 ```
 
 The build is expected to report exactly the frozen `sorry` warnings and nothing else.

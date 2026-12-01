@@ -17,19 +17,19 @@ of each file lives in `blueprint/src/results/<id>.tex`.
 | `infra-index` | Index layer: finiteness, CRT multiplicativity, primary bridge | `Index/{Basic,Primary}.lean` | proved (WP-A) |
 | `infra-units` | Units of imaginary quadratic orders; coordinates, conjugation, integral domain | `Units.lean`, `Coords.lean`, `Conj.lean`, `Domain.lean` | proved (units for d < −4: WP-A; the rest: WP-A2) |
 | `lem-3-2-2` | Localization at the unique prime over p | `Localization/Basic.lean` | WP-D |
-| `lem-3-2-4` | Normal-form bijection (keystone) | `CanonicalForm{,/Bijection}.lean` | WP-C |
+| `lem-3-2-4` | Normal-form bijection (keystone), every prime | `CanonicalForm.lean`, `CanonicalForm/{Membership,Index,Uniqueness,Existence,Count,Bijection}.lean` | proved (WP-C) |
 | `lem-3-2-7` | Minimal p-power in a principal local ideal | `Localization/PrincipalMin.lean` | WP-D |
 | `lem-3-2-8` | Equality criterion for principal local ideals | `Localization/PrincipalEq.lean` | WP-D |
-| `prop-3-1-1` | Ideal counts in the maximal order | `MaximalCase.lean` | WP-E |
-| `thm-3-1-2` | **Theorem 3.1.2\*** — all ideals of norm p^m (corrected) | `IdealCount.lean` | WP-F |
+| `prop-3-1-1` | Ideal counts in the maximal order | `MaximalCase.lean`, `RootCounting/{IntegerRoots,Maximal}.lean` | proved (WP-E) |
+| `thm-3-1-2` | **Theorem 3.1.2\*** — all ideals of norm p^m (corrected) | `IdealCount.lean`, `RootCounting/{CompleteSquare,ConductorValuation,Order}.lean` | proved (WP-F) |
 | `cor-3-1-3` | **Corollary 3.1.3\*** — invertible ideals (corrected) | `InvertibleCount.lean` | WP-G |
 | `infra-invertibility` | Invertible ⇔ locally principal interface | `Index/Invertible.lean` | WP-G, WP-D |
-| `infra-glue` | Counts for arbitrary norm n | `Glue.lean` | WP-H |
+| `infra-glue` | Counts for arbitrary norm n | `Glue.lean`, `RootCounting/CoprimeConductor.lean` | H1, H3 proved; H2 WP-H |
+| `q-3-0-1` | **Question 3.0.1** — the local factor at conductor primes; Lauter–Viray's count without the coprimality hypothesis; invertible ideals at a conductor prime | `Extensions/LocalFactor.lean` (closed form only) | research (WP-L): prose proof + numerical audit, not formalized |
 
-Chapter 2 documents (Gross–Zagier, Dorman, Lauter–Viray statements) are added by WP-I
-after transcription from `papers/`.
+Chapter 2 documents (Gross–Zagier, Dorman, Lauter–Viray statements) are added by WP-I;
+the statements have been checked against [LV15b] and against computation (ERRATA E7–E10).
 
-Several proofs here are scheduled for a doc-first rewrite to shorter routes before their
-Lean work starts — Lemma 3.2.4 (iv), Proposition 3.1.1, Corollary 3.1.3 Step 1, the
-conductor-avoiding part of `infra-glue`, and Lemmas 3.2.7/3.2.8; see
+Some proofs here are still scheduled for a doc-first rewrite to shorter routes before
+their Lean work starts — Corollary 3.1.3 Step 1 and Lemmas 3.2.7/3.2.8; see
 [WORKPLAN.md](../WORKPLAN.md) §3 (R1–R5) and the "Docs first" line of each package.
