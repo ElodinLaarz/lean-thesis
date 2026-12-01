@@ -4,18 +4,27 @@
 % Ground truth: thesis §3.2 as corrected by ERRATA.md (E6.4b: minimality clause
 % added to the converse; E6.9: sign slips in the two-generator reduction and in
 % Remark 3.2.5, fixed silently in the proofs below).
+%
+% Route R1 of WORKPLAN.md: every result of this node is proved for EVERY rational
+% prime p and every d, by Z-coordinates. The thesis's two-generator reduction in
+% (Z/p^k)[x]/(g) is recorded in the closing remark and is not used.
+% Each \lean{} lists the general declaration first and, where one exists, the
+% frozen WP-0 specialization (which carries [ConductorPrimeSetup d D f p]).
 
-Throughout this node: $d < 0$ is an integer with $d \equiv 0, 1 \pmod 4$, written
-$d = D f^2$ with $D$ a fundamental discriminant and $f \ge 1$ the conductor;
+Throughout this node: $d$ is an integer with $d \equiv 0, 1 \pmod 4$;
 $\mathcal{O} = \mathcal{O}_d = \mathbb{Z}[\tau]$ with $\tau = (d + \sqrt d)/2$, so that
 $\mathcal{O} \cong \mathbb{Z}[x]/(g)$ for
-$g(x) = x^2 - dx + \tfrac{d^2 - d}{4} \in \mathbb{Z}[x]$ (integral since
+$g(x) = x^2 - dx + q \in \mathbb{Z}[x]$, $q := \tfrac{d^2 - d}{4}$ (integral since
 $4 \mid d^2 - d$), a free $\mathbb{Z}$-module with basis $(1, \tau)$ and
-$\tau^2 = d\tau - q$, $q := \tfrac{d^2-d}{4}$. For $A \in \mathbb{Z}$ one has
-$N(\tau - A) = g(A)$. The index of a finite-index ideal is
-$[\mathcal{O} : \mathfrak{a}] := \#(\mathcal{O}/\mathfrak{a})$. We fix a rational
-prime $p \mid f$ and $m \ge 0$; $\mathfrak{p}$ denotes the unique prime of
-$\mathcal{O}$ above $p$ (unique because $g \bmod p$ is the square of a linear
+$\tau^2 = d\tau - q$. For $A \in \mathbb{Z}$ one has $N(\tau - A) = g(A)$. The index of
+an ideal is $[\mathcal{O} : \mathfrak{a}] := \#(\mathcal{O}/\mathfrak{a})$. We fix
+\emph{any} rational prime $p$ and $m \ge 0$. Nothing in this node uses that $d$ is
+negative or that $p$ divides the conductor: every argument takes place in
+$\mathbb{Z}[x]/(x^2 - dx + q)$ with its basis $(1, \tau)$, and is valid for every integer
+$d$ with $q$ read as $\lfloor (d^2 - d)/4 \rfloor$. The thesis's standing hypotheses
+($d < 0$, $d = Df^2$ with $D$ fundamental and $f$ the conductor, $p \mid f$) enter only
+the last sentence of Theorem~\ref{lem-3-2-4}, where $\mathfrak{p}$ denotes the unique
+prime of $\mathcal{O}$ above $p$ (unique because $g \bmod p$ is the square of a linear
 polynomial when $p \mid f$; see the prime-classification node).
 
 \begin{definition}[Canonical ideal; admissible pair]
@@ -52,7 +61,8 @@ polynomial when $p \mid f$; see the prime-classification node).
 
 \begin{proof}
   \uses{lem-3-2-4-def, notation}
-  Clearly $L_{k,A} \subseteq \mathfrak{a}_{k,A}$; conversely it suffices to show
+  $L_{k,A} \subseteq \mathfrak{a}_{k,A}$ since both generators lie in the ideal;
+  conversely it suffices to show
   $L_{k,A}$ is an ideal, and since $\mathcal{O} = \mathbb{Z} + \mathbb{Z}\tau$ and
   $L_{k,A}$ is an additive subgroup, it is enough that $\tau L_{k,A} \subseteq L_{k,A}$,
   checked on the two generators. Write $g(A) = C\,p^{2k-m}$, $C \in \mathbb{Z}$
@@ -71,57 +81,80 @@ polynomial when $p \mid f$; see the prime-classification node).
   where $p^{m-k}g(A) = C\,p^{m-k}p^{2k-m} = C\,p^k$. Both are $\mathbb{Z}$-combinations
   of the generators. (These are the two identities proved in the existing Lean
   scaffolding; the thesis's Remark 3.2.5 carries a sign slip in this computation,
-  ERRATA E6.9, fixed here.)
+  ERRATA E6.9, fixed here. Primality of $p$ is not used.)
+\end{proof}
+
+\begin{lemma}[Membership criterion]
+  \label{lem-3-2-4-mem}
+  \lean{QuadraticOrder.add_smul_tau_mem_canonicalIdeal_iff}
+  \leanok
+  \uses{lem-3-2-4-def, lem-3-2-4-zspan, infra-units-coords}
+  Let $(k, A)$ be admissible. Then for all $x, y \in \mathbb{Z}$,
+  \[
+    x + y\tau \in \mathfrak{a}_{k,A}
+    \iff
+    p^{m-k} \mid y \ \text{ and } \ p^k \mid x + Ay .
+  \]
+\end{lemma}
+
+\begin{proof}
+  \uses{lem-3-2-4-zspan, infra-units-coords}
+  By Lemma~\ref{lem-3-2-4-zspan}, $x + y\tau \in \mathfrak{a}_{k,A}$ iff there are
+  $a, b \in \mathbb{Z}$ with
+  $x + y\tau = a\,p^k + b\,p^{m-k}(\tau - A)
+   = (a\,p^k - A\,b\,p^{m-k}) + (b\,p^{m-k})\,\tau$,
+  i.e.\ (uniqueness of coordinates, Lemma~\ref{infra-units-coords}) iff
+  $x = a\,p^k - A\,b\,p^{m-k}$ and $y = b\,p^{m-k}$. If so, $p^{m-k} \mid y$ and
+  $x + Ay = a\,p^k$. Conversely, if $y = b\,p^{m-k}$ and $x + Ay = a\,p^k$ then
+  $x = a\,p^k - A\,b\,p^{m-k}$. (Primality of $p$ is not used.)
 \end{proof}
 
 \begin{lemma}[Index of the canonical ideal]
   \label{lem-3-2-4-index}
-  \lean{QuadraticOrder.idealIndex_canonicalIdeal}
-  \uses{lem-3-2-4-def, lem-3-2-4-zspan, infra-index}
+  \lean{QuadraticOrder.idealIndex_canonicalIdeal_eq_pow, QuadraticOrder.idealIndex_canonicalIdeal}
+  \leanok
+  \uses{lem-3-2-4-def, lem-3-2-4-mem, infra-index}
   Let $(k, A)$ be admissible. Then $[\mathcal{O} : \mathfrak{a}_{k,A}] = p^m$.
 \end{lemma}
 
 \begin{proof}
-  \uses{lem-3-2-4-zspan, infra-index}
-  By Lemma~\ref{lem-3-2-4-zspan}, $\mathfrak{a}_{k,A}$ is the subgroup of
-  $\mathcal{O} \cong \mathbb{Z}^2$ spanned by the vectors with coordinates
-  $(p^k, 0)$ and $(-Ap^{m-k}, p^{m-k})$ in the basis $(1, \tau)$, i.e.\ by the
-  columns of
-  $M = \begin{pmatrix} p^k & -Ap^{m-k} \\ 0 & p^{m-k}\end{pmatrix}$
-  with $\det M = p^m \ne 0$. Since $M$ is triangular the index is computed
-  directly: $(x, y) = a\,(p^k, 0) + b\,(-Ap^{m-k}, p^{m-k})$ for some
-  $a, b \in \mathbb{Z}$ iff $p^{m-k} \mid y$ and $p^k \mid x + Ay$
-  (necessarily $b = y/p^{m-k}$, and the first coordinate then reads
-  $x + Ay = a\,p^k$). Hence $\mathfrak{a}_{k,A}$ is the kernel of the
-  surjective group homomorphism
-  $\mathbb{Z}^2 \to \mathbb{Z}/p^k\mathbb{Z} \times \mathbb{Z}/p^{m-k}\mathbb{Z}$,
-  $(x, y) \mapsto (x + Ay,\, y)$ — surjective because
-  $(x, y) \mapsto (x + Ay, y)$ is a bijection of $\mathbb{Z}^2$ — and
-  $[\mathcal{O} : \mathfrak{a}_{k,A}] = p^k \cdot p^{m-k} = p^m
-  = \lvert \det M\rvert$. (The index infrastructure supplies the definition
-  of the index as an additive-subgroup index; the determinant formulation is
-  how the Lean proof phrases the computation.)
+  \uses{lem-3-2-4-mem, infra-index, infra-units-coords}
+  The map
+  $\varphi : \mathcal{O} \to \mathbb{Z}/p^k\mathbb{Z} \times \mathbb{Z}/p^{m-k}\mathbb{Z}$,
+  $x + y\tau \mapsto (x + Ay \bmod p^k,\ y \bmod p^{m-k})$, is well defined
+  (coordinates are unique) and additive. It is surjective: residues with integer
+  representatives $(u, v)$ are the image of $(u - Av) + v\tau$. Its kernel consists
+  of the $x + y\tau$ with $p^k \mid x + Ay$ and $p^{m-k} \mid y$, which is
+  $\mathfrak{a}_{k,A}$ by Lemma~\ref{lem-3-2-4-mem}. Hence
+  $\mathcal{O}/\mathfrak{a}_{k,A} \cong
+   \mathbb{Z}/p^k\mathbb{Z} \times \mathbb{Z}/p^{m-k}\mathbb{Z}$,
+  of order $p^k \cdot p^{m-k} = p^m$. (In matrix terms, $\mathfrak{a}_{k,A}$ is
+  spanned by the columns of
+  $\begin{pmatrix} p^k & -Ap^{m-k} \\ 0 & p^{m-k}\end{pmatrix}$, of determinant $p^m$.
+  Primality of $p$ is not used.)
 \end{proof}
 
-\begin{lemma}[Minimal $p$-power; bridge lemma E6.4b]
+\begin{lemma}[Integers in the ideal; minimal $p$-power; bridge lemma E6.4b]
   \label{lem-3-2-4-minpow}
-  \lean{QuadraticOrder.canonicalIdeal_minimal_pow}
-  \uses{lem-3-2-4-def, lem-3-2-4-zspan}
-  Let $(k, A)$ be admissible. Then $\mathfrak{a}_{k,A} \cap \mathbb{Z} = p^k\mathbb{Z}$.
-  In particular $p^k \in \mathfrak{a}_{k,A}$ and, if $k \ge 1$,
-  $p^{k-1} \notin \mathfrak{a}_{k,A}$; that is,
+  \lean{QuadraticOrder.intCast_mem_canonicalIdeal_iff,
+    QuadraticOrder.natCast_pow_mem_canonicalIdeal_iff_of_prime,
+    QuadraticOrder.canonicalIdeal_minimal_pow_of_prime, QuadraticOrder.canonicalIdeal_minimal_pow}
+  \leanok
+  \uses{lem-3-2-4-def, lem-3-2-4-mem}
+  Let $(k, A)$ be admissible. Then for every integer $n$:
+  $n \in \mathfrak{a}_{k,A}$ iff $p^k \mid n$; that is,
+  $\mathfrak{a}_{k,A} \cap \mathbb{Z} = p^k\mathbb{Z}$.
+  In particular $p^k \in \mathfrak{a}_{k,A}$ and
+  $p^{j} \notin \mathfrak{a}_{k,A}$ for every $j < k$; that is,
   $k = \min\{\, j \ge 0 : p^j \in \mathfrak{a}_{k,A} \,\}$.
 \end{lemma}
 
 \begin{proof}
-  \uses{lem-3-2-4-zspan}
-  By Lemma~\ref{lem-3-2-4-zspan} a general element of $\mathfrak{a}_{k,A}$ is
-  $a\,p^k + b\,p^{m-k}(\tau - A)
-   = (a\,p^k - Ab\,p^{m-k}) + (b\,p^{m-k})\,\tau$ with $a, b \in \mathbb{Z}$.
-  By uniqueness of coordinates in the basis $(1, \tau)$ it lies in $\mathbb{Z}$
-  iff $b\,p^{m-k} = 0$, i.e.\ $b = 0$; hence
-  $\mathfrak{a}_{k,A} \cap \mathbb{Z} = p^k\mathbb{Z}$, and $p^j \in \mathfrak{a}_{k,A}$
-  forces $k \le j$.
+  \uses{lem-3-2-4-mem}
+  Apply Lemma~\ref{lem-3-2-4-mem} to $n = n + 0\cdot\tau$: the condition
+  $p^{m-k} \mid 0$ holds and the other reads $p^k \mid n$. If
+  $p^j \in \mathfrak{a}_{k,A}$ then $p^k \mid p^j$, which forces $k \le j$
+  because $p \ge 2$.
 
   This is the clause missing from the thesis's converse (ERRATA E6.4b): without
   it, ideals could be double-counted across different values of $k$ in the
@@ -130,8 +163,9 @@ polynomial when $p \mid f$; see the prime-classification node).
 
 \begin{proposition}[Existence of the normal form]
   \label{lem-3-2-4-exists}
-  \lean{QuadraticOrder.exists_canonicalIdeal_eq}
-  \uses{lem-3-2-4-def, infra-index}
+  \lean{QuadraticOrder.exists_canonicalIdeal_eq_of_prime, QuadraticOrder.exists_canonicalIdeal_eq}
+  \leanok
+  \uses{lem-3-2-4-def, lem-3-2-4-mem, lem-3-2-4-index, infra-index-basic, infra-units-coords}
   Every ideal $\mathfrak{a} \subseteq \mathcal{O}$ with
   $[\mathcal{O} : \mathfrak{a}] = p^m$ equals $\mathfrak{a}_{k,A}$ for some
   admissible pair $(k, A)$, where necessarily
@@ -139,81 +173,71 @@ polynomial when $p \mid f$; see the prime-classification node).
 \end{proposition}
 
 \begin{proof}
-  \uses{lem-3-2-4-def, infra-index}
-  If $m = 0$ then $\mathfrak{a} = \mathcal{O} = (1, \tau) = \mathfrak{a}_{0,0}$,
-  the pair $(0, 0)$ is admissible, and
-  $\min\{j \ge 0 : p^j \in \mathcal{O}\} = 0 = k$. Assume $m \ge 1$.
+  \uses{lem-3-2-4-mem, lem-3-2-4-index, infra-index-basic, infra-units-coords}
+  We use that a subgroup $H \subseteq \mathbb{Z}$ containing $p^n$ equals
+  $p^j\mathbb{Z}$ for some $0 \le j \le n$ ($H = a\mathbb{Z}$ with $a \mid p^n$,
+  $a \ne 0$), and that $p^b \mid p^a v$ iff $p^{b-a} \mid v$ for $a \le b$.
 
-  \emph{Step 1 ($p^m \in \mathfrak{a}$).} The additive group
-  $\mathcal{O}/\mathfrak{a}$ has order $p^m$, so $p^m\cdot(1 + \mathfrak{a}) = 0$,
-  i.e.\ $p^m \in \mathfrak{a}$ (Lagrange; packaged in the index infrastructure).
-
-  \emph{Step 2 (definition of $k$; $1 \le k \le m$).}
-  $\mathfrak{a} \cap \mathbb{Z}$ is an ideal of $\mathbb{Z}$ containing
-  $p^m\mathbb{Z}$, hence equals $p^k\mathbb{Z}$ for some $0 \le k \le m$, and
-  $k = \min\{j : p^j \in \mathfrak{a}\}$. If $k = 0$ then $\mathfrak{a} = \mathcal{O}$,
-  contradicting $[\mathcal{O}:\mathfrak{a}] > 1$; so $k \ge 1$.
-
-  \emph{Step 3 (reduction mod $p^k$).} Let
-  $R_k := (\mathbb{Z}/p^k\mathbb{Z})[x]/(\bar g)$. Since $\bar g$ is monic of
-  degree $2$, Euclidean division shows every class of $R_k$ has unique coordinates
-  $c_1\bar x + c_0$ with $c_i \in \mathbb{Z}/p^k\mathbb{Z}$; thus
-  $\# R_k = p^{2k}$ and the constants $\mathbb{Z}/p^k\mathbb{Z} \hookrightarrow R_k$
-  embed. The map $\pi : \mathcal{O} \cong \mathbb{Z}[x]/(g) \twoheadrightarrow R_k$,
-  $\tau \mapsto \bar x$, has kernel $p^k\mathcal{O} \subseteq \mathfrak{a}$. Set
-  $\mathfrak{b} := \pi(\mathfrak{a})$; then $\mathfrak{a} = \pi^{-1}(\mathfrak{b})$,
-  $R_k/\mathfrak{b} \cong \mathcal{O}/\mathfrak{a}$, hence
-  $\#\mathfrak{b} = p^{2k-m}$; in particular $m \le 2k$, i.e.\ $\lceil m/2\rceil \le k$.
-
-  \emph{Step 4 (no nonzero constants).} For $c \in \mathbb{Z}$:
-  $\pi(c) \in \mathfrak{b}$ iff $c \in \mathfrak{a} + p^k\mathcal{O} = \mathfrak{a}$
-  iff $c \in p^k\mathbb{Z}$ iff $\pi(c) = 0$. So
-  $\mathfrak{b} \cap (\mathbb{Z}/p^k\mathbb{Z})\cdot 1 = 0$.
-
-  \emph{Step 5 (principal normal form in $R_k$).} We claim: any ideal
-  $\mathfrak{b} \subseteq R_k$ with no nonzero constants equals
-  $(\mathbb{Z}/p^k\mathbb{Z})\cdot\xi$ with $\xi = p^a(\bar x - \bar A)$ for some
-  $0 \le a \le k$ and $A \in \mathbb{Z}$ satisfying $g(A) \equiv 0 \bmod p^{k-a}$,
-  and then $\#\mathfrak{b} = p^{k-a}$. If $\mathfrak{b} = 0$ take $a = k$, $A = 0$
-  ($\xi = 0$). Otherwise: some element has nonzero $\bar x$-coordinate (else all
-  elements are constants, so $\mathfrak{b} = 0$). Each nonzero
-  $c \in \mathbb{Z}/p^k\mathbb{Z}$ can be written $u\,p^{v(c)}$ with $u$ a unit
-  and the exponent $v(c) \in \{0, \dots, k-1\}$ uniquely determined. Pick
-  $\eta_0 \in \mathfrak{b}$ with nonzero
-  $\bar x$-coordinate minimizing $a := v(c_1(\eta_0))$, and normalize by a unit so
-  that $\xi_0 = p^a\bar x + c_0' \in \mathfrak{b}$. Then
-  $p^{k-a}\xi_0 = p^{k-a}c_0'\cdot 1 \in \mathfrak{b}$ is a constant, hence zero,
-  so $c_0' = -p^a\bar A$ for some $A \in \mathbb{Z}$, and
-  $\xi := p^a(\bar x - \bar A) \in \mathfrak{b}$. Next, from
-  $\bar x^2 = \bar d\bar x - \bar q$,
+  \emph{Step 1 (integers of $\mathfrak{a}$; definition of $k$).} The additive group
+  $\mathcal{O}/\mathfrak{a}$ has order $p^m$, so $p^m \in \mathfrak{a}$
+  (Lagrange, Lemma~\ref{infra-index-basic}(3)). The subgroup
+  $\{n \in \mathbb{Z} : n \in \mathfrak{a}\}$ of $\mathbb{Z}$ contains $p^m$, so it
+  equals $p^k\mathbb{Z}$ for some $0 \le k \le m$:
   \[
-    \bar x\,\xi = (\bar d - \bar A)\,\xi - p^a\,\bar g(\bar A)\cdot 1,
+    n \in \mathfrak{a} \iff p^k \mid n \qquad (n \in \mathbb{Z}). \tag{$\ast$}
   \]
-  so $p^a \bar g(\bar A)\cdot 1 \in \mathfrak{b}$ is a constant, hence zero:
-  $g(A) \equiv 0 \bmod p^{k-a}$. For $\mathfrak{b} \subseteq
-  (\mathbb{Z}/p^k\mathbb{Z})\xi$: given $\eta \in \mathfrak{b}$, if
-  $c_1(\eta) = 0$ then $\eta = 0$; else $b := v(c_1(\eta)) \ge a$ by minimality,
-  and subtracting the appropriate unit multiple $u'p^{b-a}\xi$ kills the
-  $\bar x$-coordinate, leaving a constant of $\mathfrak{b}$, which is zero — so
-  $\eta = u'p^{b-a}\xi$. Finally
-  $\#\mathfrak{b} = p^k/\#\mathrm{Ann}(\xi) = p^{k-a}$, since $c\,\xi = 0$ iff
-  $c\,p^a = 0$ iff $p^{k-a} \mid c$.
 
-  \emph{Step 6 (match and pull back).} Comparing cardinalities,
-  $p^{k-a} = p^{2k-m}$ gives $a = m - k$, and the root condition becomes
-  $g(A) \equiv 0 \bmod p^{2k-m}$: the pair $(k, A)$ is admissible. Since
-  $\mathfrak{a} \supseteq \ker\pi$,
+  \emph{Step 2 ($\tau$-coordinates of $\mathfrak{a}$; definition of $j$).} The set
+  $H_1 := \{y \in \mathbb{Z} : x + y\tau \in \mathfrak{a}
+  \text{ for some } x \in \mathbb{Z}\}$ is a subgroup of $\mathbb{Z}$ (the image of
+  $\mathfrak{a}$ under the additive map $x + y\tau \mapsto y$). It contains $p^k$
+  because $p^k\tau \in \mathfrak{a}$. Hence $H_1 = p^j\mathbb{Z}$ for some
+  $0 \le j \le k$; in particular $b + p^j\tau \in \mathfrak{a}$ for some
+  $b \in \mathbb{Z}$.
+
+  \emph{Step 3 (definition of $A$).} Both $p^k\tau$ and
+  $p^{k-j}(b + p^j\tau) = p^{k-j}b + p^k\tau$ lie in $\mathfrak{a}$, hence so does
+  $p^{k-j}b \in \mathbb{Z}$. By ($\ast$), $p^k \mid p^{k-j}b$,
+  so $p^j \mid b$; write $b = -p^jA$. Then $p^j(\tau - A) = b + p^j\tau \in \mathfrak{a}$.
+
+  \emph{Step 4 ($\mathfrak{a} = \mathbb{Z}p^k + \mathbb{Z}p^j(\tau - A)$).} For
+  $x, y \in \mathbb{Z}$:
   \[
-    \mathfrak{a} = \pi^{-1}(\mathfrak{b})
-     = p^k\mathcal{O} + p^{m-k}(\tau - A)\,\mathcal{O}
-     = \mathfrak{a}_{k,A}. \qedhere
+    x + y\tau \in \mathfrak{a} \iff p^j \mid y \ \text{ and } \ p^k \mid x + Ay .
+    \tag{$\ast\ast$}
   \]
+  ($\Rightarrow$) $y \in H_1$, so $y = s\,p^j$; then
+  $(x + y\tau) - s\cdot p^j(\tau - A) = x + Ay \in \mathfrak{a} \cap \mathbb{Z}$,
+  so $p^k \mid x + Ay$ by ($\ast$).
+  ($\Leftarrow$) If $y = s\,p^j$ and $x + Ay = a\,p^k$, then
+  $x + y\tau = a\cdot p^k + s\cdot p^j(\tau - A) \in \mathfrak{a}$.
+
+  \emph{Step 5 (root condition).} $\tau\cdot p^j(\tau - A) \in \mathfrak{a}$, and by
+  $\tau^2 = d\tau - q$,
+  \[
+    \tau\cdot p^j(\tau - A) = (d - A)\cdot p^j(\tau - A) - p^j g(A),
+  \]
+  so $p^j g(A) \in \mathfrak{a} \cap \mathbb{Z}$. By ($\ast$),
+  $p^k \mid p^j g(A)$, i.e.\ $p^{k-j} \mid g(A)$.
+
+  \emph{Step 6 (identification; $j = m - k$ from the index).} Put $m' := k + j$, so
+  $k \le m' \le 2k$, $m' - k = j$, $2k - m' = k - j$. By Step~5 the pair $(k, A)$ is
+  admissible for the exponent $m'$, and Lemma~\ref{lem-3-2-4-mem} for
+  $\mathfrak{a}' := (p^k, p^{m'-k}(\tau - A))$ gives exactly the criterion
+  ($\ast\ast$); as every element of $\mathcal{O}$ is $x + y\tau$,
+  $\mathfrak{a} = \mathfrak{a}'$. By Lemma~\ref{lem-3-2-4-index},
+  $[\mathcal{O} : \mathfrak{a}'] = p^{m'}$, so $p^{k+j} = p^m$ and $j = m - k$. Hence
+  $m \le 2k$, $k \le m$, $p^{2k-m} \mid g(A)$ and
+  $\mathfrak{a} = (p^k, p^{m-k}(\tau - A)) = \mathfrak{a}_{k,A}$. Finally
+  $k = \min\{j' : p^{j'} \in \mathfrak{a}\}$ by ($\ast$).
 \end{proof}
 
 \begin{proposition}[Uniqueness of the parameters]
   \label{lem-3-2-4-inj}
-  \lean{QuadraticOrder.canonicalIdeal_inj}
-  \uses{lem-3-2-4-def, lem-3-2-4-zspan, lem-3-2-4-minpow}
+  \lean{QuadraticOrder.canonicalIdeal_eq_iff_of_prime, QuadraticOrder.canonicalIdeal_eq_of_modEq,
+    QuadraticOrder.canonicalAdmissible_congr, QuadraticOrder.canonicalIdeal_inj}
+  \leanok
+  \uses{lem-3-2-4-def, lem-3-2-4-mem, lem-3-2-4-minpow}
   Let $(k, A)$ and $(k', A')$ be admissible (same $p$, $m$). Then
   \[
     \mathfrak{a}_{k,A} = \mathfrak{a}_{k',A'}
@@ -223,27 +247,34 @@ polynomial when $p \mid f$; see the prime-classification node).
 \end{proposition}
 
 \begin{proof}
-  \uses{lem-3-2-4-zspan, lem-3-2-4-minpow}
-  ($\Leftarrow$) If $A' = A + t\,p^{2k-m}$ then
-  $p^{m-k}(\tau - A') = p^{m-k}(\tau - A) - t\,p^k$, so each generator of either
-  ideal lies in the other and the ideals agree.
+  \uses{lem-3-2-4-mem, lem-3-2-4-minpow}
+  ($\Leftarrow$) Let $k = k'$ and $p^{2k-m} \mid A' - A$. By
+  Lemma~\ref{lem-3-2-4-mem} the two ideals consist of the $x + y\tau$ with
+  $p^{m-k} \mid y$ and $p^k \mid x + Ay$, respectively $p^k \mid x + A'y$. For
+  $p^{m-k} \mid y$ the difference $(A' - A)y$ is divisible by
+  $p^{2k-m}p^{m-k} = p^k$, so the two conditions agree and the ideals are equal.
+  (Admissibility depends only on the class of $A$, as
+  $g(A') - g(A) = (A' - A)(A' + A - d)$; this direction does not use that $p$ is
+  prime.)
 
   ($\Rightarrow$) Suppose $\mathfrak{a} := \mathfrak{a}_{k,A} = \mathfrak{a}_{k',A'}$.
   By Lemma~\ref{lem-3-2-4-minpow} applied to both presentations,
-  $k = \min\{j : p^j \in \mathfrak{a}\} = k'$. By Lemma~\ref{lem-3-2-4-zspan},
-  $p^{m-k}(\tau - A') \in \mathbb{Z}p^k + \mathbb{Z}p^{m-k}(\tau - A)$; write
-  $p^{m-k}(\tau - A') = a_1 p^k + a_2 p^{m-k}(\tau - A)$ with
-  $a_1, a_2 \in \mathbb{Z}$. Comparing $\tau$-coordinates gives $a_2 = 1$;
-  comparing constant coordinates gives $p^{m-k}(A - A') = a_1 p^k$, hence
-  $A - A' = a_1 p^{2k-m}$.
+  $k = \min\{j : p^j \in \mathfrak{a}\} = k'$. The generator
+  $p^{m-k}(\tau - A') = (-A'p^{m-k}) + p^{m-k}\tau$ lies in $\mathfrak{a}_{k,A}$, so
+  by Lemma~\ref{lem-3-2-4-mem} $p^k \mid -A'p^{m-k} + Ap^{m-k} = p^{m-k}(A - A')$,
+  hence $p^{2k-m} \mid A - A'$.
 \end{proof}
 
 \begin{theorem}[Lemma 3.2.4: normal-form bijection and counting formula]
   \label{lem-3-2-4}
-  \lean{QuadraticOrder.idealCount_prime_pow_eq_sum_rootCount}
-  \uses{lem-3-2-4-def, lem-3-2-4-index, lem-3-2-4-minpow, lem-3-2-4-exists, lem-3-2-4-inj, prop-3-2-1, infra-index}
-  Fix $p \mid f$ and $m \ge 0$. The assignment $(k, [A]) \mapsto \mathfrak{a}_{k,A}$
-  is a bijection
+  \lean{QuadraticOrder.idealCount_prime_pow_eq_sum_rootCount_of_prime,
+    QuadraticOrder.idealCount_prime_pow_eq_sum_rootCount,
+    QuadraticOrder.canonicalParamIdeal_bijective, QuadraticOrder.canonicalIdealEquiv,
+    QuadraticOrder.canonicalAdmissible_iff_eval_eq_zero}
+  \leanok
+  \uses{lem-3-2-4-def, lem-3-2-4-index, lem-3-2-4-minpow, lem-3-2-4-exists, lem-3-2-4-inj, infra-index, infra-index-primary}
+  Fix any rational prime $p$ and $m \ge 0$. The assignment
+  $(k, [A]) \mapsto \mathfrak{a}_{k,A}$ is a bijection
   \[
     \bigl\{\, (k, [A]) \;:\; \lceil m/2\rceil \le k \le m,\
       [A] \in \mathbb{Z}/p^{2k-m}\mathbb{Z},\ g(A) \equiv 0 \bmod p^{2k-m} \,\bigr\}
@@ -261,13 +292,13 @@ polynomial when $p \mid f$; see the prime-classification node).
       \#\bigl\{\, A \in \mathbb{Z}/p^{2k-m}\mathbb{Z} \;:\;
         g(A) \equiv 0 \bmod p^{2k-m} \,\bigr\}.
   \]
-  Moreover, for $m \ge 1$ the target set is exactly the set of
-  $\mathfrak{p}$-primary ideals of norm $p^m$, where $\mathfrak{p}$ is the unique
-  prime of $\mathcal{O}$ above $p$.
+  Moreover, if $d < 0$, $d = Df^2$ and $p \mid f$, then for $m \ge 1$ the target
+  set is exactly the set of $\mathfrak{p}$-primary ideals of norm $p^m$, where
+  $\mathfrak{p}$ is the unique prime of $\mathcal{O}$ above $p$.
 \end{theorem}
 
 \begin{proof}
-  \uses{lem-3-2-4-index, lem-3-2-4-minpow, lem-3-2-4-exists, lem-3-2-4-inj, prop-3-2-1, infra-index}
+  \uses{lem-3-2-4-index, lem-3-2-4-minpow, lem-3-2-4-exists, lem-3-2-4-inj, infra-index, infra-index-primary}
   The map is well defined on classes and lands in the target by
   Proposition~\ref{lem-3-2-4-inj}($\Leftarrow$) and
   Lemma~\ref{lem-3-2-4-index}; it is injective by
@@ -275,10 +306,15 @@ polynomial when $p \mid f$; see the prime-classification node).
   $k$ is Lemma~\ref{lem-3-2-4-minpow}, the bridge clause E6.4b — and surjective
   by Proposition~\ref{lem-3-2-4-exists}. The source is a finite disjoint union
   over $k$ of root sets in finite rings, whence the displayed cardinality
-  identity.
+  identity. (In the formalization a class $a \in \mathbb{Z}/p^{2k-m}\mathbb{Z}$ is
+  sent to $\mathfrak{a}_{k,\tilde a}$ with $\tilde a$ its standard representative;
+  surjectivity then uses Proposition~\ref{lem-3-2-4-inj}($\Leftarrow$) to replace
+  the integer $A$ produced by Proposition~\ref{lem-3-2-4-exists} by the standard
+  representative of its class. When $2k = m$ the modulus is $1$ and the unique
+  class corresponds to $p^k\mathcal{O}$.)
 
-  For the last sentence: an ideal of index $p^m$ ($m \ge 1$) is
-  $\mathfrak{p}$-primary by bridge lemma (a) of the index infrastructure, whose
+  For the last sentence: under the thesis's hypotheses an ideal of index $p^m$
+  ($m \ge 1$) is $\mathfrak{p}$-primary by Lemma~\ref{infra-index-primary}, whose
   proof rests on the uniqueness of the prime above $p \mid f$
   (prime-classification node); conversely a $\mathfrak{p}$-primary ideal of norm
   $p^m$ has index $p^m$ by definition. (For $m = 0$ the target is
@@ -294,3 +330,30 @@ polynomial when $p \mid f$; see the prime-classification node).
   $r_k(p^m) = \#\{A \in \mathbb{Z}/p^{2k-m}\mathbb{Z} : g(A) \equiv 0\}$,
   the per-$k$ identity consumed by the proof of Theorem 3.1.2.
 \end{proof}
+
+\begin{remark}[The thesis's route: the two-generator reduction]
+  \label{lem-3-2-4-thesis-route}
+  The thesis proves Proposition~\ref{lem-3-2-4-exists} (for $p \mid f$) differently.
+  For $k \ge 1$ let $R_k := (\mathbb{Z}/p^k\mathbb{Z})[x]/(\bar g)$, a free
+  $\mathbb{Z}/p^k\mathbb{Z}$-module on $(1, \bar x)$ with $\# R_k = p^{2k}$, and
+  $\pi : \mathcal{O} \twoheadrightarrow R_k$, $\tau \mapsto \bar x$, with kernel
+  $p^k\mathcal{O}$. With $k$ as in Step~1, the image $\mathfrak{b} := \pi(\mathfrak{a})$
+  satisfies $\mathfrak{a} = \pi^{-1}(\mathfrak{b})$, $\#\mathfrak{b} = p^{2k-m}$, and
+  contains no nonzero constant. One then shows that an ideal of $R_k$ without nonzero
+  constants is $(\mathbb{Z}/p^k\mathbb{Z})\cdot\xi$ with $\xi = p^a(\bar x - \bar A)$,
+  $g(A) \equiv 0 \bmod p^{k-a}$, of cardinality $p^{k-a}$: choose an element whose
+  $\bar x$-coordinate has minimal $p$-adic valuation $a$, normalize it by a unit to
+  $p^a\bar x + c_0'$, observe that $p^{k-a}$ times it is a constant (so
+  $c_0' = -p^a\bar A$), that
+  $\bar x\,\xi = (\bar d - \bar A)\xi - p^a\bar g(\bar A)$ forces the root
+  condition, and that every element of $\mathfrak{b}$ is a multiple of $\xi$ by
+  minimality of $a$. Comparing cardinalities gives $a = m - k$, and pulling back
+  gives $\mathfrak{a} = \mathfrak{a}_{k,A}$. The exponent $a$ is the $j$ of Step~2
+  above, and the four observations are Steps~3, 5, 4 and 6 respectively; the
+  coordinate proof given here is the same normal form computed in $\mathbb{Z}^2$
+  rather than in $R_k$, which removes the finite quotient ring, the valuation on
+  $\mathbb{Z}/p^k\mathbb{Z}$ and the case distinctions, and shows that $p \mid f$
+  is not needed. The full text of the thesis's argument (with the sign slips of
+  ERRATA E6.9 fixed) is kept in \texttt{proofs/lem-3-2-4.md}, Remark ``The thesis's
+  route''; it is not formalized.
+\end{remark}
