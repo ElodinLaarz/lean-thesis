@@ -24,6 +24,9 @@ import QuadraticOrder.CanonicalForm.Existence
 import QuadraticOrder.CanonicalForm.Count
 import QuadraticOrder.CanonicalForm.Bijection
 import QuadraticOrder.Localization
+import QuadraticOrder.RootCounting.IntegerRoots
+import QuadraticOrder.RootCounting.Maximal
+import QuadraticOrder.RootCounting.CoprimeConductor
 import QuadraticOrder.MaximalCase
 import QuadraticOrder.IdealCount
 import QuadraticOrder.InvertibleCount

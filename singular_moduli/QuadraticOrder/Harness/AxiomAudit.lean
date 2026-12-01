@@ -10,6 +10,8 @@ import QuadraticOrder.Conj
 import QuadraticOrder.Domain
 import QuadraticOrder.RootCounting
 import QuadraticOrder.IdealCount
+import QuadraticOrder.MaximalCase
+import QuadraticOrder.Glue
 
 /-!
 # Axiom audit (build-time gate)
@@ -38,8 +40,8 @@ the allowed list.
 headline names to a block below in the same pull request.  A name listed here
 that still depends on `sorry` breaks the build; that is the point.
 
-**Status.** Covers WP-0 foundations, WP-A, WP-A2, WP-B, WP-C and WP-F.  WP-D … WP-H
-add their headlines as they land.
+**Status.** Covers WP-0 foundations, WP-A, WP-A2, WP-B, WP-C, WP-E, WP-F and WP-H (H1, H3).
+WP-D, WP-G and H2 add their headlines as they land.
 -/
 
 open Lean Elab Command in
@@ -143,5 +145,42 @@ assert_standard_axioms
   rootCountMod_prime_pow_of_le_two_mul rootCountMod_prime_pow_two_mul_add_one_of_ramified
   rootCountMod_prime_pow_eq_zero_of_ramified rootCountMod_prime_pow_eq_zero_of_inert
   rootCountMod_prime_pow_of_split
+
+/-! ## WP-E: Proposition 3.1.1 (maximal order), by root counts (route R2)
+
+The first block lists the three statements frozen by WP-0 (`MaximalCase.lean`);
+the second the root-count lemmas E1 they rest on
+(`RootCounting/{IntegerRoots,Maximal}.lean`). -/
+
+assert_standard_axioms
+  maximalIdealCount_split maximalIdealCount_inert maximalIdealCount_ramified
+
+assert_standard_axioms
+  eval_map_poly_eq_zero_iff_dvd_normEval rootCountMod_eq_zero rootCountMod_eq_one
+  rootCountMod_eq_two rootCountMod_pow_zero emod_four_of_isFundamentalDiscriminant
+  four_mul_normEval normEval_eq_mul_add normEval_add
+  not_dvd_and_exists_dvd_normEval_of_kroneckerAtPrime_eq_one
+  not_dvd_normEval_of_kroneckerAtPrime_eq_neg_one dvd_of_kroneckerAtPrime_eq_zero
+  not_dvd_two_mul_sub_of_dvd_normEval exists_dvd_normEval_pow_succ exists_dvd_normEval_pow
+  dvd_normEval_pow_iff rootCountMod_prime_pow_eq_two rootCountMod_prime_pow_eq_zero
+  exists_dvd_normEval_of_dvd dvd_two_mul_sub_of_dvd_normEval dvd_sub_of_dvd_normEval
+  rootCountMod_prime_eq_one not_sq_dvd_normEval rootCountMod_prime_pow_eq_zero_of_dvd
+  rootCountMod_prime_pow_of_kroneckerAtPrime_eq_one
+  rootCountMod_prime_pow_of_kroneckerAtPrime_eq_neg_one
+  rootCountMod_prime_of_kroneckerAtPrime_eq_zero
+  rootCountMod_prime_pow_of_kroneckerAtPrime_eq_zero
+
+/-! ## WP-H (H1, H3): prime-power factorization and transfer to the maximal order
+
+`invertibleIdealCount_eq_prod_primeFactors` (H2) is still a `sorry` stub and is
+deliberately not listed. -/
+
+assert_standard_axioms
+  idealCount_eq_prod_primeFactors idealCount_eq_of_coprime_conductor
+
+assert_standard_axioms
+  idealCount_one idealCount_eq_prod_primeFactors_of_pos
+  emod_four_mul_sq normEval_mul_sq_conductor rootCountMod_eq_of_coprime_conductor
+  idealCount_eq_of_coprime_of_eq_mul_sq
 
 end QuadraticOrder
