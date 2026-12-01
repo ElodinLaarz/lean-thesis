@@ -5,8 +5,9 @@ Formalization of *Singular Moduli and the Ideal Class Group*
 
 ## Status (2026-12-01)
 
-- **Done and sorry-free:** the order `O_d` and its norm; prime classification over `p`
-  (odd `p`) and the unique prime over a conductor prime (all `p`); the index layer
+- **Done and sorry-free:** the order `O_d`, its coordinates, conjugation and norm (it is
+  an integral domain); prime classification over `p` (odd `p`) and the unique prime over
+  a conductor prime (all `p`); the index layer
   (finiteness, CRT multiplicativity, the primary bridge); units for `d < −4`; and
   Lemma 3.2.6 — square-root counts mod `p^s` for **every** prime, in the corrected
   2-adic form.
@@ -16,7 +17,7 @@ Formalization of *Singular Moduli and the Ideal Class Group*
 - **Audited:** every frozen counting statement agrees with an independent brute-force
   enumeration on 7,839 cases; the thesis's printed formulas fail exactly where
   [ERRATA.md](ERRATA.md) says they do.
-- **Next:** WP-A2 (coordinates, conjugation) and WP-C (the normal form), then the two
+- **Next:** WP-C (the normal form of Lemma 3.2.4, for every prime), then the two
   headline theorems. See [WORKPLAN.md](WORKPLAN.md).
 
 ## Orientation

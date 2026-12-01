@@ -1,6 +1,9 @@
 import QuadraticOrder.Basic
 import QuadraticOrder.Norm
 import QuadraticOrder.Discriminant
+import QuadraticOrder.Coords
+import QuadraticOrder.Conj
+import QuadraticOrder.Domain
 import QuadraticOrder.Defs.Setup
 import QuadraticOrder.Defs.Counting
 import QuadraticOrder.RootCounting

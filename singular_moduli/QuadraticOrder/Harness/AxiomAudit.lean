@@ -5,6 +5,8 @@ import QuadraticOrder.Index.Primary
 import QuadraticOrder.Units
 import QuadraticOrder.CanonicalForm
 import QuadraticOrder.Discriminant
+import QuadraticOrder.Conj
+import QuadraticOrder.Domain
 import QuadraticOrder.RootCounting
 
 /-!
@@ -34,8 +36,8 @@ the allowed list.
 headline names to a block below in the same pull request.  A name listed here
 that still depends on `sorry` breaks the build; that is the point.
 
-**Status.** Covers WP-0 foundations, WP-A and WP-B.  WP-C … WP-H add their
-headlines as they land.
+**Status.** Covers WP-0 foundations, WP-A, WP-A2 and WP-B.  WP-C … WP-H add
+their headlines as they land.
 -/
 
 open Lean Elab Command in
@@ -66,6 +68,15 @@ assert_standard_axioms
   idealIndex_mul_of_codisjoint finite_setOf_idealIndex_eq idealCount_multiplicative
   isPrimary_of_idealIndex_prime_pow existsUnique_isPrime_mem_of_dvd_conductor
   units_eq_one_or_neg_one card_units_eq_two
+
+/-! ## WP-A2: coordinates, conjugation, positive definiteness, domain -/
+
+assert_standard_axioms
+  exists_eq_add_smul_tau add_smul_tau_inj add_smul_tau_eq_zero_iff add_smul_tau_mul
+  intCast_dvd_add_smul_tau_iff coordEquiv coordEquiv_symm_apply coordEquiv_add_smul_tau
+  conj conj_tau conj_tauConj conj_conj conj_add_smul_tau mul_conj_add_smul_tau
+  four_mul_normForm normForm_nonneg normForm_eq_zero_iff isDomain_of_isDiscriminant
+  span_nat_le_of_idealIndex_eq natCast_mem_of_idealIndex_eq
 
 /-! ## WP-B: square-root counts modulo `p^s` (Lemma 3.2.6), every prime -/
 

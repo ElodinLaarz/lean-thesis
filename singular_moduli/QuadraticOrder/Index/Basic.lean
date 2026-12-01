@@ -17,6 +17,8 @@ order).
 
 **This file states/proves:**
 
+* `span_nat_le_of_idealIndex_eq`, `natCast_mem_of_idealIndex_eq` — an ideal of
+  index `n` contains `n` (Lagrange)
 * `idealIndex_mul_of_codisjoint` — CRT multiplicativity: `[O : I·J] = [O : I]·[O : J]`
   for comaximal `I, J`
 * `finite_setOf_idealIndex_eq` — finitely many ideals of a given index `n ≥ 1`
@@ -69,7 +71,9 @@ private lemma idealIndex_span_nat (n : ℕ) (hn : 0 < n) :
     simp
   rw [hfinrank]
 
-private lemma span_nat_le_of_idealIndex_eq {I : Ideal (QuadraticOrder d)} {n : ℕ}
+/-- An ideal of index `n` contains `n·O_d`: by Lagrange, the order `n` of the
+finite additive group `O_d/I` annihilates the class of `1`. -/
+theorem span_nat_le_of_idealIndex_eq {I : Ideal (QuadraticOrder d)} {n : ℕ}
     (hI : idealIndex I = n) : Ideal.span {(n : QuadraticOrder d)} ≤ I := by
   rw [Ideal.span_singleton_le_iff_mem, ← Ideal.Quotient.eq_zero_iff_mem]
   have hcard := card_nsmul_eq_zero'
@@ -77,6 +81,11 @@ private lemma span_nat_le_of_idealIndex_eq {I : Ideal (QuadraticOrder d)} {n : �
   change Nat.card (QuadraticOrder d ⧸ I) = n at hI
   rw [hI] at hcard
   simpa using hcard
+
+/-- An ideal of index `n` contains the integer `n`. -/
+theorem natCast_mem_of_idealIndex_eq {I : Ideal (QuadraticOrder d)} {n : ℕ}
+    (hI : idealIndex I = n) : (n : QuadraticOrder d) ∈ I :=
+  span_nat_le_of_idealIndex_eq hI (Ideal.subset_span rfl)
 
 private lemma span_nat_sup_eq_top {m n : ℕ} (h : m.Coprime n) :
     Ideal.span {(m : QuadraticOrder d)} ⊔

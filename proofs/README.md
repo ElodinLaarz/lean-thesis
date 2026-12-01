@@ -15,7 +15,7 @@ of each file lives in `blueprint/src/results/<id>.tex`.
 | `prop-3-2-1` | Primes of ℤ[τ] over p; split criterion (Rem 3.2.3) | `Prime/*` | proved for odd p; unique prime over p ∣ f for all p (WP-A) |
 | `lem-3-2-6` | Square-root counts mod p^s (all p, corrected) | `RootCounting/*` | proved (WP-B) |
 | `infra-index` | Index layer: finiteness, CRT multiplicativity, primary bridge | `Index/{Basic,Primary}.lean` | proved (WP-A) |
-| `infra-units` | Units of imaginary quadratic orders | `Units.lean` | proved for d < −4 (WP-A) |
+| `infra-units` | Units of imaginary quadratic orders; coordinates, conjugation, integral domain | `Units.lean`, `Coords.lean`, `Conj.lean`, `Domain.lean` | proved (units for d < −4: WP-A; the rest: WP-A2) |
 | `lem-3-2-2` | Localization at the unique prime over p | `Localization/Basic.lean` | WP-D |
 | `lem-3-2-4` | Normal-form bijection (keystone) | `CanonicalForm{,/Bijection}.lean` | WP-C |
 | `lem-3-2-7` | Minimal p-power in a principal local ideal | `Localization/PrincipalMin.lean` | WP-D |

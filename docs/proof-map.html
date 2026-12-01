@@ -176,7 +176,7 @@ statement are false (E1, E2) and the corollary's boundary regime is wrong for p 
   // col, row drive layout. status drives color. axiom => dashed.
   var NODES = [
     { id:"od", col:0, row:0, status:"proven", ref:"§1.2", title:"Order O_d construction",
-      lean:"QuadraticOrder/{Basic, Norm, Discriminant}.lean — QuadraticOrder d, tau, basis, normForm, tau_sub_tauConj_sq_of_valid_disc",
+      lean:"QuadraticOrder/{Basic, Norm, Discriminant, Coords, Conj, Domain}.lean — QuadraticOrder d, tau, basis, normForm, tau_sub_tauConj_sq_of_valid_disc, coordEquiv, conj, isDomain_of_isDiscriminant",
       stmt:"The imaginary quadratic order O_d = ℤ[τ], τ = (d+√d)/2, as an explicit pair type with basis {1, τ}; norm form derived via the conjugate τ̄ and Vieta (τ+τ̄ = d, ττ̄ = (d²−d)/4); discriminant identity (τ−τ̄)² = d for d ≡ 0,1 mod 4.",
       needs:"Done. Defined for all d; congruence hypothesis introduced only where needed (deliberate divergence, see THESIS_MAP)." },
     { id:"idx", col:0, row:2, status:"proven", ref:"infra", title:"Ideal index layer",

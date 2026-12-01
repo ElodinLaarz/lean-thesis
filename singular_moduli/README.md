@@ -20,6 +20,7 @@ stubs.
 |------|----------|
 | `QuadraticOrder.lean` | Import hub; its import order is the development order |
 | `QuadraticOrder/Basic.lean`, `Norm.lean`, `Discriminant.lean` | The order `O_d`, `τ`, the power basis, the norm form |
+| `QuadraticOrder/Coords.lean`, `Conj.lean`, `Domain.lean` | Coordinates `x + yτ`, conjugation, positive definiteness, `O_d` is a domain |
 | `QuadraticOrder/Defs/` | **Frozen** definitions: standing hypotheses, counting quantities |
 | `QuadraticOrder/Prime/` | Primes of `O_d` over a rational prime (Prop 3.2.1) |
 | `QuadraticOrder/RootCounting/` | Square roots mod `p^s` (Lemma 3.2.6) |

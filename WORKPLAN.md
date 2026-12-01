@@ -19,20 +19,20 @@ replaces three proof routes with strictly simpler ones (§3). Nothing frozen cha
 ## 1. Status board
 
 Build: `cd singular_moduli && lake exe cache get && lake build` — green on Lean 4.28.0 /
-Mathlib `v4.28.0`, 2189 jobs, no warnings other than the frozen `sorry`s.
+Mathlib `v4.28.0`, 2192 jobs, no warnings other than the frozen `sorry`s.
 
 | WP | Milestone | State | `sorry`s left | Where |
 |----|-----------|-------|:---:|-------|
 | WP-0 scaffold, statement freeze, harness | M0 | ✅ merged | — | `Defs/`, `Harness/`, blueprint, CI |
 | WP-A index layer, primary bridge, units | M1 | ✅ merged | — | `Index/{Basic,Primary}`, `Prime/ConductorPrime`, `Units` |
 | WP-B root counting, all `p` | M1 | ✅ merged | — | `RootCounting/*`, `ForMathlib/Data/ZMod/SqrtCard` |
-| **WP-A2** coordinates, conjugation, domain | M1 | 🆕 not started | (new file) | `Coords.lean`, `Conj.lean` |
+| WP-A2 coordinates, conjugation, domain | M1 | ✅ done (2026-12-01) | — | `Coords.lean`, `Conj.lean`, `Domain.lean` |
 | **WP-C** normal form (Lem 3.2.4) | M1 | ⏭ next | 5 | `CanonicalForm/Bijection.lean` |
 | WP-F Theorem 3.1.2\* | M2 | blocked on WP-C | 4 | `IdealCount.lean` |
-| WP-G Corollary 3.1.3\* + invertibility | M2 | blocked on WP-A2, WP-C | 4 + 1 | `InvertibleCount.lean`, `Index/Invertible.lean` |
+| WP-G Corollary 3.1.3\* + invertibility | M2 | blocked on WP-C | 4 + 1 | `InvertibleCount.lean`, `Index/Invertible.lean` |
 | WP-E Proposition 3.1.1 | M1 | blocked on WP-C | 3 | `MaximalCase.lean` |
 | WP-H glue for arbitrary `n` | M2 | blocked on WP-C, WP-G | 3 | `Glue.lean` |
-| WP-D localization (Lem 3.2.2/7/8) | M1 | blocked on WP-A2, WP-C; **off critical path** | 4 + 1 | `Localization/*`, `Index/Invertible.lean` |
+| WP-D localization (Lem 3.2.2/7/8) | M1 | blocked on WP-C; **off critical path** | 4 + 1 | `Localization/*`, `Index/Invertible.lean` |
 | WP-I … WP-M | M3–M4 | not started | — | — |
 
 Total: **25 `sorry`s in 9 files**, all of them frozen WP-0 statement stubs.
@@ -83,14 +83,15 @@ on the critical path. Present on the pin and used below:
 the coordinate lemmas (`exists_coords`, `coords_eq`, `mul_coords`) are `private` in
 `Units.lean`; there is no conjugation ring automorphism (only the element `tauConj`); there
 is no `IsDomain (QuadraticOrder d)` — and every invertibility argument cancels a nonzero
-element.
+element. (All three closed by WP-A2.)
 
 ## 3. Route decisions (R1–R5)
 
 The audit exposed structure that makes three planned routes unnecessary. Each decision
 below **adds** lemmas; no frozen statement changes. Because the prose proofs change,
-each needs driver sign-off (working agreement 1) and a doc-first rewrite, listed per
-package in §6. Every signature in §6 has been typechecked against the current tree.
+each needed driver sign-off (working agreement 1) — **given on 2026-12-01** — and needs a
+doc-first rewrite, listed per package in §6. Every signature in §6 has been typechecked
+against the current tree.
 
 **R1 — Prove the normal form for every prime, by coordinates.**
 An ideal `I` of index `n` in `𝒪 = ℤ ⊕ ℤτ` has Hermite basis `(a, 0), (b, c)`. Closure
@@ -166,9 +167,9 @@ flowchart LR
   WPH --> WPM[WP-M Ga/Gm/P1]
 ```
 
-**Order of attack** (one owner): WP-A2 → WP-C → F1–F2 → WP-F → G1–G4 → WP-E → WP-H →
-WP-D. Headline #1 is reached after four steps; headline #2 two steps later. With more
-hands: WP-E, WP-H(H3) and WP-D start as soon as WP-C lands; G1 needs only WP-A2 + C1–C4.
+**Order of attack** (one owner): WP-A2 ✅ → WP-C → F1–F2 → WP-F → G1–G4 → WP-E → WP-H →
+WP-D. Headline #1 is three steps away; headline #2 two steps later. With more hands:
+WP-E, WP-H(H3) and WP-D start as soon as WP-C lands; G1 needs only C1–C4.
 
 ## 5. Working agreements (every package)
 
@@ -197,41 +198,35 @@ hands: WP-E, WP-H(H3) and WP-D start as soon as WP-C lands; G1 needs only WP-A2 
 Sizes: S ≈ days, M ≈ 1–2 weeks, L ≈ 2–4 weeks. Names of *new* lemmas are suggestions;
 frozen names are marked ❄.
 
-### WP-A2 — Coordinates, conjugation, domain (S) 🆕
+### WP-A2 — Coordinates, conjugation, domain (S) ✅
 
 **Goal:** the public coordinate API every lattice argument below stands on.
-**Depends on:** nothing. **Unblocks:** WP-C, WP-G, WP-D.
+**Done 2026-12-01.** Prose: `proofs/infra-units.md` (Preliminaries "Coordinates",
+Lemma 3) and `proofs/notation.md` (N3, N4). What landed, all axiom-audited:
 
-- [ ] `Coords.lean` — promote the private lemmas of `Units.lean` and add the equivalence:
-  ```lean
-  theorem exists_eq_add_smul_tau (z : QuadraticOrder d) :
-      ∃ x y : ℤ, z = (x : QuadraticOrder d) + y • tau
-  theorem add_smul_tau_inj {x y x' y' : ℤ} :
-      (x : QuadraticOrder d) + y • tau = x' + y' • tau ↔ x = x' ∧ y = y'
-  noncomputable def coordEquiv : QuadraticOrder d ≃ₗ[ℤ] ℤ × ℤ
-  ```
-  plus the product formula (`mul_coords`) and `(n : 𝒪) ∣ x + y•τ ↔ n ∣ x ∧ n ∣ y`.
-  `Units.lean` then imports these instead of its private copies.
-- [ ] `Conj.lean` — `conj : QuadraticOrder d ≃+* QuadraticOrder d` with `conj tau = tauConj`,
-  involutive, and `z * conj z = normForm d x y` (reuse `normForm_eq_mul_conj`).
-- [ ] `theorem isDomain_of_isDiscriminant (hd : IsDiscriminant d) : IsDomain (QuadraticOrder d)`
-  — the norm form is positive definite (`four_mul_normForm`), so `N(z) = 0 ⇒ z = 0`, and
-  `N` is multiplicative. Not a global instance (it needs `hd`); consumers use `haveI`.
-- [ ] Make `span_nat_le_of_idealIndex_eq` (`Index/Basic.lean`) public: `[𝒪 : I] = n ⇒ n ∈ I`.
-
-**Docs first:** short new section in `proofs/notation.md` (coordinates, conjugation) and
-a "domain" lemma in `proofs/infra-units.md`.
-**Done when:** the three files build warning-clean; `Units.lean` has no private
-coordinate lemmas left.
+- [x] `Coords.lean` — `exists_eq_add_smul_tau`, `add_smul_tau_inj`,
+  `add_smul_tau_eq_zero_iff`, the product formula `add_smul_tau_mul`,
+  `intCast_dvd_add_smul_tau_iff`, the isomorphism `coordEquiv : O_d ≃ₗ[ℤ] ℤ × ℤ`, and a
+  `CharZero` instance. Elements are written `(x : O_d) + y • tau`.
+- [x] `Conj.lean` — `conj : QuadraticOrder d ≃+* QuadraticOrder d` with `conj_tau`,
+  `conj_tauConj`, `conj_conj`, `conj_symm`, `conj_add_smul_tau`
+  (`conj (x + yτ) = (x + dy) − yτ`) and `mul_conj_add_smul_tau` (`α·ᾱ = N(α)`).
+- [x] `Domain.lean` — `four_mul_normForm`, `normForm_nonneg`, `normForm_eq_zero_iff`,
+  and `isDomain_of_isDiscriminant (hd : IsDiscriminant d) : IsDomain (QuadraticOrder d)`.
+  Not a global instance (false for `d = 1`); consumers write
+  `haveI := isDomain_of_isDiscriminant hd`.
+- [x] `Index/Basic.lean` — `span_nat_le_of_idealIndex_eq` is public, with the corollary
+  `natCast_mem_of_idealIndex_eq : idealIndex I = n → (n : O_d) ∈ I`.
+- [x] `Units.lean` uses the public lemmas; its private copies are gone.
 
 ### WP-C — The normal form keystone (Lemma 3.2.4), for every prime (M) ⏭
 
 **Goal:** the bijection `{I : [𝒪 : I] = p^m} ↔ {(k, [A])}` and the summation formula, for
 every prime `p` and every `d` (R1).
-**Depends on:** WP-A2. **Unblocks:** WP-F, WP-G, WP-E, WP-H, WP-D.
+**Depends on:** WP-A2 ✅. **Unblocks:** WP-F, WP-G, WP-E, WP-H, WP-D.
 
 Already proved: `canonicalIdeal`, `CanonicalAdmissible`, `canonicalZSpan`,
-`canonicalIdeal_eq_zSpan` (none needs `p` prime).
+`canonicalIdeal_eq_zSpan` (none needs `p` prime); the coordinate lemmas of WP-A2.
 
 - [ ] **C1 membership.** For `k ≤ m ≤ 2k`, admissible `A`:
   `x + y•τ ∈ canonicalIdeal d p k m A ↔ p^(m−k) ∣ y ∧ p^k ∣ x + A·y`.
@@ -499,29 +494,29 @@ Out of bounds until M2 is reached:
 
 | # | Decision | Recommendation |
 |---|----------|----------------|
-| O1 | Sign off R1–R5 (prose proofs of 3.2.4(iv), 3.1.1, 3.1.3 Step 1, infra-invertibility Thm 6, infra-glue Part 2, 3.2.7, 3.2.8 change) | Accept: fewer dependencies, no frozen statement touched |
+| O1 | Sign off R1–R5 (prose proofs of 3.2.4(iv), 3.1.1, 3.1.3 Step 1, infra-invertibility Thm 6, infra-glue Part 2, 3.2.7, 3.2.8 change) | **Approved 2026-12-01** |
 | O2 | Generalize Lemma 3.2.2 to "`P` is the unique prime over `p`" (the thesis states it for every non-split prime; the frozen form covers `p ∣ f` only) | Defer to WP-D; statement change, needs sign-off |
 | O3 | Drop the unused `hd : IsDiscriminant d` from the two `Glue.lean` multiplicativity statements | Cosmetic; leave frozen |
 | O4 | Author confirmation of ERRATA E1–E5 | Needed before the blueprint is called ground truth |
 | O5 | Source papers in `papers/` for WP-I | Needed for E7 |
-| O6 | GitHub mirror hygiene: stale open PRs and issues from the pre-WP numbering, old `fleet/scan-*` branches | Close/delete after review |
+| O6 | GitHub mirror hygiene: stale open PRs and issues from the pre-WP numbering, old `fleet/scan-*` branches | PRs and issues closed 2026-12-01. The 19 stale branches still need deleting by the repository owner |
 
 ## 10. Assignment sheet
 
 | WP | Milestone | Size | Can start | Blocked by |
 |----|-----------|------|-----------|------------|
-| WP-A2 | M1 | S | now | — |
-| WP-C | M1 | M | after WP-A2 | WP-A2 |
+| WP-A2 | M1 | S | ✅ done | — |
+| WP-C | M1 | M | **now** | — |
 | F1–F2 | M2 | M | now (Mathlib + WP-B only) | — |
 | WP-F | M2 | M | after WP-C + F2 | WP-C, F1–F2 |
-| WP-G | M2 | M | G0–G1 after WP-A2 + C1–C4 | WP-A2, WP-C, F1–F2 |
+| WP-G | M2 | M | G0–G1 after C1–C4 | WP-C, F1–F2 |
 | WP-E | M1 | S | after WP-C | WP-C |
 | WP-H | M2 | S–M | H1 now; H3 after WP-C; H2 after G0 | WP-C, G0 |
-| WP-D | M1 | M | after WP-C | WP-A2, WP-C |
+| WP-D | M1 | M | after WP-C | WP-C |
 | WP-I | M3 | L | transcription check when `papers/` exists | WP-G interface |
 | WP-J | stretch | L | after a pin bump | — |
 | WP-K | M4 | L | after M2 | WP-G |
 | WP-L | M4 | XL | after WP-H + WP-I | WP-H, WP-I |
 | WP-M | M4 | S | after WP-H | WP-H |
 
-Two packages can start today in parallel: **WP-A2** and **F1–F2**.
+Next up: **WP-C**. **F1–F2** needs nothing from it and can run in parallel.

@@ -8,7 +8,8 @@ Lean form is narrower, wider, or corrected.
 What to build next lives in [WORKPLAN.md](WORKPLAN.md); the binding write-up and
 file-header rules live in [AGENTS.md](AGENTS.md) §3. This file is the *reference*.
 
-Last synchronized with the tree: 2026-12-01 (25 `sorry`s, all frozen statement stubs).
+Last synchronized with the tree: 2026-12-01, after WP-A2 (25 `sorry`s, all frozen
+statement stubs).
 
 Legend: ✅ proved · 🧊 statement frozen, proof is a `sorry` stub · ⚠️ partially covered ·
 ⛔ no Lean declaration yet. "WP-x" names the owning work package.
@@ -20,8 +21,8 @@ Legend: ✅ proved · 🧊 statement frozen, proof is a `sorry` stub · ⚠️ p
 | Thesis | Lean | File | Status |
 |--------|------|------|:--:|
 | Def 1.1.1 `J(d₁,d₂)` | — | — | ⛔ WP-I |
-| §1.2 order `O_d = ℤ[τ]`, `τ = (d+√d)/2` | `QuadraticOrder d`, `poly`, `tau`, `tau_minimal_poly`, `basis` | `Basic.lean` | ✅ |
-| §1.2 norm, conjugate | `normForm`, `normForm_mul`, `tauConj`, `tau_add_tauConj`, `tau_mul_tauConj`, `normForm_eq_mul_conj` | `Norm.lean` | ✅ (element `tauConj` only — no conjugation *automorphism* yet: WP-A2) |
+| §1.2 order `O_d = ℤ[τ]`, `τ = (d+√d)/2` | `QuadraticOrder d`, `poly`, `tau`, `tau_minimal_poly`, `basis`; coordinates `exists_eq_add_smul_tau`, `add_smul_tau_inj`, `add_smul_tau_mul`, `coordEquiv` | `Basic.lean`, `Coords.lean` | ✅ |
+| §1.2 norm, conjugate | `normForm`, `normForm_mul`, `tauConj`, `tau_add_tauConj`, `tau_mul_tauConj`, `normForm_eq_mul_conj`; the automorphism `conj` with `conj_conj`, `conj_add_smul_tau`, `mul_conj_add_smul_tau` | `Norm.lean`, `Conj.lean` | ✅ |
 | §1.2 `(τ − τ̄)² = d` | `tau_sub_tauConj_sq_of_valid_disc` | `Discriminant.lean` | ✅ |
 | §1.2 `d = Df²`, conductor, `w = v_p(f)` | `IsDiscriminant`, `IsFundamentalDiscriminant`, `ConductorPrimeSetup` | `Defs/Setup.lean` | ✅ (hypothesis bundle) |
 | §1.2 `O_d = ℤ[f·(D+√D)/2] ⊆ O_D` | — | — | ⛔ no embedding `O_d ↪ O_D` (not needed before WP-K; WORKPLAN R4) |
@@ -80,6 +81,7 @@ that must be checked against the source papers.
 
 | What | Lean | File | Status |
 |------|------|------|:--:|
+| Positive definiteness of the norm; `O_d` is an integral domain | `four_mul_normForm`, `normForm_nonneg`, `normForm_eq_zero_iff`, `isDomain_of_isDiscriminant` | `Domain.lean` | ✅ |
 | CRT multiplicativity of the index; finiteness; multiplicativity of the count | `idealIndex_mul_of_codisjoint`, `finite_setOf_idealIndex_eq`, `idealCount_multiplicative` | `Index/Basic.lean` | ✅ |
 | Bridge: index `p^m` ⇒ primary, for `p ∣ f` (ERRATA E6.4a) | `isPrimary_of_idealIndex_prime_pow` | `Index/Primary.lean` | ✅ |
 | Invertible ⇔ locally principal; coprime to conductor ⇒ invertible | `IsLocallyPrincipal`, `isInvertibleIdeal_iff_isLocallyPrincipal`, `isInvertibleIdeal_of_coprime_conductor` | `Index/Invertible.lean` | 🧊 WP-D, WP-G |
