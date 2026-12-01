@@ -77,15 +77,20 @@ All notation is restated here; no other document is required to parse the statem
 > under which $\mathfrak{a}$ is invertible if and only if every component is invertible.
 > Consequently
 > $$r_d(n) = \prod_{p \mid n} r_d\!\left(p^{v_p(n)}\right) \qquad\text{and}\qquad r_d^{\times}(n) = \prod_{p \mid n} r_d^{\times}\!\left(p^{v_p(n)}\right).$$
+> (The first identity holds for every integer $d$, with $\mathcal{O}_d := \mathbb{Z}[x]/(g_d)$; see
+> Step 1.5.)
 
-> **Theorem 2 (conductor-avoiding correspondence).** Let $d = Df^2$ as above and let
-> $n \geq 1$ satisfy $\gcd(n, f) = 1$. Then extension and contraction
-> $$\mathfrak{a} \longmapsto \mathfrak{a}\mathcal{O}_K, \qquad \mathfrak{A} \longmapsto \mathfrak{A} \cap \mathcal{O}_d$$
-> are mutually inverse, index-preserving bijections
-> $$\{\mathfrak{a} \subseteq \mathcal{O}_d : [\mathcal{O}_d : \mathfrak{a}] = n\} \;\longleftrightarrow\; \{\mathfrak{A} \subseteq \mathcal{O}_K : [\mathcal{O}_K : \mathfrak{A}] = n\}.$$
-> Moreover every ideal of $\mathcal{O}_d$ of index coprime to $f$ is invertible. In
-> particular
+> **Theorem 2 (transfer to the maximal order away from the conductor).** Let $d = Df^2$ as
+> above and let $n \geq 1$ satisfy $\gcd(n, f) = 1$. Then
+> $$r_d(n) = r_D(n).$$
+> Moreover every ideal of $\mathcal{O}_d$ of index coprime to $f$ is invertible
+> ([infra-invertibility], Theorem 6). In particular
 > $$r_d(n) = r_d^{\times}(n) = r_D(n) = r_D^{\times}(n) \qquad (\gcd(n,f) = 1).$$
+> (The equality $r_d(n) = r_D(n)$ needs only $d = Df^2$ with $D \equiv 0, 1 \pmod 4$: neither
+> $d < 0$ nor the fundamentality of $D$ is used in its proof. It is induced by an explicit
+> index-preserving bijection of ideals — extension $\mathfrak{a} \mapsto \mathfrak{a}\mathcal{O}_K$
+> and contraction $\mathfrak{A} \mapsto \mathfrak{A} \cap \mathcal{O}_d$ — which the proof below
+> does not need; see Remark 8.)
 
 > **Theorem 3 (assembled closed form).** Let $d = Df^2$ as above. For a prime $p$ and
 > $m \geq 0$ define the local factors $t_p(m)$ and $u_p(m)$ as follows.
@@ -121,7 +126,9 @@ the conductor. Theorem 3 supplies exactly that closed form, turning the prime-po
 results [prop-3-1-1], [thm-3-1-2], [cor-3-1-3] into a decidable formula that can be
 checked against brute-force lattice enumeration and Sage oracles in seconds. Its proof
 consumes the index layer of [infra-index] (finiteness, CRT multiplicativity for comaximal
-ideals, Lagrange facts) and nothing else beyond the cited counting results; downstream it
+ideals, Lagrange facts), the counting formula of [lem-3-2-4] in its every-prime form (for the
+transfer to the maximal order, Part 2), the invertibility theorem of [infra-invertibility]
+(Theorem 6), and nothing else beyond the cited counting results; downstream it
 also feeds the formalization of the §3.4 $\mathbb{G}_a/\mathbb{G}_m/\mathbb{P}^1(\mathbb{Z}/p^r)$
 observation.
 
@@ -223,100 +230,94 @@ bijection between invertible ideals of index $n$ and tuples of invertible ideals
 prescribed prime-power indices, giving
 $r_d^{\times}(n) = \prod_{p \mid n} r_d^{\times}(p^{v_p(n)})$. $\blacksquare$
 
-### Part 2: the conductor-avoiding correspondence
+**Step 1.5 (the total count, as it is formalized).** The Lean proof of
+$r_d(n) = \prod_{p \mid n} r_d(p^{v_p(n)})$ does not build the multi-component bijection of
+Steps 1.1–1.3; it uses only its two-factor case, already available from the index layer:
 
-Fix $N \geq 1$ with $\gcd(N, f) = 1$ and choose $\alpha, \beta \in \mathbb{Z}$ with
-$$1 = \alpha N + \beta f.$$
-Recall $f\mathcal{O}_K \subseteq \mathcal{O}_d$.
+* **(M)** $r_d(n_1 n_2) = r_d(n_1)\, r_d(n_2)$ for $n_1, n_2 \geq 1$ with
+  $\gcd(n_1, n_2) = 1$ ([infra-index], statement (3); Lean `idealCount_multiplicative`);
+* **(U)** $r_d(1) = 1$: an ideal $\mathfrak{a}$ has index $1$ if and only if the quotient
+  $\mathcal{O}/\mathfrak{a}$ has exactly one element, i.e. if and only if
+  $\mathfrak{a} = \mathcal{O}$.
 
-**Lemma 2.1 (mod-$N$ comparison).** *Let $\gcd(N, f) = 1$. Then:*
-1. $\mathcal{O}_d \cap N\mathcal{O}_K = N\mathcal{O}_d$;
-2. *the inclusion $\mathcal{O}_d \hookrightarrow \mathcal{O}_K$ induces a ring
-   isomorphism $\mathcal{O}_d/N\mathcal{O}_d \xrightarrow{\;\sim\;} \mathcal{O}_K/N\mathcal{O}_K$.*
+A function $F : \mathbb{Z}_{\geq 1} \to \mathbb{Z}_{\geq 0}$ satisfying (M) and (U) satisfies
+$F(n) = \prod_{p \mid n} F(p^{v_p(n)})$ for every $n \geq 1$, by induction on the number of
+distinct primes dividing $n$: for $n = 1$ both sides are $1$ (empty product, (U)); and if
+$p \mid n$, write $n = p^{v_p(n)}\, n'$ with $p \nmid n'$, so that
+$F(n) = F(p^{v_p(n)})\,F(n')$ by (M), and apply the induction hypothesis to $n'$, whose prime
+divisors are those of $n$ other than $p$, with the same exponents. Neither (M) nor (U) uses any
+hypothesis on $d$: the identity holds for every integer $d$, with
+$\mathcal{O}_d := \mathbb{Z}[x]/(g_d)$ and $g_d(x) := x^2 - dx + \lfloor (d^2 - d)/4 \rfloor$.
+This generality is used in the proof of Theorem 2, where the identity is applied to
+$\mathcal{O}_D$ as well as to $\mathcal{O}_d$.
 
-*Proof.* (1) $\supseteq$ is clear. For $\subseteq$, let $x = Ny \in \mathcal{O}_d$ with
-$y \in \mathcal{O}_K$. Then
-$$y = \alpha N y + \beta f y = \alpha x + \beta (fy),$$
-and $\alpha x \in \mathcal{O}_d$, while $fy \in f\mathcal{O}_K \subseteq \mathcal{O}_d$.
-So $y \in \mathcal{O}_d$ and $x = Ny \in N\mathcal{O}_d$.
+### Part 2: transfer to the maximal order — the root bijection
 
-(2) The composite $\mathcal{O}_d \hookrightarrow \mathcal{O}_K \to \mathcal{O}_K/N\mathcal{O}_K$
-is a ring homomorphism with kernel
-$\mathcal{O}_d \cap N\mathcal{O}_K = N\mathcal{O}_d$ by (1), so the induced map is
-injective. For surjectivity, let $z \in \mathcal{O}_K$; then
-$$z = \alpha N z + \beta f z \equiv \beta f z \pmod{N\mathcal{O}_K},$$
-and $\beta f z \in \mathcal{O}_d$. (Consistency check: both quotients have cardinality
-$N^2$, as quotients of free rank-$2$ $\mathbb{Z}\text{-modules}$ by $N\text{-multiples}$.)
+For an integer $e \equiv 0, 1 \pmod 4$ write
+$$g_e(x) := x^2 - e\,x + \frac{e^2 - e}{4} \in \mathbb{Z}[x], \qquad \rho_e(N) := \#\bigl\{\, x \in \mathbb{Z}/N\mathbb{Z} : g_e(x) \equiv 0 \pmod N \,\bigr\} \quad (N \geq 1),$$
+so that $\mathcal{O}_e \cong \mathbb{Z}[x]/(g_e)$ via $\tau_e \mapsto x$, and $\rho_e(N)$ is the
+number of roots of $g_e$ modulo $N$. We use two facts proved elsewhere:
+
+* **(CS) completing the square** ([prop-3-1-1], identity (I1)): for every integer $a$,
+  $4\,g_e(a) = (2a - e)^2 - e$;
+* **(CF) the counting formula** ([lem-3-2-4], proved there for **every** prime $p$ and every
+  integer $e$): for $m \geq 0$,
+  $$r_e(p^m) \;=\; \sum_{k = \lceil m/2 \rceil}^{m} \rho_e\bigl(p^{\,2k - m}\bigr).$$
+
+Throughout this part $D$ is an integer with $D \equiv 0, 1 \pmod 4$, $f$ is an integer,
+$$d := D f^2 \qquad\text{and}\qquad c_0 := \frac{D f (f - 1)}{2} \in \mathbb{Z}$$
+($f(f-1)$ is even). Nothing else is assumed: $D$ need not be fundamental and $d$ need not be
+negative. (In the Setting above, $c_0 = \tau_d - f\tau_D$.)
+
+**Lemma 2.1 (the substitution $x = f y + c_0$).** *We have $d \equiv 0, 1 \pmod 4$, and for
+every integer $y$:*
+$$g_d(f y + c_0) \;=\; f^2\, g_D(y).$$
+
+*Proof.* If $D \equiv 0 \pmod 4$ then $d = Df^2 \equiv 0 \pmod 4$. If $D \equiv 1 \pmod 4$
+then $d \equiv f^2 \pmod 4$, and a square is $\equiv 0$ or $1 \pmod 4$ ($(2g)^2 = 4g^2$,
+$(2g+1)^2 = 4(g^2 + g) + 1$). So (CS) applies to $d$ as well as to $D$. Now
+$$2(f y + c_0) - d \;=\; 2 f y + D f (f - 1) - D f^2 \;=\; f\,(2y - D),$$
+hence by (CS) for $d$ and then for $D$:
+$$4\, g_d(f y + c_0) = f^2 (2y - D)^2 - D f^2 = f^2 \bigl( (2y - D)^2 - D \bigr) = 4 f^2\, g_D(y).$$
+Cancel $4$. $\blacksquare$
+
+*(Meaning: $\tau_d = f\tau_D + c_0$, so $(fy + c_0) - \tau_d = f\,(y - \tau_D)$, and for a
+nonsquare $D$ the identity is the multiplicativity of the field norm,
+$N(f(y - \tau_D)) = f^2 N(y - \tau_D)$, since $g_e(a) = N(a - \tau_e)$. The proof above is the
+same computation without the field.)*
+
+**Lemma 2.2 (root bijection).** *Let $N \geq 1$ with $\gcd(N, f) = 1$. The map*
+$$\varphi : \mathbb{Z}/N\mathbb{Z} \to \mathbb{Z}/N\mathbb{Z}, \qquad \varphi(y) := f\,y + c_0,$$
+*is a bijection, and $y$ is a root of $g_D$ modulo $N$ if and only if $\varphi(y)$ is a root of
+$g_d$ modulo $N$. Consequently $\varphi$ restricts to a bijection from the roots of $g_D$
+modulo $N$ onto the roots of $g_d$ modulo $N$, and*
+$$\rho_d(N) \;=\; \rho_D(N).$$
+
+*Proof.* Since $\gcd(N, f) = 1$, the class of $f$ is a unit of $\mathbb{Z}/N\mathbb{Z}$, so
+$y \mapsto f y$ is a bijection; so is the translation by $c_0$; hence so is $\varphi$. Let
+$y \in \mathbb{Z}/N\mathbb{Z}$ and let $\tilde y$ be an integer representing it; then
+$f\tilde y + c_0$ represents $\varphi(y)$. By Lemma 2.1,
+$$\varphi(y) \text{ is a root of } g_d \iff N \mid g_d(f\tilde y + c_0) = f^2\, g_D(\tilde y) \iff N \mid g_D(\tilde y) \iff y \text{ is a root of } g_D,$$
+the middle equivalence because $\gcd(N, f^2) = 1$. A bijection $\varphi$ of a set $X$ such that
+$y \in S \iff \varphi(y) \in T$ for all $y \in X$ maps $S$ bijectively onto $T$ (it maps $S$
+into $T$ injectively, and each $t \in T$ is $\varphi(y)$ for a unique $y$, which lies in $S$).
 $\blacksquare$
 
-**Lemma 2.2 (extension–contraction).** *Let $\mathfrak{c} \subseteq \mathcal{O}_d$ be an
-ideal of finite index $N$ with $\gcd(N, f) = 1$. Then:*
-1. $\mathfrak{c}\mathcal{O}_K = \mathfrak{c} + N\mathcal{O}_K$;
-2. $\mathfrak{c}\mathcal{O}_K \cap \mathcal{O}_d = \mathfrak{c}$;
-3. $[\mathcal{O}_K : \mathfrak{c}\mathcal{O}_K] = N$.
+**Proof of Theorem 2.** Let $n \geq 1$ with $\gcd(n, f) = 1$.
 
-*Proof.* (1) $\supseteq$: $\mathfrak{c} \subseteq \mathfrak{c}\mathcal{O}_K$, and
-$N \in \mathfrak{c}$ (Fact 0.1) gives $N\mathcal{O}_K \subseteq \mathfrak{c}\mathcal{O}_K$.
-$\subseteq$: a general element of $\mathfrak{c}\mathcal{O}_K$ is a finite sum of products
-$cz$ with $c \in \mathfrak{c}$, $z \in \mathcal{O}_K$; and
-$$cz = \alpha N (cz) + \beta\, c\,(fz) \in N\mathcal{O}_K + \mathfrak{c},$$
-since $fz \in \mathcal{O}_d$ makes $c(fz) \in \mathfrak{c}$.
+*Counts.* By Proposition 1 in the generality of Step 1.5, applied to $d$ and to $D$,
+$$r_d(n) = \prod_{p \mid n} r_d\bigl(p^{v_p(n)}\bigr), \qquad r_D(n) = \prod_{p \mid n} r_D\bigl(p^{v_p(n)}\bigr),$$
+so it suffices to show $r_d(p^m) = r_D(p^m)$ for every prime $p \mid n$ and every $m \geq 0$.
+By (CF) for $d$ and for $D$,
+$$r_d(p^m) = \sum_{k = \lceil m/2 \rceil}^{m} \rho_d\bigl(p^{2k-m}\bigr), \qquad r_D(p^m) = \sum_{k = \lceil m/2 \rceil}^{m} \rho_D\bigl(p^{2k-m}\bigr).$$
+Since $p \mid n$ and $\gcd(n, f) = 1$, we have $p \nmid f$, hence $\gcd(p^i, f) = 1$ for every
+$i \geq 0$, and Lemma 2.2 gives $\rho_d(p^i) = \rho_D(p^i)$. The two sums agree term by term.
 
-(2) $\supseteq$ is clear. For $\subseteq$, let
-$x \in \mathfrak{c}\mathcal{O}_K \cap \mathcal{O}_d$. By (1), $x = c + Ny$ with
-$c \in \mathfrak{c}$, $y \in \mathcal{O}_K$. Then
-$Ny = x - c \in \mathcal{O}_d \cap N\mathcal{O}_K = N\mathcal{O}_d$ (Lemma 2.1(1)), so
-$Ny \in N\mathcal{O}_d \subseteq \mathfrak{c}$ (Fact 0.1), hence $x \in \mathfrak{c}$.
-
-(3) Under the isomorphism $\varphi : \mathcal{O}_d/N\mathcal{O}_d \to \mathcal{O}_K/N\mathcal{O}_K$
-of Lemma 2.1(2), the image of the ideal $\mathfrak{c}/N\mathcal{O}_d$ is
-$(\mathfrak{c} + N\mathcal{O}_K)/N\mathcal{O}_K = \mathfrak{c}\mathcal{O}_K/N\mathcal{O}_K$
-by (1). Since $\varphi$ is an isomorphism of rings,
-$$[\mathcal{O}_K : \mathfrak{c}\mathcal{O}_K] = \bigl[\mathcal{O}_K/N\mathcal{O}_K : \mathfrak{c}\mathcal{O}_K/N\mathcal{O}_K\bigr] = \bigl[\mathcal{O}_d/N\mathcal{O}_d : \mathfrak{c}/N\mathcal{O}_d\bigr] = N. \qquad \blacksquare$$
-
-**Proof of Theorem 2.** Fix $n$ with $\gcd(n, f) = 1$ and let $\varphi$ be the
-isomorphism of Lemma 2.1(2) with $N = n$.
-
-**Bijection.** Every ideal of index $n$ in $\mathcal{O}_d$ (resp. $\mathcal{O}_K$) contains
-$n\mathcal{O}_d$ (resp. $n\mathcal{O}_K$) by Fact 0.1, so such ideals correspond exactly
-to ideals of the quotient ring by $n$ whose own quotient has cardinality $n$. The ring
-isomorphism $\varphi$ matches the two collections bijectively, preserving indices. It
-remains to identify the abstract bijection with extension/contraction. For
-$\mathfrak{a} \subseteq \mathcal{O}_d$ of index $n$, Lemma 2.2(1) shows
-$\varphi(\mathfrak{a}/n\mathcal{O}_d) = \mathfrak{a}\mathcal{O}_K/n\mathcal{O}_K$, so the
-forward map is $\mathfrak{a} \mapsto \mathfrak{a}\mathcal{O}_K$, with
-$[\mathcal{O}_K : \mathfrak{a}\mathcal{O}_K] = n$ by Lemma 2.2(3). For
-$\mathfrak{A} \subseteq \mathcal{O}_K$ of index $n$, the preimage of
-$\mathfrak{A}/n\mathcal{O}_K$ under
-$\mathcal{O}_d \to \mathcal{O}_K/n\mathcal{O}_K$ is
-$\{x \in \mathcal{O}_d : x \in \mathfrak{A}\} = \mathfrak{A} \cap \mathcal{O}_d$ (using
-$n\mathcal{O}_K \subseteq \mathfrak{A}$), so the inverse map is contraction. Mutual
-inversion is Lemma 2.2(2) in one direction and $\varphi \circ \varphi^{-1} = \mathrm{id}$
-in the other.
-
-**Invertibility.** Let $\mathfrak{a} \subseteq \mathcal{O}_d$ have index $n$ coprime to
-$f$, and let $\mathfrak{A} := \mathfrak{a}\mathcal{O}_K$, of index $n$. In the maximal
-order, conjugation gives the standard identity
-$$\mathfrak{A}\bar{\mathfrak{A}} = N(\mathfrak{A})\,\mathcal{O}_K = n\mathcal{O}_K$$
-([Cox13, Lem. 7.14]; by multiplicativity of both sides in $\mathfrak{A}$ this reduces to
-prime ideals, where it is checked case by case: $\mathfrak{p}\bar{\mathfrak{p}} = p\mathcal{O}_K$
-for $p$ split, $\mathfrak{p}\bar{\mathfrak{p}} = \mathfrak{p}^2 = p^2\mathcal{O}_K$ for $p$
-inert, $\mathfrak{p}\bar{\mathfrak{p}} = \mathfrak{p}^2 = p\mathcal{O}_K$ for $p$ ramified). Now
-consider
-$\mathfrak{c} := \mathfrak{a}\bar{\mathfrak{a}} \subseteq \mathcal{O}_d$. Conjugation is
-a ring automorphism of $\mathcal{O}_d$, so $\bar{\mathfrak{a}}$ is an ideal of index $n$;
-by Fact 0.4, $[\mathcal{O}_d : \mathfrak{c}]$ is finite and divides $n^3$, hence is
-coprime to $f$. Lemma 2.2(2) therefore applies to $\mathfrak{c}$:
-$$\mathfrak{a}\bar{\mathfrak{a}} = \bigl(\mathfrak{a}\bar{\mathfrak{a}}\,\mathcal{O}_K\bigr) \cap \mathcal{O}_d = \bigl(\mathfrak{A}\bar{\mathfrak{A}}\bigr) \cap \mathcal{O}_d = n\mathcal{O}_K \cap \mathcal{O}_d = n\mathcal{O}_d,$$
-using $(\mathfrak{a}\bar{\mathfrak{a}})\mathcal{O}_K = (\mathfrak{a}\mathcal{O}_K)(\bar{\mathfrak{a}}\mathcal{O}_K) = \mathfrak{A}\bar{\mathfrak{A}}$
-(extension is multiplicative and commutes with
-conjugation) and Lemma 2.1(1) in the last step. Thus
-$\mathfrak{a} \cdot \bigl(\tfrac{1}{n}\bar{\mathfrak{a}}\bigr) = \mathcal{O}_d$ and
-$\mathfrak{a}$ is invertible.
-
-**Counts.** The bijection gives $r_d(n) = r_D(n)$; invertibility of everything in sight
-gives $r_d^{\times}(n) = r_d(n)$ and (Dedekind) $r_D^{\times}(n) = r_D(n)$.
-$\blacksquare$
+*Invertibility.* Every ideal of $\mathcal{O}_d$ of index $n$ coprime to $f$ is invertible by
+Theorem 6 of [infra-invertibility] (Lean `isInvertibleIdeal_of_coprime_conductor`, WP-G); a
+second, self-contained proof is in Remark 8. Hence $r_d^{\times}(n) = r_d(n)$; and
+$\mathcal{O}_K$ is a Dedekind domain (equivalently: apply the same theorem with $f = 1$), so
+$r_D^{\times}(n) = r_D(n)$. $\blacksquare$
 
 ### Part 3: proof of Theorem 3
 
@@ -387,8 +388,11 @@ one factor is invertible, but the glue does not need this.
 $r_{-12}(2) = 1$ (the ideal $\mathfrak{p}$ above; count confirmed by the corrected
 Theorem 3.1.2 with $w = 1$, $v = 0 < m = 1$, $2$ inert in $\mathcal{O}_{-3}$,
 $\varepsilon(1) = 0$: $(2^{1+0}-1)/(2-1) = 1$), while $r_{-3}(2) = 0$ ($2$ is inert in
-$\mathbb{Q}(\sqrt{-3})$, and $m = 1$ is odd). So the correspondence genuinely breaks at
-primes dividing the conductor — this failure is the whole subject of Theorem 3.1.2.
+$\mathbb{Q}(\sqrt{-3})$, and $m = 1$ is odd). So the transfer genuinely breaks at
+primes dividing the conductor — this failure is the whole subject of Theorem 3.1.2. In terms
+of Part 2: $g_{-12}(x) = x^2 + 12x + 39$ has the root $x = 1$ modulo $2$, while
+$g_{-3}(x) = x^2 + 3x + 3$ has none; the map $\varphi(y) = 2y + c_0$ of Lemma 2.2 is not a
+bijection of $\mathbb{Z}/2$.
 
 **Remark 4 (relation to the classical divisor sum).** For $\gcd(n, f) = 1$, Theorem 2
 plus [prop-3-1-1] and multiplicativity give the classical formula
@@ -398,19 +402,22 @@ multiplicative in $n$ (Proposition 1 for the left side), and at a prime power $p
 right side is $\sum_{j=0}^{m} \chi_D(p)^j = m+1$, $\varepsilon(m)$, or $1$ according as
 $\chi_D(p) = 1, -1, 0$.
 
-**Remark 5 (the intended Lean route).** Lemma 2.1 is a CRT-flavored, fully elementary
-argument, well suited to direct formalization on the concrete
-$\mathbb{Z}\text{-basis}$. It is also precisely where Mathlib's conductor machinery applies: the
-conductor of $\mathcal{O}_d \subseteq \mathcal{O}_K$ contains $f\mathcal{O}_K$, and
-Mathlib's `conductor`, `Localization.localRingHom_bijective_of_not_conductor_le`
-(localization away from the conductor is an isomorphism), and
-`comap_map_eq_map_adjoin_of_coprime_conductor` provide the localized form of
-Lemmas 2.1–2.2; a per-prime localization proof of Theorem 2 is a viable alternative to
-the mod-$N$ argument, at the cost of transporting index computations across
-localizations. Similarly, the finite-module Sylow decomposition in Step 1.1 is
-`AddCommGroup`-structure-theorem material; the $\mathcal{O}\text{-stability}$ argument is one
-line. Proposition 1 holds verbatim for any commutative ring in which the relevant ideals
-have finite index — it is a candidate `ForMathlib/` lemma.
+**Remark 5 (the Lean route; divergence from the earlier plan).** Theorem 2 is formalized
+exactly as proved in Part 2 (route R4 of `WORKPLAN.md`, signed off 2026-12-01): Lemma 2.1 is an
+identity between integers, Lemma 2.2 is an affine permutation of $\mathbb{Z}/N$ restricted to
+two root sets, and the count is Proposition 1 plus (CF) on both sides. No embedding
+$\mathcal{O}_d \hookrightarrow \mathcal{O}_K$, no localization and no comparison of quotient
+rings is needed — in particular the Lean development never has to relate the two rings
+$\mathbb{Z}[x]/(g_d)$ and $\mathbb{Z}[x]/(g_D)$ to one another. The earlier plan was the
+classical extension–contraction correspondence, recorded in Remark 8; it is also precisely
+where Mathlib's conductor machinery would apply (`conductor`,
+`Localization.localRingHom_bijective_of_not_conductor_le`,
+`comap_map_eq_map_adjoin_of_coprime_conductor`), at the cost of transporting index computations
+across localizations. Proposition 1 (total count) is formalized as in Step 1.5, from the
+two-factor multiplicativity `idealCount_multiplicative` and `Nat.multiplicative_factorization`.
+The multi-component bijection of Steps 1.1–1.4 is the route for the *invertible* count, which
+needs the bijection itself (WP-H, task H2). Proposition 1 holds verbatim for any commutative
+ring in which the relevant ideals have finite index — it is a candidate `ForMathlib/` lemma.
 
 **Remark 6 (conventions).** $\varepsilon(m) = 1$ for $m$ *even* (thesis convention,
 reversed from the natural indicator — ERRATA E6.6; the blueprint should prefer
@@ -428,21 +435,159 @@ $d = -36$; $u_3(3) = 3$ for $d = -27$. Composite check: $r_{-12}(6) = t_2(1)\,t_
 (the ideal $\mathfrak{p} \cdot \sqrt{-3}\,\mathcal{O}$). These belong in
 `Harness/Regression.lean` as `native_decide` guards.
 
+**Remark 8 (the classical route to Theorem 2: the conductor-avoiding correspondence — not used
+above).** Before route R4, Theorem 2 was proved by an explicit bijection of ideals. That
+argument is recorded here for comparison: it proves more than the equality of counts (it
+identifies the bijection as extension and contraction) and it contains a self-contained proof
+of the invertibility clause. It is not what the Lean development formalizes, and it requires
+the setting of this document ($d < 0$, $D$ fundamental, $\mathcal{O}_d \subseteq \mathcal{O}_K$
+inside $K$), whereas Part 2 needs only $d = Df^2$ with $D \equiv 0, 1 \pmod 4$. The labels
+C.1–C.3 are local to this remark.
+
+> **Proposition C.3 (conductor-avoiding correspondence).** Let $d = Df^2$ as in the Setting
+> and let $n \geq 1$ satisfy $\gcd(n, f) = 1$. Then extension and contraction
+> $$\mathfrak{a} \longmapsto \mathfrak{a}\mathcal{O}_K, \qquad \mathfrak{A} \longmapsto \mathfrak{A} \cap \mathcal{O}_d$$
+> are mutually inverse, index-preserving bijections
+> $$\{\mathfrak{a} \subseteq \mathcal{O}_d : [\mathcal{O}_d : \mathfrak{a}] = n\} \;\longleftrightarrow\; \{\mathfrak{A} \subseteq \mathcal{O}_K : [\mathcal{O}_K : \mathfrak{A}] = n\},$$
+> and every ideal of $\mathcal{O}_d$ of index coprime to $f$ is invertible.
+
+Fix $N \geq 1$ with $\gcd(N, f) = 1$ and choose $\alpha, \beta \in \mathbb{Z}$ with
+$$1 = \alpha N + \beta f.$$
+Recall $f\mathcal{O}_K \subseteq \mathcal{O}_d$.
+
+**Lemma C.1 (mod-$N$ comparison).** *Let $\gcd(N, f) = 1$. Then:*
+1. $\mathcal{O}_d \cap N\mathcal{O}_K = N\mathcal{O}_d$;
+2. *the inclusion $\mathcal{O}_d \hookrightarrow \mathcal{O}_K$ induces a ring
+   isomorphism $\mathcal{O}_d/N\mathcal{O}_d \xrightarrow{\;\sim\;} \mathcal{O}_K/N\mathcal{O}_K$.*
+
+*Proof.* (1) $\supseteq$ is clear. For $\subseteq$, let $x = Ny \in \mathcal{O}_d$ with
+$y \in \mathcal{O}_K$. Then
+$$y = \alpha N y + \beta f y = \alpha x + \beta (fy),$$
+and $\alpha x \in \mathcal{O}_d$, while $fy \in f\mathcal{O}_K \subseteq \mathcal{O}_d$.
+So $y \in \mathcal{O}_d$ and $x = Ny \in N\mathcal{O}_d$.
+
+(2) The composite $\mathcal{O}_d \hookrightarrow \mathcal{O}_K \to \mathcal{O}_K/N\mathcal{O}_K$
+is a ring homomorphism with kernel
+$\mathcal{O}_d \cap N\mathcal{O}_K = N\mathcal{O}_d$ by (1), so the induced map is
+injective. For surjectivity, let $z \in \mathcal{O}_K$; then
+$$z = \alpha N z + \beta f z \equiv \beta f z \pmod{N\mathcal{O}_K},$$
+and $\beta f z \in \mathcal{O}_d$. (Consistency check: both quotients have cardinality
+$N^2$, as quotients of free rank-$2$ $\mathbb{Z}\text{-modules}$ by $N\text{-multiples}$.)
+$\blacksquare$
+
+**Lemma C.2 (extension–contraction).** *Let $\mathfrak{c} \subseteq \mathcal{O}_d$ be an
+ideal of finite index $N$ with $\gcd(N, f) = 1$. Then:*
+1. $\mathfrak{c}\mathcal{O}_K = \mathfrak{c} + N\mathcal{O}_K$;
+2. $\mathfrak{c}\mathcal{O}_K \cap \mathcal{O}_d = \mathfrak{c}$;
+3. $[\mathcal{O}_K : \mathfrak{c}\mathcal{O}_K] = N$.
+
+*Proof.* (1) $\supseteq$: $\mathfrak{c} \subseteq \mathfrak{c}\mathcal{O}_K$, and
+$N \in \mathfrak{c}$ (Fact 0.1) gives $N\mathcal{O}_K \subseteq \mathfrak{c}\mathcal{O}_K$.
+$\subseteq$: a general element of $\mathfrak{c}\mathcal{O}_K$ is a finite sum of products
+$cz$ with $c \in \mathfrak{c}$, $z \in \mathcal{O}_K$; and
+$$cz = \alpha N (cz) + \beta\, c\,(fz) \in N\mathcal{O}_K + \mathfrak{c},$$
+since $fz \in \mathcal{O}_d$ makes $c(fz) \in \mathfrak{c}$.
+
+(2) $\supseteq$ is clear. For $\subseteq$, let
+$x \in \mathfrak{c}\mathcal{O}_K \cap \mathcal{O}_d$. By (1), $x = c + Ny$ with
+$c \in \mathfrak{c}$, $y \in \mathcal{O}_K$. Then
+$Ny = x - c \in \mathcal{O}_d \cap N\mathcal{O}_K = N\mathcal{O}_d$ (Lemma C.1(1)), so
+$Ny \in N\mathcal{O}_d \subseteq \mathfrak{c}$ (Fact 0.1), hence $x \in \mathfrak{c}$.
+
+(3) Under the isomorphism $\psi : \mathcal{O}_d/N\mathcal{O}_d \to \mathcal{O}_K/N\mathcal{O}_K$
+of Lemma C.1(2), the image of the ideal $\mathfrak{c}/N\mathcal{O}_d$ is
+$(\mathfrak{c} + N\mathcal{O}_K)/N\mathcal{O}_K = \mathfrak{c}\mathcal{O}_K/N\mathcal{O}_K$
+by (1). Since $\psi$ is an isomorphism of rings,
+$$[\mathcal{O}_K : \mathfrak{c}\mathcal{O}_K] = \bigl[\mathcal{O}_K/N\mathcal{O}_K : \mathfrak{c}\mathcal{O}_K/N\mathcal{O}_K\bigr] = \bigl[\mathcal{O}_d/N\mathcal{O}_d : \mathfrak{c}/N\mathcal{O}_d\bigr] = N. \qquad \blacksquare$$
+
+**Proof of Proposition C.3.** Fix $n$ with $\gcd(n, f) = 1$ and let $\psi$ be the
+isomorphism of Lemma C.1(2) with $N = n$.
+
+**Bijection.** Every ideal of index $n$ in $\mathcal{O}_d$ (resp. $\mathcal{O}_K$) contains
+$n\mathcal{O}_d$ (resp. $n\mathcal{O}_K$) by Fact 0.1, so such ideals correspond exactly
+to ideals of the quotient ring by $n$ whose own quotient has cardinality $n$. The ring
+isomorphism $\psi$ matches the two collections bijectively, preserving indices. It
+remains to identify the abstract bijection with extension/contraction. For
+$\mathfrak{a} \subseteq \mathcal{O}_d$ of index $n$, Lemma C.2(1) shows
+$\psi(\mathfrak{a}/n\mathcal{O}_d) = \mathfrak{a}\mathcal{O}_K/n\mathcal{O}_K$, so the
+forward map is $\mathfrak{a} \mapsto \mathfrak{a}\mathcal{O}_K$, with
+$[\mathcal{O}_K : \mathfrak{a}\mathcal{O}_K] = n$ by Lemma C.2(3). For
+$\mathfrak{A} \subseteq \mathcal{O}_K$ of index $n$, the preimage of
+$\mathfrak{A}/n\mathcal{O}_K$ under
+$\mathcal{O}_d \to \mathcal{O}_K/n\mathcal{O}_K$ is
+$\{x \in \mathcal{O}_d : x \in \mathfrak{A}\} = \mathfrak{A} \cap \mathcal{O}_d$ (using
+$n\mathcal{O}_K \subseteq \mathfrak{A}$), so the inverse map is contraction. Mutual
+inversion is Lemma C.2(2) in one direction and $\psi \circ \psi^{-1} = \mathrm{id}$
+in the other.
+
+**Invertibility.** Let $\mathfrak{a} \subseteq \mathcal{O}_d$ have index $n$ coprime to
+$f$, and let $\mathfrak{A} := \mathfrak{a}\mathcal{O}_K$, of index $n$. In the maximal
+order, conjugation gives the standard identity
+$$\mathfrak{A}\bar{\mathfrak{A}} = N(\mathfrak{A})\,\mathcal{O}_K = n\mathcal{O}_K$$
+([Cox13, Lem. 7.14]; by multiplicativity of both sides in $\mathfrak{A}$ this reduces to
+prime ideals, where it is checked case by case: $\mathfrak{p}\bar{\mathfrak{p}} = p\mathcal{O}_K$
+for $p$ split, $\mathfrak{p}\bar{\mathfrak{p}} = \mathfrak{p}^2 = p^2\mathcal{O}_K$ for $p$
+inert, $\mathfrak{p}\bar{\mathfrak{p}} = \mathfrak{p}^2 = p\mathcal{O}_K$ for $p$ ramified). Now
+consider
+$\mathfrak{c} := \mathfrak{a}\bar{\mathfrak{a}} \subseteq \mathcal{O}_d$. Conjugation is
+a ring automorphism of $\mathcal{O}_d$, so $\bar{\mathfrak{a}}$ is an ideal of index $n$;
+by Fact 0.4, $[\mathcal{O}_d : \mathfrak{c}]$ is finite and divides $n^3$, hence is
+coprime to $f$. Lemma C.2(2) therefore applies to $\mathfrak{c}$:
+$$\mathfrak{a}\bar{\mathfrak{a}} = \bigl(\mathfrak{a}\bar{\mathfrak{a}}\,\mathcal{O}_K\bigr) \cap \mathcal{O}_d = \bigl(\mathfrak{A}\bar{\mathfrak{A}}\bigr) \cap \mathcal{O}_d = n\mathcal{O}_K \cap \mathcal{O}_d = n\mathcal{O}_d,$$
+using $(\mathfrak{a}\bar{\mathfrak{a}})\mathcal{O}_K = (\mathfrak{a}\mathcal{O}_K)(\bar{\mathfrak{a}}\mathcal{O}_K) = \mathfrak{A}\bar{\mathfrak{A}}$
+(extension is multiplicative and commutes with
+conjugation) and Lemma C.1(1) in the last step. Thus
+$\mathfrak{a} \cdot \bigl(\tfrac{1}{n}\bar{\mathfrak{a}}\bigr) = \mathcal{O}_d$ and
+$\mathfrak{a}$ is invertible.
+
+**Counts.** The bijection gives $r_d(n) = r_D(n)$; invertibility of everything in sight
+gives $r_d^{\times}(n) = r_d(n)$ and (Dedekind) $r_D^{\times}(n) = r_D(n)$.
+$\blacksquare$
+
+*(Relation to Part 2. Let $p \nmid f$, $\lceil m/2 \rceil \leq k \leq m$, and let $y$ be an
+integer with $p^{2k-m} \mid g_D(y)$; put $A := f y + c_0$, so that $p^{2k-m} \mid g_d(A)$ by
+Lemma 2.1. Since $\tau_d - A = f\,(\tau_D - y)$, the extension to $\mathcal{O}_K$ of the
+$\mathcal{O}_d\text{-ideal}$ $(p^k,\, p^{m-k}(\tau_d - A))$ is generated by $p^k$ and
+$p^{m-k} f\,(\tau_D - y)$; choosing an integer $f'$ with $f f' \equiv 1 \pmod{p^k}$ shows that it
+equals $(p^k,\, p^{m-k}(\tau_D - y))\,\mathcal{O}_K$. So on the normal-form parameters of
+[lem-3-2-4], extension is $(k, [\varphi(y)]) \mapsto (k, [y])$: the root bijection of
+Lemma 2.2 is the correspondence of Proposition C.3 read on parameters.)*
+
 ## Lean correspondence
 
-| Statement | Intended Lean declaration | File | Status |
+All declarations are in the namespace `QuadraticOrder`; `Glue` abbreviates
+`singular_moduli/QuadraticOrder/Glue.lean` and `CC` abbreviates
+`singular_moduli/QuadraticOrder/RootCounting/CoprimeConductor.lean`. $r_d(n)$ is
+`idealCount d n`, $r_d^{\times}(n)$ is `invertibleIdealCount d n`, $g_e(a)$ is `normEval e a`
+and $\rho_e(N)$ is `rootCountMod e N`.
+
+| Statement | Lean declaration | File | Status |
 |---|---|---|---|
-| Proposition 1 (total counts) | `QuadraticOrder.idealCount_eq_prod_primeFactors` | `singular_moduli/QuadraticOrder/Glue.lean` | statement frozen (WP-0); proof is a `sorry` stub (WP-H) |
-| Proposition 1 (invertible counts) | `QuadraticOrder.invertibleIdealCount_eq_prod_primeFactors` | `singular_moduli/QuadraticOrder/Glue.lean` | statement frozen (WP-0); proof is a `sorry` stub (WP-H) |
-| Theorem 2 | `QuadraticOrder.idealCount_eq_of_coprime_conductor` | `singular_moduli/QuadraticOrder/Glue.lean` | statement frozen (WP-0); proof is a `sorry` stub (WP-H) |
+| Step 1.5 (U): $r_d(1) = 1$ | `idealCount_one` | `Glue` | **proved** (WP-H, H1) |
+| Proposition 1 (total counts), every integer $d$ | `idealCount_eq_prod_primeFactors_of_pos` | `Glue` | **proved** (WP-H, H1) |
+| Proposition 1 (total counts), frozen form | `idealCount_eq_prod_primeFactors` | `Glue` | **proved** (WP-H, H1; frozen statement unchanged) |
+| Proposition 1 (invertible counts) | `invertibleIdealCount_eq_prod_primeFactors` | `Glue` | statement frozen (WP-0); proof is a `sorry` stub (WP-H, H2 — needs the invertibility API G0 of WP-G) |
+| Lemma 2.1, first sentence: $Df^2 \equiv 0, 1 \pmod 4$ | `emod_four_mul_sq` | `CC` | **proved** (WP-H, H3) |
+| Lemma 2.1: $g_d(fy + c_0) = f^2 g_D(y)$ | `normEval_mul_sq_conductor` | `CC` | **proved** (WP-H, H3) |
+| Lemma 2.2: $\rho_d(N) = \rho_D(N)$ for $\gcd(N, f) = 1$ | `rootCountMod_eq_of_coprime_conductor` | `CC` | **proved** (WP-H, H3) |
+| Theorem 2 (counts), for $D \equiv 0, 1 \pmod 4$ | `idealCount_eq_of_coprime_of_eq_mul_sq` | `Glue` | **proved** (WP-H, H3) |
+| Theorem 2 (counts), frozen form | `idealCount_eq_of_coprime_conductor` | `Glue` | **proved** (WP-H, H3; frozen statement unchanged) |
+| Theorem 2 (invertibility clause) | `isInvertibleIdeal_of_coprime_conductor` | `Index/Invertible.lean` | statement frozen (WP-0); `sorry` stub (WP-G, G5) |
+| (CS) completing the square | `four_mul_normEval` | `RootCounting/IntegerRoots.lean` | **proved** (WP-E) |
+| (CF) counting formula, every prime | `idealCount_prime_pow_eq_sum_rootCount_of_prime` | `CanonicalForm/Count.lean` | **proved** (WP-C) |
 | Theorem 3 | no dedicated declaration: obtained by rewriting `idealCount_eq_prod_primeFactors` / `invertibleIdealCount_eq_prod_primeFactors` with `idealCount_eq_of_coprime_conductor` and the closed forms of [prop-3-1-1], [thm-3-1-2], [cor-3-1-3] | — | derived |
 
-Notes: in the PLAN §9 target layout the file is `SingularModuli/Counting/Glue.lean`; in
-the current nested-project layout it is `singular_moduli/QuadraticOrder/Glue.lean`. The
-counting functions themselves (`idealCount`, `invertibleIdealCount`, as `Nat.card` of the
-relevant sets) are owned by the definitions layer ([notation] / `Defs/Counting.lean` per
-WORKPLAN WP-0). None of the declarations above exist in the repository at the time of
-writing; nothing here is verified in Lean.
+Notes. (1) The two frozen statements proved here carry hypotheses their proofs do not need:
+`idealCount_eq_prod_primeFactors` assumes `IsDiscriminant d` (WORKPLAN §9, O3), and
+`idealCount_eq_of_coprime_conductor` assumes `IsFundamentalDiscriminant D` — of which only
+$D \equiv 0, 1 \pmod 4$ is used — and `0 < f`. The general forms are the `_of_pos` and
+`_of_eq_mul_sq` declarations above; the frozen statements are their specializations and are
+unchanged. (2) The root-transfer lemma needs the hypothesis $D \equiv 0, 1 \pmod 4$: without it
+the statement is false (e.g. $D = 2$, $f = 3$, $N = 5$: `rootCountMod 18 5 = 1` but
+`rootCountMod 2 5 = 2`, because the constant term of `poly d` is a floor). (3) In the PLAN §9
+target layout the glue file is `SingularModuli/Counting/Glue.lean`; in the current
+nested-project layout it is `singular_moduli/QuadraticOrder/Glue.lean`. The counting functions
+themselves are owned by the definitions layer ([notation] / `Defs/Counting.lean`).
 
 ## References
 
@@ -455,10 +600,13 @@ writing; nothing here is verified in Lean.
   corrected statements are the ground truth targeted by this document.
 * D. A. Cox, *Primes of the Form* $x^2 + ny^2$, 2nd ed., Wiley, 2013: §7A, Lemma 7.14
   ($\mathfrak{A}\bar{\mathfrak{A}} = N(\mathfrak{A})\mathcal{O}_K$); §7C (the
-  prime-to-conductor ideal correspondence, Lemma 7.18 through Proposition 7.22 — our
-  Theorem 2 is its integral-ideal, fixed-index form with a self-contained proof).
+  prime-to-conductor ideal correspondence, Lemma 7.18 through Proposition 7.22 — 
+  Proposition C.3 of Remark 8 is its integral-ideal, fixed-index form with a self-contained
+  proof; Theorem 2 is the resulting equality of counts, proved independently in Part 2).
 * K. Lauter, B. Viray, *On singular moduli for arbitrary discriminants* ([LV15b]):
   Thm 1.5 and Conj 1.7 (= thesis Thm 2.4.2, Conj 2.4.3) — the formulas against which the
   falsification loop tests candidate reformulations of $A(N)$.
-* `PLAN.md` §5.2 (the `GLUE` node), §6; `WORKPLAN.md` WP-H (CRT glue work package),
-  WP-L.
+* `PLAN.md` §5.2 (the `GLUE` node), §6; `WORKPLAN.md` §3 route R4 (the root bijection of
+  Part 2), §6 WP-H (CRT glue work package), WP-L.
+* `proofs/lem-3-2-4.md` (the counting formula (CF) for every prime) and
+  `proofs/prop-3-1-1.md` (identity (I1) = (CS); the root counts at $p \nmid f$).

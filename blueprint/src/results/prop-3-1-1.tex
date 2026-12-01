@@ -1,23 +1,223 @@
 % Prop 3.1.1 — ideal counts in the maximal order.
 % Blueprint fragment (plasTeX / leanblueprint); \input from the results chapter.
 % Ground truth: thesis §3.1 with ERRATA E6.9 (holds for ANY quadratic field).
+%
+% Route R2 of WORKPLAN.md: the proposition is proved from the counting formula of
+% Lemma 3.2.4 (valid for every prime) and the root counts of g_D modulo p^i. The
+% thesis's unique-factorization proof is recorded in the closing remark and is
+% not used; it needs D != 1, which the frozen Lean statement does not assume.
+
+Throughout this node: $D$ is an integer with $D \equiv 0, 1 \pmod 4$,
+$g(x) = g_D(x) = x^2 - Dx + \tfrac{D^2 - D}{4} \in \mathbb{Z}[x]$ (integral since
+$4 \mid D^2 - D$), and $\mathcal{O} = \mathcal{O}_D = \mathbb{Z}[x]/(g_D)$. The index of an
+ideal is $[\mathcal{O} : \mathfrak{a}] := \#(\mathcal{O}/\mathfrak{a})$. For $N \ge 1$,
+\[
+  \rho(N) := \#\bigl\{\, x \in \mathbb{Z}/N\mathbb{Z} \;:\; g(x) \equiv 0 \pmod N \,\bigr\},
+\]
+and an integer $a$ \emph{is a root of $g$ modulo $N$} if $N \mid g(a)$. $D$ is a
+\emph{fundamental discriminant} if either $D \equiv 1 \pmod 4$ and $D$ is squarefree, or
+$D = 4k$ with $k$ squarefree and $k \equiv 2, 3 \pmod 4$; no sign is imposed and $D = 1$ is
+allowed. For a fundamental discriminant $D \neq 1$, $\mathcal{O}_D$ is the ring of integers
+$\mathcal{O}_K$ of $K = \mathbb{Q}(\sqrt D)$; for $D = 1$,
+$\mathcal{O}_1 \cong \mathbb{Z} \times \mathbb{Z}$. The Kronecker symbol
+$\left(\frac{D}{p}\right)$ at a prime $p$ is the Legendre symbol of $D$ for odd $p$, and, for
+$p = 2$, equals $1$ if $D \equiv 1 \pmod 8$, $-1$ if $D \equiv 5 \pmod 8$, and $0$ otherwise
+(i.e.\ if $D$ is even).
+
+\begin{lemma}[Counting roots through integer representatives]
+  \label{prop-3-1-1-count}
+  \lean{QuadraticOrder.eval_map_poly_eq_zero_iff_dvd_normEval, QuadraticOrder.rootCountMod_eq_zero,
+    QuadraticOrder.rootCountMod_eq_one, QuadraticOrder.rootCountMod_eq_two,
+    QuadraticOrder.rootCountMod_pow_zero}
+  \leanok
+  \uses{notation}
+  Let $N \ge 1$. A class $x \in \mathbb{Z}/N\mathbb{Z}$ is a root of $g$ if and only if
+  $N \mid g(\tilde x)$ for its standard representative $\tilde x$. Consequently:
+  \begin{enumerate}
+    \item[(R0)] $\rho(N) = 0$ if no integer is a root of $g$ modulo $N$;
+    \item[(R1)] $\rho(N) = 1$ if some integer $a$ is a root modulo $N$ and every integer root
+      $x$ modulo $N$ satisfies $x \equiv a \pmod N$;
+    \item[(R2)] $\rho(N) = 2$ if there are integers $a \not\equiv b \pmod N$ such that an
+      integer $x$ is a root modulo $N$ if and only if $x \equiv a$ or $x \equiv b \pmod N$.
+  \end{enumerate}
+  In particular $\rho(1) = 1$.
+\end{lemma}
+
+\begin{proof}
+  \uses{notation}
+  $g$ has integer coefficients, so $g(\tilde x) \bmod N$ is the value of $g$ at the class
+  $x$; hence $x$ is a root iff $N \mid g(\tilde x)$, and whether an integer is a root modulo
+  $N$ depends only on its class. Thus $\rho(N)$ is the number of classes of integer roots:
+  none in (R0); the single class of $a$ in (R1); the two distinct classes of $a$ and $b$ in
+  (R2). For $N = 1$ apply (R1) with $a = 0$.
+\end{proof}
+
+\begin{lemma}[Three identities for $g$]
+  \label{prop-3-1-1-identities}
+  \lean{QuadraticOrder.four_mul_normEval, QuadraticOrder.normEval_eq_mul_add,
+    QuadraticOrder.normEval_add}
+  \leanok
+  \uses{notation}
+  For all integers $a, x, t$:
+  \[ 4\,g(a) = (2a - D)^2 - D, \tag{I1} \]
+  \[ g(x) = (x - a)\bigl(x - (D - a)\bigr) + g(a), \tag{I2} \]
+  \[ g(a + t) = g(a) + (2a - D)\,t + t^2. \tag{I3} \]
+\end{lemma}
+
+\begin{proof}
+  Expand, using $4 \cdot \tfrac{D^2 - D}{4} = D^2 - D$ for (I1).
+\end{proof}
+
+\begin{lemma}[The symbol and the roots modulo $p$]
+  \label{prop-3-1-1-symbol}
+  \lean{QuadraticOrder.not_dvd_and_exists_dvd_normEval_of_kroneckerAtPrime_eq_one,
+    QuadraticOrder.not_dvd_normEval_of_kroneckerAtPrime_eq_neg_one,
+    QuadraticOrder.dvd_of_kroneckerAtPrime_eq_zero}
+  \leanok
+  \uses{prop-3-1-1-identities, notation}
+  Let $p$ be a prime.
+  \begin{enumerate}
+    \item[(a)] If $\left(\frac{D}{p}\right) = 1$, then $p \nmid D$ and $g$ has a root modulo
+      $p$.
+    \item[(b)] If $\left(\frac{D}{p}\right) = -1$, then $g$ has no root modulo $p$.
+    \item[(c)] If $\left(\frac{D}{p}\right) = 0$, then $p \mid D$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \uses{prop-3-1-1-identities}
+  \emph{$p$ odd.} (c) The Legendre symbol vanishes exactly when $p \mid D$.
+  (a) $p \nmid D$ and $D \equiv y^2 \pmod p$ for some integer $y$. With
+  $h := \tfrac{p+1}{2}$ and $a := (y + D)h$ we get $2a - D = y + p(y + D)$, so by (I1)
+  $4g(a) \equiv y^2 - D \equiv 0 \pmod p$, and $p \mid g(a)$ because $p$ is odd.
+  (b) If $p \mid g(a)$ then by (I1) $D \equiv (2a - D)^2 \pmod p$ is a square modulo $p$, so
+  the symbol is not $-1$.
+
+  \emph{$p = 2$.} (c) The symbol is $0$ exactly when $D \not\equiv 1, 5 \pmod 8$; as
+  $D \equiv 1 \pmod 4$ would force $D \equiv 1, 5 \pmod 8$, we get $D \equiv 0 \pmod 4$.
+  (a) $D = 8j + 1$ is odd and $g(0) = \tfrac{D^2 - D}{4} = 2j(8j+1)$ is even.
+  (b) $D = 8j + 5$: $\tfrac{D^2 - D}{4} = (8j+5)(2j+1)$ is odd while $a^2 - Da = a(a - D)$ is
+  even for every $a$ ($D$ is odd), so $g(a)$ is always odd.
+\end{proof}
+
+\begin{lemma}[Unramified primes: simple roots, the Hensel step, exactly two roots]
+  \label{prop-3-1-1-hensel}
+  \lean{QuadraticOrder.not_dvd_two_mul_sub_of_dvd_normEval,
+    QuadraticOrder.exists_dvd_normEval_pow_succ, QuadraticOrder.exists_dvd_normEval_pow,
+    QuadraticOrder.dvd_normEval_pow_iff, QuadraticOrder.rootCountMod_prime_pow_eq_two,
+    QuadraticOrder.rootCountMod_prime_pow_eq_zero}
+  \leanok
+  \uses{prop-3-1-1-identities, prop-3-1-1-count}
+  Let $p$ be a prime with $p \nmid D$.
+  \begin{enumerate}
+    \item[(a)] If $p \mid g(a)$ then $p \nmid 2a - D$.
+    \item[(b)] If $i \ge 1$ and $p^i \mid g(a)$, there is an integer $b$ with
+      $p^{i+1} \mid g(b)$.
+    \item[(c)] If $g$ has a root modulo $p$, it has a root modulo $p^i$ for every $i \ge 0$.
+    \item[(d)] If $i \ge 1$ and $p^i \mid g(a)$, then for every integer $x$:
+      $p^i \mid g(x)$ iff $x \equiv a$ or $x \equiv D - a \pmod{p^i}$; and
+      $a \not\equiv D - a \pmod{p^i}$.
+    \item[(e)] For $i \ge 1$: $\rho(p^i) = 2$ if $g$ has a root modulo $p$, and
+      $\rho(p^i) = 0$ if it has none (the latter for every prime $p$, without $p \nmid D$).
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \uses{prop-3-1-1-identities, prop-3-1-1-count}
+  (a) Otherwise $p$ divides $(2a - D)^2 - 4g(a) = D$ by (I1).
+  (b) By (a), $p \nmid 2a - D$, so $sp + r(2a - D) = 1$ for some integers $s, r$. Write
+  $g(a) = p^i u$, $t := -ur$, $b := a + tp^i$. By (I3),
+  \[
+    g(b) = p^i u + (2a - D)\,t\,p^i + t^2p^{2i}
+         = p^i u\bigl(1 - r(2a - D)\bigr) + t^2p^{2i} = p^{i+1}us + p^{2i}t^2,
+  \]
+  and $2i \ge i + 1$.
+  (c) Induction on $i$ using (b).
+  (d) By (I2), $p^i \mid g(x)$ iff $p^i \mid (x - a)(x - (D - a))$. The two factors differ by
+  $D - 2a$, which $p$ does not divide by (a); so $p$ does not divide both. If $p \nmid x - a$
+  then $p^i$ is coprime to $x - a$ and divides $x - (D - a)$; otherwise symmetrically
+  $p^i \mid x - a$. The converse is clear, and $a - (D - a) = 2a - D$ is not divisible by $p$.
+  (e) First case: (c), (d) and Lemma~\ref{prop-3-1-1-count}(R2). Second case: a root modulo
+  $p^i$ is a root modulo $p$; Lemma~\ref{prop-3-1-1-count}(R0).
+\end{proof}
+
+\begin{lemma}[Ramified primes: one root modulo $p$, none modulo $p^2$]
+  \label{prop-3-1-1-ramified}
+  \lean{QuadraticOrder.exists_dvd_normEval_of_dvd,
+    QuadraticOrder.dvd_two_mul_sub_of_dvd_normEval, QuadraticOrder.dvd_sub_of_dvd_normEval,
+    QuadraticOrder.rootCountMod_prime_eq_one, QuadraticOrder.not_sq_dvd_normEval,
+    QuadraticOrder.rootCountMod_prime_pow_eq_zero_of_dvd}
+  \leanok
+  \uses{prop-3-1-1-identities, prop-3-1-1-count}
+  Let $p$ be a prime with $p \mid D$.
+  \begin{enumerate}
+    \item[(a)] $g$ has a root modulo $p$.
+    \item[(b)] If $p \mid g(a)$ and $p \mid g(x)$ then $x \equiv a \pmod p$. Hence
+      $\rho(p) = 1$.
+    \item[(c)] If $D$ is a fundamental discriminant, then $p^2 \nmid g(a)$ for every integer
+      $a$. Hence $\rho(p^i) = 0$ for all $i \ge 2$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \uses{prop-3-1-1-identities, prop-3-1-1-count}
+  (a) $p$ odd: $4g(0) = D(D - 1)$ is divisible by $p$, hence so is $g(0)$. $p = 2$: $D = 4k$
+  and $g(k) = k(k - 1)$ is even.
+  (b) By (I1), $p \mid (2a - D)^2$, so $p \mid 2a - D$. By (I2), $p$ divides $x - a$ or
+  $x - (D - a) = (x - a) + (2a - D)$; in both cases $p \mid x - a$. Conclude with (a) and
+  Lemma~\ref{prop-3-1-1-count}(R1).
+  (c) Suppose $p^2 \mid g(a)$. For $p$ odd: $p \mid 2a - D$ as in (b), so
+  $p^2 \mid (2a - D)^2 - 4g(a) = D$; but a fundamental discriminant is not divisible by the
+  square of an odd prime ($D$ squarefree, or $D = 4k$ with $k$ squarefree and
+  $\gcd(p^2, 4) = 1$). For $p = 2$: $D = 4k$ with $k \equiv 2, 3 \pmod 4$ and
+  $g(a) = a^2 - 4ka + 4k^2 - k$ is $\equiv -k \pmod 4$ for $a$ even and
+  $\equiv 1 - k \pmod 4$ for $a$ odd, never $0$. Finally a root modulo $p^i$, $i \ge 2$, is a
+  root modulo $p^2$; Lemma~\ref{prop-3-1-1-count}(R0).
+\end{proof}
+
+\begin{proposition}[Root counts of $g_D$ for a fundamental discriminant]
+  \label{prop-3-1-1-roots}
+  \lean{QuadraticOrder.rootCountMod_prime_pow_of_kroneckerAtPrime_eq_one,
+    QuadraticOrder.rootCountMod_prime_pow_of_kroneckerAtPrime_eq_neg_one,
+    QuadraticOrder.rootCountMod_prime_of_kroneckerAtPrime_eq_zero,
+    QuadraticOrder.rootCountMod_prime_pow_of_kroneckerAtPrime_eq_zero}
+  \leanok
+  \uses{prop-3-1-1-symbol, prop-3-1-1-hensel, prop-3-1-1-ramified}
+  Let $D$ be a fundamental discriminant, $p$ a prime and $i \ge 1$. Then
+  \[
+    \rho(p^i) =
+    \begin{cases}
+      2 & \text{if } \left(\frac{D}{p}\right) = 1,\\[2pt]
+      0 & \text{if } \left(\frac{D}{p}\right) = -1,\\[2pt]
+      1 & \text{if } \left(\frac{D}{p}\right) = 0 \text{ and } i = 1,\\[2pt]
+      0 & \text{if } \left(\frac{D}{p}\right) = 0 \text{ and } i \ge 2,
+    \end{cases}
+  \]
+  and $\rho(p^0) = 1$. The first two lines hold for every integer
+  $D \equiv 0, 1 \pmod 4$.
+\end{proposition}
+
+\begin{proof}
+  \uses{prop-3-1-1-symbol, prop-3-1-1-hensel, prop-3-1-1-ramified}
+  Lemma~\ref{prop-3-1-1-symbol} translates the value of the symbol into: $p \nmid D$ and a
+  root modulo $p$ exists; no root modulo $p$ exists; $p \mid D$. Apply
+  Lemma~\ref{prop-3-1-1-hensel}(e) in the first two cases and
+  Lemma~\ref{prop-3-1-1-ramified}(b),(c) in the third.
+\end{proof}
 
 \begin{proposition}[Ideal counts in the maximal order]
   \label{prop-3-1-1}
   \lean{QuadraticOrder.maximalIdealCount_split, QuadraticOrder.maximalIdealCount_inert, QuadraticOrder.maximalIdealCount_ramified}
-  \uses{notation}
-  Let $K$ be a quadratic field --- real or imaginary --- of discriminant $D$ (a
-  fundamental discriminant), with ring of integers
-  $\mathcal{O}_K = \mathbb{Z}[\tau_K]$, $\tau_K = \tfrac{D+\sqrt{D}}{2}$. For a nonzero
-  ideal $\mathfrak{a} \subseteq \mathcal{O}_K$ write
-  $N(\mathfrak{a}) = [\mathcal{O}_K : \mathfrak{a}]$ for the index of $\mathfrak{a}$ in the
-  additive group of $\mathcal{O}_K$. Let $p$ be a rational prime, let $m \ge 0$ be an
-  integer, and let $\left(\frac{D}{p}\right)$ denote the Kronecker symbol at $p$: the
-  Legendre symbol of $D$ for odd $p$, and, for $p = 2$, equal to $0$ if $D$ is even, $1$
-  if $D \equiv 1 \pmod 8$, and $-1$ if $D \equiv 5 \pmod 8$. Then
+  \leanok
+  \uses{notation, lem-3-2-4, prop-3-1-1-roots}
+  Let $D$ be a fundamental discriminant --- of either sign, $D = 1$ allowed --- and
+  $\mathcal{O}_D = \mathbb{Z}[x]/(g_D)$; for $D \neq 1$ this is the ring of integers
+  $\mathcal{O}_K = \mathbb{Z}[\tau_K]$, $\tau_K = \tfrac{D+\sqrt{D}}{2}$, of the quadratic
+  field $K = \mathbb{Q}(\sqrt D)$ --- real or imaginary --- of discriminant $D$. Let $p$ be a
+  rational prime and $m \ge 0$ an integer. Then
   \[
-    \#\bigl\{\, \mathfrak{a} \subseteq \mathcal{O}_K \text{ ideal} \;:\;
-      N(\mathfrak{a}) = p^m \,\bigr\}
+    \#\bigl\{\, \mathfrak{a} \subseteq \mathcal{O}_D \text{ ideal} \;:\;
+      [\mathcal{O}_D : \mathfrak{a}] = p^m \,\bigr\}
     \;=\; \sum_{j=0}^{m} \left(\frac{D}{p}\right)^{\!j}
   \]
   (convention $0^0 = 1$); explicitly, the count equals
@@ -32,19 +232,47 @@
         & \text{if } \left(\frac{D}{p}\right) = -1 \text{ and } m \text{ odd ($p$ inert)}.
     \end{cases}
   \]
-  Here $p$ \emph{splits}, is \emph{inert}, resp.\ \emph{ramifies} in $\mathcal{O}_K$
-  according as $p\mathcal{O}_K = \mathfrak{p}_1\mathfrak{p}_2$ with
-  $\mathfrak{p}_1 \neq \mathfrak{p}_2$ prime, $p\mathcal{O}_K$ is prime, resp.\
-  $p\mathcal{O}_K = \mathfrak{p}^2$; the proof shows the trichotomy is detected by
-  $\left(\frac{D}{p}\right)$ as indicated. (The thesis states this for imaginary quadratic
-  $K$ only; by ERRATA~E6.9 imaginarity is not needed.)
+  (The thesis states this for imaginary quadratic $K$ only; by ERRATA~E6.9 imaginarity is
+  not needed.)
 \end{proposition}
 
 \begin{proof}
-  \uses{notation, prop-3-2-1}
-  Write $\mathcal{O} := \mathcal{O}_K = \mathbb{Z}[\tau] \cong \mathbb{Z}[x]/(g)$ with
-  $\tau := \tau_K$ and $g(x) := x^2 - Dx + \tfrac{D^2-D}{4}$, the minimal polynomial of
-  $\tau$; note $\operatorname{disc}(g) = D$. Bars denote reduction mod~$p$.
+  \uses{lem-3-2-4, prop-3-1-1-roots, prop-3-1-1-count}
+  Write $r(n)$ for the number of ideals of index $n$. By Theorem~\ref{lem-3-2-4}, valid for
+  every prime $p$ and every integer $D$,
+  \[
+    r(p^m) = \sum_{k = \lceil m/2\rceil}^{m} \rho\bigl(p^{2k-m}\bigr).
+  \]
+  The exponent $2k - m$ runs once through the $i \in \{0, \dots, m\}$ with
+  $i \equiv m \pmod 2$, so
+  \[
+    r\bigl(p^{2n}\bigr) = \rho(1) + \sum_{j=1}^{n} \rho\bigl(p^{2j}\bigr),
+    \qquad
+    r\bigl(p^{2n+1}\bigr) = \sum_{j=0}^{n} \rho\bigl(p^{2j+1}\bigr).
+  \]
+  Insert Proposition~\ref{prop-3-1-1-roots} and $\rho(1) = 1$. Split: $1 + 2n$ and
+  $2(n+1)$, i.e.\ $m + 1$. Inert: $1$ and $0$. Ramified: $1 + 0$ (all exponents $2j \ge 2$)
+  and $\rho(p) + 0 = 1$ (the exponents $2j+1$ with $j \ge 1$ are $\ge 3$).
+
+  Uniform form: with $\chi := \left(\frac{D}{p}\right)$ and $0^0 = 1$,
+  $\sum_{j=0}^{m} \chi^j$ equals $m+1$ if $\chi = 1$; equals $1$ ($m$ even) or $0$
+  ($m$ odd) if $\chi = -1$; and equals $1$ if $\chi = 0$ (only the $j = 0$ term).
+\end{proof}
+
+\begin{remark}[The thesis's route: unique factorization]
+  \label{prop-3-1-1-thesis-route}
+  \uses{prop-3-1-1, prop-3-2-1}
+  The thesis proves Proposition~\ref{prop-3-1-1} from the unique factorization of ideals in
+  the Dedekind domain $\mathcal{O}_K$. That argument, recorded here for comparison and not
+  used above, requires $D \neq 1$: for $D = 1$ the ring
+  $\mathcal{O}_1 \cong \mathbb{Z} \times \mathbb{Z}$ is not a domain, whereas the statement
+  formalized in Lean admits $D = 1$ (and $D > 0$). Let $D \neq 1$ be a fundamental
+  discriminant, $\mathcal{O} := \mathcal{O}_K = \mathbb{Z}[\tau] \cong \mathbb{Z}[x]/(g)$,
+  $N(\mathfrak{a}) := [\mathcal{O} : \mathfrak{a}]$, and let bars denote reduction mod~$p$.
+  The prime $p$ \emph{splits}, is \emph{inert}, resp.\ \emph{ramifies} in $\mathcal{O}_K$
+  according as $p\mathcal{O}_K = \mathfrak{p}_1\mathfrak{p}_2$ with
+  $\mathfrak{p}_1 \neq \mathfrak{p}_2$ prime, $p\mathcal{O}_K$ is prime, resp.\
+  $p\mathcal{O}_K = \mathfrak{p}^2$.
 
   \textbf{Dedekind toolkit.} $\mathcal{O}_K$ is a Dedekind domain; we use the following
   standard facts.
@@ -77,7 +305,7 @@
   $\mathcal{O}/\mathfrak{q}$ is a field quotient of $\mathcal{O}/q\mathcal{O}$, which has
   order $q^2$.
 
-  \textbf{Step 1: primes above $p$ and the trichotomy.} By
+  \textbf{Step T1: primes above $p$ and the trichotomy.} By
   Proposition~\ref{prop-3-2-1} applied to $\mathcal{O} = \mathbb{Z}[x]/(g)$, the primes of
   $\mathcal{O}$ containing $p$ are exactly $\mathfrak{p}_i = (p, g_i(\tau))$, where
   $\bar{g} = \prod_i \bar{g}_i$ is the factorization into monic irreducibles over
@@ -102,7 +330,7 @@
   no root in $\mathbb{F}_2$ and is irreducible. Since an odd fundamental discriminant is
   $\equiv 1 \pmod 4$, the residues $1, 5 \bmod 8$ exhaust the odd case.
 
-  \textbf{Step 2: splitting behavior and norms.} If $\bar{h} \mid \bar{g}$ with
+  \textbf{Step T2: splitting behavior and norms.} If $\bar{h} \mid \bar{g}$ with
   complementary factor $\bar{\tilde{h}}$ and integral lifts $h, \tilde{h}$, then
   $g = h\tilde{h} + pr$ for some $r \in \mathbb{Z}[x]$, so evaluating at $\tau$,
   \[
@@ -134,7 +362,7 @@
   sides have index $p^2$ (toolkit~(iv)), so $p\mathcal{O} = \mathfrak{p}^2$ and $p$
   ramifies.
 
-  \textbf{Step 3: reduction to primes above $p$.} Let $N(\mathfrak{a}) = p^m$; then
+  \textbf{Step T3: reduction to primes above $p$.} Let $N(\mathfrak{a}) = p^m$; then
   $\mathfrak{a} \neq 0$ by toolkit~(ii), so
   $\mathfrak{a} = \mathfrak{q}_1^{a_1} \cdots \mathfrak{q}_t^{a_t}$ uniquely with
   $\mathfrak{q}_i$ distinct primes, $a_i \ge 1$. By toolkit~(iii)--(iv),
@@ -147,7 +375,7 @@
   $\prod_{\mathfrak{q}} N(\mathfrak{q})^{a_{\mathfrak{q}}} = p^m$. (For $m = 0$: the zero
   vector, i.e.\ $\mathfrak{a} = \mathcal{O}$, count $1$.)
 
-  \textbf{Step 4: counting.} Split: two distinct primes of norm $p$; solutions of
+  \textbf{Step T4: counting.} Split: two distinct primes of norm $p$; solutions of
   $r + s = m$ with $r, s \ge 0$ give the $m+1$ pairwise distinct ideals
   $\mathfrak{p}_1^{r}\mathfrak{p}_2^{m-r}$, $0 \le r \le m$. Inert: one prime of norm
   $p^2$; the equation $p^{2r} = p^m$ has one solution ($\mathfrak{a} =
@@ -155,8 +383,13 @@
   $\mathfrak{p}$ of norm $p$; the unique solution is $\mathfrak{a} = \mathfrak{p}^m$,
   for every $m$.
 
-  \textbf{Step 5: uniform form.} With $\chi := \left(\frac{D}{p}\right)$ and $0^0 = 1$:
+  \textbf{Step T5: uniform form.} With $\chi := \left(\frac{D}{p}\right)$ and $0^0 = 1$:
   $\sum_{j=0}^{m} \chi^j$ equals $m+1$ if $\chi = 1$; equals $1$ ($m$ even) or $0$
   ($m$ odd) if $\chi = -1$; and equals $1$ if $\chi = 0$ (only the $j = 0$ term). This
-  matches Step~4 in every case.
-\end{proof}
+  matches Step~T4 in every case.
+
+  Compared with the proof of Proposition~\ref{prop-3-1-1}: Steps~T1--T2 establish the
+  splitting of $p$, which the root-count proof never needs, and Steps~T3--T4 use unique
+  factorization where the root-count proof uses the counting formula of
+  Theorem~\ref{lem-3-2-4}.
+\end{remark}

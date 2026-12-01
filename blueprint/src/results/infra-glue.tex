@@ -4,6 +4,12 @@
 % ERRATA.md (E4 corrected Thm 3.1.2, E5 corrected Cor 3.1.3). Nothing in this
 % file is stated in the thesis itself: the thesis counts only prime-power norms.
 %
+% Route R4 of WORKPLAN.md: the transfer to the maximal order (Theorem
+% infra-glue-coprime) is proved by a bijection of ROOTS of the defining
+% polynomials modulo N, not by an ideal correspondence. The classical
+% extension-contraction correspondence is recorded in the remark
+% infra-glue-classical and is not used.
+%
 % Standing notation (restated from \ref{notation}): $d < 0$, $d \equiv 0, 1
 % \pmod 4$, $d = Df^2$ with $D$ fundamental and $f \geq 1$ the conductor;
 % $K = \mathbb{Q}(\sqrt d)$; $\tau_d = (d + \sqrt d)/2$; $\mathcal{O}_d =
@@ -18,11 +24,34 @@
 % the behavior of $p$ in $\mathcal{O}_K$, i.e.\ to the Kronecker symbol
 % $\chi_D(p)$.
 
+\begin{lemma}[Prime-power factorization of the total count]
+  \label{infra-glue-primary-total}
+  \lean{QuadraticOrder.idealCount_one, QuadraticOrder.idealCount_eq_prod_primeFactors_of_pos,
+        QuadraticOrder.idealCount_eq_prod_primeFactors}
+  \leanok
+  \uses{notation, infra-index, infra-index-count}
+  Let $d$ be any integer, $\mathcal{O} = \mathbb{Z}[x]/(g_d)$ with
+  $g_d(x) = x^2 - dx + \lfloor (d^2 - d)/4 \rfloor$, and let $r_d(n)$ be the number of
+  ideals of $\mathcal{O}$ of index $n$. Then $r_d(1) = 1$, and for every $n \geq 1$
+  \[
+    r_d(n) = \prod_{p \mid n} r_d\bigl(p^{v_p(n)}\bigr).
+  \]
+\end{lemma}
+
+\begin{proof}
+  \uses{infra-index, infra-index-count}
+  An ideal has index $1$ iff its quotient has exactly one element, i.e.\ iff it is
+  $\mathcal{O}$; so $r_d(1) = 1$. By Theorem~\ref{infra-index-count},
+  $r_d(n_1n_2) = r_d(n_1)\,r_d(n_2)$ for coprime $n_1, n_2 \geq 1$. The product formula
+  follows by induction on the number of distinct primes dividing $n$: for $p \mid n$
+  write $n = p^{v_p(n)}n'$ with $p \nmid n'$ and apply the induction hypothesis to $n'$.
+  No hypothesis on $d$ is used.
+\end{proof}
+
 \begin{proposition}[Prime-power factorization of ideal counts]
   \label{infra-glue-primary}
-  \lean{QuadraticOrder.idealCount_eq_prod_primeFactors,
-        QuadraticOrder.invertibleIdealCount_eq_prod_primeFactors}
-  \uses{notation, infra-index}
+  \lean{QuadraticOrder.invertibleIdealCount_eq_prod_primeFactors}
+  \uses{notation, infra-index, infra-glue-primary-total}
   Let $d$ be an imaginary quadratic discriminant, $\mathcal{O} = \mathcal{O}_d$,
   and $n \geq 1$. Sending an ideal to its family of primary components is a
   bijection
@@ -39,6 +68,8 @@
     \qquad
     r_d^{\times}(n) = \prod_{p \mid n} r_d^{\times}\bigl(p^{v_p(n)}\bigr).
   \]
+  (The first formula is Lemma~\ref{infra-glue-primary-total}, which is how it is
+  formalized; the Lean declaration attached to this proposition is the second.)
 \end{proposition}
 
 \begin{proof}
@@ -99,9 +130,121 @@
   ideals on both sides, giving the product formula for $r_d^{\times}$.
 \end{proof}
 
-\begin{lemma}[Conductor-avoiding extension and contraction]
-  \label{infra-glue-avoid}
-  \uses{notation, infra-index}
+\begin{lemma}[The substitution $x = fy + c_0$]
+  \label{infra-glue-shift}
+  \lean{QuadraticOrder.emod_four_mul_sq, QuadraticOrder.normEval_mul_sq_conductor}
+  \leanok
+  \uses{notation, prop-3-1-1-identities}
+  For an integer $e \equiv 0, 1 \pmod 4$ write
+  $g_e(x) = x^2 - ex + \tfrac{e^2 - e}{4}$. Let $D \equiv 0, 1 \pmod 4$, let $f$ be an
+  integer, $d := Df^2$ and $c_0 := \tfrac{Df(f-1)}{2} \in \mathbb{Z}$. Then
+  $d \equiv 0, 1 \pmod 4$, and for every integer $y$
+  \[
+    g_d(fy + c_0) = f^2\, g_D(y).
+  \]
+\end{lemma}
+
+\begin{proof}
+  \uses{prop-3-1-1-identities}
+  If $D \equiv 0 \pmod 4$ then $d \equiv 0$; if $D \equiv 1 \pmod 4$ then
+  $d \equiv f^2 \equiv 0, 1 \pmod 4$. So the identity
+  $4g_e(a) = (2a - e)^2 - e$ of Lemma~\ref{prop-3-1-1-identities} holds for $e = d$ and
+  $e = D$. Since $2(fy + c_0) - d = 2fy + Df(f-1) - Df^2 = f(2y - D)$,
+  \[
+    4\,g_d(fy + c_0) = f^2(2y - D)^2 - Df^2 = f^2\bigl((2y - D)^2 - D\bigr)
+    = 4f^2\,g_D(y).
+  \]
+  (Conceptually $\tau_d = f\tau_D + c_0$, so $fy + c_0 - \tau_d = f(y - \tau_D)$, and the
+  identity is the multiplicativity of the norm.)
+\end{proof}
+
+\begin{lemma}[Root bijection away from the conductor]
+  \label{infra-glue-roots}
+  \lean{QuadraticOrder.rootCountMod_eq_of_coprime_conductor}
+  \leanok
+  \uses{infra-glue-shift, notation}
+  In the situation of Lemma~\ref{infra-glue-shift}, let $N \geq 1$ with
+  $\gcd(N, f) = 1$, and write
+  $\rho_e(N) := \#\{x \in \mathbb{Z}/N\mathbb{Z} : g_e(x) \equiv 0 \bmod N\}$. The map
+  $\varphi(y) := fy + c_0$ is a bijection of $\mathbb{Z}/N\mathbb{Z}$ which maps the roots
+  of $g_D$ modulo $N$ onto the roots of $g_d$ modulo $N$. In particular
+  \[
+    \rho_d(N) = \rho_D(N).
+  \]
+\end{lemma}
+
+\begin{proof}
+  \uses{infra-glue-shift}
+  $f$ is a unit modulo $N$, so $\varphi$ is a bijection. For an integer $\tilde y$
+  representing $y$, Lemma~\ref{infra-glue-shift} gives
+  $N \mid g_d(f\tilde y + c_0) = f^2 g_D(\tilde y)$ iff $N \mid g_D(\tilde y)$, because
+  $\gcd(N, f^2) = 1$. So $y$ is a root of $g_D$ iff $\varphi(y)$ is a root of $g_d$, and a
+  bijection with this property restricts to a bijection between the two root sets.
+\end{proof}
+
+\begin{theorem}[Transfer to the maximal order away from the conductor]
+  \label{infra-glue-coprime}
+  \lean{QuadraticOrder.idealCount_eq_of_coprime_of_eq_mul_sq,
+        QuadraticOrder.idealCount_eq_of_coprime_conductor}
+  \leanok
+  \uses{notation, infra-glue-primary-total, infra-glue-roots, lem-3-2-4}
+  Let $d = Df^2$ with $D \equiv 0, 1 \pmod 4$ (in particular: $D$ a fundamental
+  discriminant and $f \geq 1$ the conductor of $d$), and let $n \geq 1$ with
+  $\gcd(n, f) = 1$. Then
+  \[
+    r_d(n) = r_D(n).
+  \]
+  Neither $d < 0$ nor the fundamentality of $D$ is needed.
+\end{theorem}
+
+\begin{proof}
+  \uses{infra-glue-primary-total, infra-glue-roots, lem-3-2-4}
+  By Lemma~\ref{infra-glue-primary-total} for $d$ and for $D$ it suffices to show
+  $r_d(p^m) = r_D(p^m)$ for every prime $p \mid n$ and $m \geq 0$. By the counting
+  formula of Theorem~\ref{lem-3-2-4}, valid for every prime and every integer
+  discriminant,
+  \[
+    r_d(p^m) = \sum_{k = \lceil m/2\rceil}^{m} \rho_d\bigl(p^{2k-m}\bigr),
+    \qquad
+    r_D(p^m) = \sum_{k = \lceil m/2\rceil}^{m} \rho_D\bigl(p^{2k-m}\bigr).
+  \]
+  As $p \mid n$ and $\gcd(n, f) = 1$, every power $p^i$ is coprime to $f$, so
+  $\rho_d(p^i) = \rho_D(p^i)$ by Lemma~\ref{infra-glue-roots}; the sums agree term by
+  term.
+\end{proof}
+
+\begin{corollary}[Total and invertible counts away from the conductor]
+  \label{infra-glue-coprime-inv}
+  \uses{infra-glue-coprime, infra-invertibility-coprime}
+  Let $d = Df^2$ be an imaginary quadratic discriminant with $D$ fundamental, and
+  let $n \geq 1$ with $\gcd(n, f) = 1$. Then every ideal of $\mathcal{O}_d$ of index
+  $n$ is invertible, and
+  \[
+    r_d(n) = r_d^{\times}(n) = r_D(n) = r_D^{\times}(n).
+  \]
+\end{corollary}
+
+\begin{proof}
+  \uses{infra-glue-coprime, infra-invertibility-coprime}
+  Invertibility is Theorem~\ref{infra-invertibility-coprime}, applied to
+  $\mathcal{O}_d$ and (with conductor $1$) to $\mathcal{O}_K = \mathcal{O}_D$; the
+  middle equality is Theorem~\ref{infra-glue-coprime}.
+\end{proof}
+
+\begin{remark}[The classical route: the conductor-avoiding correspondence]
+  \label{infra-glue-classical}
+  \uses{infra-glue-coprime, infra-index}
+  Before route R4, Theorem~\ref{infra-glue-coprime} was proved by an explicit
+  bijection of ideals. The argument is recorded here for comparison; it is not
+  used above and is not what the Lean development formalizes. It proves more than
+  the equality of counts (it identifies the bijection as extension and
+  contraction, and it contains a self-contained proof of the invertibility clause
+  of Corollary~\ref{infra-glue-coprime-inv}), and it requires the standing setting
+  ($d < 0$, $D$ fundamental, $\mathcal{O}_d \subseteq \mathcal{O}_K$ inside $K$),
+  whereas Theorem~\ref{infra-glue-coprime} needs only $d = Df^2$ with
+  $D \equiv 0, 1 \pmod 4$.
+
+  \emph{Lemma C (conductor-avoiding extension and contraction).}
   Let $d = Df^2$ and let $N \geq 1$ with $\gcd(N, f) = 1$. Then:
   \begin{enumerate}
     \item $\mathcal{O}_d \cap N\mathcal{O}_K = N\mathcal{O}_d$, and the
@@ -116,10 +259,8 @@
       \quad and \quad
       $[\mathcal{O}_K : \mathfrak{c}\mathcal{O}_K] = N$.
   \end{enumerate}
-\end{lemma}
 
-\begin{proof}
-  \uses{notation, infra-index}
+  \emph{Proof of Lemma C.}
   Fix $\alpha, \beta \in \mathbb{Z}$ with $1 = \alpha N + \beta f$, and recall
   $f\mathcal{O}_K \subseteq \mathcal{O}_d = \mathbb{Z} + f\mathcal{O}_K$.
 
@@ -154,12 +295,8 @@
   \mathfrak{c}\mathcal{O}_K/N\mathcal{O}_K$, so
   $[\mathcal{O}_K : \mathfrak{c}\mathcal{O}_K] =
    [\mathcal{O}_d/N\mathcal{O}_d : \mathfrak{c}/N\mathcal{O}_d] = N$.
-\end{proof}
 
-\begin{theorem}[Conductor-avoiding correspondence]
-  \label{infra-glue-coprime}
-  \lean{QuadraticOrder.idealCount_eq_of_coprime_conductor}
-  \uses{notation, infra-index}
+  \emph{Proposition C$'$ (conductor-avoiding correspondence).}
   Let $d = Df^2$ and let $n \geq 1$ with $\gcd(n, f) = 1$. Then extension
   $\mathfrak{a} \mapsto \mathfrak{a}\mathcal{O}_K$ and contraction
   $\mathfrak{A} \mapsto \mathfrak{A} \cap \mathcal{O}_d$ are mutually inverse,
@@ -176,16 +313,14 @@
   \[
     r_d(n) = r_d^{\times}(n) = r_D(n) = r_D^{\times}(n).
   \]
-\end{theorem}
 
-\begin{proof}
-  \uses{infra-glue-avoid, notation, infra-index}
+  \emph{Proof of Proposition C$'$.}
   \emph{Bijection.} Every ideal of index $n$ contains $n$ (Lagrange), so ideals
   of index $n$ in $\mathcal{O}_d$ (resp.\ $\mathcal{O}_K$) correspond to ideals
   of $\mathcal{O}_d/n\mathcal{O}_d$ (resp.\ $\mathcal{O}_K/n\mathcal{O}_K$)
   with quotient of cardinality $n$. The ring isomorphism of
-  Lemma~\ref{infra-glue-avoid}(1) (with $N = n$) matches the two collections
-  bijectively, preserving indices. By Lemma~\ref{infra-glue-avoid}(2) the
+  Lemma~C(1) (with $N = n$) matches the two collections
+  bijectively, preserving indices. By Lemma~C(2) the
   forward map is $\mathfrak{a} \mapsto \mathfrak{a}\mathcal{O}_K$ (of index
   $n$), and the inverse is
   $\mathfrak{A} \mapsto \mathfrak{A} \cap \mathcal{O}_d$ (the preimage of
@@ -203,7 +338,7 @@
   ($\bar\tau_d = d - \tau_d$), so $\bar{\mathfrak{a}}$ is an ideal of index
   $n$, and $[\mathcal{O}_d : \mathfrak{a}\bar{\mathfrak{a}}]$ is finite and
   divides $n^3$, hence is coprime to $f$. Applying
-  Lemma~\ref{infra-glue-avoid}(2) to
+  Lemma~C(2) to
   $\mathfrak{c} = \mathfrak{a}\bar{\mathfrak{a}}$, and using that extension is
   multiplicative and commutes with conjugation,
   \[
@@ -213,14 +348,26 @@
     = n\mathcal{O}_K \cap \mathcal{O}_d
     = n\mathcal{O}_d,
   \]
-  the last step by Lemma~\ref{infra-glue-avoid}(1). Hence
+  the last step by Lemma~C(1). Hence
   $\mathfrak{a} \cdot \frac{1}{n}\bar{\mathfrak{a}} = \mathcal{O}_d$ and
   $\mathfrak{a}$ is invertible.
 
   \emph{Counts.} The bijection gives $r_d(n) = r_D(n)$; invertibility of every
   ideal in sight gives $r_d^{\times}(n) = r_d(n)$, and $\mathcal{O}_K$ is
   Dedekind, so $r_D^{\times}(n) = r_D(n)$.
-\end{proof}
+
+  \emph{Relation to the root bijection.} Let $p \nmid f$,
+  $\lceil m/2\rceil \le k \le m$, and let $y$ be an integer with
+  $p^{2k-m} \mid g_D(y)$; put $A := fy + c_0$, so $p^{2k-m} \mid g_d(A)$ by
+  Lemma~\ref{infra-glue-shift}. Since $\tau_d - A = f(\tau_D - y)$, the extension
+  to $\mathcal{O}_K$ of the $\mathcal{O}_d$-ideal $(p^k, p^{m-k}(\tau_d - A))$ is
+  generated by $p^k$ and $p^{m-k}f(\tau_D - y)$; choosing $f'$ with
+  $ff' \equiv 1 \pmod{p^k}$ shows that it equals
+  $(p^k, p^{m-k}(\tau_D - y))\mathcal{O}_K$. So on the normal-form parameters of
+  Theorem~\ref{lem-3-2-4}, extension is $(k, [\varphi(y)]) \mapsto (k, [y])$:
+  the root bijection of Lemma~\ref{infra-glue-roots} is the correspondence above
+  read on parameters.
+\end{remark}
 
 \begin{theorem}[Ideal counts for arbitrary norm: assembled closed form]
   \label{infra-glue}
@@ -274,15 +421,15 @@
 \end{theorem}
 
 \begin{proof}
-  \uses{infra-glue-primary, infra-glue-coprime, prop-3-1-1, thm-3-1-2,
-        cor-3-1-3}
+  \uses{infra-glue-primary, infra-glue-primary-total, infra-glue-coprime,
+        infra-glue-coprime-inv, prop-3-1-1, thm-3-1-2, cor-3-1-3}
   Write $m_p := v_p(n)$. Proposition~\ref{infra-glue-primary} factors both
   counts over the primes dividing $n$:
   $r_d(n) = \prod_{p \mid n} r_d(p^{m_p})$ and
   $r_d^{\times}(n) = \prod_{p \mid n} r_d^{\times}(p^{m_p})$.
 
   For $p \nmid f$, $\gcd(p^{m_p}, f) = 1$, so
-  Theorem~\ref{infra-glue-coprime} gives
+  Corollary~\ref{infra-glue-coprime-inv} gives
   $r_d(p^{m_p}) = r_d^{\times}(p^{m_p}) = r_D(p^{m_p})$, and
   Proposition~\ref{prop-3-1-1} evaluates $r_D(p^m)$ as $m+1$ ($p$ split),
   $\varepsilon(m)$ ($p$ inert), $1$ ($p$ ramified); this is
@@ -323,14 +470,19 @@
   CRT decomposition, never via norm multiplicativity of products (and Mathlib's
   Dedekind-gated \texttt{Ideal.absNorm} API is unusable here).
   (iii) \emph{Coprimality is necessary} in
-  Theorem~\ref{infra-glue-coprime}: $r_{-12}(2) = 1$ while $r_{-3}(2) = 0$.
-  (iv) \emph{Lean route.} The mod-$N$ comparison of
-  Lemma~\ref{infra-glue-avoid} is where Mathlib's conductor machinery applies
+  Theorem~\ref{infra-glue-coprime}: $r_{-12}(2) = 1$ while $r_{-3}(2) = 0$
+  ($g_{-12} = x^2 + 12x + 39$ has the root $1$ modulo $2$, $g_{-3} = x^2 + 3x + 3$
+  has none, and $y \mapsto 2y + c_0$ is not a bijection of $\mathbb{Z}/2$).
+  (iv) \emph{Lean route.} Theorem~\ref{infra-glue-coprime} is formalized exactly
+  as proved above (route R4): an integer identity, an affine permutation of
+  $\mathbb{Z}/N$ restricted to two root sets, and the counting formula on both
+  sides; the two rings $\mathbb{Z}[x]/(g_d)$ and $\mathbb{Z}[x]/(g_D)$ are never
+  related to one another. The classical alternative is the
+  extension--contraction correspondence of Remark~\ref{infra-glue-classical},
+  which is where Mathlib's conductor machinery would apply
   (\texttt{conductor},
   \texttt{Localization.localRingHom\_bijective\_of\_not\_conductor\_le},
-  \texttt{comap\_map\_eq\_map\_adjoin\_of\_coprime\_conductor}); a per-prime
-  localization proof is a viable alternative to the elementary mod-$N$
-  argument given here.
+  \texttt{comap\_map\_eq\_map\_adjoin\_of\_coprime\_conductor}).
   (v) For $\gcd(n, f) = 1$ the closed form collapses to the classical divisor
   sum $r_d(n) = \sum_{c \mid n} \chi_D(c)$.
   (vi) \emph{Role.} This theorem is the counting instrument for the
