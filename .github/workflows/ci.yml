@@ -16,3 +16,11 @@ jobs:
         uses: leanprover/lean-action@v1
         with:
           lake-package-directory: singular_moduli
+
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Independent statement audit
+        run: python3 scripts/audit_counts.py
