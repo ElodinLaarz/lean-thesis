@@ -1,7 +1,6 @@
 import QuadraticOrder.Basic
 import QuadraticOrder.Norm
 import QuadraticOrder.Discriminant
-import QuadraticOrder.Verification
 import QuadraticOrder.Defs.Setup
 import QuadraticOrder.Defs.Counting
 import QuadraticOrder.RootCounting
@@ -20,6 +19,7 @@ import QuadraticOrder.InvertibleCount
 import QuadraticOrder.Glue
 import QuadraticOrder.Harness.Enumerate
 import QuadraticOrder.Harness.Regression
+import QuadraticOrder.Harness.AxiomAudit
 
 /-!
 # Quadratic-order formalization
@@ -37,7 +37,8 @@ brute-force regression harness.
 
 **Proof strategy.** This file contains no proof.  Its import order records the
 development order: definitions, arithmetic engines, order infrastructure,
-headline counting results, glue, and finally the independent test oracle.
+headline counting results, glue, and finally the independent test oracle and
+the axiom audit.
 
 **Status.** WP-0 import hub.  Frozen statement stubs remain in their owning
 work-package files until those packages are completed.
