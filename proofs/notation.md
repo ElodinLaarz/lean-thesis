@@ -312,7 +312,7 @@ notions also have working precursors from the previous pass (final column).
 | N9 | $v = v_p(d/4)$ | `QuadraticOrder.valD4` | `Defs/Setup.lean` | **exists** (statement freeze) |
 | N10 | $\varepsilon(m)$ | `QuadraticOrder.epsilonEven` | `Defs/Setup.lean` | **exists** (statement freeze) |
 | N11 | $\chi_p(D)$ | `QuadraticOrder.kroneckerAtPrime` | `Defs/Setup.lean` | **exists** (statement freeze; odd-$p$ branch = Mathlib `legendreSym p D`) |
-| N12 | $\mathrm{rc}(c; n)$ | `QuadraticOrder.cardSqrts` | `RootCounting.lean` | **exists**; odd-$p$ API proved, general $p = 2$ case stated in `RootCounting/TwoPower.lean` (proof pending, WP-B) |
+| N12 | $\mathrm{rc}(c; n)$ | `QuadraticOrder.cardSqrts` | `RootCounting/Defs.lean` | **exists**; closed forms proved for every prime, including the corrected $p = 2$ case in `RootCounting/TwoPower.lean` (WP-B) |
 | N12 | roots of $g$ mod $N$ | `QuadraticOrder.rootCountMod` | `Defs/Counting.lean` | **exists** (statement freeze) |
 | N13 | name-collision conventions | — (blueprint-level convention, no Lean object) | — | n/a |
 

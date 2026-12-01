@@ -11,6 +11,18 @@ All Mathlib declaration names below were mechanically verified against Loogle / 
 mathlib4 docs on **2026-07-14** (Mathlib master). Names from external projects are
 attributed explicitly.
 
+> **Status note (2026-12-01).** This document is the July 2026 architecture plan and is
+> kept as written, apart from the corrections marked "2026-12-01". Since then WP-0, WP-A
+> and WP-B have merged: Phase 0 and most of Phase 1 (§7) are done, the index layer, units
+> and Lemma 3.2.6 for every prime exist, and `Thermodynamics.lean` is gone. Where this
+> file and [WORKPLAN.md](WORKPLAN.md) disagree, **WORKPLAN wins**: in particular its §3
+> replaces the proof routes assumed here for Prop 3.1.1, Cor 3.1.3 and the glue (gap-list
+> items 3 and 4 of §4 are no longer needed for the counting theorems). Decisions taken:
+> D2 bespoke `AdjoinRoot` order (kept); D5 blueprint built in CI; D6 nested
+> `singular_moduli/` layout kept, so §9 is a sketch, not the actual layout. The
+> regression vectors and axiom audit this file places in `Examples.lean` live in
+> `QuadraticOrder/Harness/{Regression,AxiomAudit}.lean`.
+
 ---
 
 ## 1. Strategy in one page
@@ -87,6 +99,23 @@ research extensions (Question 3.0.1 / Conj 2.4.3)**. Details in §7.
 | Elliptic curves | `WeierstrassCurve.j` (algebraic j), group law, `WeierstrassCurve.ofJ`, reduction over DVRs (2025-26), `PeriodPair.weierstrassP` + differential equation (℘′² = 4℘³ − g₂℘ − g₃, new) |
 | Analytic NT | `NumberField.dedekindZeta` + residue formula (full analytic class number formula), `NumberField.Ideal.tendsto_norm_le_and_mk_eq_div_atTop`, Dirichlet characters/L-functions/Euler products |
 | Numerics | `norm_num` extensions for primality and Jacobi symbols (`Tactic.NormNum.evalJacobiSym`), `decide` on ZMod goals |
+
+**Pin check (2026-12-01).** The table above was verified on Mathlib master. Against the
+project's pin `v4.28.0` every name resolves except:
+
+| Name cited above | On the pin |
+|---|---|
+| `Submodule.cardQuot_mul` | the lemma is the root-level `cardQuot_mul` (Dedekind-gated); the CRT version is `cardQuot_mul_of_coprime` |
+| `Ideal.absNorm_eq_index` | absent — use `Ideal.absNorm_apply` and `Submodule.cardQuot_apply` |
+| `ClassGroup.extendedHom` | absent — only `FractionalIdeal.extendedHom` exists |
+| `UpperHalfPlane.qExpansion` | absent under that name — `ModularFormClass.qExpansion` |
+| `eisensteinSeriesMF` | namespaced: `ModularForm.eisensteinSeriesMF` |
+| `ModularForm.discriminant` | absent — WP-J needs a pin bump |
+
+Also present on the pin and used by WORKPLAN: `AddSubgroup.index_eq_natAbs_det`,
+`Submodule.natAbs_det_basis_change` (not Dedekind-gated), `Nat.multiplicative_factorization`,
+`ClassGroup.isPrincipal_of_isUnit_coeIdeal`, `ClassGroup.equivPic`, the instance
+`Subsingleton (CommRing.Pic R)` for local `R`, `IsLocalization.comap_map_of_isPrime_disjoint`.
 
 ### 3.2 External Lean projects
 

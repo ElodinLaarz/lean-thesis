@@ -12,10 +12,10 @@ of each file lives in `blueprint/src/results/<id>.tex`.
 | id | Result | Lean home | Work package |
 |----|--------|-----------|--------------|
 | `notation` | Notation & standing conventions | `Defs/{Setup,Counting}.lean` | WP-0 (frozen) |
-| `prop-3-2-1` | Primes of ℤ[τ] over p; split criterion (Rem 3.2.3) | `Prime/*` | proved / WP-A |
-| `lem-3-2-6` | Square-root counts mod p^s (all p, corrected) | `RootCounting*` | odd p proved / WP-B |
-| `infra-index` | Index layer: finiteness, CRT multiplicativity, primary bridge | `Index/{Basic,Primary}.lean` | WP-A |
-| `infra-units` | Units of imaginary quadratic orders | `Units.lean` | WP-A |
+| `prop-3-2-1` | Primes of ℤ[τ] over p; split criterion (Rem 3.2.3) | `Prime/*` | proved for odd p; unique prime over p ∣ f for all p (WP-A) |
+| `lem-3-2-6` | Square-root counts mod p^s (all p, corrected) | `RootCounting/*` | proved (WP-B) |
+| `infra-index` | Index layer: finiteness, CRT multiplicativity, primary bridge | `Index/{Basic,Primary}.lean` | proved (WP-A) |
+| `infra-units` | Units of imaginary quadratic orders | `Units.lean` | proved for d < −4 (WP-A) |
 | `lem-3-2-2` | Localization at the unique prime over p | `Localization/Basic.lean` | WP-D |
 | `lem-3-2-4` | Normal-form bijection (keystone) | `CanonicalForm{,/Bijection}.lean` | WP-C |
 | `lem-3-2-7` | Minimal p-power in a principal local ideal | `Localization/PrincipalMin.lean` | WP-D |
@@ -23,8 +23,13 @@ of each file lives in `blueprint/src/results/<id>.tex`.
 | `prop-3-1-1` | Ideal counts in the maximal order | `MaximalCase.lean` | WP-E |
 | `thm-3-1-2` | **Theorem 3.1.2\*** — all ideals of norm p^m (corrected) | `IdealCount.lean` | WP-F |
 | `cor-3-1-3` | **Corollary 3.1.3\*** — invertible ideals (corrected) | `InvertibleCount.lean` | WP-G |
-| `infra-invertibility` | Invertible ⇔ locally principal interface | `Index/Invertible.lean` | WP-G |
+| `infra-invertibility` | Invertible ⇔ locally principal interface | `Index/Invertible.lean` | WP-G, WP-D |
 | `infra-glue` | Counts for arbitrary norm n | `Glue.lean` | WP-H |
 
 Chapter 2 documents (Gross–Zagier, Dorman, Lauter–Viray statements) are added by WP-I
 after transcription from `papers/`.
+
+Several proofs here are scheduled for a doc-first rewrite to shorter routes before their
+Lean work starts — Lemma 3.2.4 (iv), Proposition 3.1.1, Corollary 3.1.3 Step 1, the
+conductor-avoiding part of `infra-glue`, and Lemmas 3.2.7/3.2.8; see
+[WORKPLAN.md](../WORKPLAN.md) §3 (R1–R5) and the "Docs first" line of each package.

@@ -81,8 +81,13 @@ name exists.
 - [ ] Zero `sorry` in the package's files; statements unchanged.
 - [ ] `#print axioms` on each headline shows `[propext, Classical.choice, Quot.sound]`
       (plus declared `Assumptions/` axioms only where the package explicitly allows).
+      This is enforced at build time: add the package's headline names to
+      `Harness/AxiomAudit.lean` in the PR that removes its last `sorry`.
 - [ ] Regression vectors pass (`Harness/Regression.lean`, extended if the package adds
       new closed forms — add rows validated against the brute enumerator).
+- [ ] `python3 scripts/audit_counts.py` passes. It checks every frozen counting
+      statement against an independent enumeration; a package that adds a closed form
+      or proposes a statement change extends the script first.
 - [ ] `proofs/<id>.md` and `blueprint/src/results/<id>.tex` updated; `\leanok` flipped;
       correspondence tables current.
 - [ ] Module docstrings and inline step-comments meet §3.
@@ -110,7 +115,9 @@ when to open the PR and writes it themselves.
 | `blueprint/src/` | LaTeX blueprint (assembles `results/*.tex`) |
 | `singular_moduli/QuadraticOrder/` | Lean sources (`Defs/` = frozen definitions; `Harness/` = test oracle) |
 | `papers/` | Source papers (gitignored) — GZ85, Dor88, LV15a/b, Cox, Voight |
+| `scripts/audit_counts.py` | Independent enumeration oracle for the frozen statements |
 | `ERRATA.md` | Corrected statements — Chapter 3 ground truth |
-| `WORKPLAN.md` | Work packages, dependencies, milestones |
+| `WORKPLAN.md` | Status board, proof routes, lemma-level tasks per work package |
+| `THESIS_MAP.md` | Thesis statement ↔ Lean declaration coverage ledger |
 | `PLAN.md` | Architecture + verified Mathlib audit |
 | `docs/proof-map.html` | Interactive dependency/status graph |

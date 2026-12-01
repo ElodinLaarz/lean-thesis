@@ -225,7 +225,7 @@ enumeration needs the case split on $d$.
 | Lemma 2 (unit $\iff$ $N=1$) | private helper `normForm_eq_one_of_unit` (forward direction used here) | `singular_moduli/QuadraticOrder/Units.lean` | **Proved** (WP-A; private implementation lemma). |
 | Theorem, part 1 ($\mathcal{O}_d^\times = \{\pm 1\}$ for $d<-4$) | `QuadraticOrder.units_eq_one_or_neg_one` | `singular_moduli/QuadraticOrder/Units.lean` | **Proved** (WP-A; sorry-free). |
 | Corollary ($w(d) = 2$ for $d<-4$) | `QuadraticOrder.card_units_eq_two` | `singular_moduli/QuadraticOrder/Units.lean` | **Proved** (WP-A; sorry-free). |
-| Parts 2–3 ($w(-4)=4$, $w(-3)=6$) and the trichotomy | none assigned; natural candidates for `decide`/`#eval` regression vectors in `Examples.lean` per PLAN §6.6 | — | not started |
+| Parts 2–3 ($w(-4)=4$, $w(-3)=6$) and the trichotomy | none assigned; natural candidates for `decide`/`#eval` regression vectors in `Harness/Regression.lean` per PLAN §6.6 | — | not started |
 
 Stub signatures as frozen in `Units.lean` (hypotheses per Remarks 2–3):
 
