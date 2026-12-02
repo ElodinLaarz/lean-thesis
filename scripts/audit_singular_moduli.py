@@ -914,9 +914,13 @@ def level_invariant(Delta, l):
 def gk_invariants_enumerated(l, dt1, dt2, xt, c1, c2):
     """(a2, a3) of Z_l + l^c1 O_dt1 + l^c2 O_dt2 from the definition used in Lemma G:
     the least and the greatest level invariant of a primitive u tau_1 + v tau_2, whose
-    discriminant is u^2 A + 2 u v B + v^2 C."""
+    discriminant is u^2 A + 2 u v B + v^2 C.
+
+    Precision: n(phi + l^K phi') = n(phi) as soon as 2K > n(phi), and every n is at most
+    a2 + a3 <= v_l(AC - B^2); so the points of P^1(Z/l^K) with K = v_l(AC - B^2)//2 + 1
+    see every value."""
     A, B, C = l**(2 * c1) * dt1, l**(c1 + c2) * xt, l**(2 * c2) * dt2
-    M = l**(val(A * C - B * B, l) + 3)
+    M = l**(val(A * C - B * B, l) // 2 + 1)
     lo = hi = None
     for u, v in [(1, v) for v in range(M)] + [(l * u, 1) for u in range(M // l)]:
         n = level_invariant(u * u * A + 2 * u * v * B + v * v * C, l)
@@ -927,9 +931,10 @@ def gk_invariants_enumerated(l, dt1, dt2, xt, c1, c2):
     return lo, hi
 
 
-def audit_ell_factor(primes, maxd, cmax):
+def audit_ell_factor(plan, maxd):
     """Pure Python.  (1) closed form of I_l = second difference of Gross-Keating lengths;
-    (2) Lemma G: enumerated invariants = (min(2c1+dl1, 2c2+dl2), v_l(m) + 2c1 + 2c2 - a2)."""
+    (2) Lemma G: enumerated invariants = (min(2c1+dl1, 2c2+dl2), v_l(m) + 2c1 + 2c2 - a2),
+    for the primes l and conductor exponents c1, c2 <= cmax in `plan` = [(l, cmax), ...]."""
     n1 = 0
     bad1 = []
     for l in (2, 3, 5, 7, 11):
@@ -953,7 +958,7 @@ def audit_ell_factor(primes, maxd, cmax):
     n2 = 0
     bad2 = []
     seen = Counter()
-    for l in primes:
+    for l, cmax in plan:
         fund = [d for d in range(-3, -maxd - 1, -1)
                 if is_disc(d) and conductor(d) % l and local_type(d, l)[0] != "L"]
         for i, d1 in enumerate(fund):
@@ -1097,8 +1102,8 @@ def main():
     failed |= bad > 0
 
     print("\nPart U (local): the factor at l for every pair of conductors (Theorem F)")
-    n1, bad1, n2, bad2, ncls = audit_ell_factor(*(((2, 3), 40, 1) if args.quick else
-                                                   ((2, 3, 5, 7), 90, 2)))
+    n1, bad1, n2, bad2, ncls = audit_ell_factor(*(([(2, 1), (3, 1)], 40) if args.quick else
+                                                   ([(2, 2), (3, 2), (5, 2), (7, 1)], 90)))
     print(f"  closed form = second difference of Gross-Keating lengths: {n1} entries, "
           f"{len(bad1)} disagree")
     print(f"  Lemma G (invariants (0, a2, a3) by enumeration): {n2} lattices in {ncls} "

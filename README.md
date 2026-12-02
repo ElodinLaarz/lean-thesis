@@ -18,12 +18,13 @@ Formalization of *Singular Moduli and the Ideal Class Group*
   package: Lemmas 3.2.2/3.2.7/3.2.8 and "invertible ⟺ locally principal". Nothing else
   depends on them.
 - **Question 3.0.1 has an answer** ([proofs/q-3-0-1.md](proofs/q-3-0-1.md)): the count in
-  Lauter–Viray's theorem without `gcd(m, cond(d₁)) = 1`, as a product of local factors
-  counted in the Bruhat–Tits tree. Prose proof (given [LV15b]'s geometric input) and a
-  numerical audit against class-polynomial resultants; not formalized, not refereed.
-- **Audited:** every frozen counting statement agrees with an independent brute-force
-  enumeration on 7,839 cases; the thesis's printed formulas fail exactly where
-  [ERRATA.md](ERRATA.md) says they do.
+  Lauter–Viray's formula is, prime by prime, a count of vertices in a Bruhat–Tits tree
+  (Theorems A, B), with no coprimality between `m` and the conductors; and the factor at
+  the prime `ℓ` itself is an intersection number of two divisors of quasi-canonical
+  liftings, given by the Gross–Keating formula (Theorem F). Together they give
+  `v_ℓ(J(d₁, d₂))` for **every** pair of discriminants and every prime, including `ℓ`
+  dividing both conductors. Proved in prose given cited results, not refereed, and
+  audited against class-polynomial resultants.
 - **Next:** the localization package WP-D, and the open items of Question 3.0.1.
   See [WORKPLAN.md](WORKPLAN.md).
 

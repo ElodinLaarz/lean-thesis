@@ -25,7 +25,7 @@ of each file lives in `blueprint/src/results/<id>.tex`.
 | `cor-3-1-3` | **Corollary 3.1.3\*** — invertible ideals (corrected) | `InvertibleCount.lean`, `InvertibleCount/{Summation,RootLift,Levels,Uniform}.lean` | proved (WP-G) |
 | `infra-invertibility` | Invertible ideals: calculus, the criterion for normal-form ideals, coprime to the conductor ⇒ invertible; invertible ⇔ locally principal | `Index/{Invertible,InvertibleBasic,InvertibleCoprime}.lean`, `CanonicalForm/Invertible.lean` | proved (WP-G), except the locally-principal equivalence (WP-D) |
 | `infra-glue` | Counts for arbitrary norm n | `Glue.lean`, `RootCounting/CoprimeConductor.lean` | proved (WP-H) |
-| `q-3-0-1` | **Question 3.0.1** — the local factor at conductor primes; Lauter–Viray's count without the coprimality hypothesis; invertible ideals at a conductor prime | `Extensions/LocalFactor.lean` (closed form only) | research (WP-L): prose proof + numerical audit, not formalized |
+| `q-3-0-1` | **Question 3.0.1** — the local factor at conductor primes; Lauter–Viray's count without the coprimality hypothesis; the factor at `ℓ` for every pair of conductors (Theorem F); invertible ideals at a conductor prime | `Extensions/LocalFactor.lean`, `Extensions/EllFactor.lean` (closed forms only) | research layer: prose + numerical audit |
 
 Chapter 2 documents (Gross–Zagier, Dorman, Lauter–Viray statements) are added by WP-I;
 the statements have been checked against [LV15b] and against computation (ERRATA E7–E10).

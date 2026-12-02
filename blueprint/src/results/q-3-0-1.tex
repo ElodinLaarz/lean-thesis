@@ -190,9 +190,35 @@
   the valuation. See \texttt{proofs/q-3-0-1.md}, Part~7, Step~2.
 \end{proof}
 
+\begin{definition}[The factor at $\ell$ as a function]
+  \label{q-3-0-1-ell-def}
+  \lean{QuadraticOrder.quasiCanonicalDeg, QuadraticOrder.grossKeatingLength,
+        QuadraticOrder.orderPairLength, QuadraticOrder.ellFactorGK,
+        QuadraticOrder.ellFactor}
+  \leanok
+  For a prime $\ell$, $\delta \in \{0, 1\}$ and $s \geq 0$ let
+  $\deg(\delta, s) = 1,\ \ell^s + \ell^{s-1},\ 2\ell^s$ for $(\delta, s) = (0, 0)$,
+  $(0, {\geq}1)$, $(1, \cdot)$. Let $\alpha_\ell(0, a_2, a_3)$ be the Gross--Keating length:
+  $\sum_{i<k}(a_2 + a_3 - 4i)\ell^i + \tfrac12(a_3 - a_2 + 1)\ell^k$ for $a_2 = 2k$ and
+  $\sum_{i \leq k}(a_2 + a_3 - 4i)\ell^i$ for $a_2 = 2k + 1$. For
+  $\delta_1, \delta_2 \in \{0, 1\}$, $c_1, c_2 \geq 0$, $\mu \geq 1$ put
+  $T(c_1, c_2) = \alpha_\ell(0, a_2, \mu + 2c_1 + 2c_2 - a_2)$ with
+  $a_2 = \min(2c_1 + \delta_1, 2c_2 + \delta_2)$, and $T = 0$ if $c_1 < 0$ or $c_2 < 0$.
+  The factor at $\ell$ is the second difference
+  \[
+    I_\ell(\delta_1, s_1; \delta_2, s_2; \mu)
+      = T(s_1, s_2) - T(s_1 - 1, s_2) - T(s_1, s_2 - 1) + T(s_1 - 1, s_2 - 1).
+  \]
+  In closed form, with $N_i = 2s_i + \delta_i$: $I_\ell = \deg(\delta_i, s_i)$ for the
+  index with the smaller $N_i$ if $N_1 \neq N_2$; $I_\ell = \mu\ell^s$ if $N_1 = N_2$ is
+  odd; $I_\ell = \tfrac12(\mu+1)\deg(0, s) + \ell^{s-1}[s \geq 1]$ if $N_1 = N_2$ is even
+  ($s = s_1 = s_2$). The Lean file defines both forms and checks that they agree on a
+  grid of the inputs that occur.
+\end{definition}
+
 \begin{theorem}[The factor at $\ell$: every prime, every pair of conductors]
   \label{q-3-0-1-ell}
-  \uses{q-3-0-1-def, q-3-0-1-closed, q-3-0-1-gk}
+  \uses{q-3-0-1-def, q-3-0-1-closed, q-3-0-1-gk, q-3-0-1-ell-def}
   Let $d_1 \neq d_2$, $\ell$ any prime, $s_i = v_\ell(f_i)$,
   $\tilde d_i = d_i\ell^{-2s_i}$, $\delta_i = 1$ if $\ell$ ramifies in
   $\mathbb{Q}(\sqrt{d_i})$ and $0$ otherwise. For $\tilde x \equiv \tilde d_1\tilde d_2
@@ -205,13 +231,8 @@
         \prod_{p \mid \tilde m,\ p \neq \ell} N_p(m),
   \]
   the sum over the $\tilde x$ for which $\ell$ is the only finite prime $p$ with
-  $(d_1, -\tilde m)_p = -1$. Here, with $N_i = 2s_i + \delta_i$ and
-  $\deg(\delta, s) = 1,\ \ell^s + \ell^{s-1},\ 2\ell^s$ for
-  $(\delta, s) = (0, 0)$, $(0, {\geq}1)$, $(1, \cdot)$:
-  $I_\ell = \deg(\delta_i, s_i)$ for the index with the smaller $N_i$ if $N_1 \neq N_2$;
-  $I_\ell = \mu\ell^s$ if $N_1 = N_2$ is odd; and
-  $I_\ell = \tfrac12(\mu+1)\deg(0, s) + \ell^{s-1}[s \geq 1]$ if $N_1 = N_2$ is even
-  ($s = s_1 = s_2$, $\mu = v_\ell(\tilde m)$). $H = \tfrac4W\#\operatorname{Pic}(\mathcal{O}_d)$
+  $(d_1, -\tilde m)_p = -1$. Here $I_\ell$ is the function of
+  Definition~\ref{q-3-0-1-ell-def}, and $H = \tfrac4W\#\operatorname{Pic}(\mathcal{O}_d)$
   for the one of $d_1, d_2$ of smaller absolute value if $d_1/d_2 = \ell^{2k}$, $k \neq 0$,
   and $H = 0$ otherwise. No hypothesis is made on $\ell$ or on the conductors; for
   $s_1 = 0$ this is Theorem~\ref{q-3-0-1-main}.

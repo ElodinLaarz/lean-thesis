@@ -50,7 +50,7 @@ that must be checked against the source papers.
 
 | Thesis | Lean | File | Status |
 |--------|------|------|:--:|
-| Question 3.0.1 | `LocusType`, `sphere`, `localFactor` (the closed form of the answer, as a definition with `decide` rows) | `Extensions/LocalFactor.lean` | ⚠️ **Answered in prose**, not formalized: [proofs/q-3-0-1.md](proofs/q-3-0-1.md), Theorems A and B, audited by `scripts/audit_singular_moduli.py` (WP-L) |
+| Question 3.0.1 | `LocusType`, `sphere`, `localFactor` (the closed form of the factor at `p ≠ ℓ`); `quasiCanonicalDeg`, `grossKeatingLength`, `ellFactorGK`, `ellFactor` (the factor at `ℓ`) — definitions with `decide` rows | `Extensions/LocalFactor.lean`, `Extensions/EllFactor.lean` | ⚠️ **Answered in prose**, not formalized: [proofs/q-3-0-1.md](proofs/q-3-0-1.md), Theorems A, B and F — every prime `ℓ` and every pair of conductors — audited by `scripts/audit_singular_moduli.py` (WP-L) |
 | Prop 3.1.1 (maximal order) | `maximalIdealCount_split`, `_inert`, `_ramified` | `MaximalCase.lean`, `RootCounting/{IntegerRoots,Maximal,Symbol}.lean` | ✅ WP-E, by root counts (route R2). Stated for any fundamental `D` (no `D < 0`), `p`-uniformly via `kroneckerAtPrime` |
 | **Thm 3.1.2** (all ideals of norm `p^m`) | `idealCount_prime_pow_of_le`, `_ramified`, `_inert`, `_split` | `IdealCount.lean` | ✅ WP-F. **Corrected** `p`-uniform statement (ERRATA E1, E2, E4) |
 | **Cor 3.1.3** (invertible ideals) | `invertibleIdealCount_prime_pow_trivial`, `_ramified`, `_inert`, `_split` | `InvertibleCount.lean`; `p`-uniform forms `invertibleIdealCount_prime_pow_of_lt_two_mul`, `_of_ramified`, `_of_inert`, `_of_split` in `InvertibleCount/Uniform.lean` | ✅ WP-G. **Corrected** regime, inert-odd case added (ERRATA E5, E6.1) |

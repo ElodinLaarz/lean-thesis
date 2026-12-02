@@ -41,6 +41,7 @@ import QuadraticOrder.InvertibleCount.Uniform
 import QuadraticOrder.Glue
 import QuadraticOrder.Extensions.LocalFactor
 import QuadraticOrder.Extensions.LocalFactorVectors
+import QuadraticOrder.Extensions.EllFactor
 import QuadraticOrder.Harness.Enumerate
 import QuadraticOrder.Harness.Regression
 import QuadraticOrder.Harness.AxiomAudit

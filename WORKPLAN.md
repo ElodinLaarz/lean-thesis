@@ -42,7 +42,7 @@ Mathlib `v4.28.0`, 2212 jobs, no warnings other than the frozen `sorry`s.
 | WP-H glue for arbitrary `n` | M2 | ✅ done (2026-12-02) | — | `Glue.lean`, `RootCounting/CoprimeConductor.lean` |
 | **WP-G Corollary 3.1.3\*** (headline #2) + invertibility | M2 | ✅ done (2026-12-02) | — | `InvertibleCount.lean`, `InvertibleCount/{Summation,RootLift,Levels,Uniform}.lean`, `CanonicalForm/Invertible.lean`, `Index/{InvertibleBasic,InvertibleCoprime}.lean` |
 | **WP-D** localization (Lem 3.2.2/7/8) | M1 | ⏭ next; **off critical path** | 4 + 1 | `Localization/*`, `Index/Invertible.lean` |
-| WP-L Question 3.0.1 | M4 | answered in prose + audited; closed form defined in Lean | — | `proofs/q-3-0-1.md`, `Extensions/LocalFactor.lean`, `scripts/audit_singular_moduli.py` |
+| WP-L Question 3.0.1 | M4 | answered in prose + audited, for every prime and every pair of conductors (Theorem F, 2026-12-02); closed forms defined in Lean | — | `proofs/q-3-0-1.md`, `Extensions/{LocalFactor,EllFactor}.lean`, `scripts/audit_singular_moduli.py` |
 | WP-I, WP-J, WP-K, WP-M | M3–M4 | not started | — | — |
 
 Total: **5 `sorry`s in 4 files**, all of them frozen WP-0 statement stubs owned by WP-D:
@@ -549,21 +549,50 @@ Theorem 2.4.2 still holds. **Answered** in [proofs/q-3-0-1.md](proofs/q-3-0-1.md
   `m ≥ 2w`, `T = R_{𝒪_K/ℤ}𝔾_m/𝔾_m`: Corollary 3.1.3\* without a special regime at
   `p = 2`, and the `𝔾_a`/`𝔾_m`/`ℙ¹(ℤ/p^r)` observation of §3.4 as a theorem (WP-M).
 
-**Status of the proofs.** Theorem B, the position lemma, and Propositions D, E are
-complete in prose. Theorem A is proved *given* [LV15b] §§2–4, 6, 8, which are cited.
-Nothing is refereed. Audited: `scripts/audit_singular_moduli.py` (§2).
+- **Theorem F** (2026-12-02; closes L2). For **every** prime `ℓ` and every pair of
+  conductors: the summand of `v_ℓ(J^{8/(W₁W₂)})` for an invariant `x̃` of the two
+  `ℓ`-maximal orders is `I_ℓ·∏_{p ≠ ℓ} N_p`, where `I_ℓ` is the intersection number of
+  the divisors of quasi-canonical liftings of levels `v_ℓ(f₁)`, `v_ℓ(f₂)` in the
+  deformation space of a supersingular curve — a second difference of Gross–Keating
+  lengths, with a closed form: the degree of the lower-level divisor
+  (`1`, `ℓ^s + ℓ^{s−1}`, `2ℓ^s`) unless both levels agree, and then `μℓ^s` (ramified) or
+  `½(μ+1)(ℓ^s + ℓ^{s−1}) + ℓ^{s−1}` (inert). For `v_ℓ(f₁) = 0` it is Theorem A's `E_ℓ`. It
+  also covers `ℓ = 2` ramified in both fields.
+- **Lemma G.** The Gross–Keating invariants of `ℤ_ℓ + ℓ^{c₁}𝒪₁ + ℓ^{c₂}𝒪₂` in the
+  quaternion division algebra are `(0, a₂, a₃)`, `a₂ = min(2c₁+δ₁, 2c₂+δ₂)`,
+  `a₂ + a₃ = μ + 2c₁ + 2c₂`, for all `ℓ` including `2`. Proved in full.
+
+**Status of the proofs.** Theorem B, the position lemma, Lemma G and Propositions D, E
+are complete in prose. Theorem A is proved *given* [LV15b] §§2–4, 6, 8, which are cited.
+Theorem F is proved *given* Gross's theory of quasi-canonical liftings and the
+Gross–Keating formula, which are cited; the document says which cited statements were
+checked against a source and which are quoted from memory. Nothing is refereed. Audited:
+`scripts/audit_singular_moduli.py` (§2), Part U for Theorem F.
 
 **In Lean:** `Extensions/LocalFactor.lean` defines `localFactor`; 149 `decide` rows pin
 it, 131 of them counts found by direct enumeration of maximal orders
-(`Extensions/LocalFactorVectors.lean`).
+(`Extensions/LocalFactorVectors.lean`). `Extensions/EllFactor.lean` defines `ellFactor`
+(closed form), `grossKeatingLength` and `ellFactorGK` (the second difference), and
+checks `ellFactor = ellFactorGK` by `decide` on a grid of the inputs that occur.
 
 **Open, in order of value:**
 - [ ] **L1** the author's and the [LV15b] authors' read of `proofs/q-3-0-1.md` and of
   ERRATA E8–E10 (decision O7).
-- [ ] **L2** `ℓ ∣ gcd(f₁, f₂)`: no base discriminant is maximal at `ℓ`. The local factors
-  at `p ≠ ℓ` are still defined; the factor at `ℓ` is unknown. The assumption to relax is
-  [LV15b, §6]'s `End(E mod π^n) = 𝒪 + ℓ^{n−1}R`, i.e. quasi-canonical liftings at a
-  conductor prime. The oracle already produces the target numbers (77 cases at bound 100).
+- [x] **L2** `ℓ ∣ gcd(f₁, f₂)` — done 2026-12-02, Theorem F. The assumption that was
+  relaxed is the one named here before: that one of the two curves is a canonical
+  lifting. Friction, for the record: (i) the first idea, computing
+  `End(E mod π^n)` for quasi-canonical liftings as [LV15b, §6] does for canonical ones,
+  was not needed — the Gross–Keating formula gives the intersection number of the two
+  loci directly, and inclusion–exclusion over the conductor exponents isolates the two
+  levels; (ii) at `ℓ = 2` the Gross–Keating invariants of the lattice are not read off a
+  diagonalization, so Lemma G was proved from the definition, uniformly in `ℓ`; (iii)
+  the sum runs over the invariants `x̃` of the `ℓ`-maximal orders, i.e. over the
+  `x ≡ 0 (mod ℓ^{s₁+s₂})`. Oracle: every pair up to 100 and every prime, and all pairs
+  with a common conductor prime up to 1500 — see the Evidence table of the document.
+- [ ] **L2′** an ideal-theoretic form of `I_ℓ` (a count of ideals of `𝒪_{d₁}`, as
+  Proposition D is for `N_p`) when `ℓ ∣ gcd(f₁, f₂)`; and a re-read of the three cited
+  statements of Part 7 against [GK93], [Gro86], [Meu07] (not reachable from the cloud
+  environment; `papers/` is the place for them).
 - [ ] **L3** Proposition E in Lean. Its four regimes are proved
   (`InvertibleCount/Uniform.lean`, see WP-G); what is left is the product form
   `#T(ℤ/p^w)·r_D(p^{m−2w})`, a corollary of those and of `maximalIdealCount_*`.
@@ -630,6 +659,7 @@ Out of bounds until M2 is reached:
 | O11 | Duplicate helpers between WP-E and WP-F files (a second copy of `IsFundamentalDiscriminant.emod_four` in `RootCounting/IntegerRoots.lean`; three private `p = 2` lemmas of `RootCounting/Maximal.lean` vs the public `kroneckerAtPrime_two_eq_*_iff`; the odd-`p` squarefree step in `not_sq_dvd_normEval`) | **Done** in the cleanup requested in review of PR 40: one copy each, in `RootCounting/Symbol.lean` (`IsFundamentalDiscriminant.emod_four`, the `kroneckerAtPrime_two_eq_*_iff` lemmas, `IsFundamentalDiscriminant.not_sq_dvd_of_ne_two`) |
 | O12 | Two frozen statements in `Glue.lean` carry hypotheses their proofs do not use (`hd`; `hf`, and fundamentality beyond `D ≡ 0, 1 mod 4`); handled with a scoped `set_option linter.unusedVariables false in` | Leave frozen (extends O3) |
 | O13 | Naming of non-frozen helper lemmas: nested namespaces per table (`ExactRoots.Ramified.at_threshold`, …) and `abbrev`s `IsRamified`/`IsInert`/`IsSplit` over `kroneckerAtPrime`, as suggested in review of PR 40 | Adopted for the cleanup push; frozen statements and `cardSqrts_*` unchanged |
+| O14 | Theorem F rests on three statements quoted from memory of [GK93, Prop. 5.4, (5.10)], [Gro86], [Meu07] (the closed formula for `α_ℓ(0, a₂, a₃)`, the decomposition of the lifting locus into quasi-canonical divisors, the Serre–Tate description at ordinary points). The definition of the invariants and the recursion behind the formula were checked against arXiv:1504.07330 and arXiv:1805.01666; the end result is audited | Add the three papers to `papers/` and re-read (item L2′). Until then the theorem is labelled "given the cited results" everywhere |
 
 ## 10. Assignment sheet
 
@@ -646,10 +676,10 @@ Out of bounds until M2 is reached:
 | WP-I | M3 | L | transcription check when `papers/` exists | WP-G interface |
 | WP-J | stretch | L | after a pin bump | — |
 | WP-K | M4 | L | after M2 | WP-G |
-| WP-L | M4 | XL | answered in prose; L1–L5 open | O7, O8 |
+| WP-L | M4 | XL | answered in prose for every `ℓ` (Theorem F); L1, L2′, L3–L5 open | O7, O8 |
 | WP-M | M4 | S | after WP-H | WP-H |
 
 The Lean cleanup requested in review of PR 40 is done (shared symbol lemmas in
 `RootCounting/Symbol.lean`, namespaces per table — `RootTable`, `ExactRoots` —,
-`IsRamified`/`IsInert`/`IsSplit`). Next up: **WP-D**; in parallel the open items L1–L5 of
-WP-L.
+`IsRamified`/`IsInert`/`IsSplit`). Next up: **WP-D**; in parallel the open items L1, L2′,
+L3–L5 of WP-L.
