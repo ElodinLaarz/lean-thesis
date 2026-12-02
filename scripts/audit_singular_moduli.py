@@ -227,16 +227,20 @@ def local_factor(p, T1, w1, T2, w2, mu):
         total += side(T1, w1, xi - 2 * w1) + side(T2, w2, xi - 2 * w2)
         return total
 
-    # the loci meet
+    # the loci meet.  Positions that do not exist get 0, as in Definition 1.
     if {T1, T2} == {'V', 'E'}:
         return 0
+    n = mu - 2 * (w1 + w2)
+    if {T1, T2} == {'V', 'L'} and n > 0:
+        return 0                              # a vertex lies on a line only for n = 0
+    if T1 == 'L' and T2 == 'L' and n == 0 and p == 2:
+        return 0                              # two lines cannot cross in one vertex
     eq = (w1 == w2)
     if T1 == 'V' and T2 == 'V':
         return sphere(p, 0, w1) if eq else 0
     if T1 == 'E' and T2 == 'E':               # the same edge
         return 2 * p**w1 if eq else 0
-    if T1 == 'L' and T2 == 'L':
-        n = mu - 2 * (w1 + w2)                # the lines share a segment of n edges
+    if T1 == 'L' and T2 == 'L':           # the lines share a segment of n edges
         if eq:
             if n == 0:
                 return sphere(p, 4, w1)
@@ -579,6 +583,8 @@ def invertible_count_formula(D, f, p, m):
 
 
 def audit_invertible(max_abs_D, fmax, norm_bound):
+    import os
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import audit_counts                        # the independent enumerator of this repo
     ok = bad = 0
     first = []
@@ -759,7 +765,7 @@ def audit_global(orc, bound, verbose=True):
     fails = []
     printed = Counter()
     region = Counter()
-    for i, d1 in enumerate(Ds):
+    for d1 in Ds:
         for d2 in Ds:
             if d2 == d1:
                 continue
@@ -818,11 +824,12 @@ def audit_global(orc, bound, verbose=True):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--bound", type=int, default=60, help="max |d| for the global audit")
+    ap.add_argument("--bound", type=int, default=None,
+                    help="max |d| for the global audit (default 60, or 32 with --quick)")
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--local-only", action="store_true")
     args = ap.parse_args()
-    bound = 32 if args.quick else args.bound
+    bound = args.bound if args.bound is not None else (32 if args.quick else 60)
     t0 = time.time()
     failed = False
 

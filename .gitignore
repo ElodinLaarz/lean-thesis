@@ -16,6 +16,8 @@ blueprint/lean_decls
 blueprint/src/*.paux
 blueprint/src/*.aux
 blueprint/src/*.log
+blueprint/src/*.out
+blueprint/src/*.toc
 singular_moduli/docbuild/.lake/
 .DS_Store
 

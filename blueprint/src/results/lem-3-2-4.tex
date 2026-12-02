@@ -30,8 +30,9 @@ polynomial when $p \mid f$; see the prime-classification node).
 \begin{definition}[Canonical ideal; admissible pair]
   \label{lem-3-2-4-def}
   \lean{QuadraticOrder.canonicalIdeal, QuadraticOrder.CanonicalAdmissible, QuadraticOrder.canonicalZSpan}
+  \leanok
   \uses{notation}
-  For integers $k \ge 0$ and $A$, the \emph{canonical ideal} attached to
+  For integers $0 \le k \le m$ and $A$, the \emph{canonical ideal} attached to
   $(p, m, k, A)$ is
   \[
     \mathfrak{a}_{k,A} \;:=\; \bigl(p^k,\; p^{m-k}(\tau - A)\bigr) \subseteq \mathcal{O}.
@@ -54,6 +55,7 @@ polynomial when $p \mid f$; see the prime-classification node).
 \begin{lemma}[$\mathbb{Z}$-spans suffice (Remark 3.2.5)]
   \label{lem-3-2-4-zspan}
   \lean{QuadraticOrder.canonicalIdeal_eq_zSpan}
+  \leanok
   \uses{lem-3-2-4-def}
   Let $(k, A)$ be admissible. Then $\mathfrak{a}_{k,A} = L_{k,A}$: every element
   of the ideal is a $\mathbb{Z}$-linear combination of the two generators.

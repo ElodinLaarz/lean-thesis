@@ -68,8 +68,12 @@
   $a(\mathsf{V}), a(\mathsf{E}), a(\mathsf{L}) = 0, 1, 2$. The function
   $N^{\mathrm{cl}}_p(t_1, w_1; t_2, w_2; \mu)$ is defined by the case table (I)--(III) of
   \texttt{proofs/q-3-0-1.md}, Theorem~B, in terms of $\sigma$, $a$ and
-  $n = \mu - 2(w_1 + w_2)$. It is the Lean function \texttt{localFactor}, which is pinned
-  by test vectors found by direct enumeration of maximal orders.
+  $n = \mu - 2(w_1 + w_2)$, and takes the value $0$ on the inputs for which
+  Definition~\ref{q-3-0-1-def} places no pair of loci ($n < 0$ with $\mu$ odd; $n > 0$
+  with types $\mathsf{V}/\mathsf{E}$ or $\mathsf{V}/\mathsf{L}$; $n = 1$ with types
+  $\mathsf{E}/\mathsf{E}$; $n = 0$, $p = 2$, types $\mathsf{L}/\mathsf{L}$). It is the
+  Lean function \texttt{localFactor}, which is pinned by test vectors found by direct
+  enumeration of maximal orders.
 \end{definition}
 
 \begin{theorem}[Closed form of the local factor]
@@ -100,7 +104,7 @@
   Let $d_1 \neq d_2$ be discriminants with conductors $f_1, f_2$, $\ell$ a prime with
   $\ell \nmid f_1$, and $\ell > 2$ or $\ell \nmid \gcd(d_1, d_2\ell^{-2v_\ell(f_2)})$. Let
   $m = (d_1d_2 - x^2)/4 > 0$ and let $F$ be the function of Lauter and Viray. If $\ell$
-  is the only finite prime with $(d_1, -m)_\ell = -1$, then
+  is the only finite prime $p$ with $(d_1, -m)_p = -1$, then
   \[
     v_\ell(F(m)) = E_\ell(m)\prod_{p \mid m,\ p \neq \ell} N_p(m),
   \]
@@ -115,7 +119,9 @@
   By the reductions of Lauter and Viray (their \S\S2--4, 6, 8), $v_\ell(F(m))$ is a
   normalized count of endomorphisms $\varphi$ of the reductions of the CM curves of
   discriminant $d_1$ with the minimal polynomial of $\tau_2$ and invariant $\pm x$.
-  Such pairs correspond, with constant multiplicity $\tfrac{w_1}{2}e$, to the maximal
+  Such pairs correspond, with constant multiplicity
+  $\tfrac12\,\#\mathcal{O}_{d_1}^\times\cdot e$ ($e$ the ramification index of $\ell$ in
+  $\mathbb{Q}(\sqrt{d_1})$), to the maximal
   orders of the quaternion algebra $(d_1, -m)$ containing $\mathbb{Z}[\tau_1, \tau_2]$
   in which both quadratic orders are optimal away from $\ell$. A maximal order is a
   family of local maximal orders: one choice at $\ell$, and $N_p(m)$ choices at

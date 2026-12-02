@@ -157,7 +157,7 @@ index (WP-C); 3.2.8 from 3.2.7 plus uniqueness of normal forms.
 | | Milestone | Packages | Meaning |
 |--|-----------|----------|---------|
 | M0 | Scaffold | WP-0 ✅ | Blueprint + CI + harness; statements frozen |
-| M1 | Chapter 3 preliminaries | WP-A ✅, WP-B ✅, WP-A2, WP-C, WP-E, WP-D | Every §3.2 lemma + Prop 3.1.1 sorry-free |
+| M1 | Chapter 3 preliminaries | WP-A ✅, WP-B ✅, WP-A2 ✅, WP-C ✅, WP-E ✅, WP-D | Every §3.2 lemma + Prop 3.1.1 sorry-free |
 | M2 | **Headline counting theorems** | WP-F, WP-G, WP-H | Thesis Ch. 3 fully formal (corrected statements) |
 | M3 | Conjecture stated | WP-I (+WP-J stretch) | LV Conj 1.7 stated over audited axioms |
 | M4 | Research | WP-K, WP-L, WP-M | Question 3.0.1 instrumentation + extensions |
@@ -447,6 +447,10 @@ unique-factorization proof as a remark, noting it needs `D ≠ 1`.
 
 - [x] **H1** ❄ `idealCount_eq_prod_primeFactors` from WP-A's `idealCount_multiplicative`
   via `Nat.multiplicative_factorization`.
+  `TODO(upstream):` `idealCount_one` and `idealCount_eq_prod_primeFactors_of_pos`
+  (`Glue.lean`) hold for every integer `d` and use only the CRT multiplicativity of the
+  index layer; `proofs/infra-glue.md` flags the statement as a `ForMathlib/` candidate.
+  Recorded here per AGENTS §6 — the human decides if and when to open a PR.
 - [ ] **H2** ❄ `invertibleIdealCount_eq_prod_primeFactors`: expose WP-A's private CRT
   `Equiv` (`Index/Basic.lean`) and restrict it to invertible ideals with G0.
 - [x] **H3** ❄ `idealCount_eq_of_coprime_conductor` (R4), from
@@ -524,7 +528,7 @@ Theorem 2.4.2 still holds. **Answered** in [proofs/q-3-0-1.md](proofs/q-3-0-1.md
 complete in prose. Theorem A is proved *given* [LV15b] §§2–4, 6, 8, which are cited.
 Nothing is refereed. Audited: `scripts/audit_singular_moduli.py` (§2).
 
-**In Lean:** `Extensions/LocalFactor.lean` defines `localFactor` and pins it with 144
+**In Lean:** `Extensions/LocalFactor.lean` defines `localFactor` and pins it with 149
 `decide` rows, 131 of them counts found by direct enumeration of maximal orders.
 
 **Open, in order of value:**
@@ -588,13 +592,13 @@ Out of bounds until M2 is reached:
 | O3 | Drop the unused `hd : IsDiscriminant d` from the two `Glue.lean` multiplicativity statements | Cosmetic; leave frozen |
 | O4 | Author confirmation of ERRATA E1–E5 | Needed before the blueprint is called ground truth |
 | O5 | Source papers in `papers/` for WP-I | Needed for E7 |
+| O6 | GitHub mirror hygiene: stale open PRs and issues from the pre-WP numbering, old `fleet/scan-*` branches | PRs and issues closed 2026-12-01. The 19 stale branches still need deleting by the repository owner |
 | O7 | Review of `proofs/q-3-0-1.md` (answer to Question 3.0.1) and of ERRATA E8–E10 (errata in [LV15b] as printed) by the author; E8–E10 then go to the authors of [LV15b] | Needed before either is cited as established. Journal: the answer was derived and audited on 2026-12-01; it is labelled "prose proof, not refereed" everywhere |
 | O8 | Pin bump to Mathlib `v4.33.0` and vendoring of the lattice tree and quaternion-order files of `anthropics/fermats-last-theorem` (Apache-2.0), to formalize Theorem B and the local–global step of Theorem A | Defer until M2 (WP-G) is done; then spike on `LT.LatticeTree` alone |
 | O9 | Docstrings of frozen declarations: one was corrected by WP-F (a false remark about `m ≥ 2w + 1`); the statement is unchanged | Accept; docstrings are not frozen, statements are |
 | O10 | The cloud environment's network allowlist gained `arxiv.org` and `digital.lib.washington.edu` (approved in-session) so the thesis and [LV15b] could be read | Keep; `papers/` is still untracked |
 | O11 | Duplicate helpers between WP-E and WP-F files (`emod_four_of_isFundamentalDiscriminant` vs `IsFundamentalDiscriminant.emod_four`; three private `emod_eight_of_kroneckerAtPrime_two_eq_*` vs the public `kroneckerAtPrime_two_eq_*_iff`; the odd-`p` squarefree step in `not_sq_dvd_normEval`) | Dedup in WP-G's first PR; not urgent ("do not polish yet") |
 | O12 | Two frozen statements in `Glue.lean` carry hypotheses their proofs do not use (`hd`; `hf`, and fundamentality beyond `D ≡ 0, 1 mod 4`); handled with a scoped `set_option linter.unusedVariables false in` | Leave frozen (extends O3) |
-| O6 | GitHub mirror hygiene: stale open PRs and issues from the pre-WP numbering, old `fleet/scan-*` branches | PRs and issues closed 2026-12-01. The 19 stale branches still need deleting by the repository owner |
 
 ## 10. Assignment sheet
 

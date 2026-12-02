@@ -16,6 +16,8 @@ The thesis asks for a reformulation of the count `𝔄(N)` of Theorem 2.4.2
   line (`p` split)
 * `sphere p k h` — the number of vertices at height `h` above a vertex of degree `k` of
   a subtree of the `(p+1)`-regular tree
+* `sideCount`, `onLineCount` — the two auxiliary counts of the case table: vertices
+  hanging off the far part of a locus, and off a line carrying a vertex or an edge
 * `localFactor p t₁ w₁ t₂ w₂ μ` — the closed form of Theorem B: the number of vertices
   at distance `w₁` from a locus of type `t₁` and `w₂` from a locus of type `t₂`, the two
   loci being in the relative position determined by `μ = v_p(m)`
@@ -30,10 +32,13 @@ proves that table from the geometry of the tree and audits it numerically.  Form
 Theorem B needs the Bruhat–Tits tree of lattices, which is not on the Mathlib pin
 (see `WORKPLAN.md`, WP-L).
 
-**Divergence from thesis.** Not in the thesis.  Combinations of `(t₁, w₁, t₂, w₂, μ)`
-that do not occur for an actual pair of embedded orders (companion, Lemma 1) are given
-the value the formula happens to produce; in particular `sphere 2 4 h` truncates to `0`
-for two lines crossing in a single vertex when `p = 2`, a position that does not exist.
+**Divergence from thesis.** Not in the thesis.  On the combinations of
+`(t₁, w₁, t₂, w₂, μ)` for which Definition 1 of the companion places no pair of loci —
+they do not occur for an actual pair of embedded orders (companion, Lemma 1) —
+`localFactor` is `0`, as in Definition 1.  With `n = μ − 2(w₁ + w₂)` these are: `n < 0`
+with `μ` odd; `n > 0` with types vertex/edge or vertex/line; `n = 1` with types
+edge/edge; and `n = 0`, `p = 2`, types line/line (two lines crossing in a single vertex
+need four directions at a vertex of degree three).
 
 **Status.** WP-L, definition and test vectors only.
 -/
@@ -87,7 +92,10 @@ the Hilbert symbol `(d₁, −m)_p` is `1`).  Write `n = μ − 2(w₁ + w₂)`.
 * `n < 0` (case (I)): the loci are disjoint, at distance `−n/2`; `μ` must be even.
 * `n = 0` (case (II)): the loci share one vertex.
 * `n > 0` (case (III)): the loci coincide (vertex/vertex, edge/edge), the edge lies on
-  the line, or the two lines share `n` edges. -/
+  the line, or the two lines share `n` edges.
+
+The value is `0` on the inputs for which no such position exists (listed in the module
+docstring). -/
 def localFactor (p : ℕ) (t₁ : LocusType) (w₁ : ℕ) (t₂ : LocusType) (w₂ : ℕ) (μ : ℕ) : ℕ :=
   let e₁ := if t₁ = .edge then 1 else 0
   let e₂ := if t₂ = .edge then 1 else 0
@@ -115,14 +123,17 @@ def localFactor (p : ℕ) (t₁ : LocusType) (w₁ : ℕ) (t₂ : LocusType) (w�
     | .vertex, .vertex => if w₁ = w₂ then sphere p 0 w₁ else 0
     | .edge, .edge => if w₁ = w₂ then 2 * p ^ w₁ else 0
     | .line, .line =>
-        if w₁ = w₂ then
+        -- two lines cannot cross in a single vertex when `p = 2`
+        if μ = 2 * (w₁ + w₂) ∧ p = 2 then 0
+        else if w₁ = w₂ then
           if μ = 2 * (w₁ + w₂) then sphere p 4 w₁
           else (μ - 2 * (w₁ + w₂) - 1) * sphere p 2 w₁ + 2 * sphere p 3 w₁
         else 2 * sphere p 2 (min w₁ w₂)
     | .vertex, .edge => 0
     | .edge, .vertex => 0
-    | .vertex, .line => onLineCount p 1 w₁ w₂
-    | .line, .vertex => onLineCount p 1 w₂ w₁
+    -- a vertex on a line occurs only for `n = 0` (companion, Lemma 1 (3))
+    | .vertex, .line => if μ = 2 * (w₁ + w₂) then onLineCount p 1 w₁ w₂ else 0
+    | .line, .vertex => if μ = 2 * (w₁ + w₂) then onLineCount p 1 w₂ w₁ else 0
     | .edge, .line => onLineCount p 2 w₁ w₂
     | .line, .edge => onLineCount p 2 w₂ w₁
 
@@ -142,6 +153,12 @@ example : localFactor 3 .edge 0 .line 2 4 = 0 := by decide
 example : localFactor 3 .vertex 2 .line 0 2 = 2 := by decide
 example : localFactor 3 .line 1 .vertex 0 2 = 0 := by decide
 example : localFactor 3 .line 2 .edge 0 2 = 1 := by decide
+-- inputs with no position (Definition 1): the value is `0`.
+example : localFactor 3 .vertex 2 .line 1 8 = 0 := by decide
+example : localFactor 2 .line 0 .line 0 0 = 0 := by decide
+example : localFactor 2 .line 1 .line 2 6 = 0 := by decide
+example : localFactor 3 .edge 1 .edge 1 5 = 0 := by decide
+example : localFactor 3 .vertex 1 .edge 1 6 = 0 := by decide
 -- (d) `p` divides both conductors — outside [LV15b, Conj. 1.7].
 example : localFactor 3 .vertex 1 .vertex 1 6 = 4 := by decide
 example : localFactor 3 .edge 1 .edge 1 6 = 6 := by decide

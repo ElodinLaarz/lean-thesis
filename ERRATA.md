@@ -253,9 +253,11 @@ is `J(d₁, d₂)` exactly) for every pair of distinct discriminants up to a bou
 
 Printed: `v_ℓ(F(m)) = ρ(m)·𝔄(m/ℓ^{1+v(cond(d₂))})`. Correct:
 `ρ(m)·𝔄(m/ℓ^{1+2v_ℓ(cond(d₂))})` — the exponent is `1 + v_ℓ(d₂/d̃₂)`, not
-`1 + v_ℓ(cond(d₂))`. With the local factors of [LV15b, Prop. 7.12] this is simply
-`e·∏_{p ∣ m, p ≠ ℓ}(local factor)` whenever `ℓ` is the one prime with
-`(d₁, −m)_ℓ = −1`, where `e` is the ramification index of `ℓ` in `ℚ(√d₁)`.
+`1 + v_ℓ(cond(d₂))`, where `d̃₂ := d₂·ℓ^{−2v_ℓ(cond(d₂))}` is the discriminant of the
+order containing `O_{d₂}` that is maximal at `ℓ` ([LV15b, §1.4]). With the local factors
+of [LV15b, Prop. 7.12] this is simply `e·∏_{p ∣ m, p ≠ ℓ}(local factor)` whenever `ℓ` is
+the only finite prime `p` with `(d₁, −m)_p = −1`, where `e` is the ramification index of
+`ℓ` in `ℚ(√d₁)`.
 
 | d₁ | d₂ | ℓ | actual `v_ℓ(J^{8/(w₁w₂)})` | printed formula |
 |----|----|---|------|------|
@@ -289,7 +291,7 @@ The local factors at `p ≠ ℓ` printed in the conjecture are correct (they are
 Theorem B in `proofs/q-3-0-1.md`). The factor at `ℓ` is not: besides the misprinted
 subscripts noted in E7, its last line ("1 otherwise", i.e. for `ℓ ∣ f`) should be the
 ramification index `e ∈ {1, 2}` of `ℓ` in `ℚ(√d_{(ℓ)})`, and the factor must vanish unless
-`ℓ` is the only finite prime with `(d₁, −m_x)_ℓ = −1`. The correct factor is `E_ℓ(m_x)`
+`ℓ` is the only finite prime `p` with `(d_{(ℓ)}, −m_x)_p = −1`. The correct factor is `E_ℓ(m_x)`
 of Theorem A. On the audit grid the conjecture with its printed `ε_ℓ` fails in a small
 number of cases, all with `ℓ ∣ f`; with `E_ℓ` it holds in every case.
 
