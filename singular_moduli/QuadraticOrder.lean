@@ -1,3 +1,4 @@
+import ForMathlib.RingTheory.Ideal.LocallyPrincipal
 import QuadraticOrder.Basic
 import QuadraticOrder.Norm
 import QuadraticOrder.Discriminant
@@ -66,6 +67,6 @@ development order: definitions, arithmetic engines, order infrastructure,
 headline counting results, glue, and finally the independent test oracle and
 the axiom audit.
 
-**Status.** WP-0 import hub.  Frozen statement stubs remain in their owning
-work-package files until those packages are completed.
+**Status.** WP-0 import hub.  Every statement frozen by WP-0 is proved in its
+owning work-package file (the last five by WP-D); the library has no `sorry`.
 -/

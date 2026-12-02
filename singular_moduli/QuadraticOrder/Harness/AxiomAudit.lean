@@ -45,8 +45,8 @@ headline names to a block below in the same pull request.  A name listed here
 that still depends on `sorry` breaks the build; that is the point.
 
 **Status.** Covers WP-0 foundations, WP-A, WP-A2, WP-B, WP-C, WP-D (D1–D4), WP-E,
-WP-F, WP-G and WP-H (H1, H2, H3): every statement frozen by WP-0 is listed, and the
-library contains no `sorry`.
+WP-F, WP-G and WP-H (H1, H2, H3).  With WP-D the last frozen `sorry` stubs are
+proved: the library contains no `sorry`.
 -/
 
 open Lean Elab Command in

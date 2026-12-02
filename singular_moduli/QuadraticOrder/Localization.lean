@@ -20,6 +20,10 @@ convention):
 
 **Proof strategy.** This file contains no proof.  It keeps the localization
 suite split into referee-sized modules while providing a stable import path.
+The three files build on one another: the norm detects the unique prime over
+`p` (3.2.2), so ideals containing a power of `p` are contracted from the
+localization (3.2.7), and equal local ideals have equal contractions (3.2.8).
 
-**Status.** WP-0 import hub; WP-D owns the frozen theorem stubs.
+**Status.** WP-0 import hub; the four frozen statements of the three files are
+proved (WP-D, D1–D3).
 -/
