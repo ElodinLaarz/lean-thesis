@@ -13,10 +13,12 @@ Formalization of *Singular Moduli and the Ideal Class Group*
   2-adic form; Lemma 3.2.4's normal form, for every prime; Proposition 3.1.1; and both
   headline theorems — **Theorem 3.1.2\*** (all ideals of norm `p^m` at a conductor
   prime) and **Corollary 3.1.3\*** (the invertible ones), in their corrected forms —
-  with the glue to arbitrary norms. Every counting statement of Chapter 3 is proved.
-- **Frozen, not yet proved:** 5 statement stubs in 4 files, all in the localization
-  package: Lemmas 3.2.2/3.2.7/3.2.8 and "invertible ⟺ locally principal". Nothing else
-  depends on them.
+  with the glue to arbitrary norms; and the localization lemmas 3.2.2, 3.2.7, 3.2.8 with
+  "invertible ⟺ locally principal". **All of Chapter 3 is proved: the library contains
+  no `sorry`,** and every headline depends only on the three standard axioms.
+- **Not formalized:** Chapter 2 (the Gross–Zagier, Dorman and Lauter–Viray statements),
+  and the theorems of the research layer below, of which only the closed forms are Lean
+  definitions.
 - **Question 3.0.1 has an answer** ([proofs/q-3-0-1.md](proofs/q-3-0-1.md)): the count in
   Lauter–Viray's formula is, prime by prime, a count of vertices in a Bruhat–Tits tree
   (Theorems A, B), with no coprimality between `m` and the conductors; and the factor at
@@ -25,8 +27,8 @@ Formalization of *Singular Moduli and the Ideal Class Group*
   `v_ℓ(J(d₁, d₂))` for **every** pair of discriminants and every prime, including `ℓ`
   dividing both conductors. Proved in prose given cited results, not refereed, and
   audited against class-polynomial resultants.
-- **Next:** the localization package WP-D, and the open items of Question 3.0.1.
-  See [WORKPLAN.md](WORKPLAN.md).
+- **Next:** the Chapter 2 statement layer (needs the source papers in `papers/`), and
+  the open items of Question 3.0.1. See [WORKPLAN.md](WORKPLAN.md).
 
 ## Orientation
 
@@ -63,5 +65,5 @@ python3 scripts/audit_counts.py
 python3 scripts/audit_singular_moduli.py --quick
 ```
 
-The build is expected to report exactly the frozen `sorry` warnings and nothing else.
+The build is expected to complete with no warnings: there is no `sorry` left.
 `main` is PR-gated and CI must be green.

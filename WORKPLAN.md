@@ -19,15 +19,18 @@ Theorem 3.1.2\*, is proved** — and Question 3.0.1 has an answer with a prose p
 numerical audit ([proofs/q-3-0-1.md](proofs/q-3-0-1.md), §6 "WP-L").
 
 **2026-12-02:** WP-G and H2 landed — **headline #2, Corollary 3.1.3\*, is proved**, and
-with it every counting statement of Chapter 3 (milestone M2). 5 `sorry`s remain, all in
-the localization package WP-D.
+with it every counting statement of Chapter 3 (milestone M2). Later the same day WP-D
+landed as well: **the library contains no `sorry`.** Every statement frozen by WP-0 —
+all of the thesis's Chapter 3, in its corrected form — is machine-checked on the three
+standard axioms. Question 3.0.1 is answered in prose for every prime and every pair of
+conductors (Theorem F).
 
 ---
 
 ## 1. Status board
 
 Build: `cd singular_moduli && lake exe cache get && lake build` — green on Lean 4.28.0 /
-Mathlib `v4.28.0`, 2212 jobs, no warnings other than the frozen `sorry`s.
+Mathlib `v4.28.0`, 2379 jobs, **no warnings** (there is no `sorry` left).
 
 | WP | Milestone | State | `sorry`s left | Where |
 |----|-----------|-------|:---:|-------|
@@ -41,15 +44,15 @@ Mathlib `v4.28.0`, 2212 jobs, no warnings other than the frozen `sorry`s.
 | WP-E Proposition 3.1.1 | M1 | ✅ done (2026-12-01) | — | `MaximalCase.lean`, `RootCounting/{IntegerRoots,Maximal,Symbol}.lean` |
 | WP-H glue for arbitrary `n` | M2 | ✅ done (2026-12-02) | — | `Glue.lean`, `RootCounting/CoprimeConductor.lean` |
 | **WP-G Corollary 3.1.3\*** (headline #2) + invertibility | M2 | ✅ done (2026-12-02) | — | `InvertibleCount.lean`, `InvertibleCount/{Summation,RootLift,Levels,Uniform}.lean`, `CanonicalForm/Invertible.lean`, `Index/{InvertibleBasic,InvertibleCoprime}.lean` |
-| **WP-D** localization (Lem 3.2.2/7/8) | M1 | ⏭ next; **off critical path** | 4 + 1 | `Localization/*`, `Index/Invertible.lean` |
+| WP-D localization (Lem 3.2.2/7/8), invertible ⟺ locally principal | M1 | ✅ done (2026-12-02) | — | `Localization/{Basic,PrincipalMin,PrincipalEq}.lean`, `Index/Invertible.lean`, `ForMathlib/RingTheory/Ideal/LocallyPrincipal.lean` |
 | WP-L Question 3.0.1 | M4 | answered in prose + audited, for every prime and every pair of conductors (Theorem F, 2026-12-02); closed forms defined in Lean | — | `proofs/q-3-0-1.md`, `Extensions/{LocalFactor,EllFactor}.lean`, `scripts/audit_singular_moduli.py` |
 | WP-I, WP-J, WP-K | M3–M4 | not started | — | — |
 | WP-M `𝔾_a`/`𝔾_m`/`ℙ¹` observation | M4 | counting statement proved (2026-12-02, item L3 of WP-L); the torsor structure is prose only | — | `InvertibleCount/Torus.lean` |
 
-Total: **5 `sorry`s in 4 files**, all of them frozen WP-0 statement stubs owned by WP-D:
-`Localization/Basic.lean` 2, `Localization/PrincipalMin.lean` 1,
-`Localization/PrincipalEq.lean` 1, and `isInvertibleIdeal_iff_isLocallyPrincipal` in
-`Index/Invertible.lean`.
+Total: **0 `sorry`s.** The 25 frozen stubs of WP-0 are all proved; `check_frozen`-style
+comparison with the base shows no statement changed. What is not formalized is outside
+WP-0: Chapter 2 (WP-I, WP-J), the embedding `𝒪_d ↪ 𝒪_D` (WP-K), and the theorems of the
+research layer WP-L (only their closed forms are Lean definitions).
 
 ## 2. Statement audit (2026-12-01)
 
@@ -163,7 +166,7 @@ index (WP-C); 3.2.8 from 3.2.7 plus uniqueness of normal forms.
 | | Milestone | Packages | Meaning |
 |--|-----------|----------|---------|
 | M0 | Scaffold | WP-0 ✅ | Blueprint + CI + harness; statements frozen |
-| M1 | Chapter 3 preliminaries | WP-A ✅, WP-B ✅, WP-A2 ✅, WP-C ✅, WP-E ✅, WP-D | Every §3.2 lemma + Prop 3.1.1 sorry-free |
+| M1 | Chapter 3 preliminaries ✅ | WP-A ✅, WP-B ✅, WP-A2 ✅, WP-C ✅, WP-E ✅, WP-D ✅ | Every §3.2 lemma + Prop 3.1.1 sorry-free; reached 2026-12-02 |
 | M2 | **Headline counting theorems** ✅ | WP-F ✅, WP-G ✅, WP-H ✅ | Thesis Ch. 3 counting statements fully formal (corrected statements); reached 2026-12-02 |
 | M3 | Conjecture stated | WP-I (+WP-J stretch) | LV Conj 1.7 stated over audited axioms |
 | M4 | Research | WP-K, WP-L, WP-M | Question 3.0.1 instrumentation + extensions |
@@ -189,9 +192,9 @@ flowchart LR
 ```
 
 **Order of attack** (one owner): WP-A2 ✅ → WP-C ✅ → F1–F2 ✅ → WP-F ✅ → WP-E ✅ →
-H1, H3 ✅ → G0–G5 ✅ → H2 ✅ → **WP-D**. Both headlines are proved. What is left of the
-thesis's Chapter 3 is the localization suite WP-D (Lemmas 3.2.2, 3.2.7, 3.2.8 and
-"invertible ⟺ locally principal"), which nothing else consumes.
+H1, H3 ✅ → G0–G5 ✅ → H2 ✅ → WP-D ✅. Chapter 3 is complete. The next packages are
+the Chapter 2 statement layer (WP-I), which needs the source papers in `papers/`
+(decision O5), and the open items of WP-L.
 
 ## 5. Working agreements (every package)
 
@@ -495,19 +498,30 @@ unique-factorization proof as a remark, noting it needs `D ≠ 1`.
 **Docs first:** replace Part 2 of `proofs/infra-glue.md` by the root bijection.
 **Done when:** `Glue.lean` sorry-free.
 
-### WP-D — Localization suite (Lemmas 3.2.2, 3.2.7, 3.2.8) (M) — off critical path
+### WP-D — Localization suite (Lemmas 3.2.2, 3.2.7, 3.2.8) (M) ✅
 
 **Depends on:** WP-A2, WP-C. **Unblocks:** nothing before M3; completes thesis coverage.
+**Done 2026-12-02.** D1 as sketched (the unique prime is stable under conjugation; new:
+`add_smul_tau_mem_iff_dvd_normForm`, `exists_mul_conj_eq_intCast_of_notMem`). D2 **not**
+through the primary bridge: a direct lemma, `comap_map_eq_self_of_natCast_pow_mem` — an
+ideal containing a power of `p` is the contraction of its extension — which needs no
+case split at `r = ν = 0`; the thesis's literal statement is
+`algebraMap_natCast_pow_mem_map_span_tau_sub_iff`. D3 from D2 and the uniqueness of the
+normal form. D4 **not** through `ClassGroup`: an elementary colon-ideal argument, stated
+for general rings in `ForMathlib/RingTheory/Ideal/LocallyPrincipal.lean`
+(`Ideal.exists_mul_eq_span_singleton_iff_isPrincipal_map`); the frozen theorem is its
+instance. The risk recorded for D4 did not materialize and no statement changed. D5 is
+open (optional).
 
-- [ ] **D1** Lemma 3.2.2 ⇒ ❄ `isUnit_algebraMap_atPrime_iff_not_dvd_norm`,
+- [x] **D1** Lemma 3.2.2 ⇒ ❄ `isUnit_algebraMap_atPrime_iff_not_dvd_norm`,
   ❄ `exists_int_denominator`. `conj P` is a prime over `p`, so `conj P = P`; hence
   `z ∉ P ⇒ z·conj z = N(z) ∉ P ⇒ p ∤ N(z)`; and `1/s = conj s / N(s)`.
-- [ ] **D2** Lemma 3.2.7 ⇒ ❄ `comap_map_span_tau_sub_eq_canonicalIdeal`. The canonical
+- [x] **D2** Lemma 3.2.7 ⇒ ❄ `comap_map_span_tau_sub_eq_canonicalIdeal`. The canonical
   ideal `I = (p^(r+ν), p^r(τ − a))` is primary with radical `P`
   (`isPrimary_of_idealIndex_prime_pow` + C2), so it is its own contraction; and
   `p^(r+ν)·u = p^r(τ − a)·(conj τ − a)` with `u ∉ P`.
-- [ ] **D3** Lemma 3.2.8 ⇒ ❄ `map_span_tau_sub_eq_iff`, from D2 and C4.
-- [ ] **D4** ❄ `isInvertibleIdeal_iff_isLocallyPrincipal`. (⇒): the localization is a
+- [x] **D3** Lemma 3.2.8 ⇒ ❄ `map_span_tau_sub_eq_iff`, from D2 and C4.
+- [x] **D4** ❄ `isInvertibleIdeal_iff_isLocallyPrincipal`. (⇒): the localization is a
   local domain, so its class group is trivial (`ClassGroup.equivPic` + the Picard
   instance) and `ClassGroup.isPrincipal_of_isUnit_coeIdeal` applies. (⇐): local-to-global
   for `I·(𝒪 : I) = 𝒪`. **The one frozen statement that needs non-elementary Mathlib API —
@@ -635,9 +649,8 @@ Out of bounds until M2 is reached:
 ## 8. Risks, ranked
 
 1. ~~**C6 plumbing** (WP-C).~~ Retired: C6 landed as a bundled `Equiv`.
-2. **D4 invertible ⟺ locally principal.** Needs fractional-ideal API outside the Dedekind
-   setting. *Mitigation:* it is off the critical path (R3); if it stalls, it is the one
-   place a statement change might be proposed (e.g. restrict to ideals of finite index).
+2. ~~**D4 invertible ⟺ locally principal.**~~ Retired: proved as frozen, by an elementary
+   argument with the colon ideal; no fractional-ideal or class-group API was needed.
 3. ~~**F0/F2 two-adic bookkeeping.**~~ Retired: the table is proved; the `p`-uniform form
    removes the 2-adic case split from WP-F and WP-G.
 4. **ERRATA not yet author-confirmed.** *Mitigation:* three independent enumerations
@@ -678,7 +691,7 @@ Out of bounds until M2 is reached:
 | WP-G | M2 | M | ✅ done | — |
 | WP-E | M1 | S | ✅ done | — |
 | WP-H | M2 | S–M | ✅ done | — |
-| WP-D | M1 | M | **now** | — |
+| WP-D | M1 | M | ✅ done | — |
 | WP-I | M3 | L | transcription check when `papers/` exists | WP-G interface |
 | WP-J | stretch | L | after a pin bump | — |
 | WP-K | M4 | L | after M2 | WP-G |
@@ -687,5 +700,6 @@ Out of bounds until M2 is reached:
 
 The Lean cleanup requested in review of PR 40 is done (shared symbol lemmas in
 `RootCounting/Symbol.lean`, namespaces per table — `RootTable`, `ExactRoots` —,
-`IsRamified`/`IsInert`/`IsSplit`). Next up: **WP-D**; in parallel the open items L1, L2′,
-L3–L5 of WP-L.
+`IsRamified`/`IsInert`/`IsSplit`). Chapter 3 is complete. Next up: **WP-I** once the
+source papers are in `papers/`; in parallel the open items L1, L2′, L4, L5 of WP-L and a
+second prose round for the documents the style pass has not reached.

@@ -8,8 +8,8 @@ Lean form is narrower, wider, or corrected.
 What to build next lives in [WORKPLAN.md](WORKPLAN.md); the binding write-up and
 file-header rules live in [AGENTS.md](AGENTS.md) §3. This file is the *reference*.
 
-Last synchronized with the tree: 2026-12-02, after WP-G and WP-H (5 `sorry`s, all frozen
-statement stubs of WP-D).
+Last synchronized with the tree: 2026-12-02, after WP-D (no `sorry` left: every frozen
+statement of Chapter 3 is proved).
 
 Legend: ✅ proved · 🧊 statement frozen, proof is a `sorry` stub · ⚠️ partially covered ·
 ⛔ no Lean declaration yet. "WP-x" names the owning work package.
@@ -60,13 +60,13 @@ that must be checked against the source papers.
 | Thesis | Lean | File | Status |
 |--------|------|------|:--:|
 | Prop 3.2.1 (primes of `O` over `p` ↔ irreducible factors of `ḡ`) | `polyMod*`, `quadraticOrderModP_equiv_polyModQuot`, `prime_inert_iff`, `prime_ramified_iff`, `prime_split_iff`, `existsUnique_isPrime_mem_of_dvd_conductor` | `Prime/*` | ⚠️ The quotient isomorphism `O/(p) ≅ 𝔽_p[X]/(ḡ)` is proved for every `p`; the inert/ramified/split criteria only for **odd** `p`; uniqueness of the prime over `p ∣ f` for every `p`. The proposition *as stated* (explicit list of primes over `p`) has no declaration |
-| Lemma 3.2.2 (`O_𝔭 = ℤ_(p)[τ]`, unit criterion) | `exists_int_denominator`, `isUnit_algebraMap_atPrime_iff_not_dvd_norm` | `Localization/Basic.lean` | 🧊 WP-D. **Narrower than the thesis**: frozen for `p ∣ f`; the thesis states it for every non-split prime (ERRATA E6.10) |
+| Lemma 3.2.2 (`O_𝔭 = ℤ_(p)[τ]`, unit criterion) | `exists_int_denominator`, `isUnit_algebraMap_atPrime_iff_not_dvd_norm` | `Localization/Basic.lean` | ✅ WP-D (with `add_smul_tau_mem_iff_dvd_normForm`: `x + yτ ∈ P ⟺ p ∣ N(x + yτ)`). **Narrower than the thesis**: frozen for `p ∣ f`; the thesis states it for every non-split prime (ERRATA E6.10) |
 | Remark 3.2.3 (split in `O` ⇔ split in `O_K` and `p ∤ f`) | — | — | ⛔ Only its consequence used in Ch. 3 (unique prime over `p ∣ f`) is proved |
 | Lemma 3.2.4 (normal form) | `canonicalIdeal`, `CanonicalAdmissible`; `idealIndex_canonicalIdeal`, `canonicalIdeal_minimal_pow`, `exists_canonicalIdeal_eq`, `canonicalIdeal_inj`, `idealCount_prime_pow_eq_sum_rootCount` | `CanonicalForm.lean`, `CanonicalForm/{Membership,Index,Uniqueness,Existence,Count,Bijection}.lean` | ✅ WP-C. **Stronger than the thesis**: proved for every prime `p` and every `d` (`…_of_prime` forms), with the minimality clause (ERRATA E6.4b) and the summation formula |
 | Remark 3.2.5 (ℤ-spans suffice) | `canonicalZSpan`, `canonicalIdeal_eq_zSpan` | `CanonicalForm.lean` | ✅ |
 | Lemma 3.2.6 (roots of `x² ≡ p^{2r}u mod p^s`) | `cardSqrts`, `cardSqrts_prime`, `cardSqrts_prime_pow_coprime`, `cardSqrts_prime_pow_even_val_reduction`, `cardSqrts_prime_pow_even_val`, `cardSqrts_odd_val_eq_zero`, `cardSqrts_zero`, `cardSqrts_two`, `cardSqrts_four_odd`, `cardSqrts_eight`, `cardSqrts_two_pow_even_val`; `ZMod.sqrtCard_two_pow_unit` | `RootCounting/*`, `ForMathlib/Data/ZMod/SqrtCard.lean` | ✅ every `p`. States the count directly; the `p = 2` condition is on `s − 2r` (ERRATA E3, E6.5) |
-| Lemma 3.2.7 (minimal `p`-power in `(p^r(τ − s))O_𝔭`) | `comap_map_span_tau_sub_eq_canonicalIdeal` | `Localization/PrincipalMin.lean` | 🧊 WP-D. Stated as the full contraction identity; shift variable renamed `a` (ERRATA E6.7) |
-| Lemma 3.2.8 (equality of principal local ideals) | `map_span_tau_sub_eq_iff` | `Localization/PrincipalEq.lean` | 🧊 WP-D |
+| Lemma 3.2.7 (minimal `p`-power in `(p^r(τ − s))O_𝔭`) | `comap_map_span_tau_sub_eq_canonicalIdeal`; the thesis's literal statement is `algebraMap_natCast_pow_mem_map_span_tau_sub_iff`; `comap_map_eq_self_of_natCast_pow_mem` | `Localization/PrincipalMin.lean` | ✅ WP-D. Stated as the full contraction identity; shift variable renamed `a` (ERRATA E6.7). Proved by a direct contraction lemma, not by the thesis's determinant computation |
+| Lemma 3.2.8 (equality of principal local ideals) | `map_span_tau_sub_eq_iff`, `map_span_tau_sub_eq_iff_canonicalIdeal_eq` | `Localization/PrincipalEq.lean` | ✅ WP-D |
 
 ### §3.3 Proofs, §3.4 Conclusion
 
@@ -85,7 +85,7 @@ that must be checked against the source papers.
 | Positive definiteness of the norm; `O_d` is an integral domain | `four_mul_normForm`, `normForm_nonneg`, `normForm_eq_zero_iff`, `isDomain_of_isDiscriminant` | `Domain.lean` | ✅ |
 | CRT multiplicativity of the index; finiteness; multiplicativity of the count | `idealIndex_mul_of_codisjoint`, `finite_setOf_idealIndex_eq`, `idealCount_multiplicative` | `Index/Basic.lean` | ✅ |
 | Bridge: index `p^m` ⇒ primary, for `p ∣ f` (ERRATA E6.4a) | `isPrimary_of_idealIndex_prime_pow` | `Index/Primary.lean` | ✅ |
-| Invertible ⇔ locally principal; coprime to conductor ⇒ invertible; calculus of invertible ideals | `IsLocallyPrincipal`, `isInvertibleIdeal_iff_isLocallyPrincipal`; `isInvertibleIdeal_of_coprime_conductor`; `IsInvertibleIdeal.ne_bot`, `.of_mul_left`, `.of_mul_right`, `.mul` | `Index/Invertible.lean`, `Index/{InvertibleBasic,InvertibleCoprime}.lean` | ✅ coprime-to-conductor and the calculus (WP-G); 🧊 the locally-principal equivalence (WP-D) |
+| Invertible ⇔ locally principal; coprime to conductor ⇒ invertible; calculus of invertible ideals | `IsLocallyPrincipal`, `isInvertibleIdeal_iff_isLocallyPrincipal` (instance of `Ideal.exists_mul_eq_span_singleton_iff_isPrincipal_map`); `isInvertibleIdeal_of_coprime_conductor`; `IsInvertibleIdeal.ne_bot`, `.of_mul_left`, `.of_mul_right`, `.mul` | `Index/Invertible.lean`, `Index/{InvertibleBasic,InvertibleCoprime}.lean`, `ForMathlib/RingTheory/Ideal/LocallyPrincipal.lean` | ✅ WP-G (coprime to the conductor, the calculus) and WP-D (the locally-principal equivalence, by an elementary colon-ideal argument for general rings) |
 | Counts for arbitrary `n`; transfer to the maximal order | `idealCount_eq_prod_primeFactors`, `idealCount_eq_of_coprime_conductor`, `invertibleIdealCount_eq_prod_primeFactors` (general forms `idealCount_eq_prod_primeFactors_of_pos`, `rootCountMod_eq_of_coprime_conductor`, `idealCount_eq_of_coprime_of_eq_mul_sq`, `invertibleIdealCount_multiplicative`, `invertibleIdealCount_eq_prod_primeFactors_of_pos`) | `Glue.lean`, `RootCounting/CoprimeConductor.lean` | ✅ WP-H |
 | Brute-force enumerator and regression vectors | `Harness.idealCountBrute`, `Harness.invertibleIdealCountBrute`, `Harness.rootCountBrute` | `Harness/*` | ✅ (test oracle, `native_decide`) |
 | Independent audit of every frozen statement | — | `scripts/audit_counts.py` | ✅ (Python oracle, outside Lean) |
