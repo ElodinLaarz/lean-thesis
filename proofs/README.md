@@ -16,23 +16,23 @@ of each file lives in `blueprint/src/results/<id>.tex`.
 | `lem-3-2-6` | Square-root counts mod p^s (all p, corrected) | `RootCounting/*` | proved (WP-B) |
 | `infra-index` | Index layer: finiteness, CRT multiplicativity, primary bridge | `Index/{Basic,Primary}.lean` | proved (WP-A) |
 | `infra-units` | Units of imaginary quadratic orders; coordinates, conjugation, integral domain | `Units.lean`, `Coords.lean`, `Conj.lean`, `Domain.lean` | proved (units for d < −4: WP-A; the rest: WP-A2) |
-| `lem-3-2-2` | Localization at the unique prime over p | `Localization/Basic.lean` | WP-D |
+| `lem-3-2-2` | Localization at the unique prime over p | `Localization/Basic.lean` | proved (WP-D) |
 | `lem-3-2-4` | Normal-form bijection (keystone), every prime | `CanonicalForm.lean`, `CanonicalForm/{Membership,Index,Uniqueness,Existence,Count,Bijection}.lean` | proved (WP-C) |
-| `lem-3-2-7` | Minimal p-power in a principal local ideal | `Localization/PrincipalMin.lean` | WP-D |
-| `lem-3-2-8` | Equality criterion for principal local ideals | `Localization/PrincipalEq.lean` | WP-D |
+| `lem-3-2-7` | Contraction of a principal local ideal; its minimal p-power | `Localization/PrincipalMin.lean` | proved (WP-D) |
+| `lem-3-2-8` | Equality criterion for principal local ideals | `Localization/PrincipalEq.lean` | proved (WP-D) |
 | `prop-3-1-1` | Ideal counts in the maximal order | `MaximalCase.lean`, `RootCounting/{IntegerRoots,Maximal,Symbol}.lean` | proved (WP-E) |
 | `thm-3-1-2` | **Theorem 3.1.2\*** — all ideals of norm p^m (corrected) | `IdealCount.lean`, `RootCounting/{CompleteSquare,Symbol,ConductorValuation,Order}.lean` | proved (WP-F) |
 | `cor-3-1-3` | **Corollary 3.1.3\*** — invertible ideals (corrected) | `InvertibleCount.lean`, `InvertibleCount/{Summation,RootLift,Levels,Uniform}.lean` | proved (WP-G) |
-| `infra-invertibility` | Invertible ideals: calculus, the criterion for normal-form ideals, coprime to the conductor ⇒ invertible; invertible ⇔ locally principal | `Index/{Invertible,InvertibleBasic,InvertibleCoprime}.lean`, `CanonicalForm/Invertible.lean` | proved (WP-G), except the locally-principal equivalence (WP-D) |
+| `infra-invertibility` | Invertible ideals: calculus, the criterion for normal-form ideals, coprime to the conductor ⇒ invertible; invertible ⇔ locally principal | `Index/{Invertible,InvertibleBasic,InvertibleCoprime}.lean`, `CanonicalForm/Invertible.lean`, `ForMathlib/RingTheory/Ideal/LocallyPrincipal.lean` | proved (WP-G; the locally-principal equivalence: WP-D) |
 | `infra-glue` | Counts for arbitrary norm n | `Glue.lean`, `RootCounting/CoprimeConductor.lean` | proved (WP-H) |
 | `q-3-0-1` | **Question 3.0.1** — the local factor at conductor primes; Lauter–Viray's count without the coprimality hypothesis; the factor at `ℓ` for every pair of conductors (Theorem F); invertible ideals at a conductor prime | `Extensions/LocalFactor.lean`, `Extensions/EllFactor.lean` (closed forms only) | research layer: prose + numerical audit |
 
 Chapter 2 documents (Gross–Zagier, Dorman, Lauter–Viray statements) are added by WP-I;
 the statements have been checked against [LV15b] and against computation (ERRATA E7–E10).
 
-Lemmas 3.2.7/3.2.8 are still scheduled for a doc-first rewrite to shorter routes before
-their Lean work starts (WP-D); see [WORKPLAN.md](../WORKPLAN.md) §3 (R5) and the "Docs
-first" line of that package.
+Lemmas 3.2.2/3.2.7/3.2.8 were rewritten to the short routes of
+[WORKPLAN.md](../WORKPLAN.md) §3 (R5) before their Lean proofs (WP-D); the thesis's own
+arguments are summarized in the Remarks of each document.
 
 ## Style of a proof document
 
