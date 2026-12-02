@@ -32,10 +32,23 @@ Three independent computations are compared.
       J(d1,d2) on the nose.  Every pair of discriminants up to the bound, every prime l.
   Part S.  The statements as printed in [LV15b] (and transcribed in ERRATA E7) are
       evaluated on the same data; see ERRATA E8-E10 for what this finds.
+  Part U.  Theorem F of proofs/q-3-0-1.md: the factor at l with NO hypothesis on l or on
+      the conductors (l may divide both, and l = 2 may ramify in both fields),
+
+          v_l(F(m)) = I_l * prod_{p | m, p != l} N_p(m),
+
+      where I_l is the intersection number of two divisors of quasi-canonical liftings,
+      a second difference of Gross-Keating lengths, with the closed form `ell_factor`.
+      Local part (pure Python): the closed form against the second difference, and the
+      Gross-Keating invariants of Z_l + l^c1 O_1 + l^c2 O_2 (Lemma G) against a direct
+      enumeration.  Global part (PARI): the sum over x against the resultants, for every
+      pair and every prime up to the bound, and for the pairs with a common conductor
+      prime up to a larger bound.
 
 Usage:  python3 scripts/audit_singular_moduli.py            (bound 60, ~3 min)
         python3 scripts/audit_singular_moduli.py --quick    (bound 32, ~15 s)
         python3 scripts/audit_singular_moduli.py --bound 100
+        python3 scripts/audit_singular_moduli.py --common-bound 1200   (Part U, longer)
         python3 scripts/audit_singular_moduli.py --local-only   (no PARI needed)
 Exit status 0 iff every check passes.
 """
@@ -822,14 +835,237 @@ def audit_global(orc, bound, verbose=True):
     return stats, fails, printed, region
 
 
+# --------------------------------------------------------------------------------------
+# The factor at l for every pair of conductors (proofs/q-3-0-1.md, Theorem F)
+# --------------------------------------------------------------------------------------
+
+def gross_keating_length(a2, a3, l):
+    """alpha_l(0, a2, a3) of Gross and Keating [GK93, Prop. 5.4, case a1 = 0]: the length of
+    W[[t]]/(I(phi1) + I(phi2)), the locus in the deformation space of a supersingular
+    formal group where two endomorphisms phi1, phi2 lift, when the lattice
+    Z_l + Z_l phi1 + Z_l phi2 has Gross-Keating invariants (0, a2, a3)."""
+    if a2 % 2 == 0:
+        k = a2 // 2
+        return sum((a2 + a3 - 4 * i) * l**i for i in range(k)) + Fr(a3 - a2 + 1, 2) * l**k
+    return Fr(sum((a2 + a3 - 4 * i) * l**i for i in range((a2 + 1) // 2)))
+
+
+def ell_factor_gk(l, dl1, s1, dl2, s2, mu):
+    """I_l as it is defined: the intersection number of the quasi-canonical divisors of
+    levels s1, s2, i.e. the second difference in (c1, c2) of the Gross-Keating lengths of
+    Z_l + l^c1 O_1 + l^c2 O_2, whose invariants are (0, a2, a3) with
+    a2 = min(2 c1 + dl1, 2 c2 + dl2), a2 + a3 = mu + 2 c1 + 2 c2   (Lemma G).
+    dl_i = 1 if l ramifies in Q(sqrt(d_i)), else 0; mu = v_l of the reduced discriminant
+    of Z_l[O_1, O_2] (the two maximal orders)."""
+    def T(c1, c2):
+        if c1 < 0 or c2 < 0:
+            return 0
+        a2 = min(2 * c1 + dl1, 2 * c2 + dl2)
+        return gross_keating_length(a2, mu + 2 * c1 + 2 * c2 - a2, l)
+    return T(s1, s2) - T(s1 - 1, s2) - T(s1, s2 - 1) + T(s1 - 1, s2 - 1)
+
+
+def deg_quasi_canonical(l, dl, s):
+    """Degree over W of the divisor of quasi-canonical liftings of level s: 1 or
+    l^s + l^(s-1) if l is inert, 2 l^s if l is ramified."""
+    if dl:
+        return 2 * l**s
+    return 1 if s == 0 else l**s + l**(s - 1)
+
+
+def ell_factor(l, dl1, s1, dl2, s2, mu):
+    """I_l in closed form (Theorem F).  With N_i = 2 s_i + dl_i:
+    N1 != N2: the degree of the divisor of smaller N;
+    N1 = N2, both ramified: mu l^s;
+    N1 = N2, both inert:    (mu+1)/2 (l^s + l^(s-1)) + l^(s-1)  (s >= 1), (mu+1)/2  (s = 0)."""
+    n1, n2 = 2 * s1 + dl1, 2 * s2 + dl2
+    if n1 != n2:
+        return Fr(deg_quasi_canonical(l, dl1, s1) if n1 < n2 else deg_quasi_canonical(l, dl2, s2))
+    if dl1:
+        return Fr(mu * l**s1)
+    if s1 == 0:
+        return Fr(mu + 1, 2)
+    return Fr(mu + 1, 2) * (l**s1 + l**(s1 - 1)) + l**(s1 - 1)
+
+
+def level_invariant(Delta, l):
+    """n(phi) = max{n : phi in Z_l + pi^n O_B} for an element phi of the maximal order of
+    the quaternion division algebra over Q_l whose minimal polynomial has discriminant
+    Delta: the largest v_l of that polynomial at an integer.  None if Delta is a square
+    in Q_l (no such phi)."""
+    if Delta == 0:
+        return None
+    if l != 2:
+        v = val(Delta, l)
+        if v % 2 == 0 and legendre(Delta // l**v, l) == 1:
+            return None
+        return v
+    if Delta % 4 == 1:
+        return None if Delta % 8 == 1 else 0
+    q, j = Delta // 4, 0                    # n = max_s v_2(s^2 - q)
+    while q % 4 == 0:
+        q //= 4
+        j += 1
+    if q % 4 in (2, 3):
+        return 2 * j + 1
+    return None if q % 8 == 1 else 2 * j + 2
+
+
+def gk_invariants_enumerated(l, dt1, dt2, xt, c1, c2):
+    """(a2, a3) of Z_l + l^c1 O_dt1 + l^c2 O_dt2 from the definition used in Lemma G:
+    the least and the greatest level invariant of a primitive u tau_1 + v tau_2, whose
+    discriminant is u^2 A + 2 u v B + v^2 C."""
+    A, B, C = l**(2 * c1) * dt1, l**(c1 + c2) * xt, l**(2 * c2) * dt2
+    M = l**(val(A * C - B * B, l) + 3)
+    lo = hi = None
+    for u, v in [(1, v) for v in range(M)] + [(l * u, 1) for u in range(M // l)]:
+        n = level_invariant(u * u * A + 2 * u * v * B + v * v * C, l)
+        if n is None:
+            return None
+        lo = n if lo is None else min(lo, n)
+        hi = n if hi is None else max(hi, n)
+    return lo, hi
+
+
+def audit_ell_factor(primes, maxd, cmax):
+    """Pure Python.  (1) closed form of I_l = second difference of Gross-Keating lengths;
+    (2) Lemma G: enumerated invariants = (min(2c1+dl1, 2c2+dl2), v_l(m) + 2c1 + 2c2 - a2)."""
+    n1 = 0
+    bad1 = []
+    for l in (2, 3, 5, 7, 11):
+        for dl1 in (0, 1):
+            for dl2 in (0, 1):
+                for mu in range(1, 14):
+                    # what occurs: inert/inert mu odd; mixed mu = 1; ramified/ramified mu >= 2
+                    if (dl1, dl2) == (0, 0) and mu % 2 == 0:
+                        continue
+                    if dl1 != dl2 and mu != 1:
+                        continue
+                    if (dl1, dl2) == (1, 1) and mu < 2:
+                        continue
+                    for s1 in range(6):
+                        for s2 in range(6):
+                            a = ell_factor(l, dl1, s1, dl2, s2, mu)
+                            b = ell_factor_gk(l, dl1, s1, dl2, s2, mu)
+                            n1 += 1
+                            if a != b:
+                                bad1.append((l, dl1, s1, dl2, s2, mu, a, b))
+    n2 = 0
+    bad2 = []
+    seen = Counter()
+    for l in primes:
+        fund = [d for d in range(-3, -maxd - 1, -1)
+                if is_disc(d) and conductor(d) % l and local_type(d, l)[0] != "L"]
+        for i, d1 in enumerate(fund):
+            for d2 in fund[i:]:
+                dl1 = 1 if local_type(d1, l)[0] == "E" else 0
+                dl2 = 1 if local_type(d2, l)[0] == "E" else 0
+                for xt in xs(d1, d2):
+                    mt = (d1 * d2 - xt * xt) // 4
+                    if mt <= 0 or hilbert(d1, -mt, l) != -1:
+                        continue
+                    key = (l, dl1, dl2, val(mt, l))
+                    if seen[key] >= 6:
+                        continue
+                    seen[key] += 1
+                    for c1 in range(cmax + 1):
+                        for c2 in range(cmax + 1):
+                            got = gk_invariants_enumerated(l, d1, d2, xt, c1, c2)
+                            a2 = min(2 * c1 + dl1, 2 * c2 + dl2)
+                            want = (a2, val(mt, l) + 2 * c1 + 2 * c2 - a2)
+                            n2 += 1
+                            if got != want:
+                                bad2.append((l, d1, d2, xt, c1, c2, got, want))
+    return n1, bad1, n2, bad2, len(seen)
+
+
+def H_uniform(orc, d1, d2, l):
+    """The m = 0 term for every pair: if d1/d2 = l^(2k) with k != 0 it is (4/W) h of the
+    discriminant of smaller absolute value, else 0."""
+    a, b = (d1, d2) if abs(d1) < abs(d2) else (d2, d1)
+    q, k = b, 0
+    while q != a and q % (l * l) == 0 and is_disc(q // (l * l)):
+        q //= l * l
+        k += 1
+    return Fr(4 * orc.h(a), units(a)) if (q == a and k > 0) else Fr(0)
+
+
+def predict_uniform(orc, d1, d2, l):
+    """v_l(J(d1,d2)^(8/(W1 W2))) by Theorem F: no hypothesis on l or on the conductors.
+    The sum runs over the invariants xt of the pair of orders maximal at l."""
+    (t1, s1), (t2, s2) = local_type(d1, l), local_type(d2, l)
+    dt1, dt2 = d1 // l**(2 * s1), d2 // l**(2 * s2)
+    total = H_uniform(orc, d1, d2, l)
+    if "L" in (t1, t2):
+        return total
+    dl1, dl2 = int(t1 == "E"), int(t2 == "E")
+    for xt in xs(dt1, dt2):
+        mt = (dt1 * dt2 - xt * xt) // 4
+        if mt % l or unique_bad_prime(dt1, mt) != l:
+            continue
+        x = xt * l**(s1 + s2)
+        prod = 1
+        for p in factor(mt):
+            if p != l:
+                prod *= N_p(d1, d2, x, p)
+                if prod == 0:
+                    break
+        if prod:
+            total += ell_factor(l, dl1, s1, dl2, s2, val(mt, l)) * prod
+    return total
+
+
+def audit_uniform(orc, bound, common_bound):
+    """Theorem F against class-polynomial resultants: every unordered pair up to `bound`
+    and every prime; then, up to `common_bound`, the pairs and primes with l dividing
+    both conductors."""
+    stats = Counter()
+    fails = []
+
+    def check(d1, d2, l):
+        actual = orc.v(d1, d2, l)
+        pred = predict_uniform(orc, d1, d2, l)
+        (t1, s1), (t2, s2) = local_type(d1, l), local_type(d2, l)
+        if s1 and s2:
+            cls = "l divides both conductors  [new: outside Theorem A]"
+        elif l == 2 and t1 == "E" and t2 == "E":
+            cls = "l = 2 ramified in both fields  [outside the hypothesis of Theorem A]"
+        elif s1 or s2:
+            cls = "l divides one conductor"
+        else:
+            cls = "l divides neither conductor"
+        stats[(cls, pred == actual, actual != 0)] += 1
+        if pred != actual:
+            fails.append((d1, d2, l, pred, actual))
+
+    Ds = [d for d in range(-3, -bound - 1, -1) if is_disc(d)]
+    for i, d1 in enumerate(Ds):
+        for d2 in Ds[i + 1:]:
+            for l in (q for q in range(2, d1 * d2 // 4 + 2) if is_prime(q)):
+                check(d1, d2, l)
+    Dc = [d for d in range(-3, -common_bound - 1, -1) if is_disc(d) and conductor(d) > 1]
+    for i, d1 in enumerate(Dc):
+        for d2 in Dc[i + 1:]:
+            if max(abs(d1), abs(d2)) <= bound:
+                continue
+            for l in factor(math.gcd(conductor(d1), conductor(d2))):
+                check(d1, d2, l)
+    return stats, fails
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--bound", type=int, default=None,
                     help="max |d| for the global audit (default 60, or 32 with --quick)")
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--local-only", action="store_true")
+    ap.add_argument("--common-bound", type=int, default=None,
+                    help="max |d| for pairs with a common conductor prime in Part U "
+                         "(default 400, or 150 with --quick)")
     args = ap.parse_args()
     bound = args.bound if args.bound is not None else (32 if args.quick else 60)
+    common_bound = args.common_bound if args.common_bound is not None else \
+        (150 if args.quick else 400)
     t0 = time.time()
     failed = False
 
@@ -860,11 +1096,25 @@ def main():
         print("    MISMATCH (D, f, p, m, enumeration, formula):", f)
     failed |= bad > 0
 
+    print("\nPart U (local): the factor at l for every pair of conductors (Theorem F)")
+    n1, bad1, n2, bad2, ncls = audit_ell_factor(*(((2, 3), 40, 1) if args.quick else
+                                                   ((2, 3, 5, 7), 90, 2)))
+    print(f"  closed form = second difference of Gross-Keating lengths: {n1} entries, "
+          f"{len(bad1)} disagree")
+    print(f"  Lemma G (invariants (0, a2, a3) by enumeration): {n2} lattices in {ncls} "
+          f"classes (l, ram1, ram2, v_l(m)), {len(bad2)} disagree")
+    for f in bad1[:5]:
+        print("    MISMATCH (l, ram1, s1, ram2, s2, mu, closed, second difference):", f)
+    for f in bad2[:5]:
+        print("    MISMATCH (l, d1, d2, x, c1, c2, enumerated, Lemma G):", f)
+    failed |= bool(bad1) or bool(bad2)
+
     if not args.local_only:
         try:
             orc = Oracle()
         except ImportError:
-            print("\nPart G skipped: cypari2 is not installed (pip install cypari2).")
+            print("\nParts G, S, U (global) skipped: cypari2 is not installed "
+                  "(pip install cypari2).")
             print("FAILED" if failed else "LOCAL CHECKS PASSED (global part not run)")
             return 1 if failed else 0
         print(f"\nPart G: formula (*) vs class-polynomial resultants, |d1|, |d2| <= {bound}")
@@ -873,8 +1123,8 @@ def main():
               f"{len(fails)} failures")
         for k in sorted(k for k in stats if isinstance(k, tuple)):
             print(f"    {'ok ' if k[1] else 'BAD'} {stats[k]:7d}  {k[0]}")
-        print(f"    not covered: {stats['out of scope: l divides both conductors']} "
-              "(pair, l) with l dividing both conductors")
+        print(f"    not covered by (*): {stats['out of scope: l divides both conductors']} "
+              "(pair, l) with l dividing both conductors -- see Part U")
         for k in sorted(region):
             print(f"    {region[k]:7d}  {k}")
         for f in fails[:10]:
@@ -884,6 +1134,21 @@ def main():
         names = sorted({k[0] for k in printed})
         for name in names:
             print(f"    {printed[(name, True)]:6d} / {printed[(name, False)]:<6d} {name}")
+
+        print(f"\nPart U (global): Theorem F vs class-polynomial resultants; every pair with "
+              f"|d| <= {bound} and every prime,\n  then pairs with a common conductor prime "
+              f"up to |d| <= {common_bound}")
+        ustats, ufails = audit_uniform(orc, bound, common_bound)
+        print(f"  {sum(ustats.values())} checks (unordered pair, prime l); "
+              f"{len(ufails)} failures")
+        for cls in sorted({k[0] for k in ustats}):
+            good = ustats[(cls, True, True)] + ustats[(cls, True, False)]
+            badn = ustats[(cls, False, True)] + ustats[(cls, False, False)]
+            print(f"    {'ok ' if not badn else 'BAD'} {good:7d} agree "
+                  f"({ustats[(cls, True, True)]} with v_l(J) != 0), {badn} disagree  {cls}")
+        for f in ufails[:10]:
+            print("    FAIL (d1, d2, l, predicted, actual):", f)
+        failed |= bool(ufails)
 
     print(f"\n{'FAILED' if failed else 'ALL CHECKS PASSED'}  ({time.time() - t0:.0f} s)")
     return 1 if failed else 0

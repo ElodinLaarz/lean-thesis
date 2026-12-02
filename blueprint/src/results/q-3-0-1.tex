@@ -165,3 +165,69 @@
   determined by the ideal up to $\mathcal{O}_p^\times$. See
   \texttt{proofs/q-3-0-1.md}, Part~6.
 \end{proof}
+
+\begin{lemma}[Gross--Keating invariants of two quadratic orders]
+  \label{q-3-0-1-gk}
+  Let $B_\ell$ be the quaternion division algebra over $\mathbb{Q}_\ell$ ($\ell$ any
+  prime), $K_1 \neq K_2$ quadratic subfields with maximal orders $\mathcal{O}_1$,
+  $\mathcal{O}_2$, $\delta_i = 1$ if $K_i$ is ramified and $0$ otherwise, and $\ell^\mu$
+  the reduced discriminant of $\mathbb{Z}_\ell[\mathcal{O}_1, \mathcal{O}_2]$. For
+  $c_1, c_2 \geq 0$ the Gross--Keating invariants of
+  $\mathbb{Z}_\ell + \ell^{c_1}\mathcal{O}_1 + \ell^{c_2}\mathcal{O}_2$ (with the reduced
+  norm) are $(0, a_2, a_3)$ with $a_2 = \min(2c_1 + \delta_1, 2c_2 + \delta_2)$ and
+  $a_2 + a_3 = \mu + 2c_1 + 2c_2$.
+\end{lemma}
+
+\begin{proof}
+  In $B_\ell$ one has $v_\ell(\operatorname{tr}(x\bar y)) \geq \tfrac12(v_B(x) + v_B(y))$,
+  so the invariant of a lattice is the lexicographic maximum of the sorted valuations of
+  its bases. For a lattice containing $1$ this maximum is $(0, a_2, a_3)$ with $a_2$,
+  $a_3$ the least and greatest value of
+  $n(\varphi) = \max_{a \in \mathbb{Z}_\ell} v_B(\varphi - a)$ on primitive vectors modulo
+  $\mathbb{Z}_\ell$. The value of $a_2$ is read off the two generators; the sum
+  $a_2 + a_3$ is the valuation of the reduced discriminant because a basis realizing
+  $(0, a_2, a_3)$, together with the product of its last two vectors, is orthogonal for
+  the valuation. See \texttt{proofs/q-3-0-1.md}, Part~7, Step~2.
+\end{proof}
+
+\begin{theorem}[The factor at $\ell$: every prime, every pair of conductors]
+  \label{q-3-0-1-ell}
+  \uses{q-3-0-1-def, q-3-0-1-closed, q-3-0-1-gk}
+  Let $d_1 \neq d_2$, $\ell$ any prime, $s_i = v_\ell(f_i)$,
+  $\tilde d_i = d_i\ell^{-2s_i}$, $\delta_i = 1$ if $\ell$ ramifies in
+  $\mathbb{Q}(\sqrt{d_i})$ and $0$ otherwise. For $\tilde x \equiv \tilde d_1\tilde d_2
+  \pmod 2$ with $\tilde x^2 < \tilde d_1\tilde d_2$ let
+  $\tilde m = (\tilde d_1\tilde d_2 - \tilde x^2)/4$ and
+  $m = \ell^{2(s_1+s_2)}\tilde m$. Then
+  \[
+    v_\ell\bigl(J(d_1,d_2)^{8/(W_1W_2)}\bigr)
+      = H + \sum_{\tilde x} I_\ell\bigl(\delta_1, s_1; \delta_2, s_2; v_\ell(\tilde m)\bigr)
+        \prod_{p \mid \tilde m,\ p \neq \ell} N_p(m),
+  \]
+  the sum over the $\tilde x$ for which $\ell$ is the only finite prime $p$ with
+  $(d_1, -\tilde m)_p = -1$. Here, with $N_i = 2s_i + \delta_i$ and
+  $\deg(\delta, s) = 1,\ \ell^s + \ell^{s-1},\ 2\ell^s$ for
+  $(\delta, s) = (0, 0)$, $(0, {\geq}1)$, $(1, \cdot)$:
+  $I_\ell = \deg(\delta_i, s_i)$ for the index with the smaller $N_i$ if $N_1 \neq N_2$;
+  $I_\ell = \mu\ell^s$ if $N_1 = N_2$ is odd; and
+  $I_\ell = \tfrac12(\mu+1)\deg(0, s) + \ell^{s-1}[s \geq 1]$ if $N_1 = N_2$ is even
+  ($s = s_1 = s_2$, $\mu = v_\ell(\tilde m)$). $H = \tfrac4W\#\operatorname{Pic}(\mathcal{O}_d)$
+  for the one of $d_1, d_2$ of smaller absolute value if $d_1/d_2 = \ell^{2k}$, $k \neq 0$,
+  and $H = 0$ otherwise. No hypothesis is made on $\ell$ or on the conductors; for
+  $s_1 = 0$ this is Theorem~\ref{q-3-0-1-main}.
+\end{theorem}
+
+\begin{proof}
+  $I_\ell$ is the intersection number, in the deformation space of a supersingular
+  elliptic curve, of the divisors of quasi-canonical liftings of levels $s_1$ and $s_2$
+  for the two fields. The locus where an endomorphism generating the order of conductor
+  $\ell^c$ lifts is the sum of the divisors of levels $0, \dots, c$ (Gross), and the
+  intersection number of two such loci is the Gross--Keating length
+  $\alpha_\ell(0, a_2, a_3)$ of the lattice they span; Lemma~\ref{q-3-0-1-gk} gives the
+  invariants, and $I_\ell$ is the second difference. Globally, the resultant of the two
+  class polynomials is a sum of such intersection numbers over supersingular curves and
+  pairs of optimal embeddings, which are counted prime by prime as in
+  Theorem~\ref{q-3-0-1-main}. See \texttt{proofs/q-3-0-1.md}, Part~7. The proof cites the
+  theory of quasi-canonical liftings and the Gross--Keating formula; it does not use
+  [LV15b].
+\end{proof}
