@@ -11,6 +11,8 @@ import QuadraticOrder.Domain
 import QuadraticOrder.RootCounting
 import QuadraticOrder.IdealCount
 import QuadraticOrder.MaximalCase
+import QuadraticOrder.Index.Invertible
+import QuadraticOrder.InvertibleCount
 import QuadraticOrder.Glue
 
 /-!
@@ -40,8 +42,10 @@ the allowed list.
 headline names to a block below in the same pull request.  A name listed here
 that still depends on `sorry` breaks the build; that is the point.
 
-**Status.** Covers WP-0 foundations, WP-A, WP-A2, WP-B, WP-C, WP-E, WP-F and WP-H (H1, H3).
-WP-D, WP-G and H2 add their headlines as they land.
+**Status.** Covers WP-0 foundations, WP-A, WP-A2, WP-B, WP-C, WP-E, WP-F, WP-G and
+WP-H (H1, H2, H3).  WP-D adds its headlines as they land; the one frozen statement
+of `Index/Invertible.lean` that belongs to WP-D
+(`isInvertibleIdeal_iff_isLocallyPrincipal`) is still a `sorry` stub and is not listed.
 -/
 
 open Lean Elab Command in
@@ -170,17 +174,69 @@ assert_standard_axioms
   rootCountMod_prime_of_kroneckerAtPrime_eq_zero
   rootCountMod_prime_pow_of_kroneckerAtPrime_eq_zero
 
-/-! ## WP-H (H1, H3): prime-power factorization and transfer to the maximal order
+/-! ## WP-G: Corollary 3.1.3* (headline #2) and invertibility, by route R3
 
-`invertibleIdealCount_eq_prod_primeFactors` (H2) is still a `sorry` stub and is
-deliberately not listed. -/
+The first block lists the five statements frozen by WP-0 (`InvertibleCount.lean`,
+`Index/Invertible.lean`).  The second lists the lemmas G0–G5 they rest on: the
+calculus of invertible ideals (`Index/InvertibleBasic.lean`), the criterion for
+normal-form ideals (`CanonicalForm/Invertible.lean`), the coprime-to-conductor
+induction (`Index/InvertibleCoprime.lean`, with the two-factor CRT bijection exported
+from `Index/Basic.lean`), and the count
+(`InvertibleCount/{Summation,RootLift,Levels,Uniform}.lean`). -/
+
+assert_standard_axioms
+  invertibleIdealCount_prime_pow_trivial invertibleIdealCount_prime_pow_ramified
+  invertibleIdealCount_prime_pow_inert invertibleIdealCount_prime_pow_split
+  isInvertibleIdeal_of_coprime_conductor
+
+assert_standard_axioms
+  IsInvertibleIdeal.ne_bot isInvertibleIdeal_span_singleton isInvertibleIdeal_top
+  IsInvertibleIdeal.of_mul_left IsInvertibleIdeal.of_mul_right IsInvertibleIdeal.mul
+  isInvertibleIdeal_mul_iff isInvertibleIdeal_of_mul_eq_span_natCast
+  exists_mul_eq_span_natCast_mul
+  tau_sub_mul_tauConj_sub canonicalIdeal_eq_span_pow_of_eq_two_mul
+  isInvertibleIdeal_canonicalIdeal_of_eq_two_mul canonicalIdeal_mul_span_eq_span_pow
+  isInvertibleIdeal_canonicalIdeal_of_not exists_mem_canonicalIdeal_tau_sub_mul_eq
+  not_isInvertibleIdeal_canonicalIdeal isInvertibleIdeal_canonicalIdeal_iff
+  isInvertibleIdeal_canonicalIdeal_iff_of_dvd
+  sup_span_natCast_mul_sup_span_natCast idealIndex_sup_span_natCast
+  mul_sup_span_natCast_eq_left idealSplitEquiv coe_idealSplitEquiv_fst
+  coe_idealSplitEquiv_snd coe_idealSplitEquiv_symm
+  not_sq_dvd_normEval_of_not_dvd_conductor
+  exists_mul_eq_span_natCast_of_idealIndex_prime_pow
+  exists_mul_eq_span_natCast_of_coprime_conductor
+  card_filter_val_eq_card_filter_range invertibleRootCount invertibleRootCount_zero
+  invertibleRootCount_of_pos card_isInvertibleIdeal_canonicalIdeal
+  invertibleIdealCount_prime_pow_eq_sum_invertibleRootCount
+  invertibleIdealCount_prime_pow_eq_sum_range
+  rootCountMod_eq_card_filter_range card_filter_range_mul_of_mod
+  pow_succ_dvd_normEval_iff_mod mul_invertibleRootCount_add_rootCountMod
+  ConductorPrimeSetup.natCast_dvd ConductorPrimeSetup.isDiscriminant
+  mul_invertibleRootCount_add_rootCountMod_of_setup
+  invertibleRootCount_two_mul_of_lt invertibleRootCount_two_mul_add_one_of_lt
+  invertibleRootCount_two_mul_of_ramified invertibleRootCount_two_mul_add_one_of_ramified
+  invertibleRootCount_eq_zero_of_ramified invertibleRootCount_two_mul_of_inert
+  invertibleRootCount_eq_zero_of_inert invertibleRootCount_two_mul_of_split
+  invertibleRootCount_of_split
+  sum_range_invertibleRootCount_two_mul invertibleIdealCount_prime_pow_of_lt_two_mul
+  invertibleIdealCount_prime_pow_of_ramified invertibleIdealCount_prime_pow_of_inert
+  invertibleIdealCount_prime_pow_of_split
+  valD4_le_two_mul_add_one kroneckerAtPrime_eq_zero_of_two_mul_lt_valD4
+
+/-! ## WP-H: prime-power factorization (H1, H2) and transfer to the maximal order (H3)
+
+The first block lists the three statements frozen by WP-0 (`Glue.lean`); the second
+the general forms and the lemmas they rest on. -/
 
 assert_standard_axioms
   idealCount_eq_prod_primeFactors idealCount_eq_of_coprime_conductor
+  invertibleIdealCount_eq_prod_primeFactors
 
 assert_standard_axioms
   idealCount_one idealCount_eq_prod_primeFactors_of_pos
   emod_four_mul_sq normEval_mul_sq_conductor rootCountMod_eq_of_coprime_conductor
   idealCount_eq_of_coprime_of_eq_mul_sq
+  invertibleIdealCount_one isInvertibleIdeal_iff_sup_span_natCast
+  invertibleIdealCount_multiplicative invertibleIdealCount_eq_prod_primeFactors_of_pos
 
 end QuadraticOrder
