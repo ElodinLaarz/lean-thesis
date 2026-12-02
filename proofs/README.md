@@ -33,3 +33,30 @@ the statements have been checked against [LV15b] and against computation (ERRATA
 Lemmas 3.2.7/3.2.8 are still scheduled for a doc-first rewrite to shorter routes before
 their Lean work starts (WP-D); see [WORKPLAN.md](../WORKPLAN.md) §3 (R5) and the "Docs
 first" line of that package.
+
+## Style of a proof document
+
+Adopted 2026-12-02, from the review of PR 40. AGENTS.md §4 fixes the section order; this
+fixes the voice. The target is a number-theory paper in the style of the thesis, not a
+de-formalized Lean specification.
+
+1. **Mathematics in the proof, plumbing below it.** `## Statement` and `## Proof` contain
+   mathematics only. Lean pointers, work-package and route labels, erratum codes, dates,
+   audit results and remarks on truncated subtraction go in `## Remarks`,
+   `## Lean correspondence` or (research layer) `## Evidence`. A blueprint fragment
+   typesets as part of a paper: no tracker language in its text; a correction to the 2020
+   thesis is stated mathematically, with the counterexample.
+2. **No prover artifacts.** Work with classes modulo `p^s`, not with representatives in
+   `[0, p^s)` carried through a proof to mirror `Finset.range`; say once why a condition is
+   well defined on classes. A hypothesis that is there only because the Lean statement has
+   it is mentioned in Remarks.
+3. **The idea before the algebra.** At each load-bearing step, one or two sentences say
+   what is about to happen and why, before the computation.
+4. **Sentences, not semicolons.** Displayed equations are carried by complete sentences.
+   Slow down at conceptual seams; move through routine algebra without making the reader
+   unpack it.
+5. **One notation.** `r_d(n)`, `R_d(n)` for the counts of all and of invertible ideals
+   (notation (N7)); `ρ_d(p^i)` for the number of roots of `g` modulo `p^i` (N12), never
+   `R(·)`. Results are referred to descriptively in running prose ("the lifting lemma");
+   a single-letter tag that Lean docstrings cite is kept once, as an alias at the
+   statement or in the Lean correspondence table.
