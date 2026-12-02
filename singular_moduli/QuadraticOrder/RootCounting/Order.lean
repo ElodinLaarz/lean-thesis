@@ -35,12 +35,12 @@ Lemma T (the table) and Corollary U (its `p`-uniform form).
     `i ≥ v + 3`: `0`
   * T9 `rootCountMod_two_pow_of_one_mod_eight` — `D ≡ 1 (8)`, `i ≥ v + 3`:
     `2^{w+1}`
-* the `p`-uniform form, Corollary U:
-  * U0 `rootCountMod_prime_pow_of_le_two_mul` — `i ≤ 2w`: `p^⌊i/2⌋`
-  * U1 `rootCountMod_prime_pow_two_mul_add_one_of_ramified` (`R(2w+1) = p^w`),
-    `rootCountMod_prime_pow_eq_zero_of_ramified` (`i ≥ 2w + 2`: `0`)
-  * U2 `rootCountMod_prime_pow_eq_zero_of_inert` — `i > 2w`: `0`
-  * U3 `rootCountMod_prime_pow_of_split` — `i > 2w`: `2p^w`
+* the `p`-uniform form, Corollary U, in the namespace `RootTable`:
+  * U0 `RootTable.up_to_threshold` — `i ≤ 2w`: `p^⌊i/2⌋`
+  * U1 `RootTable.Ramified.at_threshold_succ` (`R(2w+1) = p^w`),
+    `RootTable.Ramified.above` (`i ≥ 2w + 2`: `0`)
+  * U2 `RootTable.Inert.above` — `i > 2w`: `0`
+  * U3 `RootTable.Split.above` — `i > 2w`: `2p^w`
 
 **Proof strategy.** As in the companion.  Completing the square
 (`RootCounting/CompleteSquare.lean`) turns `R(i)` into a square-root count of
@@ -50,7 +50,8 @@ Lemma 3.2.6 (`cardSqrts_zero`, `cardSqrts_odd_val_eq_zero`,
 `cardSqrts_prime_pow_even_val`, `cardSqrts_two_pow_even_val`) evaluates the
 count.  For `p = 2` the lemma is applied with `r = v/2`, so its residual
 exponent is `i − v` — never `i`.  Corollary U is read off the table case by
-case through Lemma E.
+case through Lemma E and the dictionary between the cases and the splitting
+symbol (`RootCounting/Symbol.lean`).
 
 **Divergence from thesis.** The thesis has no table: it sums directly, and its
 `p = 2` sums are wrong (ERRATA E1, E2).  Corollary U has no counterpart in the
@@ -136,24 +137,21 @@ private lemma rootCountMod_prime_pow_of_ne_two_of_not_dvd [Fact p.Prime]
 modulo `p^i` once `i > v`.  (`f` is explicit: the statement does not mention
 it.) -/
 theorem rootCountMod_prime_pow_eq_zero_of_ne_two_of_inert (f : ℕ) [Fact p.Prime]
-    [ConductorPrimeSetup d D f p] (hp2 : p ≠ 2) (hK : kroneckerAtPrime D p = -1) {i : ℕ}
+    [ConductorPrimeSetup d D f p] (hp2 : p ≠ 2) (hK : IsInert D p) {i : ℕ}
     (hi : valD4 d p < i) : rootCountMod d (p ^ i) = 0 := by
-  have hD : ¬ (p : ℤ) ∣ D := fun h => by
-    rw [(kroneckerAtPrime_eq_zero_iff_of_ne_two hp2).mpr h] at hK
-    norm_num at hK
-  rw [kroneckerAtPrime_of_ne_two hp2] at hK
-  rw [rootCountMod_prime_pow_of_ne_two_of_not_dvd (f := f) hp2 hD hi, if_neg (by omega)]
+  -- for odd `p` the symbol is the Legendre symbol; an inert prime does not divide `D`
+  have hL : legendreSym p D = -1 := (kroneckerAtPrime_of_ne_two hp2 D).symm.trans hK
+  rw [rootCountMod_prime_pow_of_ne_two_of_not_dvd (f := f) hp2 hK.not_dvd hi,
+    if_neg (by omega)]
 
 /-- **Table line T4.**  For `p` odd and split (`(D/p) = 1`), `g` has `2p^w`
 roots modulo `p^i` for every `i > v`. -/
 theorem rootCountMod_prime_pow_of_ne_two_of_split [Fact p.Prime] [ConductorPrimeSetup d D f p]
-    (hp2 : p ≠ 2) (hK : kroneckerAtPrime D p = 1) {i : ℕ} (hi : valD4 d p < i) :
+    (hp2 : p ≠ 2) (hK : IsSplit D p) {i : ℕ} (hi : valD4 d p < i) :
     rootCountMod d (p ^ i) = 2 * p ^ padicValNat p f := by
-  have hD : ¬ (p : ℤ) ∣ D := fun h => by
-    rw [(kroneckerAtPrime_eq_zero_iff_of_ne_two hp2).mpr h] at hK
-    norm_num at hK
-  rw [kroneckerAtPrime_of_ne_two hp2] at hK
-  rw [rootCountMod_prime_pow_of_ne_two_of_not_dvd (f := f) hp2 hD hi, if_pos hK]
+  -- for odd `p` the symbol is the Legendre symbol; a split prime does not divide `D`
+  have hL : legendreSym p D = 1 := (kroneckerAtPrime_of_ne_two hp2 D).symm.trans hK
+  rw [rootCountMod_prime_pow_of_ne_two_of_not_dvd (f := f) hp2 hK.not_dvd hi, if_pos hL]
 
 /-! ### Lemma T: lines T5–T9 (`p = 2`)
 
@@ -256,14 +254,17 @@ theorem rootCountMod_two_pow_of_one_mod_eight [ConductorPrimeSetup d D f 2]
 /-! ### Corollary U: the `p`-uniform form
 
 Substituting the values of `v` from Lemma E removes `v` from the table; the
-result is the same for `p = 2` and for `p` odd (ERRATA E4). -/
+result is the same for `p = 2` and for `p` odd (ERRATA E4).  The rows live in
+the namespace `RootTable`, one sub-namespace per splitting type; the column is
+the position of `i` relative to the threshold `2w`. -/
 
-/-- **Corollary U, (U0).**  For every `i ≤ 2w`, `g` has `p^⌊i/2⌋` roots modulo
-`p^i` — whatever the splitting of `p`.  (`D` is explicit: the statement does
-not mention it.) -/
-theorem rootCountMod_prime_pow_of_le_two_mul (D : ℤ) [Fact p.Prime]
-    [ConductorPrimeSetup d D f p] {i : ℕ} (hi : i ≤ 2 * padicValNat p f) :
-    rootCountMod d (p ^ i) = p ^ (i / 2) := by
+namespace RootTable
+
+/-- **Corollary U, (U0): up to the threshold.**  For every `i ≤ 2w`, `g` has
+`p^⌊i/2⌋` roots modulo `p^i` — whatever the splitting of `p`.  (`D` is
+explicit: the statement does not mention it.) -/
+theorem up_to_threshold (D : ℤ) [Fact p.Prime] [ConductorPrimeSetup d D f p] {i : ℕ}
+    (hi : i ≤ 2 * padicValNat p f) : rootCountMod d (p ^ i) = p ^ (i / 2) := by
   rcases eq_or_ne p 2 with rfl | hp2
   · rcases (ConductorPrimeSetup.D_fund (d := d) (D := D) (f := f) (p := 2)).emod_eight_cases
       with h | h | h
@@ -292,10 +293,11 @@ theorem rootCountMod_prime_pow_of_le_two_mul (D : ℤ) [Fact p.Prime]
     · rw [valD4_of_ne_two_of_dvd (d := d) (f := f) hp2 hD]; omega
     · rw [valD4_of_ne_two_of_not_dvd (d := d) (f := f) hp2 hD]; exact hi
 
-/-- **Corollary U, (U1), first half.**  If `p` is ramified (splitting symbol
-`0`), then `g` has `p^w` roots modulo `p^{2w+1}`. -/
-theorem rootCountMod_prime_pow_two_mul_add_one_of_ramified [Fact p.Prime]
-    [ConductorPrimeSetup d D f p] (hK : kroneckerAtPrime D p = 0) :
+namespace Ramified
+
+/-- **Corollary U, (U1), first half: ramified, `i = 2w + 1`.**  If `p` is
+ramified (splitting symbol `0`), then `g` has `p^w` roots modulo `p^{2w+1}`. -/
+theorem at_threshold_succ [Fact p.Prime] [ConductorPrimeSetup d D f p] (hK : IsRamified D p) :
     rootCountMod d (p ^ (2 * padicValNat p f + 1)) = p ^ padicValNat p f := by
   rcases eq_or_ne p 2 with rfl | hp2
   · have hfund := ConductorPrimeSetup.D_fund (d := d) (D := D) (f := f) (p := 2)
@@ -317,11 +319,10 @@ theorem rootCountMod_prime_pow_two_mul_add_one_of_ramified [Fact p.Prime]
     congr 1
     omega
 
-/-- **Corollary U, (U1), second half.**  If `p` is ramified, then `g` has no
-root modulo `p^i` for `i ≥ 2w + 2`. -/
-theorem rootCountMod_prime_pow_eq_zero_of_ramified [Fact p.Prime] [ConductorPrimeSetup d D f p]
-    (hK : kroneckerAtPrime D p = 0) {i : ℕ} (hi : 2 * padicValNat p f + 2 ≤ i) :
-    rootCountMod d (p ^ i) = 0 := by
+/-- **Corollary U, (U1), second half: ramified, `i ≥ 2w + 2`.**  If `p` is
+ramified, then `g` has no root modulo `p^i` for `i ≥ 2w + 2`. -/
+theorem above [Fact p.Prime] [ConductorPrimeSetup d D f p] (hK : IsRamified D p) {i : ℕ}
+    (hi : 2 * padicValNat p f + 2 ≤ i) : rootCountMod d (p ^ i) = 0 := by
   rcases eq_or_ne p 2 with rfl | hp2
   · have hfund := ConductorPrimeSetup.D_fund (d := d) (D := D) (f := f) (p := 2)
     have h4 : D % 4 = 0 := (kroneckerAtPrime_two_eq_zero_iff hfund).mp hK
@@ -338,11 +339,14 @@ theorem rootCountMod_prime_pow_eq_zero_of_ramified [Fact p.Prime] [ConductorPrim
       ((kroneckerAtPrime_eq_zero_iff_of_ne_two hp2).mp hK)
     exact rootCountMod_prime_pow_eq_zero_of_odd_valD4 D f ⟨_, hv⟩ (by omega)
 
-/-- **Corollary U, (U2).**  If `p` is inert (splitting symbol `−1`), then `g`
-has no root modulo `p^i` for `i > 2w`. -/
-theorem rootCountMod_prime_pow_eq_zero_of_inert [Fact p.Prime] [ConductorPrimeSetup d D f p]
-    (hK : kroneckerAtPrime D p = -1) {i : ℕ} (hi : 2 * padicValNat p f < i) :
-    rootCountMod d (p ^ i) = 0 := by
+end Ramified
+
+namespace Inert
+
+/-- **Corollary U, (U2): inert, `i > 2w`.**  If `p` is inert (splitting symbol
+`−1`), then `g` has no root modulo `p^i` for `i > 2w`. -/
+theorem above [Fact p.Prime] [ConductorPrimeSetup d D f p] (hK : IsInert D p) {i : ℕ}
+    (hi : 2 * padicValNat p f < i) : rootCountMod d (p ^ i) = 0 := by
   rcases eq_or_ne p 2 with rfl | hp2
   · -- (E3) with `D ≡ 5 (mod 8)`: `i ≥ 2w + 1 = v + 3`; line T8.
     have h5 : D % 8 = 5 := kroneckerAtPrime_two_eq_neg_one_iff.mp hK
@@ -350,17 +354,17 @@ theorem rootCountMod_prime_pow_eq_zero_of_inert [Fact p.Prime] [ConductorPrimeSe
     have hw := ConductorPrimeSetup.padicValNat_pos d D f 2
     exact rootCountMod_two_pow_eq_zero_of_five_mod_eight f h5 (by omega)
   · -- (E1) with `(D/p) = −1`: `v = 2w`; line T3.
-    have hD : ¬ (p : ℤ) ∣ D := fun h => by
-      rw [(kroneckerAtPrime_eq_zero_iff_of_ne_two hp2).mpr h] at hK
-      norm_num at hK
     exact rootCountMod_prime_pow_eq_zero_of_ne_two_of_inert f hp2 hK
-      (by rw [valD4_of_ne_two_of_not_dvd (d := d) (f := f) hp2 hD]; exact hi)
+      (by rw [valD4_of_ne_two_of_not_dvd (d := d) (f := f) hp2 hK.not_dvd]; exact hi)
 
-/-- **Corollary U, (U3).**  If `p` is split (splitting symbol `1`), then `g`
-has `2p^w` roots modulo `p^i` for every `i > 2w`. -/
-theorem rootCountMod_prime_pow_of_split [Fact p.Prime] [ConductorPrimeSetup d D f p]
-    (hK : kroneckerAtPrime D p = 1) {i : ℕ} (hi : 2 * padicValNat p f < i) :
-    rootCountMod d (p ^ i) = 2 * p ^ padicValNat p f := by
+end Inert
+
+namespace Split
+
+/-- **Corollary U, (U3): split, `i > 2w`.**  If `p` is split (splitting symbol
+`1`), then `g` has `2p^w` roots modulo `p^i` for every `i > 2w`. -/
+theorem above [Fact p.Prime] [ConductorPrimeSetup d D f p] (hK : IsSplit D p) {i : ℕ}
+    (hi : 2 * padicValNat p f < i) : rootCountMod d (p ^ i) = 2 * p ^ padicValNat p f := by
   rcases eq_or_ne p 2 with rfl | hp2
   · -- (E3) with `D ≡ 1 (mod 8)`: `i ≥ 2w + 1 = v + 3`; line T9, and `2^{w+1} = 2·2^w`.
     have h1 : D % 8 = 1 := kroneckerAtPrime_two_eq_one_iff.mp hK
@@ -368,10 +372,11 @@ theorem rootCountMod_prime_pow_of_split [Fact p.Prime] [ConductorPrimeSetup d D 
     have hw := ConductorPrimeSetup.padicValNat_pos d D f 2
     rw [rootCountMod_two_pow_of_one_mod_eight (f := f) h1 (by omega), pow_succ']
   · -- (E1) with `(D/p) = 1`: `v = 2w`; line T4.
-    have hD : ¬ (p : ℤ) ∣ D := fun h => by
-      rw [(kroneckerAtPrime_eq_zero_iff_of_ne_two hp2).mpr h] at hK
-      norm_num at hK
     exact rootCountMod_prime_pow_of_ne_two_of_split hp2 hK
-      (by rw [valD4_of_ne_two_of_not_dvd (d := d) (f := f) hp2 hD]; exact hi)
+      (by rw [valD4_of_ne_two_of_not_dvd (d := d) (f := f) hp2 hK.not_dvd]; exact hi)
+
+end Split
+
+end RootTable
 
 end QuadraticOrder

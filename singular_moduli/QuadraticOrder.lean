@@ -8,6 +8,7 @@ import QuadraticOrder.Defs.Setup
 import QuadraticOrder.Defs.Counting
 import QuadraticOrder.RootCounting
 import QuadraticOrder.RootCounting.CompleteSquare
+import QuadraticOrder.RootCounting.Symbol
 import QuadraticOrder.RootCounting.ConductorValuation
 import QuadraticOrder.RootCounting.Order
 import QuadraticOrder.Prime

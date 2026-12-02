@@ -83,7 +83,7 @@ theorem maximalIdealCount_split [Fact p.Prime]
     (m : ℕ) :
     idealCount D (p ^ m) = m + 1 := by
   have hp : p.Prime := Fact.out
-  have hD4 : D % 4 = 0 ∨ D % 4 = 1 := emod_four_of_isFundamentalDiscriminant hD
+  have hD4 : D % 4 = 0 ∨ D % 4 = 1 := hD.emod_four
   -- Step 4, split row: `ρ(p^i) = 2` for every `i ≥ 1`
   have h2 : ∀ i, 1 ≤ i → rootCountMod D (p ^ i) = 2 := fun i hi =>
     rootCountMod_prime_pow_of_kroneckerAtPrime_eq_one hD4 h hi
@@ -108,7 +108,7 @@ theorem maximalIdealCount_inert [Fact p.Prime]
     (m : ℕ) :
     idealCount D (p ^ m) = if Even m then 1 else 0 := by
   have hp : p.Prime := Fact.out
-  have hD4 : D % 4 = 0 ∨ D % 4 = 1 := emod_four_of_isFundamentalDiscriminant hD
+  have hD4 : D % 4 = 0 ∨ D % 4 = 1 := hD.emod_four
   -- Step 4, inert row: `ρ(p^i) = 0` for every `i ≥ 1`
   have h0 : ∀ i, 1 ≤ i → rootCountMod D (p ^ i) = 0 := fun i hi =>
     rootCountMod_prime_pow_of_kroneckerAtPrime_eq_neg_one hD4 h hi
@@ -131,7 +131,7 @@ theorem maximalIdealCount_ramified [Fact p.Prime]
     (m : ℕ) :
     idealCount D (p ^ m) = 1 := by
   have hp : p.Prime := Fact.out
-  have hD4 : D % 4 = 0 ∨ D % 4 = 1 := emod_four_of_isFundamentalDiscriminant hD
+  have hD4 : D % 4 = 0 ∨ D % 4 = 1 := hD.emod_four
   -- Step 4, ramified row: `ρ(p) = 1` and `ρ(p^i) = 0` for every `i ≥ 2`
   have h0 : ∀ i, 2 ≤ i → rootCountMod D (p ^ i) = 0 := fun i hi =>
     rootCountMod_prime_pow_of_kroneckerAtPrime_eq_zero hD h hi

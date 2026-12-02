@@ -683,7 +683,7 @@ the hypothesis $p^{s} \mid g_d(A)$ is `CanonicalAdmissible d p k m A`.
 | Theorem 10 (c), Step 1 | `exists_mem_canonicalIdeal_tau_sub_mul_eq` | `CI` | **proved** (WP‑G, G1), every $d$ |
 | Theorem 10 (c) | `not_isInvertibleIdeal_canonicalIdeal` | `CI` | **proved** (WP‑G, G1), for a domain $\mathcal{O}_d$ (instance argument) |
 | Theorem 10, the criterion | `isInvertibleIdeal_canonicalIdeal_iff` | `CI` | **proved** (WP‑G, G1), for `IsDiscriminant d` |
-| Theorem 10, the criterion for $p \mid d$ | `isInvertibleIdeal_canonicalIdeal_iff_of_dvd` | `CI` | **proved** (WP‑G, G2), for `IsDiscriminant d` |
+| Theorem 10, the criterion for $p \mid d$ | `isInvertibleIdeal_canonicalIdeal_iff_of_dvd` | `CI` | **proved** (WP‑G, G2), for `IsDiscriminant d`; this is the conductor-prime form of the statement, recorded for the record and for WP-I — it has no caller in the Lean development yet (the count uses the general criterion, and Lemma L of doc *cor-3-1-3* uses `dvd_two_mul_sub_of_dvd_normEval` directly) |
 | Lemma 11 | `not_sq_dvd_normEval_of_not_dvd_conductor` | `ICo` | **proved** (WP‑G, G5) |
 | Theorem 6, $(\star)$ at a prime power | `exists_mul_eq_span_natCast_of_idealIndex_prime_pow` | `ICo` | **proved** (WP‑G, G5) |
 | Theorem 6, $(\star)$ | `exists_mul_eq_span_natCast_of_coprime_conductor` | `ICo` | **proved** (WP‑G, G5) |

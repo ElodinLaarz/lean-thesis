@@ -68,7 +68,7 @@ private lemma coordReduction_surjective :
   obtain ⟨v, rfl⟩ := ZMod.intCast_surjective v
   refine ⟨((u - A * v : ℤ) : QuadraticOrder d) + v • tau, ?_⟩
   rw [coordReduction_add_smul_tau]
-  simp
+  simp only [sub_add_cancel]
 
 /-- Lemma B, kernel: `φ(x + y·τ) = 0` iff `p^k ∣ x + A·y` and `p^{m−k} ∣ y`,
 which is membership in the canonical ideal by Lemma M. -/

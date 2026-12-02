@@ -1,4 +1,4 @@
-import QuadraticOrder.Defs.Setup
+import QuadraticOrder.RootCounting.Symbol
 
 /-!
 # The valuation `v_p(d/4)` and the unit part of `d/4` at a conductor prime
@@ -8,17 +8,11 @@ the valuation `v = v_p(d/4)` and by the residue of the unit part of `d/4`.  The
 thesis carries this out inline and gets the `p = 2` bookkeeping wrong (ERRATA
 E1–E3); here each case is a named statement.
 
-**Human-readable companion.** `proofs/thm-3-1-2.md`, Step 4 (Lemma E), and the
-"Dictionary with the splitting symbol" that follows it.
+**Human-readable companion.** `proofs/thm-3-1-2.md`, Step 4 (Lemma E);
+`proofs/cor-3-1-3.md`, Step 6, for the bounds (V1)–(V3).
 
 **This file states/proves**, with `w = padicValNat p f` and `f = p^w·f'`:
 
-* the splitting symbol: `kroneckerAtPrime_of_ne_two`, `kroneckerAtPrime_two`,
-  `kroneckerAtPrime_eq_zero_iff_of_ne_two`, `kroneckerAtPrime_two_eq_one_iff`,
-  `kroneckerAtPrime_two_eq_neg_one_iff`, `kroneckerAtPrime_two_eq_zero_iff`
-* fundamental discriminants: `IsFundamentalDiscriminant.emod_four`,
-  `IsFundamentalDiscriminant.emod_eight_cases`,
-  `IsFundamentalDiscriminant.not_sq_dvd_of_ne_two`
 * the setup: `ConductorPrimeSetup.emod_four` (`d ≡ 0, 1 mod 4`),
   `ConductorPrimeSetup.padicValNat_pos` (`w ≥ 1`),
   `ConductorPrimeSetup.exists_eq_pow_mul` (`d = p^{2w}·D·f'²`, companion (4.1)),
@@ -33,108 +27,35 @@ E1–E3); here each case is a named statement.
 * Lemma E, the valuation: `valD4_of_ne_two_of_not_dvd` (`2w`),
   `valD4_of_ne_two_of_dvd` (`2w + 1`), `valD4_two_of_odd` (`2w − 2`),
   `valD4_two_of_four_mod_eight` (`2w`), `valD4_two_of_zero_mod_eight` (`2w + 1`)
-* the bounds (4.2): `two_mul_padicValNat_le_valD4_add_two`,
-  `two_mul_padicValNat_le_valD4_of_ramified`
+* the bounds (4.2), which are (V1) and (V2) of `proofs/cor-3-1-3.md`:
+  `two_mul_padicValNat_le_valD4_add_two` (`2w ≤ v + 2`),
+  `two_mul_padicValNat_le_valD4_of_ramified` (`2w ≤ v` for ramified `p`)
+* (V3): `valD4_le_two_mul_add_one` (`v ≤ 2w + 1`),
+  `kroneckerAtPrime_eq_zero_of_two_mul_lt_valD4` (`v > 2w` only if `p` is
+  ramified)
 
 **Proof strategy.** As in the companion: write `f = p^w·f'` with `p ∤ f'`, so
 `d = p^{2w}·D·f'²`, and read off the five cases from the shape of a fundamental
 discriminant (`p² ∤ D` for odd `p`; `D ≡ 1 mod 4`, or `D = 4·D₀` with
 `D₀ ≡ 2, 3 mod 4`).  The valuations follow from the decompositions, since
-`v_p(p^n·u) = n` for `p ∤ u`.
+`v_p(p^n·u) = n` for `p ∤ u`.  The splitting symbol and the facts about
+fundamental discriminants are those of `RootCounting/Symbol.lean`.
 
 **Divergence from thesis.** None in substance.  The `p = 2` statements are
 phrased for the literal prime `2`; the cases are indexed by the residue of `D`
 (`D` odd, `D ≡ 4 mod 8`, `D ≡ 0 mod 8`) and tied to `kroneckerAtPrime` by the
-dictionary lemmas.  Two decompositions are stated slightly more generally than
-the companion's table: (E1) for every prime `p ∤ D` (oddness of `p` is needed
-only for the value of `v`), and (E3) for every `D` (oddness of `D` is what
-makes the unit part odd).
+dictionary lemmas of `RootCounting/Symbol.lean`.  Two decompositions are stated
+slightly more generally than the companion's table: (E1) for every prime
+`p ∤ D` (oddness of `p` is needed only for the value of `v`), and (E3) for
+every `D` (oddness of `D` is what makes the unit part odd).
 
-**Status.** WP-F (F0) proved.  New general lemmas; no frozen statement lives in
-this file.
+**Status.** WP-F (F0) proved; (V3) is WP-G (G4).  New general lemmas; no frozen
+statement lives in this file.
 -/
 
 namespace QuadraticOrder
 
 variable {d D : ℤ} {f p : ℕ}
-
-/-! ### The splitting symbol -/
-
-/-- For an odd prime `p` the splitting symbol is the Legendre symbol `(D/p)`. -/
-theorem kroneckerAtPrime_of_ne_two [Fact p.Prime] (hp2 : p ≠ 2) (D : ℤ) :
-    kroneckerAtPrime D p = legendreSym p D :=
-  if_neg hp2
-
-/-- At `p = 2` the splitting symbol is `1`, `−1`, `0` according as
-`D ≡ 1 (mod 8)`, `D ≡ 5 (mod 8)`, or neither. -/
-theorem kroneckerAtPrime_two [Fact (Nat.Prime 2)] (D : ℤ) :
-    kroneckerAtPrime D 2 = if D % 8 = 1 then 1 else if D % 8 = 5 then -1 else 0 :=
-  if_pos rfl
-
-/-- An odd prime `p` is ramified (splitting symbol `0`) exactly when `p ∣ D`. -/
-theorem kroneckerAtPrime_eq_zero_iff_of_ne_two [Fact p.Prime] (hp2 : p ≠ 2) :
-    kroneckerAtPrime D p = 0 ↔ (p : ℤ) ∣ D := by
-  rw [kroneckerAtPrime_of_ne_two hp2, legendreSym.eq_zero_iff,
-    ZMod.intCast_zmod_eq_zero_iff_dvd]
-
-/-- The prime `2` is split (splitting symbol `1`) exactly when `D ≡ 1 (mod 8)`. -/
-theorem kroneckerAtPrime_two_eq_one_iff [Fact (Nat.Prime 2)] :
-    kroneckerAtPrime D 2 = 1 ↔ D % 8 = 1 := by
-  rw [kroneckerAtPrime_two]
-  split_ifs <;> simp [*]
-
-/-- The prime `2` is inert (splitting symbol `−1`) exactly when `D ≡ 5 (mod 8)`. -/
-theorem kroneckerAtPrime_two_eq_neg_one_iff [Fact (Nat.Prime 2)] :
-    kroneckerAtPrime D 2 = -1 ↔ D % 8 = 5 := by
-  rw [kroneckerAtPrime_two]
-  split_ifs <;> simp [*]
-
-/-! ### Fundamental discriminants -/
-
-/-- A fundamental discriminant is `≡ 0` or `1 (mod 4)`. -/
-theorem IsFundamentalDiscriminant.emod_four (hD : IsFundamentalDiscriminant D) :
-    D % 4 = 0 ∨ D % 4 = 1 := by
-  rcases hD with ⟨h, -⟩ | ⟨h, -, -⟩
-  · exact Or.inr h
-  · exact Or.inl h
-
-/-- The three `2`-adic shapes of a fundamental discriminant: `D` is odd, or
-`D ≡ 4 (mod 8)`, or `D ≡ 0 (mod 8)`. -/
-theorem IsFundamentalDiscriminant.emod_eight_cases (hD : IsFundamentalDiscriminant D) :
-    D % 2 = 1 ∨ D % 8 = 4 ∨ D % 8 = 0 := by
-  rcases hD.emod_four with h | h <;> omega
-
-/-- The square of an odd prime does not divide a fundamental discriminant. -/
-theorem IsFundamentalDiscriminant.not_sq_dvd_of_ne_two (hD : IsFundamentalDiscriminant D)
-    (hp : p.Prime) (hp2 : p ≠ 2) : ¬ (p : ℤ) ^ 2 ∣ D := by
-  have hpZ : Prime (p : ℤ) := Nat.prime_iff_prime_int.mp hp
-  intro h
-  rcases hD with ⟨-, hsq⟩ | ⟨h4, hsq, -⟩
-  · -- `D ≡ 1 (mod 4)`: `D` is squarefree.
-    exact hpZ.not_unit (hsq (p : ℤ) (by rwa [← sq]))
-  · -- `D = 4·D₀` with `D₀` squarefree: `p² ∣ 4·D₀` and `p ∤ 4` give `p² ∣ D₀`.
-    have hp4 : ¬ (p : ℤ) ∣ 4 := by
-      intro h'
-      have h4' : p ∣ 2 ^ 2 := by exact_mod_cast h'
-      exact hp2 ((Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp (hp.dvd_of_dvd_pow h4'))
-    rw [← Int.mul_ediv_cancel' (Int.dvd_of_emod_eq_zero h4)] at h
-    exact hpZ.not_unit (hsq (p : ℤ) (by rw [← sq]; exact hpZ.pow_dvd_of_dvd_mul_left 2 hp4 h))
-
-/-- The prime `2` is ramified (splitting symbol `0`) in the field of a
-fundamental discriminant `D` exactly when `4 ∣ D`. -/
-theorem kroneckerAtPrime_two_eq_zero_iff [Fact (Nat.Prime 2)]
-    (hD : IsFundamentalDiscriminant D) : kroneckerAtPrime D 2 = 0 ↔ D % 4 = 0 := by
-  rw [kroneckerAtPrime_two]
-  have h8 : D % 4 = 0 ∨ D % 8 = 1 ∨ D % 8 = 5 := by
-    rcases hD.emod_four with h | h <;> omega
-  rcases h8 with h | h | h
-  · have h1 : D % 8 ≠ 1 := by omega
-    have h5 : D % 8 ≠ 5 := by omega
-    simp [h, h1, h5]
-  · have h0 : D % 4 ≠ 0 := by omega
-    simp [h, h0]
-  · have h0 : D % 4 ≠ 0 := by omega
-    simp [h, h0]
 
 /-! ### The standing setup: `d = p^{2w}·D·f'²` -/
 
@@ -372,10 +293,11 @@ theorem valD4_two_of_zero_mod_eight [ConductorPrimeSetup d D f 2] (hD : D % 8 = 
   obtain ⟨u, hu, hu2⟩ := exists_div_four_eq_pow_mul_of_zero_mod_eight (d := d) (f := f) hD
   exact valD4_two_eq (ConductorPrimeSetup.four_dvd_of_two d D f) hu hu2
 
-/-! ### The bounds (4.2) -/
+/-! ### The bounds (4.2) and (V1)–(V3): `v` against the threshold `2w` -/
 
-/-- Companion (4.2): in every case `2w − 2 ≤ v_p(d/4)`, i.e. `2w ≤ v + 2`.  (`D`
-is explicit because the statement does not mention it.) -/
+/-- Companion (4.2), first bound — **(V1)** of `proofs/cor-3-1-3.md`: in every
+case `2w − 2 ≤ v_p(d/4)`, i.e. `2w ≤ v + 2`.  (`D` is explicit because the
+statement does not mention it.) -/
 theorem two_mul_padicValNat_le_valD4_add_two (D : ℤ) [Fact p.Prime]
     [ConductorPrimeSetup d D f p] : 2 * padicValNat p f ≤ valD4 d p + 2 := by
   rcases eq_or_ne p 2 with rfl | hp2
@@ -388,10 +310,10 @@ theorem two_mul_padicValNat_le_valD4_add_two (D : ℤ) [Fact p.Prime]
     · rw [valD4_of_ne_two_of_dvd (d := d) (f := f) hp2 hD]; omega
     · rw [valD4_of_ne_two_of_not_dvd (d := d) (f := f) hp2 hD]; omega
 
-/-- Companion (4.2): if `p` is ramified (splitting symbol `0`), then
-`2w ≤ v_p(d/4)`. -/
+/-- Companion (4.2), second bound — **(V2)** of `proofs/cor-3-1-3.md`: if `p`
+is ramified (splitting symbol `0`), then `2w ≤ v_p(d/4)`. -/
 theorem two_mul_padicValNat_le_valD4_of_ramified [Fact p.Prime] [ConductorPrimeSetup d D f p]
-    (hK : kroneckerAtPrime D p = 0) : 2 * padicValNat p f ≤ valD4 d p := by
+    (hK : IsRamified D p) : 2 * padicValNat p f ≤ valD4 d p := by
   rcases eq_or_ne p 2 with rfl | hp2
   · have hfund := ConductorPrimeSetup.D_fund (d := d) (D := D) (f := f) (p := 2)
     have h4 : D % 4 = 0 := (kroneckerAtPrime_two_eq_zero_iff hfund).mp hK
@@ -402,5 +324,36 @@ theorem two_mul_padicValNat_le_valD4_of_ramified [Fact p.Prime] [ConductorPrimeS
   · rw [valD4_of_ne_two_of_dvd (d := d) (f := f) hp2
       ((kroneckerAtPrime_eq_zero_iff_of_ne_two hp2).mp hK)]
     omega
+
+/-- **(V3), first half.**  In every case `v_p(d/4) ≤ 2w + 1` (Lemma E:
+`v ∈ {2w − 2, 2w, 2w + 1}`).  (`D` is explicit: the statement does not mention
+it.) -/
+theorem valD4_le_two_mul_add_one (D : ℤ) [Fact p.Prime] [ConductorPrimeSetup d D f p] :
+    valD4 d p ≤ 2 * padicValNat p f + 1 := by
+  rcases eq_or_ne p 2 with rfl | hp2
+  · rcases (ConductorPrimeSetup.D_fund (d := d) (D := D) (f := f) (p := 2)).emod_eight_cases
+      with h | h | h
+    · rw [valD4_two_of_odd (d := d) (f := f) h]; omega
+    · rw [valD4_two_of_four_mod_eight (d := d) (f := f) h]; omega
+    · rw [valD4_two_of_zero_mod_eight (d := d) (f := f) h]
+  · by_cases hD : (p : ℤ) ∣ D
+    · rw [valD4_of_ne_two_of_dvd (d := d) (f := f) hp2 hD]
+    · rw [valD4_of_ne_two_of_not_dvd (d := d) (f := f) hp2 hD]; omega
+
+/-- **(V3), second half.**  If `v_p(d/4) > 2w`, then `p` is ramified (splitting
+symbol `0`): `v = 2w + 1` occurs only for `p ∣ D` odd, or `p = 2` with
+`8 ∣ D`. -/
+theorem kroneckerAtPrime_eq_zero_of_two_mul_lt_valD4 [Fact p.Prime]
+    [ConductorPrimeSetup d D f p] (h : 2 * padicValNat p f < valD4 d p) :
+    kroneckerAtPrime D p = 0 := by
+  rcases eq_or_ne p 2 with rfl | hp2
+  · have hfund := ConductorPrimeSetup.D_fund (d := d) (D := D) (f := f) (p := 2)
+    rcases hfund.emod_eight_cases with h' | h' | h'
+    · rw [valD4_two_of_odd (d := d) (f := f) h'] at h; omega
+    · rw [valD4_two_of_four_mod_eight (d := d) (f := f) h'] at h; omega
+    · exact (kroneckerAtPrime_two_eq_zero_iff hfund).mpr (by omega)
+  · by_cases hD : (p : ℤ) ∣ D
+    · exact (kroneckerAtPrime_eq_zero_iff_of_ne_two hp2).mpr hD
+    · rw [valD4_of_ne_two_of_not_dvd (d := d) (f := f) hp2 hD] at h; omega
 
 end QuadraticOrder

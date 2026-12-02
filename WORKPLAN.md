@@ -36,9 +36,9 @@ Mathlib `v4.28.0`, 2212 jobs, no warnings other than the frozen `sorry`s.
 | WP-B root counting, all `p` | M1 | ✅ merged | — | `RootCounting/*`, `ForMathlib/Data/ZMod/SqrtCard` |
 | WP-A2 coordinates, conjugation, domain | M1 | ✅ done (2026-12-01) | — | `Coords.lean`, `Conj.lean`, `Domain.lean` |
 | WP-C normal form (Lem 3.2.4), every prime | M1 | ✅ done (2026-12-01) | — | `CanonicalForm/{Membership,Index,Uniqueness,Existence,Count,Bijection}.lean` |
-| F0–F2 root-count table | M2 | ✅ done (2026-12-01) | — | `RootCounting/{CompleteSquare,ConductorValuation,Order}.lean` |
+| F0–F2 root-count table | M2 | ✅ done (2026-12-01) | — | `RootCounting/{CompleteSquare,Symbol,ConductorValuation,Order}.lean` |
 | **WP-F Theorem 3.1.2\*** (headline #1) | M2 | ✅ done (2026-12-01) | — | `IdealCount.lean` |
-| WP-E Proposition 3.1.1 | M1 | ✅ done (2026-12-01) | — | `MaximalCase.lean`, `RootCounting/{IntegerRoots,Maximal}.lean` |
+| WP-E Proposition 3.1.1 | M1 | ✅ done (2026-12-01) | — | `MaximalCase.lean`, `RootCounting/{IntegerRoots,Maximal,Symbol}.lean` |
 | WP-H glue for arbitrary `n` | M2 | ✅ done (2026-12-02) | — | `Glue.lean`, `RootCounting/CoprimeConductor.lean` |
 | **WP-G Corollary 3.1.3\*** (headline #2) + invertibility | M2 | ✅ done (2026-12-02) | — | `InvertibleCount.lean`, `InvertibleCount/{Summation,RootLift,Levels,Uniform}.lean`, `CanonicalForm/Invertible.lean`, `Index/{InvertibleBasic,InvertibleCoprime}.lean` |
 | **WP-D** localization (Lem 3.2.2/7/8) | M1 | ⏭ next; **off critical path** | 4 + 1 | `Localization/*`, `Index/Invertible.lean` |
@@ -322,12 +322,14 @@ state the result for every prime (the doc's own remark "`p`-uniformity and the r
 `RootCounting/Order.lean`. **Depends on:** WP-B ✅ (no order theory needed).
 **Done 2026-12-01:** F1 in `RootCounting/CompleteSquare.lean`
 (`rootCountMod_eq_cardSqrts_of_odd`, `rootCountMod_eq_cardSqrts_of_four_dvd`, no setup
-class); F0 in `RootCounting/ConductorValuation.lean`; the table T1–T9 in
+class); F0 in `RootCounting/ConductorValuation.lean` (the splitting symbol and the
+facts about fundamental discriminants in `RootCounting/Symbol.lean`); the table T1–T9 in
 `RootCounting/Order.lean`, **plus a `p`-uniform form not planned here**: with
 `K = kroneckerAtPrime D p`, `R(i) = p^⌊i/2⌋` for `i ≤ 2w` in every case; `K = 0`:
 `R(2w+1) = p^w`, then `0`; `K = −1`: `0` for `i > 2w`; `K = 1`: `2p^w` for `i > 2w`
-(`rootCountMod_prime_pow_of_le_two_mul`, `…_two_mul_add_one_of_ramified`,
-`…_eq_zero_of_ramified`, `…_eq_zero_of_inert`, `…_of_split`). WP-G should consume these
+(namespace `RootTable`: `RootTable.up_to_threshold`,
+`RootTable.Ramified.at_threshold_succ`, `RootTable.Ramified.above`,
+`RootTable.Inert.above`, `RootTable.Split.above`). WP-G should consume these
 and never touch `valD4`. Regression rows use `Harness.rootCountBrute`.
 
 - [x] **F0 setup arithmetic** under `[ConductorPrimeSetup d D f p]`, `w = v_p(f)`:
@@ -391,8 +393,8 @@ directions separate and (⇐) free of `IsDiscriminant`; `…_iff_of_dvd` for `p 
 `InvertibleCount/Summation.lean` (`invertibleRootCount`,
 `invertibleIdealCount_prime_pow_eq_sum_range`) and `RootLift.lean`
 (`mul_invertibleRootCount_add_rootCountMod`: `p·E_s + R(s+1) = p·R(s)`); G4
-`InvertibleCount/Levels.lean` (the table of `E_s`) and `Uniform.lean`; G5
-`Index/InvertibleCoprime.lean`.
+`InvertibleCount/Levels.lean` (the table of `E_s`, namespace `ExactRoots`) and
+`Uniform.lean`; G5 `Index/InvertibleCoprime.lean`.
 
 `InvertibleCount/Uniform.lean` proves more than the frozen statements need — a
 `p`-uniform form with threshold `2w` and **no special regime at `p = 2`**:
@@ -625,7 +627,7 @@ Out of bounds until M2 is reached:
 | O8 | Pin bump to Mathlib `v4.33.0` and vendoring of the lattice tree and quaternion-order files of `anthropics/fermats-last-theorem` (Apache-2.0), to formalize Theorem B and the local–global step of Theorem A | M2 was reached on 2026-12-02, so this is now open: spike on `LT.LatticeTree` alone, on a branch, before deciding |
 | O9 | Docstrings of frozen declarations: one was corrected by WP-F (a false remark about `m ≥ 2w + 1`); the statement is unchanged | Accept; docstrings are not frozen, statements are |
 | O10 | The cloud environment's network allowlist gained `arxiv.org` and `digital.lib.washington.edu` (approved in-session) so the thesis and [LV15b] could be read | Keep; `papers/` is still untracked |
-| O11 | Duplicate helpers between WP-E and WP-F files (`emod_four_of_isFundamentalDiscriminant` vs `IsFundamentalDiscriminant.emod_four`; three private `emod_eight_of_kroneckerAtPrime_two_eq_*` vs the public `kroneckerAtPrime_two_eq_*_iff`; the odd-`p` squarefree step in `not_sq_dvd_normEval`) | Dedup in WP-G's first PR; not urgent ("do not polish yet") |
+| O11 | Duplicate helpers between WP-E and WP-F files (a second copy of `IsFundamentalDiscriminant.emod_four` in `RootCounting/IntegerRoots.lean`; three private `p = 2` lemmas of `RootCounting/Maximal.lean` vs the public `kroneckerAtPrime_two_eq_*_iff`; the odd-`p` squarefree step in `not_sq_dvd_normEval`) | **Done** in the cleanup requested in review of PR 40: one copy each, in `RootCounting/Symbol.lean` (`IsFundamentalDiscriminant.emod_four`, the `kroneckerAtPrime_two_eq_*_iff` lemmas, `IsFundamentalDiscriminant.not_sq_dvd_of_ne_two`) |
 | O12 | Two frozen statements in `Glue.lean` carry hypotheses their proofs do not use (`hd`; `hf`, and fundamentality beyond `D ≡ 0, 1 mod 4`); handled with a scoped `set_option linter.unusedVariables false in` | Leave frozen (extends O3) |
 | O13 | Naming of non-frozen helper lemmas: nested namespaces per table (`ExactRoots.Ramified.at_threshold`, …) and `abbrev`s `IsRamified`/`IsInert`/`IsSplit` over `kroneckerAtPrime`, as suggested in review of PR 40 | Adopted for the cleanup push; frozen statements and `cardSqrts_*` unchanged |
 
@@ -647,6 +649,7 @@ Out of bounds until M2 is reached:
 | WP-L | M4 | XL | answered in prose; L1–L5 open | O7, O8 |
 | WP-M | M4 | S | after WP-H | WP-H |
 
-Next up: the Lean cleanup requested in review of PR 40 (shared symbol lemmas into
-`RootCounting/Symbol.lean`, namespaces per table, `IsRamified`/`IsInert`/`IsSplit`), then
-**WP-D**; in parallel the open items L1–L5 of WP-L.
+The Lean cleanup requested in review of PR 40 is done (shared symbol lemmas in
+`RootCounting/Symbol.lean`, namespaces per table — `RootTable`, `ExactRoots` —,
+`IsRamified`/`IsInert`/`IsSplit`). Next up: **WP-D**; in parallel the open items L1–L5 of
+WP-L.

@@ -20,8 +20,10 @@ explicit enumeration — the same check that exposed the thesis's false cases
 is validated against the independently computed tables in `ERRATA.md`
 (two prior enumeration methods agree with it on every data point), and the
 regression file uses `native_decide`, which trusts the Lean compiler.  The
-eventual bridge `idealCountBrute = idealCount` is a WP-H deliverable; until
-then the harness is an oracle, not a theorem.
+enumerator is a test oracle: it recounts by listing the ideals, so that a
+closed form which drifts from the true count fails the build.  No theorem
+`idealCountBrute = idealCount` is proved (that bridge is item H4 of
+`WORKPLAN.md`, optional), so the harness is an oracle, not a theorem.
 
 **Method.**  An ideal of index `n` in `O_d = ℤ·1 ⊕ ℤ·τ` is a sublattice with
 Hermite-normal-form basis `(a, 0), (b, c)` (columns; `a·c = n`, `0 ≤ b < a`)

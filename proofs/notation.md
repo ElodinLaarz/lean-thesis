@@ -315,7 +315,7 @@ notions also have working precursors from the previous pass (final column).
 | N8 | standing hypotheses bundle | `QuadraticOrder.ConductorPrimeSetup` | `Defs/Setup.lean` | **exists** (statement freeze); fields `d_neg`, `d_eq`, `D_fund`, `f_pos`, `p_prime`, `p_dvd_f` — no $w$ or $m$ field (see N8) |
 | N9 | $v = v_p(d/4)$ | `QuadraticOrder.valD4` | `Defs/Setup.lean` | **exists** (statement freeze) |
 | N10 | $\varepsilon(m)$ | `QuadraticOrder.epsilonEven` | `Defs/Setup.lean` | **exists** (statement freeze) |
-| N11 | $\chi_p(D)$ | `QuadraticOrder.kroneckerAtPrime` | `Defs/Setup.lean` | **exists** (statement freeze; odd-$p$ branch = Mathlib `legendreSym p D`) |
+| N11 | $\chi_p(D)$ | `QuadraticOrder.kroneckerAtPrime`; its values $0$, $-1$, $1$ as named hypotheses: `QuadraticOrder.IsRamified`, `QuadraticOrder.IsInert`, `QuadraticOrder.IsSplit` | `Defs/Setup.lean`; `RootCounting/Symbol.lean` | **exists** (statement freeze; odd-$p$ branch = Mathlib `legendreSym p D`). The three names are abbreviations added after the freeze; the frozen statements spell the equations out |
 | N12 | $\mathrm{rc}(c; n)$ | `QuadraticOrder.cardSqrts` | `RootCounting/Defs.lean` | **exists**; closed forms proved for every prime, including the corrected $p = 2$ case in `RootCounting/TwoPower.lean` (WP-B) |
 | N12 | roots of $g$ mod $N$ | `QuadraticOrder.rootCountMod` | `Defs/Counting.lean` | **exists** (statement freeze) |
 | N13 | name-collision conventions | — (blueprint-level convention, no Lean object) | — | n/a |

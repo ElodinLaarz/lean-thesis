@@ -473,7 +473,8 @@ subtraction, harmless because $2k \ge m$ on the summation range.
 ## Lean correspondence
 
 `IR` abbreviates `singular_moduli/QuadraticOrder/RootCounting/IntegerRoots.lean`, `RC`
-abbreviates `singular_moduli/QuadraticOrder/RootCounting/Maximal.lean` and `MC` abbreviates
+abbreviates `singular_moduli/QuadraticOrder/RootCounting/Maximal.lean`, `Sym` abbreviates
+`singular_moduli/QuadraticOrder/RootCounting/Symbol.lean` and `MC` abbreviates
 `singular_moduli/QuadraticOrder/MaximalCase.lean`. All declarations are in the namespace
 `QuadraticOrder`; $g(a)$ is `normEval D a` and $\rho(N)$ is `rootCountMod D N`.
 
@@ -482,7 +483,9 @@ abbreviates `singular_moduli/QuadraticOrder/RootCounting/Maximal.lean` and `MC` 
 | A class is a root iff $N \mid g$ of its representative | `eval_map_poly_eq_zero_iff_dvd_normEval` | `IR` | **proved** (WP-E) |
 | (R0), (R1), (R2) | `rootCountMod_eq_zero`, `rootCountMod_eq_one`, `rootCountMod_eq_two` | `IR` | **proved** (WP-E) |
 | $\rho(p^0) = \rho(1) = 1$ | `rootCountMod_pow_zero` | `IR` | **proved** (WP-E) |
-| A fundamental discriminant is $\equiv 0, 1 \pmod 4$ | `emod_four_of_isFundamentalDiscriminant` | `IR` | **proved** (WP-E) |
+| A fundamental discriminant is $\equiv 0, 1 \pmod 4$ | `IsFundamentalDiscriminant.emod_four` | `Sym` | **proved** (WP-F) |
+| The values of the symbol used in Step 1: at $p = 2$ by $D \bmod 8$; nonzero symbol $\Rightarrow p \nmid D$; for odd $p$, symbol $0 \iff p \mid D$ | `kroneckerAtPrime_two_eq_one_iff`, `kroneckerAtPrime_two_eq_neg_one_iff`, `kroneckerAtPrime_two_eq_zero_iff_of_emod_four`; `IsSplit.not_dvd`; `kroneckerAtPrime_eq_zero_iff_of_ne_two` | `Sym` | **proved** (WP-F) |
+| Step 3(c), last step: $p^2 \nmid D$ for odd $p$ | `IsFundamentalDiscriminant.not_sq_dvd_of_ne_two` | `Sym` | **proved** (WP-F) |
 | Step 0: (I1), (I2), (I3) | `four_mul_normEval`, `normEval_eq_mul_add`, `normEval_add` | `IR` | **proved** (WP-E) |
 | Step 1(a) | `not_dvd_and_exists_dvd_normEval_of_kroneckerAtPrime_eq_one` | `RC` | **proved** (WP-E) |
 | Step 1(b) | `not_dvd_normEval_of_kroneckerAtPrime_eq_neg_one` | `RC` | **proved** (WP-E) |
@@ -509,7 +512,9 @@ sign hypothesis and admit $D = 1$. The parity split in the inert case is an if-t
 declarations, not a fourth declaration. The reindexing (5.1) is carried by two private lemmas
 of `MC` (`idealCount_prime_pow_two_mul`, `idealCount_prime_pow_two_mul_add_one`). Every
 lemma of `IR` and `RC` except Step 3(c) and the higher-level ramified row of Step 4 is stated
-for every integer $D \equiv 0, 1 \pmod 4$, fundamental or not (Remark 4). The splitting
+for every integer $D \equiv 0, 1 \pmod 4$, fundamental or not (Remark 4). The facts about
+the symbol and about fundamental discriminants are stated once, in `Sym`, and shared with
+the proof of Theorem 3.1.2\* (`proofs/thm-3-1-2.md`, Step 4). The splitting
 trichotomy of Remark 2, which the proof no longer uses, is formalized for odd $p$ in
 `QuadraticOrder/Prime/{PolyMod,QuotientIso,Inert,Ramified,Split}.lean` (the formal home of
 Proposition 3.2.1's content).

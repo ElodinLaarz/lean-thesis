@@ -51,7 +51,7 @@ that must be checked against the source papers.
 | Thesis | Lean | File | Status |
 |--------|------|------|:--:|
 | Question 3.0.1 | `LocusType`, `sphere`, `localFactor` (the closed form of the answer, as a definition with `decide` rows) | `Extensions/LocalFactor.lean` | ⚠️ **Answered in prose**, not formalized: [proofs/q-3-0-1.md](proofs/q-3-0-1.md), Theorems A and B, audited by `scripts/audit_singular_moduli.py` (WP-L) |
-| Prop 3.1.1 (maximal order) | `maximalIdealCount_split`, `_inert`, `_ramified` | `MaximalCase.lean`, `RootCounting/{IntegerRoots,Maximal}.lean` | ✅ WP-E, by root counts (route R2). Stated for any fundamental `D` (no `D < 0`), `p`-uniformly via `kroneckerAtPrime` |
+| Prop 3.1.1 (maximal order) | `maximalIdealCount_split`, `_inert`, `_ramified` | `MaximalCase.lean`, `RootCounting/{IntegerRoots,Maximal,Symbol}.lean` | ✅ WP-E, by root counts (route R2). Stated for any fundamental `D` (no `D < 0`), `p`-uniformly via `kroneckerAtPrime` |
 | **Thm 3.1.2** (all ideals of norm `p^m`) | `idealCount_prime_pow_of_le`, `_ramified`, `_inert`, `_split` | `IdealCount.lean` | ✅ WP-F. **Corrected** `p`-uniform statement (ERRATA E1, E2, E4) |
 | **Cor 3.1.3** (invertible ideals) | `invertibleIdealCount_prime_pow_trivial`, `_ramified`, `_inert`, `_split` | `InvertibleCount.lean`; `p`-uniform forms `invertibleIdealCount_prime_pow_of_lt_two_mul`, `_of_ramified`, `_of_inert`, `_of_split` in `InvertibleCount/Uniform.lean` | ✅ WP-G. **Corrected** regime, inert-odd case added (ERRATA E5, E6.1) |
 
@@ -73,7 +73,7 @@ that must be checked against the source papers.
 | Thesis | Lean | Status |
 |--------|------|:--:|
 | §3.3 `𝔯(p^m) = Σ_k 𝔯_k(p^m)` | `idealCount_prime_pow_eq_sum_rootCount`, `idealCount_prime_pow_eq_sum_range` | ✅ WP-C, WP-F |
-| §3.3 completing the square, the `κ` split | `rootCountMod_eq_cardSqrts_of_odd`, `rootCountMod_eq_cardSqrts_of_four_dvd`; the root-count table and its `p`-uniform form in `RootCounting/Order.lean` | ✅ WP-F. The Lean sums run over `j` with the `p`-uniform table instead of the thesis's `κ` split |
+| §3.3 completing the square, the `κ` split | `rootCountMod_eq_cardSqrts_of_odd`, `rootCountMod_eq_cardSqrts_of_four_dvd`; the root-count table and its `p`-uniform form (namespace `RootTable`) in `RootCounting/Order.lean` | ✅ WP-F. The Lean sums run over `j` with the `p`-uniform table instead of the thesis's `κ` split |
 | §3.3 `ℜ(p^m)`, exact-valuation count | `isInvertibleIdeal_canonicalIdeal_iff` (criterion), `invertibleRootCount`, `invertibleIdealCount_prime_pow_eq_sum_range`, `mul_invertibleRootCount_add_rootCountMod` | ✅ WP-G (`CanonicalForm/Invertible.lean`, `InvertibleCount/{Summation,RootLift,Levels}.lean`). By an elementary criterion instead of Lemmas 3.2.7/3.2.8 (route R3) |
 | §3.4 `G_a`, `G_m`, `P¹(ℤ/p^r)` observation | — | ⚠️ proved in prose as Proposition E of [proofs/q-3-0-1.md](proofs/q-3-0-1.md): the factor is `[𝒪_{K,p}^× : 𝒪_p^×] = #T(ℤ/p^w)`. In Lean the four regimes are proved (`InvertibleCount/Uniform.lean`); the product form with `r_D` is still to state (WP-M) |
 | §3.4 genus class of invertible ideals meeting the conductor | — | ⚠️ Proposition D of [proofs/q-3-0-1.md](proofs/q-3-0-1.md) (odd `p`), prose + audit |

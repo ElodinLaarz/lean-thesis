@@ -22,8 +22,6 @@ and by the transfer to the maximal order (route R4).
   (R1), (R2): `ρ(N)` is `0`, `1`, `2` when the integer roots modulo `N` form
   no class, one class, two distinct classes
 * `rootCountMod_pow_zero` — `ρ(p^0) = ρ(1) = 1`
-* `emod_four_of_isFundamentalDiscriminant` — a fundamental discriminant is
-  `≡ 0, 1 (mod 4)`
 * `four_mul_normEval`, `normEval_eq_mul_add`, `normEval_add` — the identities
   (I1) `4·g(a) = (2a − D)² − D`, (I2) `g(x) = (x − a)(x − (D − a)) + g(a)`,
   (I3) `g(a + t) = g(a) + (2a − D)·t + t²`
@@ -105,11 +103,6 @@ theorem rootCountMod_pow_zero (D : ℤ) (p : ℕ) : rootCountMod D (p ^ 0) = 1 :
   rootCountMod_eq_one (a := 0) (by simp) (fun _ _ => by simp)
 
 /-! ### Step 0: three identities for `g` -/
-
-/-- A fundamental discriminant is `≡ 0` or `1` modulo `4`. -/
-theorem emod_four_of_isFundamentalDiscriminant (hD : IsFundamentalDiscriminant D) :
-    D % 4 = 0 ∨ D % 4 = 1 :=
-  hD.elim (fun h => Or.inr h.1) (fun h => Or.inl h.1)
 
 /-- **(I1), completing the square.** For `D ≡ 0, 1 (mod 4)` and every integer
 `a`: `4·g(a) = (2a − D)² − D`. -/

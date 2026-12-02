@@ -36,11 +36,12 @@ are written `Σ_{i<k} p^i` to avoid division.
   (`idealCount_prime_pow_eq_sum_rootCount_of_prime`) is reindexed by
   `k = ⌈m/2⌉ + j`, so that the exponent `2k − m` becomes `μ + 2j` — companion
   (1.1), `idealCount_prime_pow_eq_sum_range`.
-* Steps 2–5 live in `RootCounting/{CompleteSquare,ConductorValuation,Order}.lean`:
-  completing the square, the valuation and unit part of the square class, the
-  root-count table (Lemma T) and its `p`-uniform form (Corollary U).  The
-  residual exponent of Lemma 3.2.6 is tracked there as `i − v`, NEVER `i`
-  (ERRATA E3, the thesis's proof bug).
+* Steps 2–5 live in
+  `RootCounting/{CompleteSquare,Symbol,ConductorValuation,Order}.lean`:
+  completing the square, the splitting symbol, the valuation and unit part of
+  the square class, the root-count table (Lemma T) and its `p`-uniform form
+  (Corollary U, namespace `RootTable`).  The residual exponent of Lemma 3.2.6
+  is tracked there as `i − v`, NEVER `i` (ERRATA E3, the thesis's proof bug).
 * Step 3: for `m ≤ v` every summand is `p^j` by table line T1.
 * Step 6: for `v < m` the summand is `p^j` for `j < J` and a constant `c`
   beyond, with `(J, c) = (w + 1, 0)`, `(w + ε, 0)`, `(w + ε, 2p^w)` in the
@@ -140,13 +141,13 @@ theorem idealCount_prime_pow_ramified [Fact p.Prime] [ConductorPrimeSetup d D f 
     rcases Nat.lt_or_ge (2 * padicValNat p f) (m % 2 + 2 * j) with h | h
     · have hjw : j = padicValNat p f := by omega
       have he : m % 2 + 2 * j = 2 * padicValNat p f + 1 := by omega
-      rw [he, rootCountMod_prime_pow_two_mul_add_one_of_ramified hK, hjw]
-    · rw [rootCountMod_prime_pow_of_le_two_mul D h]
+      rw [he, RootTable.Ramified.at_threshold_succ hK, hjw]
+    · rw [RootTable.up_to_threshold D h]
       congr 1
       omega
   · -- `j ≥ w + 1`: `μ + 2j ≥ 2w + 2` and the summand vanishes, by (U1).
     intro j hj _
-    exact rootCountMod_prime_pow_eq_zero_of_ramified (f := f) hK (by omega)
+    exact RootTable.Ramified.above (f := f) hK (by omega)
 
 /-- **Theorem 3.1.2*, inert case** (`(D/p) = −1`), `v < m`:
 `#{I : [O:I] = p^m} = 1 + p + ⋯ + p^{w+ε−1}`  (`ε = 1` iff `m` even).
@@ -167,12 +168,12 @@ theorem idealCount_prime_pow_inert [Fact p.Prime] [ConductorPrimeSetup d D f p]
       (c := 0) (by omega), mul_zero, add_zero]
   · -- `j < w + ε`: `μ + 2j ≤ 2w` and the summand is `p^j`, by (U0).
     intro j hj
-    rw [rootCountMod_prime_pow_of_le_two_mul D (f := f) (i := m % 2 + 2 * j) (by omega)]
+    rw [RootTable.up_to_threshold D (f := f) (i := m % 2 + 2 * j) (by omega)]
     congr 1
     omega
   · -- `j ≥ w + ε`: `μ + 2j > 2w` and the summand vanishes, by (U2).
     intro j hj _
-    exact rootCountMod_prime_pow_eq_zero_of_inert (f := f) hK (by omega)
+    exact RootTable.Inert.above (f := f) hK (by omega)
 
 /-- **Theorem 3.1.2*, split case** (`(D/p) = 1`), `v < m`:
 `#{I : [O:I] = p^m} = (1 + p + ⋯ + p^{w+ε−1}) + p^w·(m + 1 − 2w − ε)`.
@@ -201,11 +202,11 @@ theorem idealCount_prime_pow_split [Fact p.Prime] [ConductorPrimeSetup d D f p]
     ring
   · -- `j < w + ε`: `μ + 2j ≤ 2w` and the summand is `p^j`, by (U0).
     intro j hj
-    rw [rootCountMod_prime_pow_of_le_two_mul D (f := f) (i := m % 2 + 2 * j) (by omega)]
+    rw [RootTable.up_to_threshold D (f := f) (i := m % 2 + 2 * j) (by omega)]
     congr 1
     omega
   · -- `j ≥ w + ε`: `μ + 2j > 2w` and the summand is `2p^w`, by (U3).
     intro j hj _
-    exact rootCountMod_prime_pow_of_split (f := f) hK (by omega)
+    exact RootTable.Split.above (f := f) hK (by omega)
 
 end QuadraticOrder

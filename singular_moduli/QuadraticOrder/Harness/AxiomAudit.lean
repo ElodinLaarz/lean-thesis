@@ -105,6 +105,7 @@ assert_standard_axioms
   canonicalIdeal_inj idealCount_prime_pow_eq_sum_rootCount
 
 assert_standard_axioms
+  pow_eq_pow_mul_pow_of_add_eq
   add_smul_tau_mem_canonicalIdeal_iff intCast_mem_canonicalIdeal_iff
   natCast_pow_mem_canonicalIdeal_iff_of_prime canonicalIdeal_minimal_pow_of_prime
   idealIndex_canonicalIdeal_eq_pow
@@ -115,7 +116,11 @@ assert_standard_axioms
   canonicalIdealEquiv coe_canonicalIdealEquiv_apply
   idealCount_prime_pow_eq_sum_rootCount_of_prime
 
-/-! ## WP-F: Theorem 3.1.2* (headline #1) and the root-count table (F0–F2) -/
+/-! ## WP-F: Theorem 3.1.2* (headline #1) and the root-count table (F0–F2)
+
+The second block follows the files `RootCounting/{CompleteSquare,Symbol,
+ConductorValuation,Order}.lean`; the rows of Corollary U are in the namespace
+`RootTable`. -/
 
 assert_standard_axioms
   idealCount_prime_pow_of_le idealCount_prime_pow_ramified idealCount_prime_pow_inert
@@ -128,7 +133,8 @@ assert_standard_axioms
   rootCountMod_two_pow_eq_cardSqrts
   kroneckerAtPrime_of_ne_two kroneckerAtPrime_two kroneckerAtPrime_eq_zero_iff_of_ne_two
   kroneckerAtPrime_two_eq_one_iff kroneckerAtPrime_two_eq_neg_one_iff
-  kroneckerAtPrime_two_eq_zero_iff
+  kroneckerAtPrime_two_eq_zero_iff_of_emod_four kroneckerAtPrime_two_eq_zero_iff
+  not_dvd_of_kroneckerAtPrime_ne_zero IsInert.not_dvd IsSplit.not_dvd
   IsFundamentalDiscriminant.emod_four IsFundamentalDiscriminant.emod_eight_cases
   IsFundamentalDiscriminant.not_sq_dvd_of_ne_two
   ConductorPrimeSetup.emod_four ConductorPrimeSetup.padicValNat_pos
@@ -146,9 +152,8 @@ assert_standard_axioms
   rootCountMod_two_pow_eq_zero_of_four_mod_eight
   rootCountMod_two_pow_valD4_add_one_of_odd rootCountMod_two_pow_valD4_add_two_of_odd
   rootCountMod_two_pow_eq_zero_of_five_mod_eight rootCountMod_two_pow_of_one_mod_eight
-  rootCountMod_prime_pow_of_le_two_mul rootCountMod_prime_pow_two_mul_add_one_of_ramified
-  rootCountMod_prime_pow_eq_zero_of_ramified rootCountMod_prime_pow_eq_zero_of_inert
-  rootCountMod_prime_pow_of_split
+  RootTable.up_to_threshold RootTable.Ramified.at_threshold_succ RootTable.Ramified.above
+  RootTable.Inert.above RootTable.Split.above
 
 /-! ## WP-E: Proposition 3.1.1 (maximal order), by root counts (route R2)
 
@@ -161,7 +166,7 @@ assert_standard_axioms
 
 assert_standard_axioms
   eval_map_poly_eq_zero_iff_dvd_normEval rootCountMod_eq_zero rootCountMod_eq_one
-  rootCountMod_eq_two rootCountMod_pow_zero emod_four_of_isFundamentalDiscriminant
+  rootCountMod_eq_two rootCountMod_pow_zero
   four_mul_normEval normEval_eq_mul_add normEval_add
   not_dvd_and_exists_dvd_normEval_of_kroneckerAtPrime_eq_one
   not_dvd_normEval_of_kroneckerAtPrime_eq_neg_one dvd_of_kroneckerAtPrime_eq_zero
@@ -182,7 +187,8 @@ calculus of invertible ideals (`Index/InvertibleBasic.lean`), the criterion for
 normal-form ideals (`CanonicalForm/Invertible.lean`), the coprime-to-conductor
 induction (`Index/InvertibleCoprime.lean`, with the two-factor CRT bijection exported
 from `Index/Basic.lean`), and the count
-(`InvertibleCount/{Summation,RootLift,Levels,Uniform}.lean`). -/
+(`InvertibleCount/{Summation,RootLift,Levels,Uniform}.lean`; the table of `E_s` is the
+namespace `ExactRoots`, and (V3) is in `RootCounting/ConductorValuation.lean`). -/
 
 assert_standard_axioms
   invertibleIdealCount_prime_pow_trivial invertibleIdealCount_prime_pow_ramified
@@ -213,11 +219,10 @@ assert_standard_axioms
   pow_succ_dvd_normEval_iff_mod mul_invertibleRootCount_add_rootCountMod
   ConductorPrimeSetup.natCast_dvd ConductorPrimeSetup.isDiscriminant
   mul_invertibleRootCount_add_rootCountMod_of_setup
-  invertibleRootCount_two_mul_of_lt invertibleRootCount_two_mul_add_one_of_lt
-  invertibleRootCount_two_mul_of_ramified invertibleRootCount_two_mul_add_one_of_ramified
-  invertibleRootCount_eq_zero_of_ramified invertibleRootCount_two_mul_of_inert
-  invertibleRootCount_eq_zero_of_inert invertibleRootCount_two_mul_of_split
-  invertibleRootCount_of_split
+  ExactRoots.below_even ExactRoots.below_odd
+  ExactRoots.Ramified.at_threshold ExactRoots.Ramified.at_threshold_succ
+  ExactRoots.Ramified.above ExactRoots.Inert.at_threshold ExactRoots.Inert.above
+  ExactRoots.Split.at_threshold ExactRoots.Split.above
   sum_range_invertibleRootCount_two_mul invertibleIdealCount_prime_pow_of_lt_two_mul
   invertibleIdealCount_prime_pow_of_ramified invertibleIdealCount_prime_pow_of_inert
   invertibleIdealCount_prime_pow_of_split

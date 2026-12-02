@@ -32,7 +32,7 @@ elementary argument (route R3 of `WORKPLAN.md`), in the general form
 * `isInvertibleIdeal_canonicalIdeal_iff` — the criterion, for an imaginary
   quadratic discriminant `d`
 * `isInvertibleIdeal_canonicalIdeal_iff_of_dvd` — for `p ∣ d` the criterion
-  reads `¬ p^{s+1} ∣ g(A)`
+  reads `¬ p^{s+1} ∣ g(A)` (the form stated in the thesis; no caller yet)
 
 **Proof strategy.** As in the companion.  (b): `Ideal.span_pair_mul_span_pair`
 lists the four products of generators; each is a multiple of `p^k`, and `p^k`
@@ -58,14 +58,20 @@ variable {d : ℤ} {p k m : ℕ} {A : ℤ}
 
 /-! ### Identity (N) and the case `m = 2k` -/
 
+/-- The Vieta relation `τ + τ̄ = d`, with `d` written as an element of `O_d`
+(the frozen `tau_add_tauConj` writes the right-hand side as `d • 1`). -/
+private lemma tau_add_tauConj_eq_intCast (d : ℤ) :
+    (tau + tauConj : QuadraticOrder d) = (d : QuadraticOrder d) := by
+  simpa only [zsmul_eq_mul, mul_one] using tau_add_tauConj (d := d)
+
 /-- **Identity (N)**: `(τ − A)·(τ̄ − A) = g(A)` for every integer `A`, because
 `τ + τ̄ = d` and `τ·τ̄ = (d² − d)/4`. -/
 theorem tau_sub_mul_tauConj_sub (d A : ℤ) :
     (tau - (A : QuadraticOrder d)) * (tauConj - (A : QuadraticOrder d)) =
       ((normEval d A : ℤ) : QuadraticOrder d) := by
-  have hsum := tau_add_tauConj (d := d)
+  have hsum := tau_add_tauConj_eq_intCast d
   have hprod := tau_mul_tauConj (d := d)
-  simp only [zsmul_eq_mul, mul_one] at hsum hprod
+  simp only [zsmul_eq_mul, mul_one] at hprod
   rw [normEval]
   push_cast
   linear_combination hprod - (A : QuadraticOrder d) * hsum
@@ -108,12 +114,9 @@ theorem canonicalIdeal_mul_span_eq_span_pow (hp : p.Prime) (h1 : m < 2 * k) (h2 
   have hpZ : Prime (p : ℤ) := Nat.prime_iff_prime_int.mp hp
   -- `p^k = p^{m−k}·p^s`
   have hpk : (p : QuadraticOrder d) ^ k =
-      (p : QuadraticOrder d) ^ (m - k) * (p : QuadraticOrder d) ^ (2 * k - m) := by
-    rw [← pow_add]
-    congr 1
-    omega
-  have hsum : tau + tauConj = (d : QuadraticOrder d) := by
-    simpa only [zsmul_eq_mul, mul_one] using tau_add_tauConj (d := d)
+      (p : QuadraticOrder d) ^ (m - k) * (p : QuadraticOrder d) ^ (2 * k - m) :=
+    pow_eq_pow_mul_pow_of_add_eq _ (by omega)
+  have hsum := tau_add_tauConj_eq_intCast d
   -- (N) with `g(A) = p^s·c`: `(τ − A)(τ̄ − A) = p^s·c`
   have hN : (tau - (A : QuadraticOrder d)) * (tauConj - (A : QuadraticOrder d)) =
       (p : QuadraticOrder d) ^ (2 * k - m) * (c : QuadraticOrder d) := by
@@ -226,12 +229,9 @@ theorem exists_mem_canonicalIdeal_tau_sub_mul_eq (h1 : m < 2 * k) (h2 : k ≤ m)
   have hγ₂ : (p : QuadraticOrder d) ^ (m - k) * (tau - (A : QuadraticOrder d)) ∈
       canonicalIdeal d p k m A := Ideal.subset_span (Set.mem_insert_of_mem _ rfl)
   have hpk : (p : QuadraticOrder d) ^ k =
-      (p : QuadraticOrder d) ^ (m - k) * (p : QuadraticOrder d) ^ (2 * k - m) := by
-    rw [← pow_add]
-    congr 1
-    omega
-  have hsum : tau + tauConj = (d : QuadraticOrder d) := by
-    simpa only [zsmul_eq_mul, mul_one] using tau_add_tauConj (d := d)
+      (p : QuadraticOrder d) ^ (m - k) * (p : QuadraticOrder d) ^ (2 * k - m) :=
+    pow_eq_pow_mul_pow_of_add_eq _ (by omega)
+  have hsum := tau_add_tauConj_eq_intCast d
   have hN := tau_sub_mul_tauConj_sub d A
   -- the elements with the property form an ideal: check the two generators
   rw [canonicalIdeal] at hα
@@ -320,7 +320,15 @@ theorem isInvertibleIdeal_canonicalIdeal_iff (hd : IsDiscriminant d) (hp : p.Pri
 `proofs/cor-3-1-3.md`, (3)).  If moreover `p ∣ d`, then `p ∣ g(A)` forces
 `p ∣ 2A − d`, and the normal-form ideal `(p^k, p^{m−k}(τ − A))` with
 `s = 2k − m ≥ 1` is invertible if and only if `p^{s+1} ∤ g(A)`, i.e.
-`v_p(g(A)) = s`. -/
+`v_p(g(A)) = s`.
+
+This is the conductor-prime form of the criterion, as stated in
+`proofs/infra-invertibility.md` and in the thesis.  It is recorded for the
+record and for WP-I and has no caller in the development yet: the count
+(`InvertibleCount/Summation.lean`) is proved for every prime and uses the
+general criterion `isInvertibleIdeal_canonicalIdeal_iff`, and Lemma L
+(`InvertibleCount/RootLift.lean`) uses `dvd_two_mul_sub_of_dvd_normEval`
+directly. -/
 theorem isInvertibleIdeal_canonicalIdeal_iff_of_dvd (hd : IsDiscriminant d) (hp : p.Prime)
     (hpd : (p : ℤ) ∣ d) (h1 : m < 2 * k) (h2 : k ≤ m) (hA : CanonicalAdmissible d p k m A) :
     IsInvertibleIdeal (canonicalIdeal d p k m A) ↔

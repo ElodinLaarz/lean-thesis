@@ -20,8 +20,8 @@ of each file lives in `blueprint/src/results/<id>.tex`.
 | `lem-3-2-4` | Normal-form bijection (keystone), every prime | `CanonicalForm.lean`, `CanonicalForm/{Membership,Index,Uniqueness,Existence,Count,Bijection}.lean` | proved (WP-C) |
 | `lem-3-2-7` | Minimal p-power in a principal local ideal | `Localization/PrincipalMin.lean` | WP-D |
 | `lem-3-2-8` | Equality criterion for principal local ideals | `Localization/PrincipalEq.lean` | WP-D |
-| `prop-3-1-1` | Ideal counts in the maximal order | `MaximalCase.lean`, `RootCounting/{IntegerRoots,Maximal}.lean` | proved (WP-E) |
-| `thm-3-1-2` | **Theorem 3.1.2\*** — all ideals of norm p^m (corrected) | `IdealCount.lean`, `RootCounting/{CompleteSquare,ConductorValuation,Order}.lean` | proved (WP-F) |
+| `prop-3-1-1` | Ideal counts in the maximal order | `MaximalCase.lean`, `RootCounting/{IntegerRoots,Maximal,Symbol}.lean` | proved (WP-E) |
+| `thm-3-1-2` | **Theorem 3.1.2\*** — all ideals of norm p^m (corrected) | `IdealCount.lean`, `RootCounting/{CompleteSquare,Symbol,ConductorValuation,Order}.lean` | proved (WP-F) |
 | `cor-3-1-3` | **Corollary 3.1.3\*** — invertible ideals (corrected) | `InvertibleCount.lean`, `InvertibleCount/{Summation,RootLift,Levels,Uniform}.lean` | proved (WP-G) |
 | `infra-invertibility` | Invertible ideals: calculus, the criterion for normal-form ideals, coprime to the conductor ⇒ invertible; invertible ⇔ locally principal | `Index/{Invertible,InvertibleBasic,InvertibleCoprime}.lean`, `CanonicalForm/Invertible.lean` | proved (WP-G), except the locally-principal equivalence (WP-D) |
 | `infra-glue` | Counts for arbitrary norm n | `Glue.lean`, `RootCounting/CoprimeConductor.lean` | proved (WP-H) |

@@ -28,11 +28,11 @@ Proposition P); the same statement is Proposition E of `proofs/q-3-0-1.md`.
 
 **Proof strategy.** As in the companion.  The reindexed summation formula (4)
 (`invertibleIdealCount_prime_pow_eq_sum_range`) is specialized to `m = 2h` and
-`m = 2h + 1`; the summands are the table of `InvertibleCount/Levels.lean`.  The
-sum is cut at `t = w` (`sum_range_eq_add_add`): a block below `w` (the
-telescoping sum (5), or zeros), the term at `w`, and a constant tail.  The
-closing arithmetic in `ℕ` is isolated in two lemmas; no subtraction truncates
-because `2p^{w−1} ≤ p^w` and `2w ≤ m`.
+`m = 2h + 1`; the summands are the table of `InvertibleCount/Levels.lean`
+(namespace `ExactRoots`).  The sum is cut at `t = w` (`sum_range_eq_add_add`):
+a block below `w` (the telescoping sum (5), or zeros), the term at `w`, and a
+constant tail.  The closing arithmetic in `ℕ` is isolated in two lemmas; no
+subtraction truncates because `2p^{w−1} ≤ p^w` and `2w ≤ m`.
 
 **Divergence from thesis.** See above: the threshold is `2w`, not `v_p(d/4)`;
 the regimes of the thesis (corrected) are recovered in `InvertibleCount.lean`.
@@ -93,7 +93,7 @@ theorem sum_range_invertibleRootCount_two_mul (D : ℤ) [Fact p.Prime]
   | succ h ih =>
     -- `p^h + (p^{h+1} − p^h) = p^{h+1}`
     rw [Finset.sum_range_succ, ih (by omega),
-      invertibleRootCount_two_mul_of_lt D (by omega) hw, Nat.add_sub_cancel]
+      ExactRoots.below_even D (by omega) hw, Nat.add_sub_cancel]
     exact Nat.add_sub_cancel' (Nat.pow_le_pow_right hp.pos (Nat.le_succ h))
 
 /-- The block of even indices below `2w`: `Σ_{t<w} E_{2t} = p^{w−1}`. -/
@@ -111,7 +111,7 @@ private lemma sum_range_invertibleRootCount_two_mul_add_one_lt (D : ℤ) [Fact p
     [ConductorPrimeSetup d D f p] :
     ∑ t ∈ range (padicValNat p f), invertibleRootCount d p (2 * t + 1) = 0 :=
   Finset.sum_eq_zero fun _ ht =>
-    invertibleRootCount_two_mul_add_one_of_lt D (mem_range.mp ht)
+    ExactRoots.below_odd D (mem_range.mp ht)
 
 /-! ### Proposition P -/
 
@@ -132,13 +132,13 @@ theorem invertibleIdealCount_prime_pow_of_lt_two_mul (D : ℤ) [Fact p.Prime]
     rw [invertibleIdealCount_prime_pow_two_mul_add_one hd hp,
       if_neg (by rw [Nat.even_iff]; omega)]
     exact Finset.sum_eq_zero fun t ht =>
-      invertibleRootCount_two_mul_add_one_of_lt D (f := f) (by have := mem_range.mp ht; omega)
+      ExactRoots.below_odd D (f := f) (by have := mem_range.mp ht; omega)
 
 /-- **Proposition P, (P1).**  For `m ≥ 2w` and `p` ramified (`(D/p) = 0`), the
 number of invertible ideals of index `p^m` is `p^w`, for both parities of
 `m`. -/
 theorem invertibleIdealCount_prime_pow_of_ramified [Fact p.Prime] [ConductorPrimeSetup d D f p]
-    (hK : kroneckerAtPrime D p = 0) {m : ℕ} (hm : 2 * padicValNat p f ≤ m) :
+    (hK : IsRamified D p) {m : ℕ} (hm : 2 * padicValNat p f ≤ m) :
     invertibleIdealCount d (p ^ m) = p ^ padicValNat p f := by
   have hp : p.Prime := Fact.out
   have hd := ConductorPrimeSetup.isDiscriminant d D f p
@@ -147,23 +147,23 @@ theorem invertibleIdealCount_prime_pow_of_ramified [Fact p.Prime] [ConductorPrim
     rw [invertibleIdealCount_prime_pow_two_mul hd hp,
       sum_range_eq_add_add (w := padicValNat p f) (by omega)
         (sum_range_invertibleRootCount_two_mul_lt D)
-        (invertibleRootCount_two_mul_of_ramified hK)
-        (fun t ht _ => invertibleRootCount_eq_zero_of_ramified (f := f) hK (by omega)),
+        (ExactRoots.Ramified.at_threshold hK)
+        (fun t ht _ => ExactRoots.Ramified.above (f := f) hK (by omega)),
       mul_zero, add_zero]
     exact Nat.add_sub_cancel' (Nat.pow_le_pow_right hp.pos (Nat.sub_le _ _))
   · -- `m = 2h + 1`: `0 + p^w + 0`
     rw [invertibleIdealCount_prime_pow_two_mul_add_one hd hp,
       sum_range_eq_add_add (w := padicValNat p f) (by omega)
         (sum_range_invertibleRootCount_two_mul_add_one_lt D)
-        (invertibleRootCount_two_mul_add_one_of_ramified hK)
-        (fun t ht _ => invertibleRootCount_eq_zero_of_ramified (f := f) hK (by omega)),
+        (ExactRoots.Ramified.at_threshold_succ hK)
+        (fun t ht _ => ExactRoots.Ramified.above (f := f) hK (by omega)),
       mul_zero, add_zero, zero_add]
 
 /-- **Proposition P, (P2).**  For `m ≥ 2w` and `p` inert (`(D/p) = −1`), the
 number of invertible ideals of index `p^m` is `p^w + p^{w−1}` if `m` is even
 and `0` if `m` is odd. -/
 theorem invertibleIdealCount_prime_pow_of_inert [Fact p.Prime] [ConductorPrimeSetup d D f p]
-    (hK : kroneckerAtPrime D p = -1) {m : ℕ} (hm : 2 * padicValNat p f ≤ m) :
+    (hK : IsInert D p) {m : ℕ} (hm : 2 * padicValNat p f ≤ m) :
     invertibleIdealCount d (p ^ m) =
       if Even m then p ^ padicValNat p f + p ^ (padicValNat p f - 1) else 0 := by
   have hp : p.Prime := Fact.out
@@ -173,16 +173,16 @@ theorem invertibleIdealCount_prime_pow_of_inert [Fact p.Prime] [ConductorPrimeSe
     rw [invertibleIdealCount_prime_pow_two_mul hd hp, if_pos (even_two_mul h),
       sum_range_eq_add_add (w := padicValNat p f) (by omega)
         (sum_range_invertibleRootCount_two_mul_lt D)
-        (invertibleRootCount_two_mul_of_inert hK)
-        (fun t ht _ => invertibleRootCount_eq_zero_of_inert (f := f) hK (by omega)),
+        (ExactRoots.Inert.at_threshold hK)
+        (fun t ht _ => ExactRoots.Inert.above (f := f) hK (by omega)),
       mul_zero, add_zero, add_comm]
   · -- `m = 2h + 1`: `0 + 0 + 0`
     rw [invertibleIdealCount_prime_pow_two_mul_add_one hd hp,
       if_neg (by rw [Nat.even_iff]; omega),
       sum_range_eq_add_add (w := padicValNat p f) (by omega)
         (sum_range_invertibleRootCount_two_mul_add_one_lt D)
-        (invertibleRootCount_eq_zero_of_inert (f := f) hK (Nat.lt_succ_self _))
-        (fun t ht _ => invertibleRootCount_eq_zero_of_inert (f := f) hK (by omega)),
+        (ExactRoots.Inert.above (f := f) hK (Nat.lt_succ_self _))
+        (fun t ht _ => ExactRoots.Inert.above (f := f) hK (by omega)),
       mul_zero, add_zero, add_zero]
 
 /-- The closing arithmetic of (P3) for even `m = 2h`, `h ≥ w`, with `P = p^{w−1}`
@@ -210,31 +210,29 @@ private lemma split_arith_odd {P Q w h : ℕ} (h2 : 2 * P ≤ Q) (hwh : w ≤ h)
 /-- **Proposition P, (P3).**  For `m ≥ 2w` and `p` split (`(D/p) = 1`), the
 number of invertible ideals of index `p^m` is `(p^w − p^{w−1})·(m + 1 − 2w)`. -/
 theorem invertibleIdealCount_prime_pow_of_split [Fact p.Prime] [ConductorPrimeSetup d D f p]
-    (hK : kroneckerAtPrime D p = 1) {m : ℕ} (hm : 2 * padicValNat p f ≤ m) :
+    (hK : IsSplit D p) {m : ℕ} (hm : 2 * padicValNat p f ≤ m) :
     invertibleIdealCount d (p ^ m) =
       (p ^ padicValNat p f - p ^ (padicValNat p f - 1)) * (m + 1 - 2 * padicValNat p f) := by
   have hp : p.Prime := Fact.out
   have hd := ConductorPrimeSetup.isDiscriminant d D f p
   have hw := ConductorPrimeSetup.padicValNat_pos d D f p
+  set w := padicValNat p f with hw_def
   -- `2p^{w−1} ≤ p·p^{w−1} = p^w`
-  have h2 : 2 * p ^ (padicValNat p f - 1) ≤ p ^ padicValNat p f := by
-    calc 2 * p ^ (padicValNat p f - 1) ≤ p * p ^ (padicValNat p f - 1) :=
-          Nat.mul_le_mul_right _ hp.two_le
-      _ = p ^ padicValNat p f := by rw [← pow_succ', Nat.sub_add_cancel hw]
+  have h2 : 2 * p ^ (w - 1) ≤ p ^ w := by
+    calc 2 * p ^ (w - 1) ≤ p * p ^ (w - 1) := Nat.mul_le_mul_right _ hp.two_le
+      _ = p ^ w := by rw [← pow_succ', Nat.sub_add_cancel hw]
   obtain ⟨h, rfl | rfl⟩ := Nat.even_or_odd' m
   · -- `m = 2h`: `p^{w−1} + (p^w − 2p^{w−1}) + (h − w)·(2p^w − 2p^{w−1})`
     rw [invertibleIdealCount_prime_pow_two_mul hd hp,
-      sum_range_eq_add_add (w := padicValNat p f) (by omega)
-        (sum_range_invertibleRootCount_two_mul_lt D)
-        (invertibleRootCount_two_mul_of_split hK)
-        (fun t ht _ => invertibleRootCount_of_split (f := f) hK (by omega))]
+      sum_range_eq_add_add (w := w) (by omega) (sum_range_invertibleRootCount_two_mul_lt D)
+        (ExactRoots.Split.at_threshold hK)
+        (fun t ht _ => ExactRoots.Split.above (f := f) hK (by omega))]
     exact split_arith_even h2 (by omega)
   · -- `m = 2h + 1`: `0 + (2p^w − 2p^{w−1}) + (h − w)·(2p^w − 2p^{w−1})`
     rw [invertibleIdealCount_prime_pow_two_mul_add_one hd hp,
-      sum_range_eq_add_add (w := padicValNat p f) (by omega)
-        (sum_range_invertibleRootCount_two_mul_add_one_lt D)
-        (invertibleRootCount_of_split (f := f) hK (Nat.lt_succ_self _))
-        (fun t ht _ => invertibleRootCount_of_split (f := f) hK (by omega))]
+      sum_range_eq_add_add (w := w) (by omega) (sum_range_invertibleRootCount_two_mul_add_one_lt D)
+        (ExactRoots.Split.above (f := f) hK (Nat.lt_succ_self _))
+        (fun t ht _ => ExactRoots.Split.above (f := f) hK (by omega))]
     exact split_arith_odd h2 (by omega)
 
 end QuadraticOrder

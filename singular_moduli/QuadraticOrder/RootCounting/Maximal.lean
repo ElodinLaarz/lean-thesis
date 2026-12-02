@@ -1,4 +1,5 @@
 import QuadraticOrder.RootCounting.IntegerRoots
+import QuadraticOrder.RootCounting.Symbol
 import Mathlib.RingTheory.PrincipalIdealDomain
 
 /-!
@@ -33,12 +34,13 @@ prime `p` and `i ≥ 1`, the number `ρ(p^i)` of roots of
 
 **Proof strategy.** As in the companion, uniformly in `p` (including `p = 2`)
 except inside Step 1 and Step 3 (a), (c), where the definition of the symbol
-and of a fundamental discriminant split on `p = 2`.  Every count is reduced,
-through (R0)–(R2) of `RootCounting/IntegerRoots.lean`, to divisibility
-statements about the integer `normEval D a`, which are derived from the
-identities (I1)–(I3) of the same file.  Step 2 is one Hensel step by hand: from
-the Bézout relation `s·p + r·(2a − D) = 1` and (I3); the two roots at level
-`i` are `a` and `D − a` by the factorization (I2).
+and of a fundamental discriminant split on `p = 2`; the values of the symbol
+and the fact `p² ∤ D` for odd `p` are read off `RootCounting/Symbol.lean`.
+Every count is reduced, through (R0)–(R2) of `RootCounting/IntegerRoots.lean`,
+to divisibility statements about the integer `normEval D a`, which are derived
+from the identities (I1)–(I3) of the same file.  Step 2 is one Hensel step by
+hand: from the Bézout relation `s·p + r·(2a − D) = 1` and (I3); the two roots
+at level `i` are `a` and `D − a` by the factorization (I2).
 
 **Divergence from thesis.** The thesis derives Proposition 3.1.1 from the
 unique factorization of ideals in the Dedekind domain `O_K`; that argument
@@ -64,62 +66,30 @@ private lemma dvd_of_dvd_four_mul (hp : p.Prime) (hp2 : p ≠ 2) {z : ℤ}
   have h4' : p ∣ 2 ^ 2 := by exact_mod_cast h4
   exact (Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp (hp.dvd_of_dvd_pow h4')
 
-/-- At `p = 2` the symbol is `1` only if `D ≡ 1 (mod 8)`. -/
-private lemma emod_eight_of_kroneckerAtPrime_two_eq_one [Fact (Nat.Prime 2)]
-    (h : kroneckerAtPrime D 2 = 1) : D % 8 = 1 := by
-  by_contra h1
-  rw [kroneckerAtPrime, if_pos rfl, if_neg h1] at h
-  by_cases h5 : D % 8 = 5
-  · rw [if_pos h5] at h
-    exact absurd h (by norm_num)
-  · rw [if_neg h5] at h
-    exact absurd h (by norm_num)
-
-/-- At `p = 2` the symbol is `−1` only if `D ≡ 5 (mod 8)`. -/
-private lemma emod_eight_of_kroneckerAtPrime_two_eq_neg_one [Fact (Nat.Prime 2)]
-    (h : kroneckerAtPrime D 2 = -1) : D % 8 = 5 := by
-  by_contra h5
-  rw [kroneckerAtPrime, if_pos rfl] at h
-  by_cases h1 : D % 8 = 1
-  · rw [if_pos h1] at h
-    exact absurd h (by norm_num)
-  · rw [if_neg h1, if_neg h5] at h
-    exact absurd h (by norm_num)
-
-/-- At `p = 2` the symbol is `0` only if `D ≢ 1, 5 (mod 8)`. -/
-private lemma emod_eight_of_kroneckerAtPrime_two_eq_zero [Fact (Nat.Prime 2)]
-    (h : kroneckerAtPrime D 2 = 0) : D % 8 ≠ 1 ∧ D % 8 ≠ 5 := by
-  rw [kroneckerAtPrime, if_pos rfl] at h
-  refine ⟨fun h1 => ?_, fun h5 => ?_⟩
-  · rw [if_pos h1] at h
-    exact absurd h (by norm_num)
-  · have h1 : ¬ D % 8 = 1 := by omega
-    rw [if_neg h1, if_pos h5] at h
-    exact absurd h (by norm_num)
-
 /-- **Step 1 (a).** If `(D/p) = 1`, then `p ∤ D` and `g` has a root modulo `p`. -/
 theorem not_dvd_and_exists_dvd_normEval_of_kroneckerAtPrime_eq_one [Fact p.Prime]
     (hD : D % 4 = 0 ∨ D % 4 = 1) (h : kroneckerAtPrime D p = 1) :
     ¬ (p : ℤ) ∣ D ∧ ∃ a : ℤ, (p : ℤ) ∣ normEval D a := by
   have hp : p.Prime := Fact.out
+  -- a prime with nonzero symbol does not divide `D` (`RootCounting/Symbol.lean`)
+  have hpD : ¬ (p : ℤ) ∣ D := IsSplit.not_dvd h
+  refine ⟨hpD, ?_⟩
   by_cases hp2 : p = 2
   · -- `p = 2`: the symbol is `1` exactly when `D ≡ 1 (mod 8)`
     subst hp2
-    have h8 : D % 8 = 1 := emod_eight_of_kroneckerAtPrime_two_eq_one h
+    have h8 : D % 8 = 1 := kroneckerAtPrime_two_eq_one_iff.mp h
     obtain ⟨j, rfl⟩ : ∃ j, D = 8 * j + 1 := ⟨D / 8, by omega⟩
-    -- `D` is odd, and `g(0) = (D² − D)/4 = 2j(8j + 1)` is even
+    -- `g(0) = (D² − D)/4 = 2j(8j + 1)` is even
     have hq : ((8 * j + 1) ^ 2 - (8 * j + 1)) / 4 = 2 * (j * (8 * j + 1)) := by
       rw [show (8 * j + 1) ^ 2 - (8 * j + 1) = 4 * (2 * (j * (8 * j + 1))) by ring]
       exact Int.mul_ediv_cancel_left _ (by norm_num)
-    refine ⟨by push_cast; omega, 0, ?_⟩
+    refine ⟨0, ?_⟩
     rw [normEval, hq]
     exact ⟨j * (8 * j + 1), by push_cast; ring⟩
   · -- `p` odd: the symbol is the Legendre symbol
-    rw [kroneckerAtPrime, if_neg hp2] at h
-    have hD0 : (D : ZMod p) ≠ 0 := fun h0 => by
-      rw [(legendreSym.eq_zero_iff p D).mpr h0] at h
-      exact zero_ne_one h
-    refine ⟨fun hdvd => hD0 ((ZMod.intCast_zmod_eq_zero_iff_dvd D p).mpr hdvd), ?_⟩
+    rw [kroneckerAtPrime_of_ne_two hp2] at h
+    have hD0 : (D : ZMod p) ≠ 0 := fun h0 =>
+      hpD ((ZMod.intCast_zmod_eq_zero_iff_dvd D p).mp h0)
     -- `D ≡ Y² (mod p)` for an integer `Y`
     obtain ⟨y, hy⟩ := (legendreSym.eq_one_iff p hD0).mp h
     obtain ⟨Y, rfl⟩ : ∃ Y : ℤ, (Y : ZMod p) = y := ⟨ZMod.cast y, ZMod.intCast_zmod_cast y⟩
@@ -144,7 +114,7 @@ theorem not_dvd_normEval_of_kroneckerAtPrime_eq_neg_one [Fact p.Prime]
   by_cases hp2 : p = 2
   · -- `p = 2`: the symbol is `−1` exactly when `D ≡ 5 (mod 8)`
     subst hp2
-    have h8 : D % 8 = 5 := emod_eight_of_kroneckerAtPrime_two_eq_neg_one h
+    have h8 : D % 8 = 5 := kroneckerAtPrime_two_eq_neg_one_iff.mp h
     obtain ⟨j, rfl⟩ : ∃ j, D = 8 * j + 5 := ⟨D / 8, by omega⟩
     -- the constant term `(D² − D)/4 = (8j + 5)(2j + 1)` is odd
     have hq : ((8 * j + 5) ^ 2 - (8 * j + 5)) / 4 = (8 * j + 5) * (2 * j + 1) := by
@@ -161,7 +131,7 @@ theorem not_dvd_normEval_of_kroneckerAtPrime_eq_neg_one [Fact p.Prime]
         2 * (2 * b ^ 2 - 3 * b - 8 * j * b + 5 * j + 8 * j ^ 2) + 1 by ring]
       omega
   · -- `p` odd: a root would make `D ≡ (2a − D)²` a square modulo `p`, by (I1)
-    rw [kroneckerAtPrime, if_neg hp2] at h
+    rw [kroneckerAtPrime_of_ne_two hp2] at h
     intro hdvd
     refine (legendreSym.eq_neg_one_iff p).mp h ⟨((2 * a - D : ℤ) : ZMod p), ?_⟩
     have h1 : (p : ℤ) ∣ (2 * a - D) ^ 2 - D := by
@@ -177,12 +147,11 @@ theorem dvd_of_kroneckerAtPrime_eq_zero [Fact p.Prime]
   by_cases hp2 : p = 2
   · -- `p = 2`: `D ≢ 1, 5 (mod 8)` and `D ≡ 0, 1 (mod 4)` force `D ≡ 0 (mod 4)`
     subst hp2
-    obtain ⟨h1, h5⟩ := emod_eight_of_kroneckerAtPrime_two_eq_zero h
+    have h4 : D % 4 = 0 := (kroneckerAtPrime_two_eq_zero_iff_of_emod_four hD).mp h
     push_cast
     omega
   · -- `p` odd: the Legendre symbol vanishes exactly when `p ∣ D`
-    rw [kroneckerAtPrime, if_neg hp2] at h
-    exact (ZMod.intCast_zmod_eq_zero_iff_dvd D p).mp ((legendreSym.eq_zero_iff p D).mp h)
+    exact (kroneckerAtPrime_eq_zero_iff_of_ne_two hp2).mp h
 
 /-! ### Step 2: the unramified case — simple roots, the Hensel step, two roots -/
 
@@ -359,22 +328,14 @@ theorem not_sq_dvd_normEval (hp : p.Prime) (hD : IsFundamentalDiscriminant D)
           4 * (b ^ 2 + b - 2 * k * b - k + k ^ 2) + 1 - k by ring] at h
         omega
   · -- `p` odd: `p ∣ 2a − D`, so `p² ∣ (2a − D)² − 4·g(a) = D`
-    have hp' : Prime (p : ℤ) := Nat.prime_iff_prime_int.mp hp
-    have hD4 : D % 4 = 0 ∨ D % 4 = 1 := emod_four_of_isFundamentalDiscriminant hD
+    have hD4 : D % 4 = 0 ∨ D % 4 = 1 := hD.emod_four
     have hpa : (p : ℤ) ∣ normEval D a := (dvd_pow_self (p : ℤ) two_ne_zero).trans h
     have h2a := dvd_two_mul_sub_of_dvd_normEval hp hD4 hpD hpa
     have hsq : (p : ℤ) ^ 2 ∣ D := by
       rw [show D = (2 * a - D) ^ 2 - 4 * normEval D a by rw [four_mul_normEval hD4]; ring]
       exact dvd_sub (pow_dvd_pow_of_dvd h2a 2) (Dvd.dvd.mul_left h 4)
     -- but a fundamental discriminant is not divisible by the square of an odd prime
-    rcases hD with ⟨-, hsf⟩ | ⟨h0, hsf, -⟩
-    · exact hp'.not_unit (hsf _ (by rwa [← sq]))
-    · have h4 : ¬ (p : ℤ) ∣ 4 := fun h4 =>
-        hp'.not_unit (isUnit_of_dvd_one (dvd_of_dvd_four_mul hp hp2 (by simpa using h4)))
-      rw [show D = 4 * (D / 4) by omega] at hsq
-      exact hp'.not_unit (hsf _ (by
-        rw [← sq]
-        exact (hp'.coprime_iff_not_dvd.mpr h4).pow_left.dvd_of_dvd_mul_left hsq))
+    exact hD.not_sq_dvd_of_ne_two hp hp2 hsq
 
 /-- **Step 3 (c), the count.** If `D` is a fundamental discriminant and the
 prime `p` divides `D`, then `g` has no root modulo `p^i` for `i ≥ 2`. -/
@@ -414,6 +375,6 @@ theorem rootCountMod_prime_pow_of_kroneckerAtPrime_eq_zero [Fact p.Prime]
     (hD : IsFundamentalDiscriminant D) (h : kroneckerAtPrime D p = 0) {i : ℕ} (hi : 2 ≤ i) :
     rootCountMod D (p ^ i) = 0 :=
   rootCountMod_prime_pow_eq_zero_of_dvd Fact.out hD
-    (dvd_of_kroneckerAtPrime_eq_zero (emod_four_of_isFundamentalDiscriminant hD) h) hi
+    (dvd_of_kroneckerAtPrime_eq_zero hD.emod_four h) hi
 
 end QuadraticOrder

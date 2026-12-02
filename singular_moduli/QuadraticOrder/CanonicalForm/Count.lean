@@ -71,6 +71,13 @@ theorem canonicalAdmissible_iff_eval_eq_zero :
         (A : ZMod (p ^ (2 * k - m))) = 0 := by
   rw [eval_map_poly_intCast_eq_zero_iff, Nat.cast_pow, CanonicalAdmissible]
 
+/-- The standard representative `ã` of a root `a` of `g` modulo `p^{2k−m}` is an
+admissible parameter: its class is `a`. -/
+private lemma canonicalAdmissible_zmodCast {a : ZMod (p ^ (2 * k - m))}
+    (ha : ((poly d).map (Int.castRingHom (ZMod (p ^ (2 * k - m))))).eval a = 0) :
+    CanonicalAdmissible d p k m (ZMod.cast a : ℤ) :=
+  canonicalAdmissible_iff_eval_eq_zero.mpr (by rw [ZMod.intCast_zmod_cast]; exact ha)
+
 /-! ### The parameter set and the map `Φ` -/
 
 /-- The parameter set `S_m` of Lemma 3.2.4: pairs `(k, a)` with
@@ -90,7 +97,7 @@ noncomputable def canonicalParamIdeal (d : ℤ) (p m : ℕ) (x : CanonicalParam 
     idealIndex_canonicalIdeal_eq_pow (by have := (Finset.mem_Icc.mp x.1.2).1; omega)
       (Finset.mem_Icc.mp x.1.2).2
       -- `ã` is admissible because its class `a` is a root of `g`.
-      (canonicalAdmissible_iff_eval_eq_zero.mpr (by rw [ZMod.intCast_zmod_cast]; exact x.2.2))⟩
+      (canonicalAdmissible_zmodCast x.2.2)⟩
 
 /-- The ideal attached to the parameter `(k, a)` is `(p^k, p^{m−k}(τ − ã))`. -/
 @[simp]
@@ -108,12 +115,8 @@ private lemma canonicalParamIdeal_injective (hp : p.Prime) :
   rw [Finset.mem_Icc] at hk hk'
   -- Both standard representatives are admissible, so (v)(⇒) applies:
   -- `k = k'` and `ã ≡ ã' (mod p^{2k−m})`.
-  have hA : CanonicalAdmissible d p k m (ZMod.cast a : ℤ) :=
-    canonicalAdmissible_iff_eval_eq_zero.mpr (by rw [ZMod.intCast_zmod_cast]; exact ha)
-  have hA' : CanonicalAdmissible d p k' m (ZMod.cast a' : ℤ) :=
-    canonicalAdmissible_iff_eval_eq_zero.mpr (by rw [ZMod.intCast_zmod_cast]; exact ha')
   obtain ⟨rfl, hmod⟩ := (canonicalIdeal_eq_iff_of_prime hp (by omega) hk.2 (by omega) hk'.2
-    hA hA').mp hI
+    (canonicalAdmissible_zmodCast ha) (canonicalAdmissible_zmodCast ha')).mp hI
   -- Congruent representatives are equal classes.
   obtain rfl : a = a' := by
     rw [← Nat.cast_pow, ← ZMod.intCast_eq_intCast_iff, ZMod.intCast_zmod_cast,

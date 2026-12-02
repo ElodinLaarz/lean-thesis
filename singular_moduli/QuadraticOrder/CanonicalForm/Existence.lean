@@ -120,10 +120,8 @@ private lemma exists_coord_criterion {p : ℕ} (hp : p.Prime) {m : ℕ}
     exact I.mul_mem_right _ hpk
   obtain ⟨j, hjk, hj⟩ := exists_pow_dvd_iff_mem hp _ hpkτ
   obtain ⟨b, hb⟩ := mem_tauCoordIdeal.mp ((hj _).mpr dvd_rfl)
-  have hpow : (p : ℤ) ^ k = (p : ℤ) ^ (k - j) * (p : ℤ) ^ j := by
-    rw [← pow_add]
-    congr 1
-    omega
+  have hpow : (p : ℤ) ^ k = (p : ℤ) ^ (k - j) * (p : ℤ) ^ j :=
+    pow_eq_pow_mul_pow_of_add_eq _ (by omega)
   -- Step 3: `p^{k−j}·(b + p^j·τ) − p^k·τ = p^{k−j}·b ∈ I ∩ ℤ`, so `p^j ∣ b`.
   have hb' : (p : ℤ) ^ j ∣ b := by
     have hmem : (((p : ℤ) ^ (k - j) * b : ℤ) : QuadraticOrder d) ∈ I := by
@@ -207,10 +205,8 @@ theorem exists_canonicalIdeal_eq_of_prime {p : ℕ} (hp : p.Prime) {m : ℕ}
       rw [e]
       exact I.sub_mem (I.mul_mem_left _ hgen) (I.mul_mem_left _ hgen)
     have hdvd := hint _ hmem
-    have hpow : (p : ℤ) ^ k = (p : ℤ) ^ j * (p : ℤ) ^ (k - j) := by
-      rw [← pow_add]
-      congr 1
-      omega
+    have hpow : (p : ℤ) ^ k = (p : ℤ) ^ j * (p : ℤ) ^ (k - j) :=
+      pow_eq_pow_mul_pow_of_add_eq _ (by omega)
     rw [hpow] at hdvd
     exact (mul_dvd_mul_iff_left (pow_ne_zero _ hp0)).mp hdvd
   -- Step 6: with `m' = k + j` the pair `(k, A)` is admissible, and Lemma M

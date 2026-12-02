@@ -63,7 +63,7 @@ theorem not_sq_dvd_normEval_of_not_dvd_conductor {q : ℕ} (hq : q.Prime)
     (hqd : (q : ℤ) ∣ d) (A : ℤ) : ¬ (q : ℤ) ^ 2 ∣ normEval d A := by
   intro h
   subst hdf
-  have hD4 := emod_four_of_isFundamentalDiscriminant hD
+  have hD4 := hD.emod_four
   have hqZ : Prime (q : ℤ) := Nat.prime_iff_prime_int.mp hq
   have hqf' : ¬ (q : ℤ) ∣ (f : ℤ) := fun h' => hqf (Int.natCast_dvd_natCast.mp h')
   -- `q ∣ D·f²` and `q ∤ f`, so `q ∣ D`
@@ -103,7 +103,7 @@ theorem exists_mul_eq_span_natCast_of_idealIndex_prime_pow {q m : ℕ} (hq : q.P
   obtain ⟨k, A, h1, h2, hA, rfl⟩ := exists_canonicalIdeal_eq_of_prime hq I hI
   have hd4 : d % 4 = 0 ∨ d % 4 = 1 := by
     rw [hdf]
-    exact emod_four_mul_sq (emod_four_of_isFundamentalDiscriminant hD) f
+    exact emod_four_mul_sq hD.emod_four f
   rcases Nat.lt_or_ge m (2 * k) with hlt | hge
   · -- `s = 2k − m ≥ 1`: Theorem 10 (b), whose hypothesis we verify
     refine ⟨Ideal.span {(q : QuadraticOrder d) ^ (2 * k - m), tauConj - (A : QuadraticOrder d)},

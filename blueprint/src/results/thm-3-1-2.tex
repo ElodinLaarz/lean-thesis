@@ -62,7 +62,7 @@ then $2k - m = 2\lceil m/2 \rceil - m + 2j = \mu + 2j$.
 
 \begin{lemma}[Completing the square]
 \label{thm-3-1-2-complete-square}
-\lean{QuadraticOrder.rootCountMod_eq_cardSqrts_of_odd, QuadraticOrder.rootCountMod_eq_cardSqrts_of_four_dvd, QuadraticOrder.rootCountMod_prime_pow_eq_cardSqrts, QuadraticOrder.rootCountMod_two_pow_eq_cardSqrts, QuadraticOrder.rootCountMod_eq_card_filter, QuadraticOrder.rootCountMod_one, QuadraticOrder.ConductorPrimeSetup.emod_four, QuadraticOrder.ConductorPrimeSetup.four_dvd_of_two, QuadraticOrder.exists_eq_pow_valD4_mul_of_ne_two, QuadraticOrder.exists_div_four_eq_pow_valD4_mul, QuadraticOrder.exists_rootCountMod_eq_cardSqrts_pow_valD4_mul}
+\lean{QuadraticOrder.rootCountMod_eq_cardSqrts_of_odd, QuadraticOrder.rootCountMod_eq_cardSqrts_of_four_dvd, QuadraticOrder.rootCountMod_prime_pow_eq_cardSqrts, QuadraticOrder.rootCountMod_two_pow_eq_cardSqrts, QuadraticOrder.rootCountMod_eq_card_filter, QuadraticOrder.rootCountMod_one, QuadraticOrder.ConductorPrimeSetup.emod_four, QuadraticOrder.ConductorPrimeSetup.four_dvd_of_two, QuadraticOrder.valD4_of_ne_two, QuadraticOrder.valD4_two, QuadraticOrder.exists_eq_pow_valD4_mul_of_ne_two, QuadraticOrder.exists_div_four_eq_pow_valD4_mul, QuadraticOrder.exists_rootCountMod_eq_cardSqrts_pow_valD4_mul}
 \leanok
 \uses{notation, lem-3-2-6-cardSqrts}
 Let $d$ be any integer with $d \equiv 0, 1 \pmod 4$ and let $N \geq 1$.
@@ -91,7 +91,7 @@ $v = v_p(q)$ by the definition of $v$, and $q \neq 0$.
 
 \begin{lemma}[Valuation and unit part of the square class]
 \label{thm-3-1-2-unit-part}
-\lean{QuadraticOrder.ConductorPrimeSetup.exists_eq_pow_mul, QuadraticOrder.ConductorPrimeSetup.padicValNat_pos, QuadraticOrder.exists_eq_pow_mul_of_not_dvd, QuadraticOrder.exists_eq_pow_mul_of_ne_two_of_dvd, QuadraticOrder.exists_div_four_eq_pow_mul, QuadraticOrder.exists_div_four_eq_pow_mul_of_four_mod_eight, QuadraticOrder.exists_div_four_eq_pow_mul_of_zero_mod_eight, QuadraticOrder.valD4_of_ne_two_of_not_dvd, QuadraticOrder.valD4_of_ne_two_of_dvd, QuadraticOrder.valD4_two_of_odd, QuadraticOrder.valD4_two_of_four_mod_eight, QuadraticOrder.valD4_two_of_zero_mod_eight, QuadraticOrder.two_mul_padicValNat_le_valD4_add_two, QuadraticOrder.two_mul_padicValNat_le_valD4_of_ramified, QuadraticOrder.kroneckerAtPrime_of_ne_two, QuadraticOrder.kroneckerAtPrime_eq_zero_iff_of_ne_two, QuadraticOrder.kroneckerAtPrime_two_eq_one_iff, QuadraticOrder.kroneckerAtPrime_two_eq_neg_one_iff, QuadraticOrder.kroneckerAtPrime_two_eq_zero_iff, QuadraticOrder.IsFundamentalDiscriminant.not_sq_dvd_of_ne_two, QuadraticOrder.IsFundamentalDiscriminant.emod_eight_cases}
+\lean{QuadraticOrder.ConductorPrimeSetup.exists_eq_pow_mul, QuadraticOrder.ConductorPrimeSetup.padicValNat_pos, QuadraticOrder.exists_eq_pow_mul_of_not_dvd, QuadraticOrder.exists_eq_pow_mul_of_ne_two_of_dvd, QuadraticOrder.exists_div_four_eq_pow_mul, QuadraticOrder.exists_div_four_eq_pow_mul_of_four_mod_eight, QuadraticOrder.exists_div_four_eq_pow_mul_of_zero_mod_eight, QuadraticOrder.valD4_of_ne_two_of_not_dvd, QuadraticOrder.valD4_of_ne_two_of_dvd, QuadraticOrder.valD4_two_of_odd, QuadraticOrder.valD4_two_of_four_mod_eight, QuadraticOrder.valD4_two_of_zero_mod_eight, QuadraticOrder.two_mul_padicValNat_le_valD4_add_two, QuadraticOrder.two_mul_padicValNat_le_valD4_of_ramified, QuadraticOrder.IsRamified, QuadraticOrder.IsInert, QuadraticOrder.IsSplit, QuadraticOrder.kroneckerAtPrime_of_ne_two, QuadraticOrder.kroneckerAtPrime_eq_zero_iff_of_ne_two, QuadraticOrder.kroneckerAtPrime_two_eq_one_iff, QuadraticOrder.kroneckerAtPrime_two_eq_neg_one_iff, QuadraticOrder.kroneckerAtPrime_two_eq_zero_iff, QuadraticOrder.kroneckerAtPrime_two_eq_zero_iff_of_emod_four, QuadraticOrder.not_dvd_of_kroneckerAtPrime_ne_zero, QuadraticOrder.IsFundamentalDiscriminant.not_sq_dvd_of_ne_two, QuadraticOrder.IsFundamentalDiscriminant.emod_eight_cases}
 \leanok
 \uses{notation}
 Write $f = p^w f'$ with $p \nmid f'$. Exactly one of the following five cases holds,
@@ -192,7 +192,7 @@ only when $w = 1$ and never found T5 (ERRATA E1--E3).
 
 \begin{corollary}[$p$-uniform root counts]
 \label{thm-3-1-2-uniform}
-\lean{QuadraticOrder.rootCountMod_prime_pow_of_le_two_mul, QuadraticOrder.rootCountMod_prime_pow_two_mul_add_one_of_ramified, QuadraticOrder.rootCountMod_prime_pow_eq_zero_of_ramified, QuadraticOrder.rootCountMod_prime_pow_eq_zero_of_inert, QuadraticOrder.rootCountMod_prime_pow_of_split}
+\lean{QuadraticOrder.RootTable.up_to_threshold, QuadraticOrder.RootTable.Ramified.at_threshold_succ, QuadraticOrder.RootTable.Ramified.above, QuadraticOrder.RootTable.Inert.above, QuadraticOrder.RootTable.Split.above}
 \leanok
 \uses{thm-3-1-2-root-table, thm-3-1-2-unit-part}
 For every prime $p \mid f$, with $w = v_p(f)$:

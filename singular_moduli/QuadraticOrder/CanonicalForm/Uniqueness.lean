@@ -75,10 +75,8 @@ theorem canonicalIdeal_eq_of_modEq (h1 : m ≤ 2 * k) (h2 : k ≤ m)
   -- `p^{2k−m}·p^{m−k} = p^k`.
   refine dvd_iff_dvd_of_dvd_sub ?_
   have hAB : (p : ℤ) ^ (2 * k - m) ∣ A - B := dvd_sub_comm.mp (Int.modEq_iff_dvd.mp h)
-  have hpow : (p : ℤ) ^ k = (p : ℤ) ^ (2 * k - m) * (p : ℤ) ^ (m - k) := by
-    rw [← pow_add]
-    congr 1
-    omega
+  have hpow : (p : ℤ) ^ k = (p : ℤ) ^ (2 * k - m) * (p : ℤ) ^ (m - k) :=
+    pow_eq_pow_mul_pow_of_add_eq _ (by omega)
   have hsub : x + A * y - (x + B * y) = (A - B) * y := by ring
   rw [hsub, hpow]
   exact mul_dvd_mul hAB hy
@@ -121,10 +119,8 @@ theorem canonicalIdeal_eq_iff_of_prime (hp : p.Prime) (h1 : m ≤ 2 * k) (h2 : k
     obtain ⟨-, hdiv⟩ := (add_smul_tau_mem_canonicalIdeal_iff h1 h2 hA _ _).mp hgen
     -- Cancel `p^{m−k}` (P1): `p^{2k−m} ∣ A − B`.
     have hp0 : (p : ℤ) ^ (m - k) ≠ 0 := pow_ne_zero _ (by exact_mod_cast hp.ne_zero)
-    have hpow : (p : ℤ) ^ k = (p : ℤ) ^ (m - k) * (p : ℤ) ^ (2 * k - m) := by
-      rw [← pow_add]
-      congr 1
-      omega
+    have hpow : (p : ℤ) ^ k = (p : ℤ) ^ (m - k) * (p : ℤ) ^ (2 * k - m) :=
+      pow_eq_pow_mul_pow_of_add_eq _ (by omega)
     have hfac : -(B * (p : ℤ) ^ (m - k)) + A * (p : ℤ) ^ (m - k) =
         (p : ℤ) ^ (m - k) * (A - B) := by ring
     rw [hfac, hpow, mul_dvd_mul_iff_left hp0] at hdiv

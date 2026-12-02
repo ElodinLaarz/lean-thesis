@@ -22,8 +22,6 @@ asymmetry is forced; see ERRATA E5 and `proofs/cor-3-1-3.md`.
 
 **This file states/proves:**
 
-* `valD4_le_two_mul_add_one`, `kroneckerAtPrime_eq_zero_of_two_mul_lt_valD4` —
-  (V3): `v ≤ 2w + 1`, and `v > 2w` only if `p` is ramified
 * `invertibleIdealCount_prime_pow_trivial` — trivial branch:
   `p^{m/2}` (even `m`) or `0`
 * `invertibleIdealCount_prime_pow_ramified` — case branch, `(D/p) = 0`: `p^w`
@@ -48,10 +46,11 @@ asymmetry is forced; see ERRATA E5 and `proofs/cor-3-1-3.md`.
   (`InvertibleCount/Uniform.lean`).
 * Step 6 — this file: the regimes of the statement, phrased with
   `v = valD4 d p`, are translated to the threshold `2w` with (V1) `2w ≤ v + 2`,
-  (V2) `2w ≤ v` for ramified `p` (`RootCounting/ConductorValuation.lean`) and
-  (V3).  In the case regime with `p` inert or split one can have `m = 2w − 1`
-  (only for `p = 2`, `D` odd); then `m` is odd, the count is `0` by (P0), and
-  both formulas give `0` — the `ℕ`-subtraction `m + 1 − 2w` is exactly `0`.
+  (V2) `2w ≤ v` for ramified `p`, and (V3) `v ≤ 2w + 1`, with `v > 2w` only for
+  ramified `p` (all three in `RootCounting/ConductorValuation.lean`).  In the
+  case regime with `p` inert or split one can have `m = 2w − 1` (only for
+  `p = 2`, `D` odd); then `m` is odd, the count is `0` by (P0), and both
+  formulas give `0` — the `ℕ`-subtraction `m + 1 − 2w` is exactly `0`.
 
 **Divergence from thesis.** The thesis proves the criterion by localization
 and sums over `k` in the regimes `m ≶ v`, separately for `p = 2`; here the
@@ -65,38 +64,20 @@ namespace QuadraticOrder
 
 variable {d D : ℤ} {f p : ℕ}
 
-/-! ### Step 6: the valuation `v` against the threshold `2w` -/
+/-! ### Step 6: the boundary `m = 2w − 1` of the case regime -/
 
-/-- **(V3), first half.**  In every case `v_p(d/4) ≤ 2w + 1` (Lemma E of
-`proofs/thm-3-1-2.md`: `v ∈ {2w − 2, 2w, 2w + 1}`).  (`D` is explicit: the
-statement does not mention it.) -/
-theorem valD4_le_two_mul_add_one (D : ℤ) [Fact p.Prime] [ConductorPrimeSetup d D f p] :
-    valD4 d p ≤ 2 * padicValNat p f + 1 := by
-  rcases eq_or_ne p 2 with rfl | hp2
-  · rcases (ConductorPrimeSetup.D_fund (d := d) (D := D) (f := f) (p := 2)).emod_eight_cases
-      with h | h | h
-    · rw [valD4_two_of_odd (d := d) (f := f) h]; omega
-    · rw [valD4_two_of_four_mod_eight (d := d) (f := f) h]; omega
-    · rw [valD4_two_of_zero_mod_eight (d := d) (f := f) h]
-  · by_cases hD : (p : ℤ) ∣ D
-    · rw [valD4_of_ne_two_of_dvd (d := d) (f := f) hp2 hD]
-    · rw [valD4_of_ne_two_of_not_dvd (d := d) (f := f) hp2 hD]; omega
-
-/-- **(V3), second half.**  If `v_p(d/4) > 2w`, then `p` is ramified (splitting
-symbol `0`): `v = 2w + 1` occurs only for `p ∣ D` odd, or `p = 2` with
-`8 ∣ D`. -/
-theorem kroneckerAtPrime_eq_zero_of_two_mul_lt_valD4 [Fact p.Prime]
-    [ConductorPrimeSetup d D f p] (h : 2 * padicValNat p f < valD4 d p) :
-    kroneckerAtPrime D p = 0 := by
-  rcases eq_or_ne p 2 with rfl | hp2
-  · have hfund := ConductorPrimeSetup.D_fund (d := d) (D := D) (f := f) (p := 2)
-    rcases hfund.emod_eight_cases with h' | h' | h'
-    · rw [valD4_two_of_odd (d := d) (f := f) h'] at h; omega
-    · rw [valD4_two_of_four_mod_eight (d := d) (f := f) h'] at h; omega
-    · exact (kroneckerAtPrime_two_eq_zero_iff hfund).mpr (by omega)
-  · by_cases hD : (p : ℤ) ∣ D
-    · exact (kroneckerAtPrime_eq_zero_iff_of_ne_two hp2).mpr hD
-    · rw [valD4_of_ne_two_of_not_dvd (d := d) (f := f) hp2 hD] at h; omega
+/-- Companion Step 6, inert and split: if the case regime holds (`m > v`, or
+`m = v ≥ 2w`) and `m < 2w`, then `m = 2w − 1` by (V1), and the number of
+invertible ideals of index `p^m` is `0` by (P0), `m` being odd.  (`D` is
+explicit: the statement does not mention it.) -/
+private lemma invertibleIdealCount_prime_pow_eq_zero_of_lt_two_mul (D : ℤ) [Fact p.Prime]
+    [ConductorPrimeSetup d D f p] {m : ℕ}
+    (hreg : valD4 d p < m ∨ (m = valD4 d p ∧ 2 * padicValNat p f ≤ valD4 d p))
+    (hlt : m < 2 * padicValNat p f) :
+    m + 1 = 2 * padicValNat p f ∧ invertibleIdealCount d (p ^ m) = 0 := by
+  have hvw := two_mul_padicValNat_le_valD4_add_two (d := d) (f := f) (p := p) D
+  have hodd : ¬ Even m := by rw [Nat.even_iff]; omega
+  exact ⟨by omega, by rw [invertibleIdealCount_prime_pow_of_lt_two_mul D hlt, if_neg hodd]⟩
 
 /-! ### Corollary 3.1.3* -/
 
@@ -147,12 +128,11 @@ theorem invertibleIdealCount_prime_pow_inert [Fact p.Prime]
     (hK : kroneckerAtPrime D p = -1) :
     invertibleIdealCount d (p ^ m) =
       if Even m then p ^ padicValNat p f + p ^ (padicValNat p f - 1) else 0 := by
-  -- Companion Step 6, inert: (V1) gives `m ≥ 2w − 1`.
-  have hvw := two_mul_padicValNat_le_valD4_add_two (d := d) (f := f) (p := p) D
+  -- Companion Step 6, inert.
   rcases Nat.lt_or_ge m (2 * padicValNat p f) with hlt | hge
-  · -- `m = 2w − 1` is odd and `< 2w`: the count is `0` by (P0), as the formula says
-    have hodd : ¬ Even m := by rw [Nat.even_iff]; omega
-    rw [invertibleIdealCount_prime_pow_of_lt_two_mul D hlt, if_neg hodd, if_neg hodd]
+  · -- `m = 2w − 1` is odd: the count is `0`, as the formula says
+    obtain ⟨hm, h0⟩ := invertibleIdealCount_prime_pow_eq_zero_of_lt_two_mul D hreg hlt
+    rw [h0, if_neg (by rw [Nat.even_iff]; omega)]
   · exact invertibleIdealCount_prime_pow_of_inert hK hge
 
 /-- **Corollary 3.1.3*, split case** (corrected regime): count
@@ -167,13 +147,11 @@ theorem invertibleIdealCount_prime_pow_split [Fact p.Prime]
     invertibleIdealCount d (p ^ m) =
       (p ^ padicValNat p f - p ^ (padicValNat p f - 1)) *
         (m + 1 - 2 * padicValNat p f) := by
-  -- Companion Step 6, split: (V1) gives `m ≥ 2w − 1`.
-  have hvw := two_mul_padicValNat_le_valD4_add_two (d := d) (f := f) (p := p) D
+  -- Companion Step 6, split.
   rcases Nat.lt_or_ge m (2 * padicValNat p f) with hlt | hge
-  · -- `m = 2w − 1` is odd and `< 2w`: the count is `0` by (P0), and `m + 1 − 2w = 0`
-    have hodd : ¬ Even m := by rw [Nat.even_iff]; omega
-    have hm : m + 1 - 2 * padicValNat p f = 0 := by omega
-    rw [invertibleIdealCount_prime_pow_of_lt_two_mul D hlt, if_neg hodd, hm, mul_zero]
+  · -- `m = 2w − 1`: the count is `0`, and `m + 1 − 2w = 0`
+    obtain ⟨hm, h0⟩ := invertibleIdealCount_prime_pow_eq_zero_of_lt_two_mul D hreg hlt
+    rw [h0, hm, Nat.sub_self, mul_zero]
   · exact invertibleIdealCount_prime_pow_of_split hK hge
 
 end QuadraticOrder

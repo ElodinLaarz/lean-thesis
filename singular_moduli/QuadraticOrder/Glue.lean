@@ -148,7 +148,7 @@ theorem idealCount_eq_of_coprime_conductor
     (hdf : d = D * (f : ℤ) ^ 2) (hf : 0 < f)
     {n : ℕ} (hn : 0 < n) (hcop : n.Coprime f) :
     idealCount d n = idealCount D n :=
-  idealCount_eq_of_coprime_of_eq_mul_sq (emod_four_of_isFundamentalDiscriminant hD) hdf hn hcop
+  idealCount_eq_of_coprime_of_eq_mul_sq hD.emod_four hdf hn hcop
 
 /-! ### H2: the invertible analogue -/
 

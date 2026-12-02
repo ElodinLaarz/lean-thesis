@@ -15,6 +15,8 @@ criterion `(M)`) and Lemma C (integers in the ideal; minimal `p`-power).
 
 **This file states/proves:**
 
+* `pow_eq_pow_mul_pow_of_add_eq` — exponent bookkeeping: `a^n = a^i·a^j` for
+  `i + j = n` (used by every file of the cluster to split `p^k`)
 * `add_smul_tau_mem_canonicalIdeal_iff` — Lemma M:
   `x + y·τ ∈ (p^k, p^{m−k}(τ − A)) ↔ p^{m−k} ∣ y ∧ p^k ∣ x + A·y`
 * `intCast_mem_canonicalIdeal_iff` — Lemma C: an integer `n` lies in the
@@ -44,6 +46,16 @@ lives in this file.
 namespace QuadraticOrder
 
 variable {d : ℤ} {p k m : ℕ} {A : ℤ}
+
+/-! ### Splitting a power of `p` -/
+
+/-- Exponent bookkeeping: `a^n = a^i · a^j` whenever `i + j = n`.  This is
+`pow_add` read from right to left with the sum of the exponents supplied as a
+hypothesis; the `CanonicalForm/` files use it to split `p^k` as
+`p^{2k−m}·p^{m−k}` or `p^{k−j}·p^j`, the hypothesis being closed by `omega`. -/
+theorem pow_eq_pow_mul_pow_of_add_eq {M : Type*} [Monoid M] (a : M) {i j n : ℕ}
+    (h : i + j = n) : a ^ n = a ^ i * a ^ j := by
+  rw [← pow_add, h]
 
 /-! ### Lemma M: the membership criterion -/
 
