@@ -634,7 +634,8 @@ statement is now Proposition E of `proofs/q-3-0-1.md`.
 
 ## 7. Do not polish yet
 
-Out of bounds until M2 is reached:
+M2 was reached on 2026-12-02; these deferred polish and upstreaming items are now open
+(still no automated upstream PRs — AGENTS §6):
 
 - Upstreaming prep for `ForMathlib/Data/ZMod/SqrtCard.lean` (and no automated upstream
   PRs ever — AGENTS §6).
@@ -692,10 +693,10 @@ Out of bounds until M2 is reached:
 | WP-E | M1 | S | ✅ done | — |
 | WP-H | M2 | S–M | ✅ done | — |
 | WP-D | M1 | M | ✅ done | — |
-| WP-I | M3 | L | transcription check when `papers/` exists | WP-G interface |
+| WP-I | M3 | L | transcription check when `papers/` exists | O5 (`papers/`) |
 | WP-J | stretch | L | after a pin bump | — |
-| WP-K | M4 | L | after M2 | WP-G |
-| WP-L | M4 | XL | answered in prose for every `ℓ` (Theorem F); L1, L2′, L3–L5 open | O7, O8 |
+| WP-K | M4 | L | ready (M2 reached) | — |
+| WP-L | M4 | XL | answered in prose for every `ℓ` (Theorem F); L1, L2′, L4, L5 open | O7, O8 |
 | WP-M | M4 | S | counting statement ✅ (`InvertibleCount/Torus.lean`) | — |
 
 The Lean cleanup requested in review of PR 40 is done (shared symbol lemmas in

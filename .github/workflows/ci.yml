@@ -17,6 +17,9 @@ jobs:
         with:
           lake-package-directory: singular_moduli
 
+      - name: Verify blueprint declarations and full-library axiom audit
+        run: python3 scripts/check_lean_env.py
+
   audit:
     runs-on: ubuntu-latest
     steps:
@@ -24,3 +27,45 @@ jobs:
 
       - name: Independent statement audit
         run: python3 scripts/audit_counts.py
+
+      - name: Question 3.0.1 local oracle audit
+        run: python3 scripts/audit_singular_moduli.py --local-only --quick
+
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Repository, Lean style, and blueprint integrity checks
+        run: python3 scripts/check_repo.py
+
+  blueprint-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install TeX Live (minimal)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-fonts-recommended
+
+      - name: Compile blueprint PDF and check references
+        working-directory: blueprint/src
+        run: |
+          pdflatex -interaction=nonstopmode -halt-on-error print.tex
+          pdflatex -interaction=nonstopmode -halt-on-error print.tex
+          pdflatex -interaction=nonstopmode -halt-on-error print.tex
+          if grep -E "LaTeX Warning:.*undefined|There were undefined references" print.log; then
+            echo "ERROR: undefined LaTeX references in blueprint PDF" >&2
+            exit 1
+          fi
+
+      - name: Upload compiled blueprint PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: blueprint-pdf
+          path: blueprint/src/print.pdf
+          retention-days: 7

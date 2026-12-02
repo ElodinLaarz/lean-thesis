@@ -41,6 +41,9 @@ lattice in the quaternion division algebra (`a₂`, `a₃` are then not both eve
 truncating division is exact on those inputs, and `ellFactor` uses `(μ + 1) / 2` only for
 two inert fields, where `μ` is odd. The subtraction in `ellFactorGK` is exact because the
 second difference is non-negative.
+
+**Status.** Research layer (WP-L): closed-form definitions and `decide` checks only;
+Theorem F and Lemma G themselves are not formalized.
 -/
 
 namespace QuadraticOrder

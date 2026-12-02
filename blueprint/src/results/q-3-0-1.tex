@@ -166,6 +166,28 @@
   \texttt{proofs/q-3-0-1.md}, Part~6.
 \end{proof}
 
+\begin{corollary}[Product formula for invertible ideals at a conductor prime]
+  \label{q-3-0-1-torus-count}
+  \lean{QuadraticOrder.torusCard, QuadraticOrder.torusCard_of_ramified,
+        QuadraticOrder.torusCard_of_inert, QuadraticOrder.torusCard_of_split,
+        QuadraticOrder.torusCard_cast,
+        QuadraticOrder.invertibleIdealCount_prime_pow_eq_torusCard_mul}
+  \leanok
+  \uses{q-3-0-1-torus, cor-3-1-3, prop-3-1-1}
+  Let $d = Df^2$ and $p \mid f$ be prime with $w = v_p(f) \geq 1$. Put
+  $\#T(\mathbb{Z}/p^w) = p^{w-1}(p - \chi_D(p))$. For every $m \geq 2w$ and every
+  prime $p$ (including $p = 2$), the number of invertible ideals of $\mathcal{O}_d$
+  of norm $p^m$ equals $\#T(\mathbb{Z}/p^w)$ times the number of ideals of
+  $\mathcal{O}_D$ of norm $p^{m-2w}$.
+\end{corollary}
+
+\begin{proof}
+  \uses{cor-3-1-3-uniform, prop-3-1-1}
+  Compare the uniform count of Proposition~\ref{cor-3-1-3-uniform} for $m \geq 2w$
+  with Proposition~\ref{prop-3-1-1} in each of the three splitting cases
+  $\chi_D(p) \in \{0, -1, 1\}$.
+\end{proof}
+
 \begin{lemma}[Gross--Keating invariants of two quadratic orders]
   \label{q-3-0-1-gk}
   Let $B_\ell$ be the quaternion division algebra over $\mathbb{Q}_\ell$ ($\ell$ any
