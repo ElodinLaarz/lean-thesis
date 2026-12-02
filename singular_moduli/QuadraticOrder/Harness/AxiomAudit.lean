@@ -14,6 +14,7 @@ import QuadraticOrder.MaximalCase
 import QuadraticOrder.Index.Invertible
 import QuadraticOrder.InvertibleCount
 import QuadraticOrder.Glue
+import QuadraticOrder.InvertibleCount.Torus
 
 /-!
 # Axiom audit (build-time gate)
@@ -243,5 +244,14 @@ assert_standard_axioms
   idealCount_eq_of_coprime_of_eq_mul_sq
   invertibleIdealCount_one isInvertibleIdeal_iff_sup_span_natCast
   invertibleIdealCount_multiplicative invertibleIdealCount_eq_prod_primeFactors_of_pos
+
+/-! ## Research layer: the torus factor (Proposition E of `proofs/q-3-0-1.md`, thesis §3.4)
+
+For `m ≥ 2w` the number of invertible ideals of norm `p^m` is `#T(ℤ/p^w)` times the
+number of ideals of norm `p^{m−2w}` of the maximal order. -/
+
+assert_standard_axioms
+  kroneckerAtPrime_trichotomy torusCard_of_ramified torusCard_of_inert torusCard_of_split
+  torusCard_cast invertibleIdealCount_prime_pow_eq_torusCard_mul
 
 end QuadraticOrder

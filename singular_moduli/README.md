@@ -29,7 +29,7 @@ stubs.
 | `QuadraticOrder/CanonicalForm*` | Normal form of ideals (Lemma 3.2.4) |
 | `QuadraticOrder/Localization/` | Lemmas 3.2.2, 3.2.7, 3.2.8 |
 | `QuadraticOrder/MaximalCase.lean`, `IdealCount.lean`, `InvertibleCount.lean`, `Glue.lean` | Prop 3.1.1, Thm 3.1.2\*, Cor 3.1.3\*, arbitrary norms |
-| `QuadraticOrder/InvertibleCount/` | Invertible ideals of norm `p^m`: summation formula, the table of exact root counts, the `p`-uniform count |
+| `QuadraticOrder/InvertibleCount/` | Invertible ideals of norm `p^m`: summation formula, the table of exact root counts, the `p`-uniform count, the torus factor of §3.4 |
 | `QuadraticOrder/Extensions/` | Research layer (Question 3.0.1): the closed forms `localFactor` and `ellFactor`, as definitions pinned by `decide` rows |
 | `QuadraticOrder/Harness/` | Brute-force enumerator and regression vectors (test oracle) |
 | `ForMathlib/` | Upstream candidates, at their intended Mathlib paths |

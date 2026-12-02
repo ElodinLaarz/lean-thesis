@@ -75,7 +75,7 @@ that must be checked against the source papers.
 | §3.3 `𝔯(p^m) = Σ_k 𝔯_k(p^m)` | `idealCount_prime_pow_eq_sum_rootCount`, `idealCount_prime_pow_eq_sum_range` | ✅ WP-C, WP-F |
 | §3.3 completing the square, the `κ` split | `rootCountMod_eq_cardSqrts_of_odd`, `rootCountMod_eq_cardSqrts_of_four_dvd`; the root-count table and its `p`-uniform form (namespace `RootTable`) in `RootCounting/Order.lean` | ✅ WP-F. The Lean sums run over `j` with the `p`-uniform table instead of the thesis's `κ` split |
 | §3.3 `ℜ(p^m)`, exact-valuation count | `isInvertibleIdeal_canonicalIdeal_iff` (criterion), `invertibleRootCount`, `invertibleIdealCount_prime_pow_eq_sum_range`, `mul_invertibleRootCount_add_rootCountMod` | ✅ WP-G (`CanonicalForm/Invertible.lean`, `InvertibleCount/{Summation,RootLift,Levels}.lean`). By an elementary criterion instead of Lemmas 3.2.7/3.2.8 (route R3) |
-| §3.4 `G_a`, `G_m`, `P¹(ℤ/p^r)` observation | — | ⚠️ proved in prose as Proposition E of [proofs/q-3-0-1.md](proofs/q-3-0-1.md): the factor is `[𝒪_{K,p}^× : 𝒪_p^×] = #T(ℤ/p^w)`. In Lean the four regimes are proved (`InvertibleCount/Uniform.lean`); the product form with `r_D` is still to state (WP-M) |
+| §3.4 `G_a`, `G_m`, `P¹(ℤ/p^r)` observation | `torusCard`, `invertibleIdealCount_prime_pow_eq_torusCard_mul` (`InvertibleCount/Torus.lean`) | ✅ as a counting statement: for `m ≥ 2w`, `R_d(p^m) = #T(ℤ/p^w)·r_D(p^{m−2w})`, every prime. The explanation — the factor is `[𝒪_{K,p}^× : 𝒪_p^×]`, the fibres of `𝔟 ↦ p^{−w}𝔟𝒪_K` — is Proposition E of [proofs/q-3-0-1.md](proofs/q-3-0-1.md), in prose |
 | §3.4 genus class of invertible ideals meeting the conductor | — | ⚠️ Proposition D of [proofs/q-3-0-1.md](proofs/q-3-0-1.md) (odd `p`), prose + audit |
 
 ## Infrastructure not in the thesis

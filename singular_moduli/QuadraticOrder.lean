@@ -38,6 +38,7 @@ import QuadraticOrder.InvertibleCount.Summation
 import QuadraticOrder.InvertibleCount.RootLift
 import QuadraticOrder.InvertibleCount.Levels
 import QuadraticOrder.InvertibleCount.Uniform
+import QuadraticOrder.InvertibleCount.Torus
 import QuadraticOrder.Glue
 import QuadraticOrder.Extensions.LocalFactor
 import QuadraticOrder.Extensions.LocalFactorVectors

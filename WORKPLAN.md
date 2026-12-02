@@ -43,7 +43,8 @@ Mathlib `v4.28.0`, 2212 jobs, no warnings other than the frozen `sorry`s.
 | **WP-G Corollary 3.1.3\*** (headline #2) + invertibility | M2 | ✅ done (2026-12-02) | — | `InvertibleCount.lean`, `InvertibleCount/{Summation,RootLift,Levels,Uniform}.lean`, `CanonicalForm/Invertible.lean`, `Index/{InvertibleBasic,InvertibleCoprime}.lean` |
 | **WP-D** localization (Lem 3.2.2/7/8) | M1 | ⏭ next; **off critical path** | 4 + 1 | `Localization/*`, `Index/Invertible.lean` |
 | WP-L Question 3.0.1 | M4 | answered in prose + audited, for every prime and every pair of conductors (Theorem F, 2026-12-02); closed forms defined in Lean | — | `proofs/q-3-0-1.md`, `Extensions/{LocalFactor,EllFactor}.lean`, `scripts/audit_singular_moduli.py` |
-| WP-I, WP-J, WP-K, WP-M | M3–M4 | not started | — | — |
+| WP-I, WP-J, WP-K | M3–M4 | not started | — | — |
+| WP-M `𝔾_a`/`𝔾_m`/`ℙ¹` observation | M4 | counting statement proved (2026-12-02, item L3 of WP-L); the torsor structure is prose only | — | `InvertibleCount/Torus.lean` |
 
 Total: **5 `sorry`s in 4 files**, all of them frozen WP-0 statement stubs owned by WP-D:
 `Localization/Basic.lean` 2, `Localization/PrincipalMin.lean` 1,
@@ -593,9 +594,13 @@ checks `ellFactor = ellFactorGK` by `decide` on a grid of the inputs that occur.
   Proposition D is for `N_p`) when `ℓ ∣ gcd(f₁, f₂)`; and a re-read of the three cited
   statements of Part 7 against [GK93], [Gro86], [Meu07] (not reachable from the cloud
   environment; `papers/` is the place for them).
-- [ ] **L3** Proposition E in Lean. Its four regimes are proved
-  (`InvertibleCount/Uniform.lean`, see WP-G); what is left is the product form
-  `#T(ℤ/p^w)·r_D(p^{m−2w})`, a corollary of those and of `maximalIdealCount_*`.
+- [x] **L3** Proposition E in Lean — done 2026-12-02 (`InvertibleCount/Torus.lean`):
+  `torusCard D p w = #T(ℤ/p^w)` and
+  `invertibleIdealCount_prime_pow_eq_torusCard_mul`: for `m ≥ 2w`,
+  `R_d(p^m) = #T(ℤ/p^w)·r_D(p^{m−2w})`, every prime. Derived from the four regimes of
+  `InvertibleCount/Uniform.lean` and `maximalIdealCount_*`; the torsor structure of the
+  prose proof (the fibres of `𝔟 ↦ p^{−w}𝔟𝒪_K`) is not formalized. This is the core
+  statement of WP-M.
 - [ ] **L4** Theorem B in Lean. Needs the tree of lattices, which is not on the Mathlib
   pin. `anthropics/fermats-last-theorem` (Apache-2.0, Lean 4.33.1 / Mathlib v4.33.0)
   contains one — `LT.LatticeTree` and `CerednikDrinfeld.BruhatTits` (vertices as classes
@@ -678,7 +683,7 @@ Out of bounds until M2 is reached:
 | WP-J | stretch | L | after a pin bump | — |
 | WP-K | M4 | L | after M2 | WP-G |
 | WP-L | M4 | XL | answered in prose for every `ℓ` (Theorem F); L1, L2′, L3–L5 open | O7, O8 |
-| WP-M | M4 | S | after WP-H | WP-H |
+| WP-M | M4 | S | counting statement ✅ (`InvertibleCount/Torus.lean`) | — |
 
 The Lean cleanup requested in review of PR 40 is done (shared symbol lemmas in
 `RootCounting/Symbol.lean`, namespaces per table — `RootTable`, `ExactRoots` —,
