@@ -15,6 +15,7 @@ import QuadraticOrder.Index.Invertible
 import QuadraticOrder.InvertibleCount
 import QuadraticOrder.Glue
 import QuadraticOrder.InvertibleCount.Torus
+import QuadraticOrder.Localization
 
 /-!
 # Axiom audit (build-time gate)
@@ -43,10 +44,9 @@ the allowed list.
 headline names to a block below in the same pull request.  A name listed here
 that still depends on `sorry` breaks the build; that is the point.
 
-**Status.** Covers WP-0 foundations, WP-A, WP-A2, WP-B, WP-C, WP-E, WP-F, WP-G and
-WP-H (H1, H2, H3).  WP-D adds its headlines as they land; the one frozen statement
-of `Index/Invertible.lean` that belongs to WP-D
-(`isInvertibleIdeal_iff_isLocallyPrincipal`) is still a `sorry` stub and is not listed.
+**Status.** Covers WP-0 foundations, WP-A, WP-A2, WP-B, WP-C, WP-D (D1–D4), WP-E,
+WP-F, WP-G and WP-H (H1, H2, H3): every statement frozen by WP-0 is listed, and the
+library contains no `sorry`.
 -/
 
 open Lean Elab Command in
@@ -244,6 +244,33 @@ assert_standard_axioms
   idealCount_eq_of_coprime_of_eq_mul_sq
   invertibleIdealCount_one isInvertibleIdeal_iff_sup_span_natCast
   invertibleIdealCount_multiplicative invertibleIdealCount_eq_prod_primeFactors_of_pos
+
+/-! ## WP-D: the localization suite (Lemmas 3.2.2, 3.2.7, 3.2.8) and Theorem 3
+
+The first block lists the five statements frozen by WP-0 (`Localization/{Basic,
+PrincipalMin,PrincipalEq}.lean`, `Index/Invertible.lean`); the second the lemmas they
+rest on; the third the statements about a general commutative ring behind
+`isInvertibleIdeal_iff_isLocallyPrincipal`
+(`ForMathlib/RingTheory/Ideal/LocallyPrincipal.lean`). -/
+
+assert_standard_axioms
+  exists_int_denominator isUnit_algebraMap_atPrime_iff_not_dvd_norm
+  comap_map_span_tau_sub_eq_canonicalIdeal map_span_tau_sub_eq_iff
+  isInvertibleIdeal_iff_isLocallyPrincipal
+
+assert_standard_axioms
+  intCast_mem_iff_dvd_of_natCast_mem conj_mem_iff_of_natCast_mem
+  add_smul_tau_mem_iff_dvd_normForm exists_mul_conj_eq_intCast_of_notMem
+  normEval_ne_zero canonicalAdmissible_add_padicValInt
+  comap_map_eq_self_of_natCast_pow_mem map_canonicalIdeal_eq_map_span_tau_sub
+  algebraMap_natCast_pow_mem_map_span_tau_sub_iff
+  map_span_tau_sub_eq_iff_canonicalIdeal_eq
+
+assert_standard_axioms
+  Ideal.isPrincipal_of_mul_eq_span_singleton Ideal.exists_mem_forall_mul_mem_of_fg
+  Ideal.isPrincipal_map_of_mul_eq_span_singleton
+  Ideal.mul_colon_eq_span_singleton_of_isPrincipal_map
+  Ideal.exists_mul_eq_span_singleton_iff_isPrincipal_map
 
 /-! ## Research layer: the torus factor (Proposition E of `proofs/q-3-0-1.md`, thesis §3.4)
 

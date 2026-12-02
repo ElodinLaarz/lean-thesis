@@ -1,5 +1,7 @@
 import QuadraticOrder.Defs.Counting
 import QuadraticOrder.Index.InvertibleCoprime
+import QuadraticOrder.Domain
+import ForMathlib.RingTheory.Ideal.LocallyPrincipal
 import Mathlib.RingTheory.Localization.AtPrime.Basic
 
 /-!
@@ -11,37 +13,40 @@ used silently throughout §3.
 
 **Human-readable companion.** `proofs/infra-invertibility.md`.
 
-**This file defines/states/proves:**
+**This file defines/proves:**
 
 * `IsLocallyPrincipal I` — principal after localization at every prime
-* `isInvertibleIdeal_iff_isLocallyPrincipal` (frozen, **stated only**) — the
-  interface theorem tying the frozen fraction-free definition
-  `IsInvertibleIdeal` (Defs/Counting.lean) to the thesis's "locally principal"
+* `isInvertibleIdeal_iff_isLocallyPrincipal` (frozen, proved) — the interface
+  theorem tying the frozen fraction-free definition `IsInvertibleIdeal`
+  (Defs/Counting.lean) to the thesis's "locally principal"
 * `isInvertibleIdeal_of_coprime_conductor` (frozen, proved) — ideals of index
   prime to the conductor are invertible
 
-**Proof strategy.** `isInvertibleIdeal_of_coprime_conductor` is the first proof
-of Theorem 6 of the companion (WP-G, task G5): an ideal of index prime to `f`
-divides a nonzero integer (`exists_mul_eq_span_natCast_of_coprime_conductor`,
+**Proof strategy.** `isInvertibleIdeal_iff_isLocallyPrincipal` is Theorem 3 of
+the companion, in the form (i) ⟺ (ii), specialized to `O_d`: the order is a
+domain (`isDomain_of_isDiscriminant`) and Noetherian (a quotient of `ℤ[x]`), so
+`Ideal.exists_mul_eq_span_singleton_iff_isPrincipal_map`
+(`ForMathlib/RingTheory/Ideal/LocallyPrincipal.lean`) applies.  There,
+invertible ⟹ locally principal localizes the equation `I·J = (x)` and uses that
+such an `I` is principal in a local domain (Proposition 2 (g)); conversely, for
+a nonzero `a ∈ I` the colon ideal `J = ((a) : I)` satisfies `I·J = (a)`, checked
+at every maximal ideal.  No fractional ideal appears.
+`isInvertibleIdeal_of_coprime_conductor` is the first proof of Theorem 6 of the
+companion (WP-G, task G5): an ideal of index prime to `f` divides a nonzero
+integer (`exists_mul_eq_span_natCast_of_coprime_conductor`,
 `Index/InvertibleCoprime.lean` — normal form for every prime, the
 invertibility criterion of `CanonicalForm/Invertible.lean`, the two-factor CRT
-decomposition), hence is invertible.  No localization is used.
-`isInvertibleIdeal_iff_isLocallyPrincipal` is Theorem 3 of the companion
-(WP-D, task D4): invertible ⟹ locally principal by localizing the equation
-`I·J = (x)`; conversely a locally principal ideal of a Noetherian domain is
-invertible (local-to-global for `I·(O : I) = O`).  It needs fractional-ideal
-API outside the Dedekind setting and is off the critical path: nothing in the
-counting theorems consumes it (route R3 of `WORKPLAN.md`).
+decomposition), hence is invertible.  No localization is used there.
 
 **Divergence from thesis.** The thesis has neither statement.  The frozen
 `isInvertibleIdeal_of_coprime_conductor` assumes `0 < f`, which the proof does
 not need; the general form is
 `exists_mul_eq_span_natCast_of_coprime_conductor`.
 
-**Status.** `isInvertibleIdeal_of_coprime_conductor`: WP-G (G5) proved, frozen
-statement unchanged.  `isInvertibleIdeal_iff_isLocallyPrincipal`: `sorry` stub,
-owned by WP-D (D4).  Definitions frozen by WP-0 (they are part of `A(N)`'s
-statement in WP-I, so they freeze early).
+**Status.** `isInvertibleIdeal_of_coprime_conductor`: WP-G (G5) proved.
+`isInvertibleIdeal_iff_isLocallyPrincipal`: WP-D (D4) proved.  Both statements,
+and the definitions, are frozen by WP-0 and unchanged (the definitions are part
+of `A(N)`'s statement in WP-I, so they freeze early).
 -/
 
 namespace QuadraticOrder
@@ -62,7 +67,10 @@ principal. -/
 theorem isInvertibleIdeal_iff_isLocallyPrincipal
     (hd : IsDiscriminant d) {I : Ideal (QuadraticOrder d)} (hI : I ≠ ⊥) :
     IsInvertibleIdeal I ↔ IsLocallyPrincipal I := by
-  sorry
+  -- Theorem 3, (i) ⟺ (ii), for the Noetherian domain `O_d`: both sides unfold to
+  -- the two sides of the general statement.
+  haveI := isDomain_of_isDiscriminant hd
+  exact Ideal.exists_mul_eq_span_singleton_iff_isPrincipal_map (IsNoetherian.noetherian I) hI
 
 set_option linter.unusedVariables false in
 -- The frozen statement assumes `hf : 0 < f`, which the proof does not need: this is
