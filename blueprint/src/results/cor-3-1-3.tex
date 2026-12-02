@@ -1,12 +1,202 @@
 % Corrected Corollary 3.1.3: invertible ideals at conductor primes.
+%
+% Prose twin: proofs/cor-3-1-3.md. Route R3 of WORKPLAN.md: the invertibility
+% criterion is the elementary Theorem infra-invertibility-criterion, not the
+% localization Lemmas 3.2.7/3.2.8 (the thesis's route is recorded in the remark
+% cor-3-1-3-thesis-route). The supporting lemmas come first -- the invertible
+% summation formula, Lemma L, the table of E_s, the p-uniform Proposition P --
+% and the corollary, in the regimes of ERRATA E5, is the last node.
+
+Throughout this node: $D < 0$ is a fundamental discriminant, $f \geq 1$,
+$d := Df^2$, $\mathcal{O}_d = \mathbb{Z}[\tau]$ with
+$g(X) := X^2 - dX + \tfrac{d^2 - d}{4}$ the minimal polynomial of $\tau$; $p$ is a
+prime and, from Lemma~\ref{cor-3-1-3-levels} on, $p \mid f$ and
+$w := v_p(f) \geq 1$. For $m \geq 0$ put $\mu := m \bmod 2$. $C_d^\times(p^m)$ is
+the number of invertible ideals of $\mathcal{O}_d$ of index $p^m$
+(Definition~\ref{infra-invertibility-def}), and
+\[
+R(i) := \#\{x \in \mathbb{Z}/p^{i} : g(x) = 0\}
+= \#\{0 \leq x < p^{i} : p^{i} \mid g(x)\}
+\]
+is the number of roots of $g$ modulo $p^{i}$.  For $s \geq 1$ let
+\[
+E_s := \#\bigl\{0 \leq A < p^{s} : p^{s} \mid g(A) \text{ and not }
+\bigl(p \mid 2A - d \text{ and } p^{s+1} \mid g(A)\bigr)\bigr\},
+\qquad E_0 := 1 .
+\]
+
+\begin{lemma}[Invertible summation formula]
+\label{cor-3-1-3-summation}
+\lean{QuadraticOrder.invertibleRootCount, QuadraticOrder.invertibleRootCount_zero,
+  QuadraticOrder.invertibleRootCount_of_pos,
+  QuadraticOrder.card_filter_val_eq_card_filter_range,
+  QuadraticOrder.card_isInvertibleIdeal_canonicalIdeal,
+  QuadraticOrder.invertibleIdealCount_prime_pow_eq_sum_invertibleRootCount,
+  QuadraticOrder.invertibleIdealCount_prime_pow_eq_sum_range}
+\leanok
+\uses{notation, lem-3-2-4, infra-invertibility-def, infra-invertibility-criterion}
+For every prime $p$, every imaginary quadratic discriminant $d$ and every
+$m \geq 0$,
+\[
+C_d^\times(p^m) = \sum_{k = \lceil m/2 \rceil}^{m} E_{2k - m}
+= \sum_{j = 0}^{\lfloor m/2 \rfloor} E_{\mu + 2j}.
+\]
+\end{lemma}
+
+\begin{proof}
+\uses{lem-3-2-4, infra-invertibility-criterion}
+Let $S_m$ be the set of pairs $(k, a)$ with $\lceil m/2 \rceil \leq k \leq m$ and
+$a \in \mathbb{Z}/p^{2k-m}$ a root of $g$, and let $\tilde a$ denote the
+representative of a class $a$ modulo $p^{s}$ in $\{0, \dots, p^{s} - 1\}$. By
+Theorem~\ref{lem-3-2-4} (in its form for every prime),
+$(k, a) \mapsto \mathfrak{a}_{k, \tilde a} := (p^k, p^{m-k}(\tau - \tilde a))$ is a
+bijection from $S_m$ onto the ideals of index $p^m$. Hence $C_d^\times(p^m)$ is
+the sum over $k$ of the numbers $n_k$ of roots $a$ modulo $p^{2k-m}$ with
+$\mathfrak{a}_{k, \tilde a}$ invertible. If $2k = m$ there is one class modulo
+$p^0$, it is a root, and its ideal $p^k\mathcal{O}_d$ is invertible
+(Theorem~\ref{infra-invertibility-criterion}(a)): $n_k = 1 = E_0$. If $2k > m$,
+put $s = 2k - m \geq 1$: $a \mapsto \tilde a$ is a bijection from
+$\mathbb{Z}/p^{s}$ onto $\{0, \dots, p^{s} - 1\}$, $a$ is a root iff
+$p^{s} \mid g(\tilde a)$, and by Theorem~\ref{infra-invertibility-criterion} the
+ideal is invertible iff the second condition defining $E_s$ holds for
+$A = \tilde a$: $n_k = E_s$. The second sum is the substitution
+$k = \lceil m/2 \rceil + j$, for which $2k - m = \mu + 2j$.
+\end{proof}
+
+\begin{lemma}[Lemma L: invertible parameters in terms of root counts]
+\label{cor-3-1-3-lift}
+\lean{QuadraticOrder.rootCountMod_eq_card_filter_range,
+  QuadraticOrder.card_filter_range_mul_of_mod,
+  QuadraticOrder.pow_succ_dvd_normEval_iff_mod,
+  QuadraticOrder.mul_invertibleRootCount_add_rootCountMod}
+\leanok
+\uses{cor-3-1-3-summation, prop-3-1-1-identities, prop-3-1-1-ramified}
+Let $p$ be a prime, $d \equiv 0, 1 \pmod 4$ with $p \mid d$, and $s \geq 1$. Then
+\[
+p \cdot E_s + R(s+1) = p \cdot R(s),
+\qquad\text{i.e.}\qquad E_s = R(s) - \frac{R(s+1)}{p}.
+\]
+\end{lemma}
+
+\begin{proof}
+\uses{prop-3-1-1-identities, prop-3-1-1-ramified}
+Put $N := p^{s}$ and $L_s := \#\{0 \leq x < N : pN \mid g(x)\}$.
+
+\emph{(i) $R(s) = E_s + L_s$.} Let $0 \leq x < N$ with $N \mid g(x)$. As
+$s \geq 1$, $p \mid g(x)$, hence $p \mid 2x - d$, because
+$(2x - d)^2 = 4g(x) + d$ and $p \mid d$
+(Lemma~\ref{prop-3-1-1-ramified}). So for a root $x$ the condition
+``$p \mid 2x - d$ and $pN \mid g(x)$'' is equivalent to $pN \mid g(x)$: the roots
+split into those counted by $E_s$ and those with $pN \mid g(x)$, and every $x$
+with $pN \mid g(x)$ is a root.
+
+\emph{(ii) $R(s+1) = p \cdot L_s$.} Every $0 \leq z < pN$ is uniquely
+$z = x + Nt$ with $0 \leq x < N$, $0 \leq t < p$. By
+Lemma~\ref{prop-3-1-1-identities},
+$g(x + Nt) = g(x) + (2x - d)Nt + N^2t^2$, and $pN \mid N^2$ since $s \geq 1$. If
+$pN$ divides $g(x)$ or $g(z)$ then $p \mid g(x)$, hence $p \mid 2x - d$ and
+$g(z) \equiv g(x) \pmod{pN}$. So $pN \mid g(z) \iff pN \mid g(x)$, and counting
+the $z$ through the pairs $(x, t)$ gives the claim.
+
+Combining, $pE_s + R(s+1) = pE_s + pL_s = pR(s)$.
+\end{proof}
+
+\begin{lemma}[The numbers $E_s$ at a conductor prime]
+\label{cor-3-1-3-levels}
+\lean{QuadraticOrder.ConductorPrimeSetup.natCast_dvd,
+  QuadraticOrder.ConductorPrimeSetup.isDiscriminant,
+  QuadraticOrder.mul_invertibleRootCount_add_rootCountMod_of_setup,
+  QuadraticOrder.invertibleRootCount_two_mul_of_lt,
+  QuadraticOrder.invertibleRootCount_two_mul_add_one_of_lt,
+  QuadraticOrder.invertibleRootCount_two_mul_of_ramified,
+  QuadraticOrder.invertibleRootCount_two_mul_add_one_of_ramified,
+  QuadraticOrder.invertibleRootCount_eq_zero_of_ramified,
+  QuadraticOrder.invertibleRootCount_two_mul_of_inert,
+  QuadraticOrder.invertibleRootCount_eq_zero_of_inert,
+  QuadraticOrder.invertibleRootCount_two_mul_of_split,
+  QuadraticOrder.invertibleRootCount_of_split}
+\leanok
+\uses{cor-3-1-3-lift, thm-3-1-2-uniform, notation}
+Let $p \mid f$ and $w = v_p(f)$. For $s \geq 1$:
+\begin{center}
+\begin{tabular}{llll}
+$s$ & ramified & inert & split\\ \hline
+$s = 2t < 2w$ ($t \geq 1$) & $p^t - p^{t-1}$ & $p^t - p^{t-1}$ & $p^t - p^{t-1}$\\
+$s$ odd, $s < 2w$ & $0$ & $0$ & $0$\\
+$s = 2w$ & $p^w - p^{w-1}$ & $p^w$ & $p^w - 2p^{w-1}$\\
+$s = 2w + 1$ & $p^w$ & $0$ & $2(p^w - p^{w-1})$\\
+$s \geq 2w + 2$ & $0$ & $0$ & $2(p^w - p^{w-1})$
+\end{tabular}
+\end{center}
+\end{lemma}
+
+\begin{proof}
+\uses{cor-3-1-3-lift, thm-3-1-2-uniform}
+Since $p \mid f$, $p \mid d$, and Lemma~\ref{cor-3-1-3-lift} gives
+$E_s = R(s) - R(s+1)/p$. Insert Corollary~\ref{thm-3-1-2-uniform}:
+$R(i) = p^{\lfloor i/2 \rfloor}$ for $i \leq 2w$; for $i > 2w$, $R(2w+1) = p^w$
+and $R(i) = 0$ for $i \geq 2w + 2$ (ramified), $R(i) = 0$ (inert),
+$R(i) = 2p^w$ (split). For $s = 2t < 2w$: $R(s) = R(s+1) = p^t$. For
+$s = 2t + 1 < 2w$: $R(s) = p^t$, $R(s+1) = p^{t+1}$. For $s = 2w$: $R(s) = p^w$
+and $R(s+1) = p^w, 0, 2p^w$. For $s = 2w + 1$: $R(s) = p^w, 0, 2p^w$ and
+$R(s+1) = 0, 0, 2p^w$. For $s \geq 2w + 2$: $R(s) = R(s+1) = 0, 0, 2p^w$.
+\end{proof}
+
+\begin{proposition}[Proposition P: the $p$-uniform count]
+\label{cor-3-1-3-uniform}
+\lean{QuadraticOrder.sum_range_invertibleRootCount_two_mul,
+  QuadraticOrder.invertibleIdealCount_prime_pow_of_lt_two_mul,
+  QuadraticOrder.invertibleIdealCount_prime_pow_of_ramified,
+  QuadraticOrder.invertibleIdealCount_prime_pow_of_inert,
+  QuadraticOrder.invertibleIdealCount_prime_pow_of_split}
+\leanok
+\uses{cor-3-1-3-summation, cor-3-1-3-levels, notation}
+Let $p \mid f$ and $w = v_p(f) \geq 1$.
+\begin{itemize}
+\item[(P0)] If $m < 2w$: $C_d^\times(p^m) = p^{m/2}$ for even $m$ and $0$ for odd
+  $m$.
+\item[(P1)] If $m \geq 2w$ and $\legendre{D}{p} = 0$: $C_d^\times(p^m) = p^w$.
+\item[(P2)] If $m \geq 2w$ and $\legendre{D}{p} = -1$:
+  $C_d^\times(p^m) = p^w + p^{w-1}$ for even $m$ and $0$ for odd $m$.
+\item[(P3)] If $m \geq 2w$ and $\legendre{D}{p} = 1$:
+  $C_d^\times(p^m) = (p^w - p^{w-1})(m + 1 - 2w)$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+\uses{cor-3-1-3-summation, cor-3-1-3-levels}
+For $0 \leq h \leq w - 1$ the first line of Lemma~\ref{cor-3-1-3-levels} gives the
+telescoping sum
+$\sum_{t=0}^{h} E_{2t} = 1 + \sum_{t=1}^{h}(p^t - p^{t-1}) = p^h$.
+
+(P0) For even $m$ this is the telescoping sum with $h = m/2$, by
+Lemma~\ref{cor-3-1-3-summation}; for odd $m$ every index $\mu + 2j \leq m < 2w$ is
+odd and every summand vanishes.
+
+(P1)--(P3), $m = 2h$, $h \geq w$:
+$C_d^\times(p^m) = \sum_{t < w} E_{2t} + E_{2w} + \sum_{t = w+1}^{h} E_{2t}
+= p^{w-1} + E_{2w} + (h - w)c$, with $c$ the value of $E_s$ for even
+$s \geq 2w + 2$. Ramified: $p^{w-1} + (p^w - p^{w-1}) + 0$. Inert:
+$p^{w-1} + p^w + 0$. Split:
+$p^{w-1} + (p^w - 2p^{w-1}) + 2(h - w)(p^w - p^{w-1})
+= (p^w - p^{w-1})(m + 1 - 2w)$.
+
+(P1)--(P3), $m = 2h + 1$, $h \geq w$:
+$C_d^\times(p^m) = \sum_{j < w} E_{2j+1} + E_{2w+1} + \sum_{j = w+1}^{h} E_{2j+1}
+= 0 + E_{2w+1} + (h - w)c'$, with $c'$ the value of $E_s$ for odd
+$s \geq 2w + 3$. Ramified: $p^w$. Inert: $0$. Split:
+$2(p^w - p^{w-1}) + 2(h - w)(p^w - p^{w-1}) = (p^w - p^{w-1})(m + 1 - 2w)$.
+\end{proof}
 
 \begin{corollary}[Corrected Corollary 3.1.3]\label{cor-3-1-3}
 \lean{QuadraticOrder.invertibleIdealCount_prime_pow_trivial,
   QuadraticOrder.invertibleIdealCount_prime_pow_ramified,
   QuadraticOrder.invertibleIdealCount_prime_pow_inert,
-  QuadraticOrder.invertibleIdealCount_prime_pow_split}
-\uses{notation, lem-3-2-4, lem-3-2-7, lem-3-2-8,
-  infra-index, infra-invertibility}
+  QuadraticOrder.invertibleIdealCount_prime_pow_split,
+  QuadraticOrder.valD4_le_two_mul_add_one,
+  QuadraticOrder.kroneckerAtPrime_eq_zero_of_two_mul_lt_valD4}
+\leanok
+\uses{notation, cor-3-1-3-uniform, thm-3-1-2-unit-part, infra-invertibility-def}
 Let $d=Df^2$, where $D<0$ is fundamental, and let the prime $p$ divide $f$.
 Put $w=v_p(f)$ and put $v=v_p(d)$ for odd $p$, while
 $v=v_2(d)-2=v_2(d/4)$ for $p=2$.  The number $C_d^\times(p^m)$ of invertible
@@ -33,66 +223,21 @@ belongs to the first regime (ERRATA E5).
 \end{corollary}
 
 \begin{proof}
-\uses{lem-3-2-4, lem-3-2-7, lem-3-2-8,
-  infra-index, infra-invertibility}
-Write
-$g(X)=X^2-dX+(d^2-d)/4$.  The normal-form bijection writes every ideal of
-index $p^m$ uniquely as
-\[
-\mathfrak a_{k,A}=p^k\mathbb Z\oplus
-p^{m-k}(\tau-A)\mathbb Z,qquad
-\lceil m/2\rceil\leq k\leq m,
-\]
-where, for $s=2k-m$, the parameter $A$ is a root of $g$ modulo $p^s$.
-Put $r=m-k$.  Lemma~\ref{lem-3-2-7} says that the contraction of the local
-principal ideal generated by $p^r(\tau-A)$ has parameters
-$r+\nu,2r+\nu$, with $\nu=v_p(g(A))$.  Uniqueness and
-Lemma~\ref{lem-3-2-8} therefore give, for $s>0$,
-\[
-\mathfrak a_{k,A}\text{ invertible}\quad\Longleftrightarrow\quad
-v_p(g(A))=s.
-\tag{1}
-\]
-For $s=0$ the ideal is the principal ideal $p^{m/2}\mathcal O_d$.
+\uses{cor-3-1-3-uniform, thm-3-1-2-unit-part}
+By Lemma~\ref{thm-3-1-2-unit-part}, $v \in \{2w - 2, 2w, 2w + 1\}$, and $p$ is
+ramified exactly in the cases where $p \mid D$. Hence: (V1) $2w \leq v + 2$;
+(V2) if $p$ is ramified then $2w \leq v$; (V3) $v \leq 2w + 1$, and $v > 2w$ only
+if $p$ is ramified.
 
-Let $E_s$ count the exact roots in (1), and set $E_0=1$.  Thus
-\[
-C_d^\times(p^m)=
-\sum_{\substack{0\leq s\leq m\\s\equiv m\pmod2}}E_s.\tag{2}
-\]
-Completing the square translates $g$ to $x^2-q$, where $v_p(q)=v$ (for
-$p=2$, $q=d/4$ is integral).  If $0<s<v$, exact valuation forces
-$s=2t$ and $x=p^ty$ with $y$ a unit; hence
-\[
-E_{2t}=p^t-p^{t-1},\qquad E_{2t+1}=0.
-\tag{3}
-\]
-The even terms telescope to
-$1+\sum_{t=1}^h(p^t-p^{t-1})=p^h$, proving the first regime.
+\emph{First regime.} If $m < 2w$ this is (P0). Otherwise $m \geq 2w$, so
+$m \neq 2w - 2$ and $2w \leq m < v \leq 2w + 1$ by (V3); thus $m = 2w$,
+$v = 2w + 1$, $p$ is ramified, and (P1) gives $p^w = p^{m/2}$ with $m$ even.
 
-Write $q=p^vu$.  At and above the boundary, reducing $y^2-u$ after extracting
-$p^{\lfloor v/2\rfloor}$ gives the following exhaustive alternatives.
-If $v=2w+1$, the boundary contributes $p^w$ and an odd-valuation unit cannot
-be a square above it.  If $v=2w$ and $p$ is odd, the sum through the boundary
-is $p^w+p^{w-1}$ for nonsquare $u$ and $p^w-p^{w-1}$ for square $u$; the
-former has no tail, while every permitted tail exponent in the latter case
-contributes $2(p^w-p^{w-1})$.  If $p=2$ and $v=2w$ with
-$u\equiv3\pmod4$, the even boundary and the possible odd boundary each give
-$2^w$, and there is no later root.  Finally, if $p=2$, $D$ is odd, and
-$v=2w-2$, the even sum through $v$ is $2^{w-1}$; for
-$u\equiv5\pmod8$ only exponent $v+2$ contributes (with $2^w$ classes), while
-for $u\equiv1\pmod8$ the first two tail exponents contribute zero and every
-permitted exponent from $v+3$ onward contributes $2^w$.
-
-These counts use only that odd squares are $1$ modulo $8$ and that, for odd
-$p$, a square unit has two simple roots while a nonsquare has none.  Inserting
-them into (2) gives $p^w$ in the ramified case,
-$p^w+p^{w-1}$ for even inert $m$ and zero for odd inert $m$, and
-\[
-(p^w-p^{w-1})(m+1-2w)
-\]
-in the split case.  The $v=2w-2$ equality remains in the telescoping block,
-which is exactly the corrected boundary asserted above.
+\emph{Second regime.} Ramified: $2w \leq v \leq m$ by (V2), and (P1) applies.
+Inert and split: $m \geq 2w - 1$ by (V1). If $m \geq 2w$, (P2) and (P3) are the
+assertions. If $m = 2w - 1$, then $m$ is odd and $m < 2w$, so the count is $0$ by
+(P0); this agrees with the inert formula for odd $m$ and with the split formula,
+because $m + 1 - 2w = 0$.
 \end{proof}
 
 \begin{remark}\label{cor-3-1-3-errata}
@@ -100,5 +245,21 @@ which is exactly the corrected boundary asserted above.
 The thesis places every equality $m=v$ in the second regime.  At
 $d=-112$, $w=2$, $m=v=2$, this makes its split expression negative; the
 correct count is $2$.  The regression rows for $d=-48,-112,-192$ enforce the
-corrected boundary.
+corrected boundary.  In the form of Proposition~\ref{cor-3-1-3-uniform} the
+only threshold is $m = 2w$, for every $p$.
+\end{remark}
+
+\begin{remark}[The thesis's route to the criterion]\label{cor-3-1-3-thesis-route}
+\uses{cor-3-1-3, lem-3-2-7, lem-3-2-8, infra-invertibility-local-at-p}
+The thesis obtains the criterion ``$\mathfrak{a}_{k,A}$ invertible iff
+$v_p(g(A)) = s$'' ($p \mid f$, $s = 2k - m \geq 1$) by localization: the prime
+over a conductor prime is unique, so $\mathfrak{a}_{k,A}$ is invertible exactly
+when its localization there is principal
+(Corollary~\ref{infra-invertibility-local-at-p}); Lemma~\ref{lem-3-2-7} computes
+the normal-form parameters $r + \nu$, $2r + \nu$ ($r = m - k$,
+$\nu = v_p(g(A))$) of the contraction of the local principal ideal generated by
+$p^r(\tau - A)$, and uniqueness of the normal form with Lemma~\ref{lem-3-2-8}
+gives the criterion. This derivation is not the one formalized; the formal proof
+is Theorem~\ref{infra-invertibility-criterion}, which needs no localization and
+holds for every prime.
 \end{remark}
