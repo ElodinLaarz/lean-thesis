@@ -621,7 +621,11 @@ Notes. (1) The two frozen statements proved here carry hypotheses their proofs d
 `idealCount_eq_of_coprime_conductor` assumes `IsFundamentalDiscriminant D` — of which only
 $D \equiv 0, 1 \pmod 4$ is used — and `0 < f`. The general forms are the `_of_pos` and
 `_of_eq_mul_sq` declarations above; the frozen statements are their specializations and are
-unchanged. (2) The root-transfer lemma needs the hypothesis $D \equiv 0, 1 \pmod 4$: without it
+unchanged. The frozen `invertibleIdealCount_eq_prod_primeFactors` uses its hypothesis
+`IsDiscriminant d` only to know that $\mathcal{O}_d$ is an integral domain
+(`isDomain_of_isDiscriminant`); the general form
+`invertibleIdealCount_eq_prod_primeFactors_of_pos` takes the domain property as an instance
+argument. (2) The root-transfer lemma needs the hypothesis $D \equiv 0, 1 \pmod 4$: without it
 the statement is false (e.g. $D = 2$, $f = 3$, $N = 5$: `rootCountMod 18 5 = 1` but
 `rootCountMod 2 5 = 2`, because the constant term of `poly d` is a floor). (3) In the PLAN §9
 target layout the glue file is `SingularModuli/Counting/Glue.lean`; in the current

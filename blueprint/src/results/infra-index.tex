@@ -281,6 +281,68 @@
   argument is valid in any commutative ring.
 \end{proof}
 
+\begin{proposition}[Two-factor form of the factorization]\label{infra-index-split}
+  \lean{QuadraticOrder.sup_span_natCast_mul_sup_span_natCast,
+    QuadraticOrder.idealIndex_sup_span_natCast,
+    QuadraticOrder.mul_sup_span_natCast_eq_left,
+    QuadraticOrder.idealSplitEquiv,
+    QuadraticOrder.coe_idealSplitEquiv_fst,
+    QuadraticOrder.coe_idealSplitEquiv_snd,
+    QuadraticOrder.coe_idealSplitEquiv_symm}
+  \leanok
+  \uses{infra-index, infra-index-basic, infra-index-mul}
+  Let $m, n \ge 1$ be coprime integers. For an ideal $\mathfrak{a}$ of index $mn$ put
+  $\mathfrak{a}_1 := \mathfrak{a} + m\mathcal{O}$ and
+  $\mathfrak{a}_2 := \mathfrak{a} + n\mathcal{O}$. Then
+  \begin{enumerate}
+    \item[(a)] $\mathfrak{a}_1\mathfrak{a}_2 = \mathfrak{a}$;
+    \item[(b)] $[\mathcal{O} : \mathfrak{a}_1] = m$ and $[\mathcal{O} : \mathfrak{a}_2] = n$;
+    \item[(c)] if $\mathfrak{b}_1, \mathfrak{b}_2$ are ideals of indices $m$, $n$, then
+      $[\mathcal{O} : \mathfrak{b}_1\mathfrak{b}_2] = mn$,
+      $\mathfrak{b}_1\mathfrak{b}_2 + m\mathcal{O} = \mathfrak{b}_1$ and
+      $\mathfrak{b}_1\mathfrak{b}_2 + n\mathcal{O} = \mathfrak{b}_2$.
+  \end{enumerate}
+  Hence $\mathfrak{a} \mapsto (\mathfrak{a}_1, \mathfrak{a}_2)$ is a bijection from the
+  ideals of index $mn$ onto the pairs of ideals of indices $m$ and $n$, with inverse
+  $(\mathfrak{b}_1, \mathfrak{b}_2) \mapsto \mathfrak{b}_1\mathfrak{b}_2$. This holds for
+  every integer $d$, and it is the form in which
+  Theorem~\ref{infra-index-count} is formalized: the Lean statement
+  \texttt{idealCount\_multiplicative} is the equality of cardinalities given by this
+  bijection.
+\end{proposition}
+
+\begin{proof}
+  \uses{infra-index-basic, infra-index-mul}
+  Choose integers $u, v$ with $um + vn = 1$, so $m\mathcal{O} + n\mathcal{O} = \mathcal{O}$.
+
+  (a) Expanding, $\mathfrak{a}_1\mathfrak{a}_2 \subseteq \mathfrak{a}\mathfrak{a} +
+  n\mathfrak{a} + m\mathfrak{a} + mn\mathcal{O} \subseteq \mathfrak{a}$, since
+  $mn \in \mathfrak{a}$ (Lemma~\ref{infra-index-basic}(3)). Conversely
+  $\mathfrak{a}_1 + \mathfrak{a}_2 \supseteq m\mathcal{O} + n\mathcal{O} = \mathcal{O}$, so
+  $\mathfrak{a}_1\mathfrak{a}_2 = \mathfrak{a}_1 \cap \mathfrak{a}_2 \supseteq \mathfrak{a}$
+  (Step~1 of the proof of Proposition~\ref{infra-index-mul}).
+
+  (b) By (a) and Proposition~\ref{infra-index-mul},
+  $[\mathcal{O} : \mathfrak{a}_1][\mathcal{O} : \mathfrak{a}_2] = mn$. As
+  $m\mathcal{O} \subseteq \mathfrak{a}_1$, the index $[\mathcal{O} : \mathfrak{a}_1]$ divides
+  $[\mathcal{O} : m\mathcal{O}] = m^2$ (Lagrange and Lemma~\ref{infra-index-basic}(1)); it is
+  therefore prime to $n$, and since it divides $mn$ it divides $m$. Likewise
+  $[\mathcal{O} : \mathfrak{a}_2]$ divides $n$. Two positive integers dividing $m$ and $n$
+  with product $mn$ are $m$ and $n$.
+
+  (c) $m \in \mathfrak{b}_1$ and $n \in \mathfrak{b}_2$
+  (Lemma~\ref{infra-index-basic}(3)), so $\mathfrak{b}_1 + \mathfrak{b}_2 = \mathcal{O}$ and
+  $[\mathcal{O} : \mathfrak{b}_1\mathfrak{b}_2] = mn$ by
+  Proposition~\ref{infra-index-mul}. Clearly
+  $\mathfrak{b}_1\mathfrak{b}_2 + m\mathcal{O} \subseteq \mathfrak{b}_1$; conversely, as
+  $\mathfrak{b}_2 + m\mathcal{O} = \mathcal{O}$,
+  $\mathfrak{b}_1 = \mathfrak{b}_1(\mathfrak{b}_2 + m\mathcal{O})
+    = \mathfrak{b}_1\mathfrak{b}_2 + m\mathfrak{b}_1
+    \subseteq \mathfrak{b}_1\mathfrak{b}_2 + m\mathcal{O}$.
+  The statement for $\mathfrak{b}_2$ is symmetric. By (a), (b) the map is well defined with
+  the product as a left inverse; by (c) the product is also a right inverse.
+\end{proof}
+
 \begin{remark}[$p$-parts need not be primary ideals]\label{infra-index-not-primary}
   \uses{infra-index-count}
   The decomposition in Theorem~\ref{infra-index-count} is a Sylow-style coprime

@@ -48,10 +48,55 @@
   No hypothesis on $d$ is used.
 \end{proof}
 
+\begin{lemma}[Prime-power factorization of the invertible count, as formalized]
+  \label{infra-glue-primary-inv}
+  \lean{QuadraticOrder.invertibleIdealCount_one,
+        QuadraticOrder.isInvertibleIdeal_iff_sup_span_natCast,
+        QuadraticOrder.invertibleIdealCount_multiplicative,
+        QuadraticOrder.invertibleIdealCount_eq_prod_primeFactors_of_pos}
+  \leanok
+  \uses{notation, infra-index, infra-index-split, infra-invertibility-def,
+    infra-invertibility-witness}
+  Let $d$ be an integer for which $\mathcal{O} = \mathcal{O}_d$ is an integral domain
+  (for instance an imaginary quadratic discriminant), and let $r_d^{\times}(n)$ be the
+  number of invertible ideals of index $n$, invertibility being taken in the
+  fraction-free sense of Definition~\ref{infra-invertibility-def}.
+  \begin{enumerate}
+    \item[(U$^\times$)] $r_d^{\times}(1) = 1$ (this holds for every $d$).
+    \item[(I)] If $n_1, n_2$ are coprime and $\mathfrak{a}$ has index $n_1n_2$, then
+      $\mathfrak{a}$ is invertible if and only if both
+      $\mathfrak{a} + n_1\mathcal{O}$ and $\mathfrak{a} + n_2\mathcal{O}$ are.
+    \item[(M$^\times$)] $r_d^{\times}(n_1n_2) = r_d^{\times}(n_1)\,r_d^{\times}(n_2)$ for
+      coprime $n_1, n_2 \geq 1$.
+  \end{enumerate}
+  Consequently, for every $n \geq 1$,
+  \[
+    r_d^{\times}(n) = \prod_{p \mid n} r_d^{\times}\bigl(p^{v_p(n)}\bigr).
+  \]
+\end{lemma}
+
+\begin{proof}
+  \uses{infra-index-split, infra-invertibility-witness, infra-glue-primary-total}
+  (U$^\times$) The only ideal of index $1$ is $\mathcal{O}$
+  (Lemma~\ref{infra-glue-primary-total}), and $\mathcal{O} = 1\cdot\mathcal{O}$ is
+  invertible.
+  (I) By Proposition~\ref{infra-index-split}(a),
+  $\mathfrak{a} = (\mathfrak{a} + n_1\mathcal{O})(\mathfrak{a} + n_2\mathcal{O})$, and in a
+  domain a product of two ideals is invertible if and only if both factors are
+  (Proposition~\ref{infra-invertibility-witness}(d)).
+  (M$^\times$) By (I), the two-factor bijection of
+  Proposition~\ref{infra-index-split} restricts to a bijection between the invertible
+  ideals of index $n_1n_2$ and the pairs of invertible ideals of indices $n_1$ and $n_2$.
+  The product formula follows from (M$^\times$) and (U$^\times$) by the induction on the
+  number of distinct primes dividing $n$ used for
+  Lemma~\ref{infra-glue-primary-total}.
+\end{proof}
+
 \begin{proposition}[Prime-power factorization of ideal counts]
   \label{infra-glue-primary}
   \lean{QuadraticOrder.invertibleIdealCount_eq_prod_primeFactors}
-  \uses{notation, infra-index, infra-glue-primary-total}
+  \leanok
+  \uses{notation, infra-index, infra-glue-primary-total, infra-glue-primary-inv}
   Let $d$ be an imaginary quadratic discriminant, $\mathcal{O} = \mathcal{O}_d$,
   and $n \geq 1$. Sending an ideal to its family of primary components is a
   bijection
@@ -69,7 +114,9 @@
     r_d^{\times}(n) = \prod_{p \mid n} r_d^{\times}\bigl(p^{v_p(n)}\bigr).
   \]
   (The first formula is Lemma~\ref{infra-glue-primary-total}, which is how it is
-  formalized; the Lean declaration attached to this proposition is the second.)
+  formalized; the Lean declaration attached to this proposition is the second, and it is
+  formalized as in Lemma~\ref{infra-glue-primary-inv}, through the two-factor bijection.
+  The multi-component bijection displayed above is proved below in prose only.)
 \end{proposition}
 
 \begin{proof}
@@ -128,6 +175,11 @@
   $\mathfrak{a}_p \cdot \bigl(\mathfrak{c}\prod_{q \neq p}
   \mathfrak{a}_q\bigr) = \mathcal{O}$. So the bijection restricts to invertible
   ideals on both sides, giving the product formula for $r_d^{\times}$.
+  (For a nonzero ideal of the domain $\mathcal{O}_d$ the fractional notion of
+  invertibility used in this paragraph agrees with
+  Definition~\ref{infra-invertibility-def}; see
+  Remark~\ref{infra-invertibility-def-remark}. The formal proof of the second product
+  formula is that of Lemma~\ref{infra-glue-primary-inv}.)
 \end{proof}
 
 \begin{lemma}[The substitution $x = fy + c_0$]
