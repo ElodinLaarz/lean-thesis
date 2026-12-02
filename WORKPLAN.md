@@ -528,8 +528,9 @@ Theorem 2.4.2 still holds. **Answered** in [proofs/q-3-0-1.md](proofs/q-3-0-1.md
 complete in prose. Theorem A is proved *given* [LV15b] §§2–4, 6, 8, which are cited.
 Nothing is refereed. Audited: `scripts/audit_singular_moduli.py` (§2).
 
-**In Lean:** `Extensions/LocalFactor.lean` defines `localFactor` and pins it with 149
-`decide` rows, 131 of them counts found by direct enumeration of maximal orders.
+**In Lean:** `Extensions/LocalFactor.lean` defines `localFactor`; 149 `decide` rows pin
+it, 131 of them counts found by direct enumeration of maximal orders
+(`Extensions/LocalFactorVectors.lean`).
 
 **Open, in order of value:**
 - [ ] **L1** the author's and the [LV15b] authors' read of `proofs/q-3-0-1.md` and of

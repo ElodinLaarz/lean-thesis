@@ -15,6 +15,8 @@ import QuadraticOrder.Prime.ConductorPrime
 import QuadraticOrder.Index.Basic
 import QuadraticOrder.Index.Primary
 import QuadraticOrder.Index.Invertible
+import QuadraticOrder.Index.InvertibleBasic
+import QuadraticOrder.Index.InvertibleCoprime
 import QuadraticOrder.Units
 import QuadraticOrder.CanonicalForm
 import QuadraticOrder.CanonicalForm.Membership
@@ -23,6 +25,7 @@ import QuadraticOrder.CanonicalForm.Uniqueness
 import QuadraticOrder.CanonicalForm.Existence
 import QuadraticOrder.CanonicalForm.Count
 import QuadraticOrder.CanonicalForm.Bijection
+import QuadraticOrder.CanonicalForm.Invertible
 import QuadraticOrder.Localization
 import QuadraticOrder.RootCounting.IntegerRoots
 import QuadraticOrder.RootCounting.Maximal
@@ -30,8 +33,13 @@ import QuadraticOrder.RootCounting.CoprimeConductor
 import QuadraticOrder.MaximalCase
 import QuadraticOrder.IdealCount
 import QuadraticOrder.InvertibleCount
+import QuadraticOrder.InvertibleCount.Summation
+import QuadraticOrder.InvertibleCount.RootLift
+import QuadraticOrder.InvertibleCount.Levels
+import QuadraticOrder.InvertibleCount.Uniform
 import QuadraticOrder.Glue
 import QuadraticOrder.Extensions.LocalFactor
+import QuadraticOrder.Extensions.LocalFactorVectors
 import QuadraticOrder.Harness.Enumerate
 import QuadraticOrder.Harness.Regression
 import QuadraticOrder.Harness.AxiomAudit
