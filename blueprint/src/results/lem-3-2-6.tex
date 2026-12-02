@@ -179,9 +179,9 @@
 
 \begin{remark}[Divergences from the thesis]\label{lem-3-2-6-divergence}
   \uses{lem-3-2-6}
-  (1) \emph{Glyph loss (ERRATA E6.5).} The thesis display prints
+  (1) \emph{Glyph loss.} The thesis display prints
   ``$2p^{r}$, when $p = 2$''; the intended condition is $p \neq 2$.
-  (2) \emph{Statement form (ERRATA E6.5).} The thesis routes the count through
+  (2) \emph{Statement form.} The thesis routes the count through
   ``$u$ a quadratic residue mod $p^{s-2r}$'' plus a count of
   $\tilde{x} \in \mathbb{Z}/p^{s-r}$ with $\tilde{x}^2 \equiv 1 \bmod p^{s-2r}$,
   i.e.\ through a chosen square root of $u$. For $p = 2$ the residue condition
@@ -194,7 +194,7 @@
   jointly compute $N_s(c)$ for every $c \in \mathbb{Z}/p^{s}$.
 \end{remark}
 
-\begin{remark}[Critical warning: the condition is on $s - 2r$, not $s$ (ERRATA E3)]\label{lem-3-2-6-e3-warning}
+\begin{remark}[Warning: the condition is on $s - 2r$, not $s$]\label{lem-3-2-6-e3-warning}
   \uses{lem-3-2-6}
   For $p = 2$ the case split in part (i) is governed by $s - 2r$. In \S 3.3 of
   the thesis the lemma is applied with the modulus exponent $s = 2k - m$ varying
@@ -204,9 +204,11 @@
   readings agree only when $r = 0$ (i.e.\ $w = 1$ in the $D$-odd cases). The
   dropped strata contribute nonzero counts ($2^{w-1}$ or $2^{w}$ for $D$ odd;
   $2^{w}$ for $D \equiv 4 \bmod 8$, $m$ odd) for \emph{every} $w$, which is the
-  root cause of the two false 2-adic cases of thesis Theorem~3.1.2
-  (ERRATA E1, E2), confirmed by explicit enumeration at $d = -48, -192, -16$.
+  root cause of the two false 2-adic cases of thesis Theorem~3.1.2 (the inert
+  case with $w \geq 2$, and the case $D \equiv 4 \bmod 8$ with $m$ odd; see the
+  corrections recorded after Theorem~\ref{thm-3-1-2}), confirmed by explicit
+  enumeration at $d = -48, -192, -16$.
   With the corrected counts, the $p = 2$ case of Theorem~3.1.2 coincides with
-  the odd-$p$ formulas evaluated at $p = 2$ (ERRATA E4). Any use of this lemma
+  the odd-$p$ formulas evaluated at $p = 2$. Any use of this lemma
   must bind $r$ and $s$ explicitly before case-splitting.
 \end{remark}

@@ -4,25 +4,50 @@
 % criterion is the elementary Theorem infra-invertibility-criterion, not the
 % localization Lemmas 3.2.7/3.2.8 (the thesis's route is recorded in the remark
 % cor-3-1-3-thesis-route). The supporting lemmas come first -- the invertible
-% summation formula, Lemma L, the table of E_s, the p-uniform Proposition P --
-% and the corollary, in the regimes of ERRATA E5, is the last node.
+% summation formula, the lifting lemma (Lemma L of the Lean docstrings), the
+% table of E_s, the p-uniform proposition (Proposition P, cases (P0)-(P3)) --
+% and the corollary, in the regimes of ERRATA E5, is the last node. The three
+% valuation bounds in its proof are (V1)-(V3) of the Lean docstrings.
 
 Throughout this node: $D < 0$ is a fundamental discriminant, $f \geq 1$,
 $d := Df^2$, $\mathcal{O}_d = \mathbb{Z}[\tau]$ with
-$g(X) := X^2 - dX + \tfrac{d^2 - d}{4}$ the minimal polynomial of $\tau$; $p$ is a
-prime and, from Lemma~\ref{cor-3-1-3-levels} on, $p \mid f$ and
-$w := v_p(f) \geq 1$. For $m \geq 0$ put $\mu := m \bmod 2$. $C_d^\times(p^m)$ is
-the number of invertible ideals of $\mathcal{O}_d$ of index $p^m$
-(Definition~\ref{infra-invertibility-def}), and
+$g(X) := X^2 - dX + \tfrac{d^2 - d}{4}$ the minimal polynomial of $\tau$, and
+$\bar\tau = d - \tau$, so that $(\tau - A)(\bar\tau - A) = g(A)$ for every integer
+$A$; $p$ is a prime and, from Lemma~\ref{cor-3-1-3-levels} on, $p \mid f$ and
+$w := v_p(f) \geq 1$. For $m \geq 0$ put $\mu := m \bmod 2$. As in
+Definition~\ref{notation}, $R_d(p^m)$ is the number of invertible ideals of
+$\mathcal{O}_d$ of index $p^m$ (Definition~\ref{infra-invertibility-def}), and
 \[
-R(i) := \#\{x \in \mathbb{Z}/p^{i} : g(x) = 0\}
-= \#\{0 \leq x < p^{i} : p^{i} \mid g(x)\}
+\rho_d(p^i) := \#\{x \in \mathbb{Z}/p^{i}\mathbb{Z} : g(x) = 0\}
 \]
-is the number of roots of $g$ modulo $p^{i}$.  For $s \geq 1$ let
+is the number of roots of $g$ modulo $p^{i}$.
+
+By Theorem~\ref{lem-3-2-4}, the ideals of index $p^m$ are the ideals
+$\mathfrak{a}_{k,A} = (p^k, p^{m-k}(\tau - A))$, one for each $k$ with
+$\lceil m/2 \rceil \leq k \leq m$ and each root $[A]$ of $g$ modulo $p^{s}$,
+$s = 2k - m$. Which of them are invertible? The natural candidate for an inverse is
+the conjugate ideal, as in a Dedekind domain. Since
+$\mathfrak{a}_{k,A} = p^{m-k}(p^s, \tau - A)$ and
 \[
-E_s := \#\bigl\{0 \leq A < p^{s} : p^{s} \mid g(A) \text{ and not }
-\bigl(p \mid 2A - d \text{ and } p^{s+1} \mid g(A)\bigr)\bigr\},
-\qquad E_0 := 1 .
+(p^s, \tau - A)(p^s, \bar\tau - A)
+= p^s \cdot \bigl(p^s,\ \tau - A,\ \bar\tau - A,\ g(A)/p^s\bigr),
+\]
+the conjugate is an inverse up to the factor $p^s$ as soon as the ideal in
+parentheses is the unit ideal, and the integer $g(A)/p^s$ makes it so when it is
+prime to $p$, that is, when $g(A)$ has exact valuation $s$.
+Theorem~\ref{infra-invertibility-criterion} makes this precise: for $s \geq 1$,
+$\mathfrak{a}_{k,A}$ is invertible if and only if it is not the case that both
+$p \mid 2A - d$ and $p^{s+1} \mid g(A)$. Accordingly, for $s \geq 1$ let $E_s$ be
+the number of roots $[A] \in \mathbb{Z}/p^{s}\mathbb{Z}$ of $g$ for which it is not
+the case that both $p \mid 2A - d$ and $p^{s+1} \mid g(A)$, and put $E_0 := 1$.
+This is a condition on the class $[A]$: replacing $A$ by $A + p^s t$ changes
+$2A - d$ by a multiple of $p$, and if $p \mid 2A - d$ it changes $g(A)$ by
+$(2A - d)p^s t + p^{2s}t^2$, a multiple of $p^{s+1}$. When $p \mid d$, every root of
+$g$ modulo $p$ satisfies $p \mid 2A - d$ (Lemma~\ref{prop-3-1-1-ramified}), and
+$E_s$ is simply the number of roots of exact valuation $s$:
+\[
+E_s = \#\bigl\{[A] \in \mathbb{Z}/p^{s}\mathbb{Z} : v_p(g(A)) = s\bigr\}
+\qquad (p \mid d,\ s \geq 1).
 \]
 
 \begin{lemma}[Invertible summation formula]
@@ -38,32 +63,33 @@ E_s := \#\bigl\{0 \leq A < p^{s} : p^{s} \mid g(A) \text{ and not }
 For every prime $p$, every imaginary quadratic discriminant $d$ and every
 $m \geq 0$,
 \[
-C_d^\times(p^m) = \sum_{k = \lceil m/2 \rceil}^{m} E_{2k - m}
+R_d(p^m) = \sum_{k = \lceil m/2 \rceil}^{m} E_{2k - m}
 = \sum_{j = 0}^{\lfloor m/2 \rfloor} E_{\mu + 2j}.
 \]
 \end{lemma}
 
 \begin{proof}
 \uses{lem-3-2-4, infra-invertibility-criterion}
-Let $S_m$ be the set of pairs $(k, a)$ with $\lceil m/2 \rceil \leq k \leq m$ and
-$a \in \mathbb{Z}/p^{2k-m}$ a root of $g$, and let $\tilde a$ denote the
-representative of a class $a$ modulo $p^{s}$ in $\{0, \dots, p^{s} - 1\}$. By
-Theorem~\ref{lem-3-2-4} (in its form for every prime),
-$(k, a) \mapsto \mathfrak{a}_{k, \tilde a} := (p^k, p^{m-k}(\tau - \tilde a))$ is a
-bijection from $S_m$ onto the ideals of index $p^m$. Hence $C_d^\times(p^m)$ is
-the sum over $k$ of the numbers $n_k$ of roots $a$ modulo $p^{2k-m}$ with
-$\mathfrak{a}_{k, \tilde a}$ invertible. If $2k = m$ there is one class modulo
-$p^0$, it is a root, and its ideal $p^k\mathcal{O}_d$ is invertible
-(Theorem~\ref{infra-invertibility-criterion}(a)): $n_k = 1 = E_0$. If $2k > m$,
-put $s = 2k - m \geq 1$: $a \mapsto \tilde a$ is a bijection from
-$\mathbb{Z}/p^{s}$ onto $\{0, \dots, p^{s} - 1\}$, $a$ is a root iff
-$p^{s} \mid g(\tilde a)$, and by Theorem~\ref{infra-invertibility-criterion} the
-ideal is invertible iff the second condition defining $E_s$ holds for
-$A = \tilde a$: $n_k = E_s$. The second sum is the substitution
-$k = \lceil m/2 \rceil + j$, for which $2k - m = \mu + 2j$.
+By Theorem~\ref{lem-3-2-4} (in its form for every prime), the ideals of index
+$p^m$ are the ideals $\mathfrak{a}_{k,A}$, each exactly once, as $k$ runs over
+$\lceil m/2 \rceil \leq k \leq m$ and $[A]$ over the roots of $g$ modulo
+$p^{2k-m}$. Hence $R_d(p^m)$ is the sum over $k$ of the number $n_k$ of roots
+$[A]$ modulo $p^{2k-m}$ whose ideal $\mathfrak{a}_{k,A}$ is invertible. If
+$2k = m$, there is one class modulo $p^0$; it is a root, and its ideal
+$p^k\mathcal{O}_d$ is invertible (Theorem~\ref{infra-invertibility-criterion}(a)),
+so $n_k = 1 = E_0$. If $2k > m$, then $s = 2k - m \geq 1$, and
+Theorem~\ref{infra-invertibility-criterion} says that $n_k = E_s$. This is the
+first equality. The second is the substitution $k = \lceil m/2 \rceil + j$, for
+which $2k - m = \mu + 2j$.
 \end{proof}
 
-\begin{lemma}[Lemma L: invertible parameters in terms of root counts]
+Rather than re-counting the roots of exact valuation case by case, as the proof of
+Theorem~\ref{thm-3-1-2} does for all roots, we read $E_s$ off the root counts
+$\rho_d(p^s)$ and $\rho_d(p^{s+1})$. The key observation is a degenerate form of
+Hensel's lemma: when $p \mid d$, every root of $g$ modulo $p^s$ is singular modulo
+$p$, so its $p$ lifts modulo $p^{s+1}$ behave as an all-or-nothing block.
+
+\begin{lemma}[The lifting lemma]
 \label{cor-3-1-3-lift}
 \lean{QuadraticOrder.rootCountMod_eq_card_filter_range,
   QuadraticOrder.card_filter_range_mul_of_mod,
@@ -71,34 +97,39 @@ $k = \lceil m/2 \rceil + j$, for which $2k - m = \mu + 2j$.
   QuadraticOrder.mul_invertibleRootCount_add_rootCountMod}
 \leanok
 \uses{cor-3-1-3-summation, prop-3-1-1-identities, prop-3-1-1-ramified}
-Let $p$ be a prime, $d \equiv 0, 1 \pmod 4$ with $p \mid d$, and $s \geq 1$. Then
+Let $d \equiv 0, 1 \pmod 4$, let $p$ be a prime dividing $d$, and let $s \geq 1$.
+Then
 \[
-p \cdot E_s + R(s+1) = p \cdot R(s),
-\qquad\text{i.e.}\qquad E_s = R(s) - \frac{R(s+1)}{p}.
+E_s = \rho_d(p^s) - \frac{\rho_d(p^{s+1})}{p},
+\qquad\text{equivalently}\qquad
+p \cdot E_s + \rho_d(p^{s+1}) = p \cdot \rho_d(p^s).
 \]
 \end{lemma}
 
 \begin{proof}
 \uses{prop-3-1-1-identities, prop-3-1-1-ramified}
-Put $N := p^{s}$ and $L_s := \#\{0 \leq x < N : pN \mid g(x)\}$.
+For any integer $A$, completing the square gives $(2A - d)^2 = 4g(A) + d$
+(Lemma~\ref{prop-3-1-1-identities}). Since $p \mid d$, whenever $p \mid g(A)$ we
+automatically have $p \mid 2A - d = g'(A)$ (Lemma~\ref{prop-3-1-1-ramified}). In
+particular $E_s$ is the number of classes $[A] \in \mathbb{Z}/p^s\mathbb{Z}$ with
+$v_p(g(A)) = s$. Now let $A$ be a root of $g$ modulo $p^s$. For every integer $t$,
+the Taylor expansion
+\[
+g(A + p^s t) = g(A) + (2A - d)\,p^s t + p^{2s} t^2
+\]
+satisfies $g(A + p^s t) \equiv g(A) \pmod{p^{s+1}}$, since $s \geq 1$ ensures
+$p^{s+1} \mid p^{2s}$ and $p \mid 2A - d$ ensures $p^{s+1} \mid (2A - d)\,p^s$.
 
-\emph{(i) $R(s) = E_s + L_s$.} Let $0 \leq x < N$ with $N \mid g(x)$. As
-$s \geq 1$, $p \mid g(x)$, hence $p \mid 2x - d$, because
-$(2x - d)^2 = 4g(x) + d$ and $p \mid d$
-(Lemma~\ref{prop-3-1-1-ramified}). So for a root $x$ the condition
-``$p \mid 2x - d$ and $pN \mid g(x)$'' is equivalent to $pN \mid g(x)$: the roots
-split into those counted by $E_s$ and those with $pN \mid g(x)$, and every $x$
-with $pN \mid g(x)$ is a root.
-
-\emph{(ii) $R(s+1) = p \cdot L_s$.} Every $0 \leq z < pN$ is uniquely
-$z = x + Nt$ with $0 \leq x < N$, $0 \leq t < p$. By
-Lemma~\ref{prop-3-1-1-identities},
-$g(x + Nt) = g(x) + (2x - d)Nt + N^2t^2$, and $pN \mid N^2$ since $s \geq 1$. If
-$pN$ divides $g(x)$ or $g(z)$ then $p \mid g(x)$, hence $p \mid 2x - d$ and
-$g(z) \equiv g(x) \pmod{pN}$. So $pN \mid g(z) \iff pN \mid g(x)$, and counting
-the $z$ through the pairs $(x, t)$ gives the claim.
-
-Combining, $pE_s + R(s+1) = pE_s + pL_s = pR(s)$.
+This congruence does two things at once. First, the condition
+$p^{s+1} \mid g(A)$ depends only on the residue class of $A$ modulo $p^s$, so the
+$\rho_d(p^s)$ roots modulo $p^s$ partition into the $E_s$ roots with
+$v_p(g(A)) = s$ and the remaining $L_s$ roots with $p^{s+1} \mid g(A)$. Second, the
+$p$ lifts of a root $[A]$ modulo $p^s$ to classes modulo $p^{s+1}$ are the classes
+of $A + p^s t$ with $0 \leq t < p$, and by the congruence they are all roots modulo
+$p^{s+1}$ if $p^{s+1} \mid g(A)$, and none of them is otherwise. Since every root
+modulo $p^{s+1}$ is a lift of a root modulo $p^s$, we get
+$\rho_d(p^{s+1}) = p\,L_s$, and substituting $L_s = \rho_d(p^s) - E_s$ gives the
+result.
 \end{proof}
 
 \begin{lemma}[The numbers $E_s$ at a conductor prime]
@@ -117,7 +148,8 @@ Combining, $pE_s + R(s+1) = pE_s + pL_s = pR(s)$.
   QuadraticOrder.ExactRoots.Split.above}
 \leanok
 \uses{cor-3-1-3-lift, thm-3-1-2-uniform, notation}
-Let $p \mid f$ and $w = v_p(f)$. For $s \geq 1$:
+Let $p \mid f$ and $w = v_p(f)$. For $s \geq 1$, the number $E_s$ is given by the
+following table.
 \begin{center}
 \begin{tabular}{llll}
 $s$ & ramified & inert & split\\ \hline
@@ -132,17 +164,26 @@ $s \geq 2w + 2$ & $0$ & $0$ & $2(p^w - p^{w-1})$
 
 \begin{proof}
 \uses{cor-3-1-3-lift, thm-3-1-2-uniform}
-Since $p \mid f$, $p \mid d$, and Lemma~\ref{cor-3-1-3-lift} gives
-$E_s = R(s) - R(s+1)/p$. Insert Corollary~\ref{thm-3-1-2-uniform}:
-$R(i) = p^{\lfloor i/2 \rfloor}$ for $i \leq 2w$; for $i > 2w$, $R(2w+1) = p^w$
-and $R(i) = 0$ for $i \geq 2w + 2$ (ramified), $R(i) = 0$ (inert),
-$R(i) = 2p^w$ (split). For $s = 2t < 2w$: $R(s) = R(s+1) = p^t$. For
-$s = 2t + 1 < 2w$: $R(s) = p^t$, $R(s+1) = p^{t+1}$. For $s = 2w$: $R(s) = p^w$
-and $R(s+1) = p^w, 0, 2p^w$. For $s = 2w + 1$: $R(s) = p^w, 0, 2p^w$ and
-$R(s+1) = 0, 0, 2p^w$. For $s \geq 2w + 2$: $R(s) = R(s+1) = 0, 0, 2p^w$.
+Since $p \mid f$ we have $p \mid d$, and Lemma~\ref{cor-3-1-3-lift} gives
+$E_s = \rho_d(p^s) - \rho_d(p^{s+1})/p$. The root counts are those of
+Corollary~\ref{thm-3-1-2-uniform}: $\rho_d(p^i) = p^{\lfloor i/2 \rfloor}$ for
+$i \leq 2w$; and for $i > 2w$, $\rho_d(p^{2w+1}) = p^w$ and $\rho_d(p^i) = 0$ for
+$i \geq 2w + 2$ if $p$ is ramified, $\rho_d(p^i) = 0$ if $p$ is inert, and
+$\rho_d(p^i) = 2p^w$ if $p$ is split. Each line of the table is one substitution.
+For $s = 2t < 2w$ both $\rho_d(p^s)$ and $\rho_d(p^{s+1})$ equal $p^t$, so
+$E_s = p^t - p^{t-1}$; for an odd $s = 2t + 1 < 2w$ we have $\rho_d(p^s) = p^t$ and
+$\rho_d(p^{s+1}) = p^{t+1}$, so $E_s = 0$. At the threshold $s = 2w$ we have
+$\rho_d(p^{2w}) = p^w$, while $\rho_d(p^{2w+1})$ equals $p^w$, $0$, $2p^w$ in the
+ramified, inert and split cases. For $s = 2w + 1$ the pair
+$(\rho_d(p^s), \rho_d(p^{s+1}))$ is $(p^w, 0)$, $(0, 0)$, $(2p^w, 2p^w)$ in the
+three cases, and for $s \geq 2w + 2$ it is $(0, 0)$, $(0, 0)$, $(2p^w, 2p^w)$.
 \end{proof}
 
-\begin{proposition}[Proposition P: the $p$-uniform count]
+With the table in hand, the count is a matter of summing. The answer is cleanest
+when $m$ is compared with the threshold $2w$ rather than with the valuation of the
+discriminant; in this form no prime plays a special role.
+
+\begin{proposition}[The count against the threshold $2w$]
 \label{cor-3-1-3-uniform}
 \lean{QuadraticOrder.sum_range_invertibleRootCount_two_mul,
   QuadraticOrder.invertibleIdealCount_prime_pow_of_lt_two_mul,
@@ -153,38 +194,55 @@ $R(s+1) = 0, 0, 2p^w$. For $s \geq 2w + 2$: $R(s) = R(s+1) = 0, 0, 2p^w$.
 \uses{cor-3-1-3-summation, cor-3-1-3-levels, notation}
 Let $p \mid f$ and $w = v_p(f) \geq 1$.
 \begin{itemize}
-\item[(P0)] If $m < 2w$: $C_d^\times(p^m) = p^{m/2}$ for even $m$ and $0$ for odd
-  $m$.
-\item[(P1)] If $m \geq 2w$ and $\legendre{D}{p} = 0$: $C_d^\times(p^m) = p^w$.
-\item[(P2)] If $m \geq 2w$ and $\legendre{D}{p} = -1$:
-  $C_d^\times(p^m) = p^w + p^{w-1}$ for even $m$ and $0$ for odd $m$.
-\item[(P3)] If $m \geq 2w$ and $\legendre{D}{p} = 1$:
-  $C_d^\times(p^m) = (p^w - p^{w-1})(m + 1 - 2w)$.
+\item \emph{Below the threshold.} If $m < 2w$, then $R_d(p^m) = p^{m/2}$ for
+  even $m$ and $0$ for odd $m$.
+\item \emph{Ramified.} If $m \geq 2w$ and $\legendre{D}{p} = 0$, then
+  $R_d(p^m) = p^w$.
+\item \emph{Inert.} If $m \geq 2w$ and $\legendre{D}{p} = -1$, then
+  $R_d(p^m) = p^w + p^{w-1}$ for even $m$ and $0$ for odd $m$.
+\item \emph{Split.} If $m \geq 2w$ and $\legendre{D}{p} = 1$, then
+  $R_d(p^m) = (p^w - p^{w-1})(m + 1 - 2w)$.
 \end{itemize}
 \end{proposition}
 
 \begin{proof}
 \uses{cor-3-1-3-summation, cor-3-1-3-levels}
-For $0 \leq h \leq w - 1$ the first line of Lemma~\ref{cor-3-1-3-levels} gives the
-telescoping sum
-$\sum_{t=0}^{h} E_{2t} = 1 + \sum_{t=1}^{h}(p^t - p^{t-1}) = p^h$.
+The even levels below the threshold telescope: for $0 \leq h \leq w - 1$, the first
+line of Lemma~\ref{cor-3-1-3-levels} gives
+\[
+\sum_{t=0}^{h} E_{2t} = 1 + \sum_{t=1}^{h}(p^t - p^{t-1}) = p^h. \tag{$\ast$}
+\]
 
-(P0) For even $m$ this is the telescoping sum with $h = m/2$, by
-Lemma~\ref{cor-3-1-3-summation}; for odd $m$ every index $\mu + 2j \leq m < 2w$ is
-odd and every summand vanishes.
+\emph{Below the threshold.} Let $m < 2w$. If $m$ is even, then
+Lemma~\ref{cor-3-1-3-summation} and ($\ast$) with $h = m/2 \leq w - 1$ give
+$R_d(p^m) = p^{m/2}$. If $m$ is odd, every index $\mu + 2j$ of the summation
+formula is odd and at most $m < 2w$, so every summand vanishes by the second line
+of the table.
 
-(P1)--(P3), $m = 2h$, $h \geq w$:
-$C_d^\times(p^m) = \sum_{t < w} E_{2t} + E_{2w} + \sum_{t = w+1}^{h} E_{2t}
-= p^{w-1} + E_{2w} + (h - w)c$, with $c$ the value of $E_s$ for even
-$s \geq 2w + 2$. Ramified: $p^{w-1} + (p^w - p^{w-1}) + 0$. Inert:
-$p^{w-1} + p^w + 0$. Split:
-$p^{w-1} + (p^w - 2p^{w-1}) + 2(h - w)(p^w - p^{w-1})
-= (p^w - p^{w-1})(m + 1 - 2w)$.
+\emph{At or above the threshold, $m$ even.} Let $m = 2h$ with $h \geq w$. We split
+the sum at the threshold and use ($\ast$) for the block below it:
+\[
+R_d(p^m) = \sum_{t=0}^{w-1} E_{2t} + E_{2w} + \sum_{t = w+1}^{h} E_{2t}
+= p^{w-1} + E_{2w} + (h - w)\,c,
+\]
+where $c$ is the common value of $E_s$ for even $s \geq 2w + 2$. Substituting the
+three columns of the table, we find in the ramified case $E_{2w} = p^w - p^{w-1}$
+and $c = 0$, so that $R_d(p^m) = p^w$; in the inert case $E_{2w} = p^w$ and
+$c = 0$, so that $R_d(p^m) = p^{w-1} + p^w$; and in the split case
+$E_{2w} = p^w - 2p^{w-1}$ and $c = 2(p^w - p^{w-1})$, so that
+\[
+R_d(p^m) = p^{w-1} + (p^w - 2p^{w-1}) + 2(h - w)(p^w - p^{w-1})
+= (p^w - p^{w-1})(m + 1 - 2w).
+\]
 
-(P1)--(P3), $m = 2h + 1$, $h \geq w$:
-$C_d^\times(p^m) = \sum_{j < w} E_{2j+1} + E_{2w+1} + \sum_{j = w+1}^{h} E_{2j+1}
-= 0 + E_{2w+1} + (h - w)c'$, with $c'$ the value of $E_s$ for odd
-$s \geq 2w + 3$. Ramified: $p^w$. Inert: $0$. Split:
+\emph{At or above the threshold, $m$ odd.} Let $m = 2h + 1$ with $h \geq w$. Now
+every index is odd, the block below the threshold contributes nothing, and
+\[
+R_d(p^m) = \sum_{j=0}^{w-1} E_{2j+1} + E_{2w+1} + \sum_{j = w+1}^{h} E_{2j+1}
+= E_{2w+1} + (h - w)\,c',
+\]
+where $c'$ is the common value of $E_s$ for odd $s \geq 2w + 3$. In the ramified
+case this is $p^w$, and in the inert case it is $0$. In the split case it is
 $2(p^w - p^{w-1}) + 2(h - w)(p^w - p^{w-1}) = (p^w - p^{w-1})(m + 1 - 2w)$.
 \end{proof}
 
@@ -199,18 +257,18 @@ $2(p^w - p^{w-1}) + 2(h - w)(p^w - p^{w-1}) = (p^w - p^{w-1})(m + 1 - 2w)$.
 \uses{notation, cor-3-1-3-uniform, thm-3-1-2-unit-part, infra-invertibility-def}
 Let $d=Df^2$, where $D<0$ is fundamental, and let the prime $p$ divide $f$.
 Put $w=v_p(f)$ and put $v=v_p(d)$ for odd $p$, while
-$v=v_2(d)-2=v_2(d/4)$ for $p=2$.  The number $C_d^\times(p^m)$ of invertible
+$v=v_2(d)-2=v_2(d/4)$ for $p=2$.  The number $R_d(p^m)$ of invertible
 ideals of $\mathcal O_d$ of index $p^m$ is as follows.
 
 If $m<v$, or if $m=v=2w-2$, then
 \[
-C_d^\times(p^m)=
+R_d(p^m)=
 \begin{cases}p^{m/2},&m\text{ even},\\0,&m\text{ odd}.
 \end{cases}
 \]
 If $v<m$, or if $m=v$ and $2w\leq v$, then
 \[
-C_d^\times(p^m)=
+R_d(p^m)=
 \begin{cases}
 p^w,&(D/p)=0,\\
 p^w+p^{w-1},&(D/p)=-1\text{ and }m\text{ even},\\
@@ -219,34 +277,45 @@ p^w+p^{w-1},&(D/p)=-1\text{ and }m\text{ even},\\
 \end{cases}
 \]
 In particular the boundary $m=v=2w-2$, which occurs for $p=2$ and odd $D$,
-belongs to the first regime (ERRATA E5).
+belongs to the first regime.
 \end{corollary}
 
 \begin{proof}
 \uses{cor-3-1-3-uniform, thm-3-1-2-unit-part}
-By Lemma~\ref{thm-3-1-2-unit-part}, $v \in \{2w - 2, 2w, 2w + 1\}$, and $p$ is
-ramified exactly in the cases where $p \mid D$. Hence: (V1) $2w \leq v + 2$;
-(V2) if $p$ is ramified then $2w \leq v$; (V3) $v \leq 2w + 1$, and $v > 2w$ only
-if $p$ is ramified.
+It remains to translate the threshold $2w$ of
+Proposition~\ref{cor-3-1-3-uniform} into the valuation $v$. By
+Lemma~\ref{thm-3-1-2-unit-part}, $v \in \{2w - 2, 2w, 2w + 1\}$, and $p$ is
+ramified exactly in the cases where $p \mid D$. We use this through three bounds:
+first, $2w \leq v + 2$; second, if $p$ is ramified then $2w \leq v$; third,
+$v \leq 2w + 1$, and $v > 2w$ only if $p$ is ramified.
 
-\emph{First regime.} If $m < 2w$ this is (P0). Otherwise $m \geq 2w$, so
-$m \neq 2w - 2$ and $2w \leq m < v \leq 2w + 1$ by (V3); thus $m = 2w$,
-$v = 2w + 1$, $p$ is ramified, and (P1) gives $p^w = p^{m/2}$ with $m$ even.
+\emph{First regime.} If $m < 2w$, the assertion is the case below the threshold
+of the proposition. Otherwise $m \geq 2w$; then $m \neq 2w - 2$, so $m < v$, and
+$2w \leq m < v \leq 2w + 1$ by the third bound. This forces $m = 2w$ and
+$v = 2w + 1$, so $p$ is ramified, and the ramified case of the proposition gives
+$p^w = p^{m/2}$ with $m$ even.
 
-\emph{Second regime.} Ramified: $2w \leq v \leq m$ by (V2), and (P1) applies.
-Inert and split: $m \geq 2w - 1$ by (V1). If $m \geq 2w$, (P2) and (P3) are the
-assertions. If $m = 2w - 1$, then $m$ is odd and $m < 2w$, so the count is $0$ by
-(P0); this agrees with the inert formula for odd $m$ and with the split formula,
-because $m + 1 - 2w = 0$.
+\emph{Second regime.} If $p$ is ramified, then $2w \leq v \leq m$ by the second
+bound, and the ramified case of the proposition applies. If $p$ is inert or split,
+then $m \geq 2w - 1$: in the first alternative $m > v \geq 2w - 2$ by the first
+bound, and in the second $m = v \geq 2w$. If $m \geq 2w$, the inert and split cases
+of the proposition are the assertions. If $m = 2w - 1$, then $m$ is odd and below
+the threshold, so the count is $0$ by the proposition; this agrees with the inert
+formula for odd $m$ and with the split formula, because $m + 1 - 2w = 0$.
 \end{proof}
 
-\begin{remark}\label{cor-3-1-3-errata}
+\begin{remark}[Correction to the regime of the thesis]\label{cor-3-1-3-errata}
 \uses{cor-3-1-3}
-The thesis places every equality $m=v$ in the second regime.  At
-$d=-112$, $w=2$, $m=v=2$, this makes its split expression negative; the
-correct count is $2$.  The regression rows for $d=-48,-112,-192$ enforce the
-corrected boundary.  In the form of Proposition~\ref{cor-3-1-3-uniform} the
-only threshold is $m = 2w$, for every $p$.
+This corrects the regime printed in Corollary~3.1.3 of the thesis, which places
+every equality $m = v$ in the second regime. That is right when $v \geq 2w$, but it
+fails for $p = 2$ and odd $D$, where $v = 2w - 2$. For $d = -112$ ($D = -7$,
+$f = 4$, $w = 2$) and $m = v = 2$, the split expression of the second regime equals
+$(2^2 - 2)(2 + 1 - 4) = -2$, whereas there are $2 = 2^{m/2}$ invertible ideals of
+index $4$. Likewise for $D = -3$: at $d = -48$, $m = v = 2$, there are $2$
+invertible ideals and the inert expression gives $6$; at $d = -192$, $m = v = 4$,
+there are $4$ and the inert expression gives $12$. In the form of
+Proposition~\ref{cor-3-1-3-uniform} the phenomenon disappears: the only threshold
+is $m = 2w$, for every $p$.
 \end{remark}
 
 \begin{remark}[The thesis's route to the criterion]\label{cor-3-1-3-thesis-route}

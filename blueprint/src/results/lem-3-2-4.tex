@@ -83,7 +83,7 @@ polynomial when $p \mid f$; see the prime-classification node).
   where $p^{m-k}g(A) = C\,p^{m-k}p^{2k-m} = C\,p^k$. Both are $\mathbb{Z}$-combinations
   of the generators. (These are the two identities proved in the existing Lean
   scaffolding; the thesis's Remark 3.2.5 carries a sign slip in this computation,
-  ERRATA E6.9, fixed here. Primality of $p$ is not used.)
+  corrected here. Primality of $p$ is not used.)
 \end{proof}
 
 \begin{lemma}[Membership criterion]
@@ -136,7 +136,8 @@ polynomial when $p \mid f$; see the prime-classification node).
   Primality of $p$ is not used.)
 \end{proof}
 
-\begin{lemma}[Integers in the ideal; minimal $p$-power; bridge lemma E6.4b]
+% Bridge lemma (b) of ERRATA E6.4 ("bridge lemma E6.4b" in the Lean docstrings).
+\begin{lemma}[Integers in the ideal; minimal $p$-power]
   \label{lem-3-2-4-minpow}
   \lean{QuadraticOrder.intCast_mem_canonicalIdeal_iff,
     QuadraticOrder.natCast_pow_mem_canonicalIdeal_iff_of_prime,
@@ -158,7 +159,7 @@ polynomial when $p \mid f$; see the prime-classification node).
   $p^j \in \mathfrak{a}_{k,A}$ then $p^k \mid p^j$, which forces $k \le j$
   because $p \ge 2$.
 
-  This is the clause missing from the thesis's converse (ERRATA E6.4b): without
+  This is the clause missing from the thesis's converse: without
   it, ideals could be double-counted across different values of $k$ in the
   decomposition $r(p^m) = \sum_k r_k(p^m)$ of \S 3.3.
 \end{proof}
@@ -305,7 +306,7 @@ polynomial when $p \mid f$; see the prime-classification node).
   Proposition~\ref{lem-3-2-4-inj}($\Leftarrow$) and
   Lemma~\ref{lem-3-2-4-index}; it is injective by
   Proposition~\ref{lem-3-2-4-inj}($\Rightarrow$) — whose reduction to a common
-  $k$ is Lemma~\ref{lem-3-2-4-minpow}, the bridge clause E6.4b — and surjective
+  $k$ is Lemma~\ref{lem-3-2-4-minpow} — and surjective
   by Proposition~\ref{lem-3-2-4-exists}. The source is a finite disjoint union
   over $k$ of root sets in finite rings, whence the displayed cardinality
   identity. (In the formalization a class $a \in \mathbb{Z}/p^{2k-m}\mathbb{Z}$ is
@@ -355,7 +356,7 @@ polynomial when $p \mid f$; see the prime-classification node).
   coordinate proof given here is the same normal form computed in $\mathbb{Z}^2$
   rather than in $R_k$, which removes the finite quotient ring, the valuation on
   $\mathbb{Z}/p^k\mathbb{Z}$ and the case distinctions, and shows that $p \mid f$
-  is not needed. The full text of the thesis's argument (with the sign slips of
-  ERRATA E6.9 fixed) is kept in \texttt{proofs/lem-3-2-4.md}, Remark ``The thesis's
+  is not needed. The full text of the thesis's argument (with its sign slips
+  corrected) is kept in \texttt{proofs/lem-3-2-4.md}, Remark ``The thesis's
   route''; it is not formalized.
 \end{remark}

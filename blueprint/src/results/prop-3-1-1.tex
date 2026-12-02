@@ -12,7 +12,7 @@ $g(x) = g_D(x) = x^2 - Dx + \tfrac{D^2 - D}{4} \in \mathbb{Z}[x]$ (integral sinc
 $4 \mid D^2 - D$), and $\mathcal{O} = \mathcal{O}_D = \mathbb{Z}[x]/(g_D)$. The index of an
 ideal is $[\mathcal{O} : \mathfrak{a}] := \#(\mathcal{O}/\mathfrak{a})$. For $N \ge 1$,
 \[
-  \rho(N) := \#\bigl\{\, x \in \mathbb{Z}/N\mathbb{Z} \;:\; g(x) \equiv 0 \pmod N \,\bigr\},
+  \rho_D(N) := \#\bigl\{\, x \in \mathbb{Z}/N\mathbb{Z} \;:\; g(x) \equiv 0 \pmod N \,\bigr\},
 \]
 and an integer $a$ \emph{is a root of $g$ modulo $N$} if $N \mid g(a)$. $D$ is a
 \emph{fundamental discriminant} if either $D \equiv 1 \pmod 4$ and $D$ is squarefree, or
@@ -34,20 +34,20 @@ $p = 2$, equals $1$ if $D \equiv 1 \pmod 8$, $-1$ if $D \equiv 5 \pmod 8$, and $
   Let $N \ge 1$. A class $x \in \mathbb{Z}/N\mathbb{Z}$ is a root of $g$ if and only if
   $N \mid g(\tilde x)$ for its standard representative $\tilde x$. Consequently:
   \begin{enumerate}
-    \item[(R0)] $\rho(N) = 0$ if no integer is a root of $g$ modulo $N$;
-    \item[(R1)] $\rho(N) = 1$ if some integer $a$ is a root modulo $N$ and every integer root
+    \item[(R0)] $\rho_D(N) = 0$ if no integer is a root of $g$ modulo $N$;
+    \item[(R1)] $\rho_D(N) = 1$ if some integer $a$ is a root modulo $N$ and every integer root
       $x$ modulo $N$ satisfies $x \equiv a \pmod N$;
-    \item[(R2)] $\rho(N) = 2$ if there are integers $a \not\equiv b \pmod N$ such that an
+    \item[(R2)] $\rho_D(N) = 2$ if there are integers $a \not\equiv b \pmod N$ such that an
       integer $x$ is a root modulo $N$ if and only if $x \equiv a$ or $x \equiv b \pmod N$.
   \end{enumerate}
-  In particular $\rho(1) = 1$.
+  In particular $\rho_D(1) = 1$.
 \end{lemma}
 
 \begin{proof}
   \uses{notation}
   $g$ has integer coefficients, so $g(\tilde x) \bmod N$ is the value of $g$ at the class
   $x$; hence $x$ is a root iff $N \mid g(\tilde x)$, and whether an integer is a root modulo
-  $N$ depends only on its class. Thus $\rho(N)$ is the number of classes of integer roots:
+  $N$ depends only on its class. Thus $\rho_D(N)$ is the number of classes of integer roots:
   none in (R0); the single class of $a$ in (R1); the two distinct classes of $a$ and $b$ in
   (R2). For $N = 1$ apply (R1) with $a = 0$.
 \end{proof}
@@ -117,8 +117,8 @@ $p = 2$, equals $1$ if $D \equiv 1 \pmod 8$, $-1$ if $D \equiv 5 \pmod 8$, and $
     \item[(d)] If $i \ge 1$ and $p^i \mid g(a)$, then for every integer $x$:
       $p^i \mid g(x)$ iff $x \equiv a$ or $x \equiv D - a \pmod{p^i}$; and
       $a \not\equiv D - a \pmod{p^i}$.
-    \item[(e)] For $i \ge 1$: $\rho(p^i) = 2$ if $g$ has a root modulo $p$, and
-      $\rho(p^i) = 0$ if it has none (the latter for every prime $p$, without $p \nmid D$).
+    \item[(e)] For $i \ge 1$: $\rho_D(p^i) = 2$ if $g$ has a root modulo $p$, and
+      $\rho_D(p^i) = 0$ if it has none (the latter for every prime $p$, without $p \nmid D$).
   \end{enumerate}
 \end{lemma}
 
@@ -153,9 +153,9 @@ $p = 2$, equals $1$ if $D \equiv 1 \pmod 8$, $-1$ if $D \equiv 5 \pmod 8$, and $
   \begin{enumerate}
     \item[(a)] $g$ has a root modulo $p$.
     \item[(b)] If $p \mid g(a)$ and $p \mid g(x)$ then $x \equiv a \pmod p$. Hence
-      $\rho(p) = 1$.
+      $\rho_D(p) = 1$.
     \item[(c)] If $D$ is a fundamental discriminant, then $p^2 \nmid g(a)$ for every integer
-      $a$. Hence $\rho(p^i) = 0$ for all $i \ge 2$.
+      $a$. Hence $\rho_D(p^i) = 0$ for all $i \ge 2$.
   \end{enumerate}
 \end{lemma}
 
@@ -185,7 +185,7 @@ $p = 2$, equals $1$ if $D \equiv 1 \pmod 8$, $-1$ if $D \equiv 5 \pmod 8$, and $
   \uses{prop-3-1-1-symbol, prop-3-1-1-hensel, prop-3-1-1-ramified}
   Let $D$ be a fundamental discriminant, $p$ a prime and $i \ge 1$. Then
   \[
-    \rho(p^i) =
+    \rho_D(p^i) =
     \begin{cases}
       2 & \text{if } \left(\frac{D}{p}\right) = 1,\\[2pt]
       0 & \text{if } \left(\frac{D}{p}\right) = -1,\\[2pt]
@@ -193,7 +193,7 @@ $p = 2$, equals $1$ if $D \equiv 1 \pmod 8$, $-1$ if $D \equiv 5 \pmod 8$, and $
       0 & \text{if } \left(\frac{D}{p}\right) = 0 \text{ and } i \ge 2,
     \end{cases}
   \]
-  and $\rho(p^0) = 1$. The first two lines hold for every integer
+  and $\rho_D(p^0) = 1$. The first two lines hold for every integer
   $D \equiv 0, 1 \pmod 4$.
 \end{proposition}
 
@@ -232,31 +232,36 @@ $p = 2$, equals $1$ if $D \equiv 1 \pmod 8$, $-1$ if $D \equiv 5 \pmod 8$, and $
         & \text{if } \left(\frac{D}{p}\right) = -1 \text{ and } m \text{ odd ($p$ inert)}.
     \end{cases}
   \]
-  (The thesis states this for imaginary quadratic $K$ only; by ERRATA~E6.9 imaginarity is
-  not needed.)
+  (The thesis states this for imaginary quadratic $K$ only; the proof below never uses that
+  $D < 0$.)
 \end{proposition}
 
 \begin{proof}
   \uses{lem-3-2-4, prop-3-1-1-roots, prop-3-1-1-count}
-  Write $r(n)$ for the number of ideals of index $n$. By Theorem~\ref{lem-3-2-4}, valid for
-  every prime $p$ and every integer $D$,
+  Write $r_D(n)$ for the number of ideals of $\mathcal{O}_D$ of index $n$. By
+  Theorem~\ref{lem-3-2-4}, valid for every prime $p$ and every integer $D$,
   \[
-    r(p^m) = \sum_{k = \lceil m/2\rceil}^{m} \rho\bigl(p^{2k-m}\bigr).
+    r_D(p^m) = \sum_{k = \lceil m/2\rceil}^{m} \rho_D\bigl(p^{2k-m}\bigr).
   \]
   The exponent $2k - m$ runs once through the $i \in \{0, \dots, m\}$ with
   $i \equiv m \pmod 2$, so
   \[
-    r\bigl(p^{2n}\bigr) = \rho(1) + \sum_{j=1}^{n} \rho\bigl(p^{2j}\bigr),
+    r_D\bigl(p^{2n}\bigr) = \rho_D(1) + \sum_{j=1}^{n} \rho_D\bigl(p^{2j}\bigr),
     \qquad
-    r\bigl(p^{2n+1}\bigr) = \sum_{j=0}^{n} \rho\bigl(p^{2j+1}\bigr).
+    r_D\bigl(p^{2n+1}\bigr) = \sum_{j=0}^{n} \rho_D\bigl(p^{2j+1}\bigr).
   \]
-  Insert Proposition~\ref{prop-3-1-1-roots} and $\rho(1) = 1$. Split: $1 + 2n$ and
-  $2(n+1)$, i.e.\ $m + 1$. Inert: $1$ and $0$. Ramified: $1 + 0$ (all exponents $2j \ge 2$)
-  and $\rho(p) + 0 = 1$ (the exponents $2j+1$ with $j \ge 1$ are $\ge 3$).
+  We now insert the root counts of Proposition~\ref{prop-3-1-1-roots} and
+  $\rho_D(1) = 1$. If $p$ is split, every root count with positive exponent is $2$, so
+  the two sums are $1 + 2n$ and $2(n+1)$; in both cases $r_D(p^m) = m + 1$. If $p$ is
+  inert, these root counts vanish, and the two sums are $1$ and $0$. If $p$ is ramified,
+  the first sum is $1 + 0$, because every exponent $2j$ with $j \ge 1$ is at least $2$,
+  and the second is $\rho_D(p) + 0 = 1$, because the exponents $2j+1$ with $j \ge 1$ are
+  at least $3$; so $r_D(p^m) = 1$ for every $m$.
 
-  Uniform form: with $\chi := \left(\frac{D}{p}\right)$ and $0^0 = 1$,
-  $\sum_{j=0}^{m} \chi^j$ equals $m+1$ if $\chi = 1$; equals $1$ ($m$ even) or $0$
-  ($m$ odd) if $\chi = -1$; and equals $1$ if $\chi = 0$ (only the $j = 0$ term).
+  For the uniform form, put $\chi := \left(\frac{D}{p}\right)$, with $0^0 = 1$. The sum
+  $\sum_{j=0}^{m} \chi^j$ equals $m+1$ if $\chi = 1$; it equals $1$ for $m$ even and $0$
+  for $m$ odd if $\chi = -1$; and it equals $1$ if $\chi = 0$, where only the term
+  $j = 0$ survives. This agrees with the three counts just found.
 \end{proof}
 
 \begin{remark}[The thesis's route: unique factorization]

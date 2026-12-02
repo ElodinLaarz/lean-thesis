@@ -286,7 +286,7 @@
 \begin{remark}[The classical route: the conductor-avoiding correspondence]
   \label{infra-glue-classical}
   \uses{infra-glue-coprime, infra-index}
-  Before route R4, Theorem~\ref{infra-glue-coprime} was proved by an explicit
+  Classically, Theorem~\ref{infra-glue-coprime} is proved by an explicit
   bijection of ideals. The argument is recorded here for comparison; it is not
   used above and is not what the Lean development formalizes. It proves more than
   the equality of counts (it identifies the bijection as extension and
@@ -487,9 +487,9 @@
   $\varepsilon(m)$ ($p$ inert), $1$ ($p$ ramified); this is
   $t_p(m_p) = u_p(m_p)$.
 
-  For $p \mid f$, the corrected Theorem~\ref{thm-3-1-2} (statement per
-  ERRATA~E4, $p$-uniform) evaluates $r_d(p^{m_p}) = t_p(m_p)$, and the
-  corrected Corollary~\ref{cor-3-1-3} (regime per ERRATA~E5) evaluates
+  For $p \mid f$, the corrected Theorem~\ref{thm-3-1-2}, in its $p$-uniform
+  form, evaluates $r_d(p^{m_p}) = t_p(m_p)$, and the corrected
+  Corollary~\ref{cor-3-1-3}, with the two regimes stated there, evaluates
   $r_d^{\times}(p^{m_p}) = u_p(m_p)$. The parenthetical trichotomy of $v$
   follows from $d = Df^2$ with $D$ fundamental: for odd $p \mid f$,
   $v = 2w + v_p(D)$ with $v_p(D) \in \{0,1\}$; for $p = 2 \mid f$,
@@ -510,11 +510,13 @@
   \uses{infra-glue}
   (i) \emph{Divergence from the thesis.} None of the above is stated in the
   thesis, which counts only prime-power norms; and the local factors at
-  $p \mid f$ are the ERRATA-corrected statements (E1--E4 for
-  Theorem~\ref{thm-3-1-2}, E5 for Corollary~\ref{cor-3-1-3}), not the thesis's
-  originals, two of whose $2$-adic branches are provably false. The thesis's
+  $p \mid f$ are the corrected statements of Theorem~\ref{thm-3-1-2} and
+  Corollary~\ref{cor-3-1-3}, not those printed in the thesis: two of the
+  $2$-adic branches of its Theorem~3.1.2 are false, and so is the regime of its
+  Corollary~3.1.3 for $p = 2$ and odd $D$ (see the corrections recorded after
+  Theorem~\ref{thm-3-1-2} and Remark~\ref{cor-3-1-3-errata}). The thesis's
   Corollary~3.1.3 display also reads like a total count but means
-  \emph{invertible} ideals (ERRATA E6.1); the notation $r_d$ vs.\
+  \emph{invertible} ideals; the notation $r_d$ vs.\
   $r_d^{\times}$ removes the ambiguity.
   (ii) \emph{Index is not multiplicative in $\mathcal{O}_d$.} For $d = -12$,
   $\mathfrak{p} = (2, 1 + \sqrt{-3})$ has index $2$ but $\mathfrak{p}^2$ has
@@ -526,7 +528,7 @@
   ($g_{-12} = x^2 + 12x + 39$ has the root $1$ modulo $2$, $g_{-3} = x^2 + 3x + 3$
   has none, and $y \mapsto 2y + c_0$ is not a bijection of $\mathbb{Z}/2$).
   (iv) \emph{Lean route.} Theorem~\ref{infra-glue-coprime} is formalized exactly
-  as proved above (route R4): an integer identity, an affine permutation of
+  as proved above: an integer identity, an affine permutation of
   $\mathbb{Z}/N$ restricted to two root sets, and the counting formula on both
   sides; the two rings $\mathbb{Z}[x]/(g_d)$ and $\mathbb{Z}[x]/(g_D)$ are never
   related to one another. The classical alternative is the

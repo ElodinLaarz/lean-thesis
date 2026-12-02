@@ -77,7 +77,7 @@ in full in the "Proof" section. All later documents cite these items by their la
 > $r_d$ counts **all** ideals of norm $n$ (Theorem 3.1.2*), $R_d$ only the invertible ones
 > (Corollary 3.1.3*); the thesis writes both counts with the same symbol
 > $\#\{\mathfrak{a} \subseteq \mathcal{O} : [\mathcal{O} : \mathfrak{a}] = p^m\}$
-> (ERRATA E6.1) — we never do.
+> — we never do (Remark 4).
 >
 > **(N8) Standing local setup (the "conductor prime" package).** The Chapter 3 counting
 > results all take place under the following hypotheses:
@@ -86,14 +86,12 @@ in full in the "Proof" section. All later documents cite these items by their la
 > * $w := v_p(f) \geq 1$, where $v_p$ denotes the $p\text{-adic}$ valuation;
 > * $m \in \mathbb{Z}_{\geq 0}$ the norm exponent (the target norm is $p^m$).
 >
-> In Lean the $d, D, f, p$ hypotheses are bundled as the class `ConductorPrimeSetup`
-> (fields: $d < 0$, $d = Df^2$, $D$ fundamental, $f \geq 1$, $p$ prime, $p \mid f$);
-> $w$ is derived notation, not a field of the bundle ($w = $ `padicValNat p f`, and
-> $p \mid f$ with $f \geq 1$ forces $w \geq 1$), and the norm exponent $m$ is a
-> separate parameter carried by each statement alongside the bundle.
+> The integer $w$ is derived from $f$ and $p$ ($p \mid f$ with $f \geq 1$ forces
+> $w \geq 1$), and the norm exponent $m$ is a separate parameter of each statement
+> (Remark 9 describes how the formalization packages these hypotheses).
 >
-> **(N9) The valuation $v := v_p(d/4)$.** Following ERRATA E6.8 / E4, the symbol
-> $v_p(d/4)$ is **notation**, not a literal valuation of the rational number $d/4$:
+> **(N9) The valuation $v := v_p(d/4)$.** The symbol $v_p(d/4)$ is **notation**, not a
+> literal valuation of the rational number $d/4$ (Remark 5):
 > $$v := v_p(d/4) := \begin{cases} v_p(d), & p \text{ odd}, \\ v_2(d) - 2, & p = 2. \end{cases}$$
 > This is well defined and $\geq 0$: when $p = 2$ and $2 \mid f$ we have
 > $v_2(d) = v_2(D) + 2w \geq 2$, so $4 \mid d$. Explicitly, under (N8),
@@ -102,10 +100,10 @@ in full in the "Proof" section. All later documents cite these items by their la
 >
 > **(N10) The parity flag $\varepsilon$.** For $m \in \mathbb{Z}_{\geq 0}$,
 > $$\varepsilon = \varepsilon(m) := \begin{cases} 1, & m \text{ even}, \\ 0, & m \text{ odd}. \end{cases}$$
-> **Warning (ERRATA E6.6):** this is the *reverse* of the natural parity indicator
+> **Warning:** this is the *reverse* of the natural parity indicator
 > $m \bmod 2$; equivalently $\varepsilon(m) = 1 - (m \bmod 2)$. The convention is the
 > thesis's own ("let $\epsilon = 0$ or $1$ if $m$ is odd or even, respectively",
-> Thm 3.1.2) and is used consistently there and here.
+> Thm 3.1.2) and is used consistently there and here (Remark 2).
 >
 > **(N11) The Kronecker symbol at $p$.** For a fundamental discriminant $D$ and a prime
 > $p$ define
@@ -115,25 +113,30 @@ in full in the "Proof" section. All later documents cite these items by their la
 > Kronecker symbol $\left(\frac{D}{p}\right)$, and it classifies the splitting of $p$ in the
 > **maximal** order $\mathcal{O}_K$:
 > $$p \text{ splits} \iff \chi_p(D) = 1, \qquad p \text{ is inert} \iff \chi_p(D) = -1, \qquad p \text{ ramifies} \iff \chi_p(D) = 0 \iff p \mid D.$$
-> All corrected Chapter 3 statements are phrased $p\text{-uniformly}$ through $\chi_p(D)$
-> (ERRATA E4); no separate $p = 2$ case displays are used.
+> All corrected Chapter 3 statements are phrased $p\text{-uniformly}$ through $\chi_p(D)$;
+> no separate $p = 2$ case displays are used (Remark 1).
 >
 > **(N12) Square-root and polynomial-root counts.** For $n \geq 1$ and $c \in \mathbb{Z}$,
 > $$\mathrm{rc}(c; n) := \#\{x \in \mathbb{Z}/n\mathbb{Z} : x^2 \equiv c \pmod n\}.$$
 > This is the quantity computed by Lemma 3.2.6 for $n = p^s$, $c = p^{2r} u$ with
-> $p \nmid u$. Distinct from it is the count of roots of the defining polynomial $g$,
-> $$\#\{A \in \mathbb{Z}/N\mathbb{Z} : g(A) \equiv 0 \pmod N\} \qquad (N \geq 1),$$
+> $p \nmid u$ (the documents that use it only for prime powers write $N_s(c)$ for
+> $\mathrm{rc}(c; p^s)$). Distinct from it is the count of roots of the defining
+> polynomial $g$,
+> $$\rho_d(N) := \#\{A \in \mathbb{Z}/N\mathbb{Z} : g(A) \equiv 0 \pmod N\} \qquad (N \geq 1),$$
 > into which the normal-form bijection (Lemma 3.2.4) converts ideal counting and which
-> Lemma 3.2.6 evaluates after completing the square. The two are distinct Lean
-> declarations — `cardSqrts` and `rootCountMod` respectively (see the correspondence
-> table).
+> Lemma 3.2.6 evaluates after completing the square. It is used for prime powers
+> $N = p^i$, $i \geq 0$, and $\rho_d(p^0) = \rho_d(1) = 1$. The subscript is the
+> discriminant of the order: for the maximal order $\mathcal{O}_D$, whose defining
+> polynomial is $g_D$, the root count is $\rho_D(N)$. The root count is **never** written
+> $R(i)$ or $R(p^i)$: the letter $R$ is reserved for the invertible-ideal count $R_d$ of
+> (N7); see (N13).
 >
-> **(N13) Name-collision resolutions (ERRATA E6.7).** The thesis reuses several symbols
+> **(N13) Name-collision resolutions.** The thesis reuses several symbols
 > with unrelated meanings. In this development:
 >
 > | Symbol in thesis | Meanings in thesis | Resolution here |
 > |---|---|---|
-> | $R(n)$ | Dorman's maximal-order count (§2.3) **and** the locally-principal/invertible count (§3.3) | $R_d(n)$ (N7) is always the invertible-ideal count in $\mathcal{O}_d$; Dorman's count is written $R^{\mathrm{Dor}}(n)$ in Chapter 2 documents |
+> | $R(n)$ | Dorman's maximal-order count (§2.3) **and** the locally-principal/invertible count (§3.3) | $R_d(n)$ (N7) is always the invertible-ideal count in $\mathcal{O}_d$; Dorman's count is written $R^{\mathrm{Dor}}(n)$ in Chapter 2 documents; the number of roots of $g$ modulo $p^i$ is $\rho_d(p^i)$ (N12), never $R(i)$ |
 > | $\varepsilon$ | Gross–Zagier character $\epsilon(\ell)$ (§2.2), parity flag (Thm 3.1.2), weight $\tilde\epsilon$ (Conj 2.4.3) | $\varepsilon(m)$ is always the parity flag (N10); the Gross–Zagier character is written $\epsilon_{\mathrm{GZ}}$ and the Lauter–Viray weight $\tilde\epsilon$ in Chapter 2 documents |
 > | $s$ | modulus exponent (Lem 3.2.6) **and** integer shift in $\tau - s$ (Lem 3.2.7) | $s$ is reserved for the modulus exponent of Lemma 3.2.6; the integer shift of Lemma 3.2.7 is renamed $t$ (so that lemma concerns $p^r(\tau - t)$) |
 
@@ -145,8 +148,8 @@ Every result document in the Chapter 3 batch (`prop-3-1-1`, `thm-3-1-2`, `cor-3-
 load-bearing choice: it makes the counting statements meaningful for non-invertible ideals,
 where index multiplicativity fails (see Remark 3 below) and where Mathlib's Dedekind-gated
 `Ideal.absNorm` API is unavailable. Items (N9)–(N11) exist specifically to support the
-*corrected*, $p\text{-uniform}$ statements of Theorem 3.1.2* and Corollary 3.1.3* mandated by
-ERRATA E4/E5. This document has no mathematical dependencies.
+*corrected*, $p\text{-uniform}$ statements of Theorem 3.1.2* and Corollary 3.1.3*
+(Remark 1). This document has no mathematical dependencies.
 
 ## Proof
 
@@ -209,7 +212,7 @@ $(\mathbb{Z}/n)^2$, of which there are finitely many.
 
 **(N9): well-definedness of $v$.** For odd $p$, $v_p(d)$ is an honest valuation of the
 nonzero integer $d$ (note $d/4 \notin \mathbb{Z}$ when $d \equiv 1 \pmod 4$, which is why
-the literal reading fails and the convention is needed — ERRATA E6.8). For $p = 2$ with
+the literal reading fails and the convention is needed). For $p = 2$ with
 $2 \mid f$: $v_2(d) = v_2(D) + 2\,v_2(f) = v_2(D) + 2w \geq 2$, so $4 \mid d$ and
 $v = v_2(d) - 2 = v_2(d/4) \geq 0$ is the honest valuation of the integer $d/4$. The
 displayed case values follow from $v_2(D) \in \{0, 2, 3\}$: fundamental $D$ is odd, or
@@ -231,7 +234,8 @@ $\blacksquare$
 **Remark 1 (Divergence from the thesis: $p\text{-uniformity}$ apparatus).** The thesis states
 Theorem 3.1.2 with a separate five-case display for $p = 2$ (thesis p. 13). ERRATA E1–E3
 show two of those five cases are false, and ERRATA E4 shows that after correction the
-$p = 2$ count coincides with the odd-$p$ formulas. The symbols $\chi_p(D)$ (N11) and
+$p = 2$ count coincides with the odd-$p$ formulas; ERRATA E5 corrects the regime of
+Corollary 3.1.3 in the same spirit. The symbols $\chi_p(D)$ (N11) and
 $v = v_p(d/4)$ with its $p = 2$ branch (N9) do not appear in thesis §1.2; they are
 introduced here precisely so the corrected results can be stated once, $p\text{-uniformly}$. Any
 reader comparing against the thesis must use the ERRATA statements, not the thesis display.
@@ -293,6 +297,23 @@ minimality conditions belong to the Lemma 3.2.4/3.2.7 documents. Chapter 2 notat
 ($J(d_1, d_2)$, $w_i$, genus characters, $A(N)$) is out of scope for this batch and will get
 its own notation document after the ERRATA E7 re-transcription.
 
+**Remark 9 (How the formalization packages (N8)).** In Lean the $d, D, f, p$ hypotheses of
+(N8) are bundled as the class `ConductorPrimeSetup` (fields: $d < 0$, $d = Df^2$, $D$
+fundamental, $f \geq 1$, $p$ prime, $p \mid f$); $w$ is derived notation, not a field of the
+bundle ($w = $ `padicValNat p f`), and the norm exponent $m$ is a separate parameter carried
+by each statement alongside the bundle. The two counts of (N12) are distinct Lean
+declarations, `cardSqrts` and `rootCountMod` (see the correspondence table).
+
+**Remark 10 (The symbol for root counts; adopted 2026-12-02).** Before the review of PR 40
+the number of roots of $g$ modulo $p^i$ was written $R(i)$ in the documents `thm-3-1-2` and
+`cor-3-1-3`, and $\rho(N)$ in `prop-3-1-1`. The letter $R$ collided with the
+invertible-ideal count $R_d$ of (N7) and with Dorman's count (N13), so the three documents
+and their blueprint twins now write $\rho_d(p^i)$, resp. $\rho_D(N)$ for the maximal order,
+as fixed in (N12). In the same pass the ideal counts are written $r_d$ and $R_d$ throughout
+(N7); the symbol $C_d^\times$ formerly used in `cor-3-1-3` is retired. The Lean docstrings
+were not edited: where they write $R(i)$ or $\rho(N)$ for a root count, read
+$\rho_d(p^i)$, $\rho_D(N)$.
+
 ## Lean correspondence
 
 Target files: `singular_moduli/QuadraticOrder/Defs/Setup.lean` and
@@ -312,12 +333,12 @@ notions also have working precursors from the previous pass (final column).
 | N6 | invertible ideal | `QuadraticOrder.IsInvertibleIdeal` | `Defs/Counting.lean` | **exists** (statement freeze) |
 | N7 | $r_d(n)$ | `QuadraticOrder.idealCount` | `Defs/Counting.lean` | **exists** (statement freeze) |
 | N7 | $R_d(n)$ | `QuadraticOrder.invertibleIdealCount` | `Defs/Counting.lean` | **exists** (statement freeze) |
-| N8 | standing hypotheses bundle | `QuadraticOrder.ConductorPrimeSetup` | `Defs/Setup.lean` | **exists** (statement freeze); fields `d_neg`, `d_eq`, `D_fund`, `f_pos`, `p_prime`, `p_dvd_f` — no $w$ or $m$ field (see N8) |
+| N8 | standing hypotheses bundle | `QuadraticOrder.ConductorPrimeSetup` | `Defs/Setup.lean` | **exists** (statement freeze); fields `d_neg`, `d_eq`, `D_fund`, `f_pos`, `p_prime`, `p_dvd_f` — no $w$ or $m$ field (see Remark 9) |
 | N9 | $v = v_p(d/4)$ | `QuadraticOrder.valD4` | `Defs/Setup.lean` | **exists** (statement freeze) |
 | N10 | $\varepsilon(m)$ | `QuadraticOrder.epsilonEven` | `Defs/Setup.lean` | **exists** (statement freeze) |
 | N11 | $\chi_p(D)$ | `QuadraticOrder.kroneckerAtPrime`; its values $0$, $-1$, $1$ as named hypotheses: `QuadraticOrder.IsRamified`, `QuadraticOrder.IsInert`, `QuadraticOrder.IsSplit` | `Defs/Setup.lean`; `RootCounting/Symbol.lean` | **exists** (statement freeze; odd-$p$ branch = Mathlib `legendreSym p D`). The three names are abbreviations added after the freeze; the frozen statements spell the equations out |
 | N12 | $\mathrm{rc}(c; n)$ | `QuadraticOrder.cardSqrts` | `RootCounting/Defs.lean` | **exists**; closed forms proved for every prime, including the corrected $p = 2$ case in `RootCounting/TwoPower.lean` (WP-B) |
-| N12 | roots of $g$ mod $N$ | `QuadraticOrder.rootCountMod` | `Defs/Counting.lean` | **exists** (statement freeze) |
+| N12 | $\rho_d(N)$, the number of roots of $g$ mod $N$ | `QuadraticOrder.rootCountMod` | `Defs/Counting.lean` | **exists** (statement freeze) |
 | N13 | name-collision conventions | — (blueprint-level convention, no Lean object) | — | n/a |
 
 ## References

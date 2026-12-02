@@ -37,7 +37,8 @@
   $\mathfrak{p}_1 \ne \mathfrak{p}_2$, $p\mathcal{O}_K$ prime, $p\mathcal{O}_K = \mathfrak{p}^2$;
   see Remark 2. The proof below does not use this.)
 
-> **Proposition 3.1.1** (ideal counts in the maximal order; scope corrected per ERRATA E6.9).
+> **Proposition 3.1.1** (ideal counts in the maximal order; stated for every quadratic field, see
+> Remark 3).
 > Let $D$ be a fundamental discriminant — of either sign, $D = 1$ allowed — let $p$ be a rational
 > prime and $m \ge 0$ an integer. Then
 > $$\#\bigl\{\, \mathfrak{a} \subseteq \mathcal{O}_D \text{ ideal} \;:\; [\mathcal{O}_D : \mathfrak{a}] = p^m \,\bigr\} \;=\; \sum_{j=0}^{m} \left(\frac{D}{p}\right)^{\!j},$$
@@ -61,7 +62,7 @@ It **uses** exactly one earlier result: the counting formula of Lemma 3.2.4 (doc
 `lem-3-2-4`, "The bijection and the counting formula"), which holds for *every* prime $p$ and
 *every* integer $D$ and converts the count of ideals of index $p^m$ into counts of roots of
 $g_D$ modulo powers of $p$. Everything else is elementary arithmetic of the quadratic polynomial
-$g_D$ (route R2 of `WORKPLAN.md`). No Dedekind-domain theory, no unique factorization of ideals
+$g_D$. No Dedekind-domain theory, no unique factorization of ideals
 and no description of the primes above $p$ is used; the thesis's proof, which uses all three,
 is recorded in Remark 2.
 
@@ -70,26 +71,29 @@ is recorded in Remark 2.
 Throughout, $D$ is an integer with $D \equiv 0, 1 \pmod 4$ (further hypotheses are stated where
 they are used), $g := g_D$, $\mathcal{O} := \mathcal{O}_D$, and $p$ is a prime. For an integer
 $N \ge 1$ let
-$$\rho(N) \;:=\; \#\bigl\{\, x \in \mathbb{Z}/N\mathbb{Z} \;:\; g(x) \equiv 0 \pmod N \,\bigr\}.$$
-We say that an integer $a$ *is a root of $g$ modulo $N$* if $N \mid g(a)$. This depends only on
+$$\rho_D(N) \;:=\; \#\bigl\{\, x \in \mathbb{Z}/N\mathbb{Z} \;:\; g(x) \equiv 0 \pmod N \,\bigr\}$$
+be the number of roots of $g$ modulo $N$ (the notation (N12) of document `notation`, with the
+discriminant $D$ in place of $d$). We say that an integer $a$ *is a root of $g$ modulo $N$* if $N \mid g(a)$. This depends only on
 the class of $a$ modulo $N$ (as $g$ has integer coefficients), every class has an integer
-representative, and so $\rho(N)$ is the number of classes modulo $N$ of integer roots of $g$
+representative, and so $\rho_D(N)$ is the number of classes modulo $N$ of integer roots of $g$
 modulo $N$. In particular:
 
-- **(R0)** $\rho(N) = 0$ if no integer is a root of $g$ modulo $N$;
-- **(R1)** $\rho(N) = 1$ if some integer $a$ is a root modulo $N$ and every integer root $x$
+- **(R0)** $\rho_D(N) = 0$ if no integer is a root of $g$ modulo $N$;
+- **(R1)** $\rho_D(N) = 1$ if some integer $a$ is a root modulo $N$ and every integer root $x$
   modulo $N$ satisfies $x \equiv a \pmod N$;
-- **(R2)** $\rho(N) = 2$ if there are integers $a \not\equiv b \pmod N$ such that an integer $x$
+- **(R2)** $\rho_D(N) = 2$ if there are integers $a \not\equiv b \pmod N$ such that an integer $x$
   is a root modulo $N$ if and only if $x \equiv a$ or $x \equiv b \pmod N$;
-- $\rho(1) = 1$ (by (R1): every integer is a root modulo $1$, and all integers are congruent
+- $\rho_D(1) = 1$ (by (R1): every integer is a root modulo $1$, and all integers are congruent
   modulo $1$).
 
-Write $r(n) := \#\{\mathfrak{a} \subseteq \mathcal{O} : [\mathcal{O} : \mathfrak{a}] = n\}$.
+Write $r_D(n) := \#\{\mathfrak{a} \subseteq \mathcal{O} : [\mathcal{O} : \mathfrak{a}] = n\}$ for the
+number of ideals of $\mathcal{O} = \mathcal{O}_D$ of index $n$ (the notation (N7) of document
+`notation`).
 
 **Input: the counting formula.** By Lemma 3.2.4, in the form proved in document `lem-3-2-4`
 for every prime $p$ and every integer $D$ (nothing there needs $D < 0$, $D$ nonsquare, or
 $\mathcal{O}$ a domain): for all $m \ge 0$,
-$$r(p^m) \;=\; \sum_{k = \lceil m/2 \rceil}^{m} \rho\bigl(p^{\,2k-m}\bigr). \tag{CF}$$
+$$r_D(p^m) \;=\; \sum_{k = \lceil m/2 \rceil}^{m} \rho_D\bigl(p^{\,2k-m}\bigr). \tag{CF}$$
 
 ### Step 0 — three identities for $g$
 
@@ -166,9 +170,9 @@ coprime to $x - a$ and hence divides the other factor $x - (D - a)$; if $p \mid 
 $p \nmid x - (D - a)$ and symmetrically $p^i \mid x - a$. Finally $a - (D - a) = 2a - D$ is not
 divisible by $p$, hence not by $p^i$ ($i \ge 1$). $\blacksquare$
 
-**(e) Root counts.** *Let $i \ge 1$. If $g$ has a root modulo $p$, then $\rho(p^i) = 2$. If $g$
-has no root modulo $p$ (for this half $p \nmid D$ is not needed), then $\rho(p^i) = 0$.*
-In the first case (c) provides $a$ with $p^i \mid g(a)$, and (d) and (R2) give $\rho(p^i) = 2$.
+**(e) Root counts.** *Let $i \ge 1$. If $g$ has a root modulo $p$, then $\rho_D(p^i) = 2$. If $g$
+has no root modulo $p$ (for this half $p \nmid D$ is not needed), then $\rho_D(p^i) = 0$.*
+In the first case (c) provides $a$ with $p^i \mid g(a)$, and (d) and (R2) give $\rho_D(p^i) = 2$.
 In the second, a root modulo $p^i$ would be a root modulo $p$ (as $p \mid p^i$), so there is
 none, and (R0) applies.
 
@@ -184,11 +188,11 @@ $\tfrac{D^2 - D}{4} = 4k^2 - k$ and $g(k) = k^2 - 4k\cdot k + 4k^2 - k = k(k - 1
 $x \equiv a \pmod p$.* By (I1), $(2a - D)^2 = 4g(a) + D$ is divisible by $p$, so $p \mid 2a - D$
 ($p$ is prime). By (I2), $p \mid (x - a)\bigl(x - (D - a)\bigr)$, so $p$ divides $x - a$ or
 $x - (D - a) = (x - a) + (2a - D)$; in both cases $p \mid x - a$. With (a) and (R1):
-$\rho(p) = 1$.
+$\rho_D(p) = 1$.
 
 **(c) There is no root modulo $p^2$ when $D$ is fundamental.** *Let $D$ be a fundamental
 discriminant and $p \mid D$. Then $p^2 \nmid g(a)$ for every integer $a$; consequently
-$\rho(p^i) = 0$ for all $i \ge 2$* (a root modulo $p^i$ is a root modulo $p^2$; (R0)).
+$\rho_D(p^i) = 0$ for all $i \ge 2$* (a root modulo $p^i$ is a root modulo $p^2$; (R0)).
 *Proof.* Suppose $p^2 \mid g(a)$.
 
 *$p$ odd.* As in (b), $p \mid 2a - D$, so $p^2 \mid (2a - D)^2$, and by (I1)
@@ -206,13 +210,13 @@ neither $-k$ nor $1 - k$ is $\equiv 0 \pmod 4$. Contradiction. $\blacksquare$
 
 Combining Steps 1–3: *let $D$ be a fundamental discriminant, $p$ a prime and $i \ge 1$. Then*
 
-| $\left(\frac{D}{p}\right)$ | $\rho(p^i)$ | by |
+| $\left(\frac{D}{p}\right)$ | $\rho_D(p^i)$ | by |
 |:---:|:---|:---|
 | $1$ | $2$ for every $i \ge 1$ | Step 1(a), Step 2(e) |
 | $-1$ | $0$ for every $i \ge 1$ | Step 1(b), Step 2(e) |
 | $0$ | $1$ for $i = 1$; $\;0$ for every $i \ge 2$ | Step 1(c), Step 3(b), Step 3(c) |
 
-*and $\rho(p^0) = \rho(1) = 1$ in every case.* (The first two rows use only
+*and $\rho_D(p^0) = \rho_D(1) = 1$ in every case.* (The first two rows use only
 $D \equiv 0, 1 \pmod 4$; fundamentality enters only through Step 3(c). See Remark 4.)
 
 ### Step 5 — the sums
@@ -220,18 +224,18 @@ $D \equiv 0, 1 \pmod 4$; fundamentality enters only through Step 3(c). See Remar
 In (CF) the exponent $i = 2k - m$ takes, as $k$ runs from $\lceil m/2 \rceil$ to $m$, each value
 $i \in \{0, 1, \dots, m\}$ with $i \equiv m \pmod 2$ exactly once (namely for $k = (m + i)/2$).
 Separating the parities of $m$:
-$$r\bigl(p^{2n}\bigr) = \sum_{j=0}^{n} \rho\bigl(p^{2j}\bigr) = \rho(1) + \sum_{j=1}^{n} \rho\bigl(p^{2j}\bigr), \qquad r\bigl(p^{2n+1}\bigr) = \sum_{j=0}^{n} \rho\bigl(p^{2j+1}\bigr). \tag{5.1}$$
+$$r_D\bigl(p^{2n}\bigr) = \sum_{j=0}^{n} \rho_D\bigl(p^{2j}\bigr) = \rho_D(1) + \sum_{j=1}^{n} \rho_D\bigl(p^{2j}\bigr), \qquad r_D\bigl(p^{2n+1}\bigr) = \sum_{j=0}^{n} \rho_D\bigl(p^{2j+1}\bigr). \tag{5.1}$$
 (For $m = 2n$: $\lceil m/2 \rceil = n$ and $k = n + j$, $0 \le j \le n$, gives $2k - m = 2j$. For
 $m = 2n + 1$: $\lceil m/2 \rceil = n + 1$ and $k = n + 1 + j$, $0 \le j \le n$, gives
 $2k - m = 2j + 1$.) Insert the table of Step 4:
 
-- **Split**, $\left(\frac{D}{p}\right) = 1$: $r(p^{2n}) = 1 + 2n$ and
-  $r(p^{2n+1}) = 2(n + 1)$; in both cases $r(p^m) = m + 1$.
-- **Inert**, $\left(\frac{D}{p}\right) = -1$: $r(p^{2n}) = 1 + 0 = 1$ and $r(p^{2n+1}) = 0$;
-  that is, $r(p^m) = 1$ for $m$ even and $0$ for $m$ odd.
-- **Ramified**, $\left(\frac{D}{p}\right) = 0$: $r(p^{2n}) = 1 + 0 = 1$, because every exponent
-  $2j$ with $j \ge 1$ is $\ge 2$; and $r(p^{2n+1}) = \rho(p) + 0 = 1$, because the exponents
-  $2j + 1$ with $j \ge 1$ are $\ge 3$. So $r(p^m) = 1$ for every $m$.
+- **Split**, $\left(\frac{D}{p}\right) = 1$: $r_D(p^{2n}) = 1 + 2n$ and
+  $r_D(p^{2n+1}) = 2(n + 1)$; in both cases $r_D(p^m) = m + 1$.
+- **Inert**, $\left(\frac{D}{p}\right) = -1$: $r_D(p^{2n}) = 1 + 0 = 1$ and $r_D(p^{2n+1}) = 0$;
+  that is, $r_D(p^m) = 1$ for $m$ even and $0$ for $m$ odd.
+- **Ramified**, $\left(\frac{D}{p}\right) = 0$: $r_D(p^{2n}) = 1 + 0 = 1$, because every exponent
+  $2j$ with $j \ge 1$ is $\ge 2$; and $r_D(p^{2n+1}) = \rho_D(p) + 0 = 1$, because the exponents
+  $2j + 1$ with $j \ge 1$ are $\ge 3$. So $r_D(p^m) = 1$ for every $m$.
 
 ### Step 6 — uniform form
 
@@ -456,7 +460,7 @@ counts are powers of $p$.
 load-bearing for the ramified case; equivalently one may write the count as
 $\sum_{c \mid p^m} \chi_D(c)$, where $\chi_D$ is the completely multiplicative extension of
 $\left(\frac{D}{\cdot}\right)$ with $\chi_D(1) = 1$. (ii) The case $m = 0$ is included: all
-three branches correctly give $1$ (the unit ideal; in (CF) the single term is $\rho(1) = 1$).
+three branches correctly give $1$ (the unit ideal; in (CF) the single term is $\rho_D(1) = 1$).
 Contrast Corollary 3.1.3, whose thesis statement has an $m = 0$ defect (ERRATA E5). (iii) An
 ideal of norm $p^m$ has finite index by definition; the zero ideal has infinite index and is
 never counted (in Lean the index of an ideal with infinite quotient is $0$, which is not a power
@@ -476,13 +480,16 @@ subtraction, harmless because $2k \ge m$ on the summation range.
 abbreviates `singular_moduli/QuadraticOrder/RootCounting/Maximal.lean`, `Sym` abbreviates
 `singular_moduli/QuadraticOrder/RootCounting/Symbol.lean` and `MC` abbreviates
 `singular_moduli/QuadraticOrder/MaximalCase.lean`. All declarations are in the namespace
-`QuadraticOrder`; $g(a)$ is `normEval D a` and $\rho(N)$ is `rootCountMod D N`.
+`QuadraticOrder`; $g(a)$ is `normEval D a`, $\rho_D(N)$ is `rootCountMod D N` and $r_D(n)$ is
+`idealCount D n`. The Lean docstrings write $\rho(N)$ and $r(n)$, without the subscript, for
+the same two counts; the tags (R0)–(R2), (I1)–(I3), (CF) and (5.1) that they cite are the
+labelled facts and displays of the proof.
 
 | Statement | Lean declaration | File | Status |
 |---|---|---|---|
 | A class is a root iff $N \mid g$ of its representative | `eval_map_poly_eq_zero_iff_dvd_normEval` | `IR` | **proved** (WP-E) |
 | (R0), (R1), (R2) | `rootCountMod_eq_zero`, `rootCountMod_eq_one`, `rootCountMod_eq_two` | `IR` | **proved** (WP-E) |
-| $\rho(p^0) = \rho(1) = 1$ | `rootCountMod_pow_zero` | `IR` | **proved** (WP-E) |
+| $\rho_D(p^0) = \rho_D(1) = 1$ | `rootCountMod_pow_zero` | `IR` | **proved** (WP-E) |
 | A fundamental discriminant is $\equiv 0, 1 \pmod 4$ | `IsFundamentalDiscriminant.emod_four` | `Sym` | **proved** (WP-F) |
 | The values of the symbol used in Step 1: at $p = 2$ by $D \bmod 8$; nonzero symbol $\Rightarrow p \nmid D$; for odd $p$, symbol $0 \iff p \mid D$ | `kroneckerAtPrime_two_eq_one_iff`, `kroneckerAtPrime_two_eq_neg_one_iff`, `kroneckerAtPrime_two_eq_zero_iff_of_emod_four`; `IsSplit.not_dvd`; `kroneckerAtPrime_eq_zero_iff_of_ne_two` | `Sym` | **proved** (WP-F) |
 | Step 3(c), last step: $p^2 \nmid D$ for odd $p$ | `IsFundamentalDiscriminant.not_sq_dvd_of_ne_two` | `Sym` | **proved** (WP-F) |

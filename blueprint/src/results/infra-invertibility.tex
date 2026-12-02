@@ -57,7 +57,7 @@ possible.
   then $I \cdot (x^{-1} J) = \mathcal{O}$; conversely if $I \mathfrak{b} = \mathcal{O}$
   for a fractional ideal $\mathfrak{b}$, pick $0 \neq a \in I$ and set
   $J := a \mathfrak{b} \subseteq I\mathfrak{b} = \mathcal{O}$, so that $I J = a \mathcal{O}$.
-  The inverse is unique and equals $(R :_F I)$. The definition was frozen in
+  The inverse is unique and equals $(R :_F I)$. The definition is taken in
   this integral form because Mathlib's fractional-ideal invertibility API is
   essentially Dedekind-gated, and $\mathcal{O}_d$ is not Dedekind for $f > 1$.
 \end{remark}
@@ -521,8 +521,8 @@ integer $A$,
   \label{infra-invertibility-coprime-classical}
   \uses{infra-invertibility, infra-invertibility-away, infra-invertibility-dvr,
     infra-invertibility-coprime}
-  For $d < 0$ the theorem also follows by localization (this was the proof of this
-  section before route R3; it is not formalized and does not give the integer
+  For $d < 0$ the theorem also follows by localization (this is the classical
+  argument; it is not formalized and does not give the integer
   witness). Finite index gives $\mathfrak{a} \neq 0$, and $\mathcal{O}_d$ is
   Noetherian; one verifies condition (iv) of Theorem~\ref{infra-invertibility}. Let
   $\mathfrak{m} \supseteq \mathfrak{a}$ be maximal, of residue characteristic
@@ -547,7 +547,7 @@ integer $A$,
   $\mathfrak{a} + f\mathcal{O} \subseteq \mathfrak{a} + q\mathcal{O} \subsetneq \mathcal{O}$.
   (2) The converse of Theorem~\ref{infra-invertibility-coprime} fails: for
   $p \mid f$ the principal ideal $p\mathcal{O}$ has index $p^2$ and is
-  invertible. The corrected Corollary~3.1.3* (ERRATA E5) counts exactly the
+  invertible. The corrected Corollary~3.1.3* counts exactly the
   invertible ideals of $p$-power index for $p \mid f$, and by
   Corollary~\ref{infra-invertibility-local-at-p} that count is a purely local
   computation at the primes over $p$.
