@@ -114,9 +114,9 @@ integral domain. Statements 9–11 below say explicitly where the domain propert
 it is not, $d$ is an arbitrary integer, $\tau$ is the class of $x$, $1, \tau$ is a
 $\mathbb{Z}\text{-basis}$ of $\mathcal{O}_d$ (so $\mathbb{Z} \subseteq \mathcal{O}_d$), and
 $\bar\tau := d - \tau$, so that $\tau + \bar\tau = d$ and
-$\tau\bar\tau = q := \lfloor (d^2-d)/4 \rfloor$ (from $g_d(\tau) = 0$). In particular, for every
+$\tau\bar\tau = q_0 := \lfloor (d^2-d)/4 \rfloor$ (from $g_d(\tau) = 0$). In particular, for every
 integer $A$,
-$$(\tau - A)(\bar\tau - A) = \tau\bar\tau - A(\tau + \bar\tau) + A^2 = A^2 - dA + q = g_d(A). \tag{N}$$
+$$(\tau - A)(\bar\tau - A) = \tau\bar\tau - A(\tau + \bar\tau) + A^2 = A^2 - dA + q_0 = g_d(A). \tag{N}$$
 
 > **Proposition 9 (invertibility without the domain hypothesis; integer witnesses).**
 > Let $d$ be any integer and $\mathcal{O} = \mathcal{O}_d$. Say that an ideal $I$ *divides a
@@ -430,7 +430,7 @@ $1 = pb$, which is impossible for a prime $p$. Hence $\mathfrak{a}$ is not inver
 **The two consequences.** If $d$ is an imaginary quadratic discriminant then $\mathcal{O}_d$ is
 an integral domain (doc *infra-units*, Lemma 3), so (b) and (c) together give the stated
 equivalence for $s \geq 1$. If moreover $p \mid d$: $d \equiv 0, 1 \pmod 4$ makes
-$q = (d^2-d)/4$ an exact quotient and $4g(A) = (2A - d)^2 - d$ (completing the square; doc
+$q_0 = (d^2-d)/4$ an exact quotient and $4g(A) = (2A - d)^2 - d$ (completing the square; doc
 *prop-3-1-1*, identity (I1)); as $s \geq 1$ we have $p \mid g(A)$, so $p \mid (2A-d)^2$ and
 therefore $p \mid 2A - d$. The criterion then reads $p^{s+1} \nmid g(A)$, i.e. (given
 $p^{s} \mid g(A)$) $v_p(g(A)) = s$. $\blacksquare$
@@ -596,8 +596,10 @@ $I\mathfrak{b} = \mathcal{O}$ then
 $\mathfrak{b} \subseteq I^{-1} = I^{-1}(I\mathfrak{b}) = (I^{-1}I)\mathfrak{b} \subseteq \mathfrak{b}$.
 Definition 1 was frozen for Lean because it mentions only integral ideals and one ring element —
 no fractional-ideal API is needed. Mathlib's `FractionalIdeal` invertibility theory is
-essentially Dedekind-gated, and $\mathcal{O}_d$ is not Dedekind for $f > 1$; the audit and any
-gap-filling are scheduled with WP‑G. A second classical characterization — $I$ invertible iff
+essentially Dedekind-gated, and $\mathcal{O}_d$ is not Dedekind for $f > 1$. With route R3 the
+counting theorems need none of it (Theorem 10 and Proposition 9 work with integral ideals
+only); the one statement that does is Theorem 3, which belongs to the localization package
+WP‑D. A second classical characterization — $I$ invertible iff
 $I$ is *proper*, i.e. $\{\beta \in K : \beta I \subseteq I\} = \mathcal{O}$ — is special to
 quadratic orders (Cox, Prop. 7.4) and fails in general rings; the locally-principal
 characterization of Theorem 3 is the robust one, and it is the one the development builds on.
@@ -656,18 +658,39 @@ document).
 
 ## Lean correspondence
 
-| Statement | Intended Lean declaration | File (under `singular_moduli/`) | Status |
-|---|---|---|---|
-| Definition 1 | `QuadraticOrder.IsInvertibleIdeal` | `QuadraticOrder/Defs/Counting.lean` | definition frozen; stub file lands this pass (WP‑0) |
-| Proposition 2 (a)–(g) | `QuadraticOrder.IsInvertibleIdeal.ne_bot` / `.fg` / `.mul` / `.of_mul_left` / `.cancel` etc. (names **not** frozen) | `QuadraticOrder/Index/Invertible.lean` | planned with WP‑G |
-| Theorem 3 | `QuadraticOrder.isInvertibleIdeal_iff_isLocallyPrincipal` | `QuadraticOrder/Index/Invertible.lean` | stub this pass; proof lands with WP‑G |
-| Lemma 4 | `QuadraticOrder.localized_eq_top_of_not_dvd_index` (name **not** frozen) | `QuadraticOrder/Index/Invertible.lean` | planned with WP‑G |
-| Corollary 5 | `QuadraticOrder.isInvertibleIdeal_iff_isLocallyPrincipal_over` (name **not** frozen) | `QuadraticOrder/Index/Invertible.lean` | planned with WP‑G |
-| Lemma 7 | conductor-ideal lemma (name **not** frozen) | `QuadraticOrder/Index/Invertible.lean` or the localization suite (WP‑D) | planned |
-| Lemma 8 | DVR-away-from-conductor lemma (name **not** frozen) | same | planned; audit Mathlib conductor API first |
-| Theorem 6 | `QuadraticOrder.isInvertibleIdeal_of_coprime_conductor` | `QuadraticOrder/Index/Invertible.lean` | stub this pass; proof lands with WP‑G |
+All declarations are in the namespace `QuadraticOrder`. Files, relative to
+`singular_moduli/QuadraticOrder/`: `DC` = `Defs/Counting.lean`, `IB` =
+`Index/InvertibleBasic.lean`, `CI` = `CanonicalForm/Invertible.lean`, `ICo` =
+`Index/InvertibleCoprime.lean`, `II` = `Index/Invertible.lean`. $g_d(A)$ is `normEval d A`;
+$\bar\tau$ is `tauConj`; the ideal $(p^k, p^{m-k}(\tau - A))$ is `canonicalIdeal d p k m A`, and
+the hypothesis $p^{s} \mid g_d(A)$ is `CanonicalAdmissible d p k m A`.
 
-Intended shape of the frozen definition:
+| Statement | Lean declaration | File | Status |
+|---|---|---|---|
+| Definition 1 | `IsInvertibleIdeal` | `DC` | definition frozen (WP‑0) |
+| Proposition 2 (a) / Proposition 9 (a) | `IsInvertibleIdeal.ne_bot` | `IB` | **proved** (WP‑G, G0), every $d$ |
+| Proposition 2 (b) / Proposition 9 (a) | `isInvertibleIdeal_span_singleton`, `isInvertibleIdeal_top` | `IB` | **proved** (WP‑G, G0), every $d$ |
+| Proposition 2 (d) / Proposition 9 (a) | `IsInvertibleIdeal.of_mul_left`, `IsInvertibleIdeal.of_mul_right` | `IB` | **proved** (WP‑G, G0), every $d$ |
+| Proposition 2 (c) / Proposition 9 (d) | `IsInvertibleIdeal.mul`, `isInvertibleIdeal_mul_iff` | `IB` | **proved** (WP‑G, G0), for a domain $\mathcal{O}_d$ (instance argument) |
+| Proposition 2 (e), (f), (g) | — | — | not formalized; used only by Theorem 3 (WP‑D) |
+| Proposition 9 (b) | `isInvertibleIdeal_of_mul_eq_span_natCast` | `IB` | **proved** (WP‑G, G0), every $d$ |
+| Proposition 9 (c) | `exists_mul_eq_span_natCast_mul` (and `isInvertibleIdeal_top` for $\mathcal{O}$) | `IB` | **proved** (WP‑G, G0), every $d$ |
+| Theorem 3 | `isInvertibleIdeal_iff_isLocallyPrincipal`, with the definition `IsLocallyPrincipal` | `II` | statement frozen (WP‑0); `sorry` stub, owned by WP‑D (task D4) |
+| Lemma 4, Corollary 5 | — | — | not formalized; planned with WP‑D if Theorem 3 needs them |
+| Identity (N) | `tau_sub_mul_tauConj_sub` | `CI` | **proved** (WP‑G, G1), every $d$ |
+| Theorem 10 (a) | `canonicalIdeal_eq_span_pow_of_eq_two_mul`, `isInvertibleIdeal_canonicalIdeal_of_eq_two_mul` | `CI` | **proved** (WP‑G, G1), every $d$ |
+| Theorem 10 (b) | `canonicalIdeal_mul_span_eq_span_pow`, `isInvertibleIdeal_canonicalIdeal_of_not` | `CI` | **proved** (WP‑G, G1), every $d$ |
+| Theorem 10 (c), Step 1 | `exists_mem_canonicalIdeal_tau_sub_mul_eq` | `CI` | **proved** (WP‑G, G1), every $d$ |
+| Theorem 10 (c) | `not_isInvertibleIdeal_canonicalIdeal` | `CI` | **proved** (WP‑G, G1), for a domain $\mathcal{O}_d$ (instance argument) |
+| Theorem 10, the criterion | `isInvertibleIdeal_canonicalIdeal_iff` | `CI` | **proved** (WP‑G, G1), for `IsDiscriminant d` |
+| Theorem 10, the criterion for $p \mid d$ | `isInvertibleIdeal_canonicalIdeal_iff_of_dvd` | `CI` | **proved** (WP‑G, G2), for `IsDiscriminant d` |
+| Lemma 11 | `not_sq_dvd_normEval_of_not_dvd_conductor` | `ICo` | **proved** (WP‑G, G5) |
+| Theorem 6, $(\star)$ at a prime power | `exists_mul_eq_span_natCast_of_idealIndex_prime_pow` | `ICo` | **proved** (WP‑G, G5) |
+| Theorem 6, $(\star)$ | `exists_mul_eq_span_natCast_of_coprime_conductor` | `ICo` | **proved** (WP‑G, G5) |
+| Theorem 6 | `isInvertibleIdeal_of_coprime_conductor` | `II` | **proved** (WP‑G, G5; frozen statement unchanged) |
+| Lemma 7, Lemma 8, second proof of Theorem 6 | — | — | not formalized (classical route, kept for comparison) |
+
+The frozen definition:
 
 ```lean
 /-- `I` is invertible: some ideal `J` multiplies it into a nonzero principal ideal. -/
@@ -676,10 +699,19 @@ def IsInvertibleIdeal (I : Ideal (QuadraticOrder d)) : Prop :=
     x ≠ 0 ∧ I * J = Ideal.span {x}
 ```
 
-Nothing in this document is formally verified yet; the two named interface lemmas are frozen as
-`sorry` stubs in this pass, and their proofs (plus the auxiliary lemmas, whose names may still
-change) land with work package WP‑G. Theorem 3 stated over a general integral domain is a
-`ForMathlib/` upstreaming candidate.
+Notes. (1) What is machine-checked: Proposition 2 (a)–(d), Proposition 9, Theorem 10, Lemma 11
+and Theorem 6 (first proof). What is not: Theorem 3 (a frozen `sorry` stub, WP‑D), and with it
+Proposition 2 (e)–(g), Lemma 4, Corollary 5, Lemmas 7–8 and the second proof of Theorem 6 —
+none of which the counting theorems use. (2) The frozen statement of Theorem 6 assumes
+`0 < f`, which its proof does not need; the general form is
+`exists_mul_eq_span_natCast_of_coprime_conductor`, which also returns the integer witness.
+(3) The two-factor decomposition used in the first proof of Theorem 6 is
+`sup_span_natCast_mul_sup_span_natCast` and `idealIndex_sup_span_natCast`
+(`Index/Basic.lean`; doc *infra-index*, (3′)); the normal form is
+`exists_canonicalIdeal_eq_of_prime` (`CanonicalForm/Existence.lean`); the two facts about
+$g_D$ and $g_d$ are `not_sq_dvd_normEval` (`RootCounting/Maximal.lean`) and
+`normEval_mul_sq_conductor` (`RootCounting/CoprimeConductor.lean`). (4) Theorem 3 stated over a
+general integral domain is a `ForMathlib/` upstreaming candidate.
 
 ## References
 
