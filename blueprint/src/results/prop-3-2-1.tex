@@ -41,6 +41,7 @@ modulo $p$. Negativity of $d$ is nowhere needed in this section.
 \begin{lemma}[Quotient presentation of $\mathcal{O}/p\mathcal{O}$]
   \label{prop-3-2-1-quot-iso}
   \lean{QuadraticOrder.quadraticOrderModP_equiv_polyModQuot}
+  \leanok
   \uses{notation}
   For every rational prime $p$ there is a ring isomorphism
   \[
@@ -323,8 +324,7 @@ modulo $p$. Negativity of $d$ is nowhere needed in this section.
     \qquad \mathcal{O}/\mathfrak{p} \cong \mathbb{F}_p.
   \]
   This uniqueness is the standing hypothesis of all of \S\S3.2--3.3 of the
-  thesis (Lemmas 3.2.2, 3.2.4, 3.2.7, 3.2.8), which is unrestated there
-  (ERRATA E6.2).
+  thesis (Lemmas 3.2.2, 3.2.4, 3.2.7, 3.2.8), which is not restated there.
 \end{proposition}
 
 \begin{proof}
@@ -369,7 +369,7 @@ the lifts $g_i$, and the maximality of every prime above $p$.
 \noindent\textbf{Remark (Remark 3.2.3 was unproved and is load-bearing).}
 In the thesis, Remark 3.2.3 is asserted without proof, yet the standing
 hypothesis of \S\S3.2--3.3 ("$p \mid f$, hence a unique prime above $p$")
-depends on it; ERRATA E6.3 flags this and sketches the proof adopted in
+depends on it. The proof is supplied in
 Claim 1 of Lemma~\ref{prop-3-2-1-split-criterion}.
 Proposition~\ref{prop-3-2-1-unique-prime} promotes the uniqueness
 consequence to a standalone statement.

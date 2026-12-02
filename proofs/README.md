@@ -16,20 +16,47 @@ of each file lives in `blueprint/src/results/<id>.tex`.
 | `lem-3-2-6` | Square-root counts mod p^s (all p, corrected) | `RootCounting/*` | proved (WP-B) |
 | `infra-index` | Index layer: finiteness, CRT multiplicativity, primary bridge | `Index/{Basic,Primary}.lean` | proved (WP-A) |
 | `infra-units` | Units of imaginary quadratic orders; coordinates, conjugation, integral domain | `Units.lean`, `Coords.lean`, `Conj.lean`, `Domain.lean` | proved (units for d < −4: WP-A; the rest: WP-A2) |
-| `lem-3-2-2` | Localization at the unique prime over p | `Localization/Basic.lean` | WP-D |
-| `lem-3-2-4` | Normal-form bijection (keystone) | `CanonicalForm{,/Bijection}.lean` | WP-C |
-| `lem-3-2-7` | Minimal p-power in a principal local ideal | `Localization/PrincipalMin.lean` | WP-D |
-| `lem-3-2-8` | Equality criterion for principal local ideals | `Localization/PrincipalEq.lean` | WP-D |
-| `prop-3-1-1` | Ideal counts in the maximal order | `MaximalCase.lean` | WP-E |
-| `thm-3-1-2` | **Theorem 3.1.2\*** — all ideals of norm p^m (corrected) | `IdealCount.lean` | WP-F |
-| `cor-3-1-3` | **Corollary 3.1.3\*** — invertible ideals (corrected) | `InvertibleCount.lean` | WP-G |
-| `infra-invertibility` | Invertible ⇔ locally principal interface | `Index/Invertible.lean` | WP-G, WP-D |
-| `infra-glue` | Counts for arbitrary norm n | `Glue.lean` | WP-H |
+| `lem-3-2-2` | Localization at the unique prime over p | `Localization/Basic.lean` | proved (WP-D) |
+| `lem-3-2-4` | Normal-form bijection (keystone), every prime | `CanonicalForm.lean`, `CanonicalForm/{Membership,Index,Uniqueness,Existence,Count,Bijection}.lean` | proved (WP-C) |
+| `lem-3-2-7` | Contraction of a principal local ideal; its minimal p-power | `Localization/PrincipalMin.lean` | proved (WP-D) |
+| `lem-3-2-8` | Equality criterion for principal local ideals | `Localization/PrincipalEq.lean` | proved (WP-D) |
+| `prop-3-1-1` | Ideal counts in the maximal order | `MaximalCase.lean`, `RootCounting/{IntegerRoots,Maximal,Symbol}.lean` | proved (WP-E) |
+| `thm-3-1-2` | **Theorem 3.1.2\*** — all ideals of norm p^m (corrected) | `IdealCount.lean`, `RootCounting/{CompleteSquare,Symbol,ConductorValuation,Order}.lean` | proved (WP-F) |
+| `cor-3-1-3` | **Corollary 3.1.3\*** — invertible ideals (corrected) | `InvertibleCount.lean`, `InvertibleCount/{Summation,RootLift,Levels,Uniform}.lean` | proved (WP-G) |
+| `infra-invertibility` | Invertible ideals: calculus, the criterion for normal-form ideals, coprime to the conductor ⇒ invertible; invertible ⇔ locally principal | `Index/{Invertible,InvertibleBasic,InvertibleCoprime}.lean`, `CanonicalForm/Invertible.lean`, `ForMathlib/RingTheory/Ideal/LocallyPrincipal.lean` | proved (WP-G; the locally-principal equivalence: WP-D) |
+| `infra-glue` | Counts for arbitrary norm n | `Glue.lean`, `RootCounting/CoprimeConductor.lean` | proved (WP-H) |
+| `q-3-0-1` | **Question 3.0.1** — the local factor at conductor primes; Lauter–Viray's count without the coprimality hypothesis; the factor at `ℓ` for every pair of conductors (Theorem F); invertible ideals at a conductor prime | `Extensions/LocalFactor.lean`, `Extensions/EllFactor.lean` (closed forms only) | research layer: prose + numerical audit |
 
-Chapter 2 documents (Gross–Zagier, Dorman, Lauter–Viray statements) are added by WP-I
-after transcription from `papers/`.
+Chapter 2 documents (Gross–Zagier, Dorman, Lauter–Viray statements) are added by WP-I;
+the statements have been checked against [LV15b] and against computation (ERRATA E7–E10).
 
-Several proofs here are scheduled for a doc-first rewrite to shorter routes before their
-Lean work starts — Lemma 3.2.4 (iv), Proposition 3.1.1, Corollary 3.1.3 Step 1, the
-conductor-avoiding part of `infra-glue`, and Lemmas 3.2.7/3.2.8; see
-[WORKPLAN.md](../WORKPLAN.md) §3 (R1–R5) and the "Docs first" line of each package.
+Lemmas 3.2.2/3.2.7/3.2.8 were rewritten to the short routes of
+[WORKPLAN.md](../WORKPLAN.md) §3 (R5) before their Lean proofs (WP-D); the thesis's own
+arguments are summarized in the Remarks of each document.
+
+## Style of a proof document
+
+Adopted 2026-12-02, from the review of PR 40. AGENTS.md §4 fixes the section order; this
+fixes the voice. The target is a number-theory paper in the style of the thesis, not a
+de-formalized Lean specification.
+
+1. **Mathematics in the proof, plumbing below it.** `## Statement` and `## Proof` contain
+   mathematics only. Lean pointers, work-package and route labels, erratum codes, dates,
+   audit results and remarks on truncated subtraction go in `## Remarks`,
+   `## Lean correspondence` or (research layer) `## Evidence`. A blueprint fragment
+   typesets as part of a paper: no tracker language in its text; a correction to the 2020
+   thesis is stated mathematically, with the counterexample.
+2. **No prover artifacts.** Work with classes modulo `p^s`, not with representatives in
+   `[0, p^s)` carried through a proof to mirror `Finset.range`; say once why a condition is
+   well defined on classes. A hypothesis that is there only because the Lean statement has
+   it is mentioned in Remarks.
+3. **The idea before the algebra.** At each load-bearing step, one or two sentences say
+   what is about to happen and why, before the computation.
+4. **Sentences, not semicolons.** Displayed equations are carried by complete sentences.
+   Slow down at conceptual seams; move through routine algebra without making the reader
+   unpack it.
+5. **One notation.** `r_d(n)`, `R_d(n)` for the counts of all and of invertible ideals
+   (notation (N7)); `ρ_d(p^i)` for the number of roots of `g` modulo `p^i` (N12), never
+   `R(·)`. Results are referred to descriptively in running prose ("the lifting lemma");
+   a single-letter tag that Lean docstrings cite is kept once, as an alias at the
+   statement or in the Lean correspondence table.

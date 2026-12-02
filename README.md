@@ -3,22 +3,32 @@
 Formalization of *Singular Moduli and the Ideal Class Group*
 (C. Geiger, MSc thesis, University of Washington, 2020) in Lean 4 / Mathlib.
 
-## Status (2026-12-01)
+## Status (2026-12-02)
 
 - **Done and sorry-free:** the order `O_d`, its coordinates, conjugation and norm (it is
   an integral domain); prime classification over `p` (odd `p`) and the unique prime over
   a conductor prime (all `p`); the index layer
   (finiteness, CRT multiplicativity, the primary bridge); units for `d < −4`; and
   Lemma 3.2.6 — square-root counts mod `p^s` for **every** prime, in the corrected
-  2-adic form.
-- **Frozen, not yet proved:** 25 statement stubs in 9 files — Lemma 3.2.4's bijection,
-  Lemmas 3.2.2/3.2.7/3.2.8, Proposition 3.1.1, **Theorem 3.1.2\***, **Corollary 3.1.3\***,
-  the invertibility interface, and the glue for arbitrary norms.
-- **Audited:** every frozen counting statement agrees with an independent brute-force
-  enumeration on 7,839 cases; the thesis's printed formulas fail exactly where
-  [ERRATA.md](ERRATA.md) says they do.
-- **Next:** WP-C (the normal form of Lemma 3.2.4, for every prime), then the two
-  headline theorems. See [WORKPLAN.md](WORKPLAN.md).
+  2-adic form; Lemma 3.2.4's normal form, for every prime; Proposition 3.1.1; and both
+  headline theorems — **Theorem 3.1.2\*** (all ideals of norm `p^m` at a conductor
+  prime) and **Corollary 3.1.3\*** (the invertible ones), in their corrected forms —
+  with the glue to arbitrary norms; and the localization lemmas 3.2.2, 3.2.7, 3.2.8 with
+  "invertible ⟺ locally principal". **All of Chapter 3 is proved: the library contains
+  no `sorry`,** and every headline depends only on the three standard axioms.
+- **Not formalized:** Chapter 2 (the Gross–Zagier, Dorman and Lauter–Viray statements),
+  and the theorems of the research layer below, of which only the closed forms are Lean
+  definitions.
+- **Question 3.0.1 has an answer** ([proofs/q-3-0-1.md](proofs/q-3-0-1.md)): the count in
+  Lauter–Viray's formula is, prime by prime, a count of vertices in a Bruhat–Tits tree
+  (Theorems A, B), with no coprimality between `m` and the conductors; and the factor at
+  the prime `ℓ` itself is an intersection number of two divisors of quasi-canonical
+  liftings, given by the Gross–Keating formula (Theorem F). Together they give
+  `v_ℓ(J(d₁, d₂))` for **every** pair of discriminants and every prime, including `ℓ`
+  dividing both conductors. Proved in prose given cited results, not refereed, and
+  audited against class-polynomial resultants.
+- **Next:** the Chapter 2 statement layer (needs the source papers in `papers/`), and
+  the open items of Question 3.0.1. See [WORKPLAN.md](WORKPLAN.md).
 
 ## Orientation
 
@@ -36,7 +46,9 @@ Formalization of *Singular Moduli and the Ideal Class Group*
 - [blueprint/](blueprint/) — the LaTeX blueprint; [docs/blueprint.pdf](docs/blueprint.pdf)
   is the compiled copy, [docs/proof-map.html](docs/proof-map.html) the dependency graph.
 - `singular_moduli/` — the Lean code (lake project, Mathlib `v4.28.0`).
-- `scripts/audit_counts.py` — the independent enumeration oracle.
+- `scripts/audit_counts.py` — the independent enumeration oracle for Chapter 3.
+- `scripts/audit_singular_moduli.py` — the oracle for Chapter 2 and Question 3.0.1:
+  `J(d₁, d₂)` from Hilbert class polynomials (needs `cypari2`).
 - `thesis.pdf`, `papers/` — not tracked (gitignored).
 
 ## Build and check
@@ -49,5 +61,9 @@ cd singular_moduli && lake exe cache get && lake build
 python3 scripts/audit_counts.py
 ```
 
-The build is expected to report exactly the frozen `sorry` warnings and nothing else.
+```bash
+python3 scripts/audit_singular_moduli.py --quick
+```
+
+The build is expected to complete with no warnings: there is no `sorry` left.
 `main` is PR-gated and CI must be green.

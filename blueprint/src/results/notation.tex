@@ -10,6 +10,7 @@
     QuadraticOrder.normEval, QuadraticOrder.idealIndex,
     QuadraticOrder.idealCount, QuadraticOrder.IsInvertibleIdeal,
     QuadraticOrder.invertibleIdealCount, QuadraticOrder.rootCountMod}
+  \leanok
   Throughout the Chapter~3 development the following notation is in force.
   \begin{enumerate}
     \item[(N1)] \textbf{Discriminants.} An integer $d$ is a \emph{discriminant} if
@@ -69,8 +70,7 @@
           [\mathcal{O}_d : \mathfrak{a}] = n\}.
       \]
       Both sets are finite. $r_d$ is the count of Theorem~3.1.2*, $R_d$ that of
-      Corollary~3.1.3*; the thesis prints both with the same display (ERRATA~E6.1), we
-      never do.
+      Corollary~3.1.3*; the thesis prints both with the same display, we never do.
     \item[(N8)] \textbf{Standing local setup.} The Chapter~3 counting results assume:
       $d < 0$ an imaginary quadratic discriminant, $d = Df^2$ with $D$ fundamental, and
       $p$ a rational prime with $p \mid f$; write $w := v_p(f) \geq 1$ ($v_p$ the
@@ -78,8 +78,8 @@
       the $d, D, f, p$ hypotheses are bundled as the class
       \texttt{ConductorPrimeSetup}; $w$ is derived notation (not a field of the bundle)
       and $m$ is a separate parameter carried by each statement.
-    \item[(N9)] \textbf{The valuation $v$.} Following ERRATA E6.8/E4, $v_p(d/4)$ is
-      notation:
+    \item[(N9)] \textbf{The valuation $v$.} The symbol $v_p(d/4)$ is notation, not the
+      valuation of the rational number $d/4$ (which need not be an integer):
       \[
         v := v_p(d/4) :=
         \begin{cases}
@@ -93,7 +93,7 @@
       ($v_2(D) \in \{0,2,3\}$).
     \item[(N10)] \textbf{Parity flag.} $\varepsilon = \varepsilon(m) := 1$ if $m$ is even,
       $0$ if $m$ is odd; equivalently $\varepsilon(m) = 1 - (m \bmod 2)$.
-      \emph{Warning} (ERRATA E6.6): this is the reverse of the natural parity indicator;
+      \emph{Warning}: this is the reverse of the natural parity indicator;
       the convention is the thesis's own and is kept.
     \item[(N11)] \textbf{Kronecker symbol at $p$.} For fundamental $D$,
       \[
@@ -108,24 +108,34 @@
       the cases being exhaustive since odd fundamental $D$ is $\equiv 1 \pmod 4$. Then
       $p$ splits in $\mathcal{O}_K$ iff $\chi_p(D) = 1$, is inert iff $\chi_p(D) = -1$,
       ramifies iff $\chi_p(D) = 0$ iff $p \mid D$. All corrected Chapter~3 statements are
-      phrased $p$-uniformly through $\chi_p(D)$ (ERRATA E4); there are no separate
-      $p = 2$ displays.
+      phrased $p$-uniformly through $\chi_p(D)$; there are no separate $p = 2$
+      displays.
     \item[(N12)] \textbf{Square-root and polynomial-root counts.} For $n \geq 1$ and
       $c \in \mathbb{Z}$,
       \[
         \mathrm{rc}(c; n) := \#\{x \in \mathbb{Z}/n\mathbb{Z} : x^2 \equiv c \bmod n\},
       \]
-      the quantity computed by Lemma~3.2.6 for $n = p^s$, $c = p^{2r}u$, $p \nmid u$.
-      Distinct from it is the count of roots of the defining polynomial,
-      $\#\{A \in \mathbb{Z}/N\mathbb{Z} : g(A) \equiv 0 \bmod N\}$ ($N \geq 1$), into
-      which the normal-form bijection (Lemma~3.2.4) converts ideal counting and which
-      Lemma~3.2.6 evaluates after completing the square (Lean:
-      \texttt{rootCountMod}; the square-root count is \texttt{cardSqrts}).
-    \item[(N13)] \textbf{Name-collision resolutions} (ERRATA E6.7):
+      the quantity computed by Lemma~3.2.6 for $n = p^s$, $c = p^{2r}u$, $p \nmid u$
+      (written $N_s(c)$ there). Distinct from it is the count of roots of the defining
+      polynomial,
+      \[
+        \rho_d(N) := \#\{A \in \mathbb{Z}/N\mathbb{Z} : g(A) \equiv 0 \bmod N\}
+        \qquad (N \geq 1),
+      \]
+      into which the normal-form bijection (Lemma~3.2.4) converts ideal counting and
+      which Lemma~3.2.6 evaluates after completing the square (Lean:
+      \texttt{rootCountMod}; the square-root count is \texttt{cardSqrts}). It is used
+      for prime powers $N = p^i$, and $\rho_d(p^0) = 1$. The subscript is the
+      discriminant of the order: for the maximal order $\mathcal{O}_D$ the root count
+      is $\rho_D(N)$. The root count is never written $R(i)$; the letter $R$ is
+      reserved for the invertible-ideal count $R_d$ of (N7).
+    \item[(N13)] \textbf{Name-collision resolutions.} The thesis uses each of the
+      following symbols with several unrelated meanings; here:
       \begin{itemize}
         \item $R_d(n)$ always denotes the invertible-ideal count (N7); Dorman's
           maximal-order count (thesis \S 2.3) is written $R^{\mathrm{Dor}}(n)$ in
-          Chapter~2 documents.
+          Chapter~2 documents, and the number of roots of $g$ modulo $p^i$ is
+          $\rho_d(p^i)$ (N12).
         \item $\varepsilon(m)$ always denotes the parity flag (N10); the Gross--Zagier
           character is $\epsilon_{\mathrm{GZ}}$ and the Lauter--Viray weight
           $\tilde\epsilon$ in Chapter~2 documents.
@@ -146,11 +156,13 @@
   \uses{notation}
   (i) The symbols $\chi_p(D)$ and the $p = 2$ branch of $v = v_p(d/4)$ do not appear in
   thesis \S 1.2; they are introduced so the \emph{corrected} Theorem~3.1.2* and
-  Corollary~3.1.3* (ERRATA E1--E5) can be stated once, $p$-uniformly, instead of via the
-  thesis's partly false five-case $p = 2$ display.
+  Corollary~3.1.3* can be stated once, $p$-uniformly, instead of via the thesis's
+  five-case $p = 2$ display, two cases of which are false (see the corrections recorded
+  after Theorem~\ref{thm-3-1-2}).
   (ii) $\varepsilon$ is promoted from an inline definition in Thm~3.1.2 to standing
-  notation named \texttt{epsilonEven}, defusing the reversed-parity trap (E6.6) and the
-  triple $\epsilon$-collision (E6.7).
+  notation named \texttt{epsilonEven}, defusing the reversed-parity trap and the
+  threefold use of $\epsilon$ in the thesis (the Gross--Zagier character, the parity
+  flag, the Lauter--Viray weight).
   (iii) Invertibility is \emph{defined} by the product-principal condition (N6); the
   thesis's ``locally principal'' description becomes a proved equivalence.
   (iv) The norm of an ideal is \emph{defined} as the index (N5); the thesis uses

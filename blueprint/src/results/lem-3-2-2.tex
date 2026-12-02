@@ -1,137 +1,122 @@
-% Lemma 3.2.2 — the localization at the unique prime over p
-% Blueprint node for proofs/lem-3-2-2.md. Statement carries the standing
-% hypothesis p | f explicitly (ERRATA E6.2); it is FALSE for split p.
+% Lemma 3.2.2 — the localization at the unique prime over p.
+% Blueprint twin of proofs/lem-3-2-2.md. The statement carries the standing
+% hypothesis p | f of thesis §3.2 explicitly (ERRATA E6.2); it is false for a
+% split prime (remark below).
+
+\begin{lemma}[The norm detects the prime over $p$]
+  \label{lem-3-2-2-norm}
+  \lean{QuadraticOrder.intCast_mem_iff_dvd_of_natCast_mem,
+    QuadraticOrder.conj_mem_iff_of_natCast_mem,
+    QuadraticOrder.add_smul_tau_mem_iff_dvd_normForm,
+    QuadraticOrder.exists_mul_conj_eq_intCast_of_notMem}
+  \leanok
+  \uses{notation, infra-units-conj, prop-3-2-1-unique-prime}
+  Let $d = Df^2 < 0$ be an imaginary quadratic discriminant with $D$
+  fundamental and $f \ge 1$ the conductor, let
+  $\mathcal{O} = \mathcal{O}_d = \mathbb{Z}[\tau]$, and let
+  $N(\alpha) = \alpha\bar\alpha$ be the norm. Let $p$ be a rational prime with
+  $p \mid f$ and let $\mathfrak{P}$ be the prime ideal of $\mathcal{O}$
+  containing $p$, which is unique by
+  Proposition~\ref{prop-3-2-1-unique-prime}. Then:
+  \begin{enumerate}
+    \item an integer $n$ lies in $\mathfrak{P}$ if and only if $p \mid n$;
+    \item $\mathfrak{P}$ is stable under conjugation:
+      $\bar\alpha \in \mathfrak{P}$ if and only if $\alpha \in \mathfrak{P}$;
+    \item for every $\alpha \in \mathcal{O}$,
+      \[
+        \alpha \in \mathfrak{P} \iff p \mid N(\alpha) .
+      \]
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \uses{infra-units-conj, prop-3-2-1-unique-prime}
+  (1) If $p \mid n$ then $n \in p\mathcal{O} \subseteq \mathfrak{P}$. If
+  $p \nmid n$, choose integers $u, v$ with $un + vp = 1$; if $n$ were in
+  $\mathfrak{P}$, so would be $1$, and $\mathfrak{P}$ is proper.
+
+  (2) Conjugation is a ring automorphism of $\mathcal{O}$
+  (Lemma~\ref{infra-units-conj}) fixing $p$, so
+  $\overline{\mathfrak{P}}$ is a prime ideal containing $p$. There is only
+  one such prime, hence $\overline{\mathfrak{P}} = \mathfrak{P}$.
+
+  (3) If $\alpha \in \mathfrak{P}$, then $N(\alpha) = \alpha\bar\alpha$ is an
+  integer in $\mathfrak{P}$, so $p \mid N(\alpha)$ by (1). Conversely, if
+  $p \mid N(\alpha)$ then $\alpha\bar\alpha \in \mathfrak{P}$ by (1); as
+  $\mathfrak{P}$ is prime, $\alpha \in \mathfrak{P}$ or
+  $\bar\alpha \in \mathfrak{P}$, and the second case gives
+  $\alpha \in \mathfrak{P}$ by (2).
+\end{proof}
 
 \begin{lemma}[Localization at the unique prime over $p$]
   \label{lem-3-2-2}
   \lean{QuadraticOrder.exists_int_denominator,
-    QuadraticOrder.isUnit_algebraMap_atPrime_iff_not_dvd_norm,
-    QuadraticOrder.existsUnique_isPrime_mem_of_dvd_conductor}
-  \uses{notation, prop-3-2-1}
-  Let $d = Df^2 < 0$ be an imaginary quadratic discriminant with $D$ fundamental
-  and $f \ge 1$ the conductor, and let
-  $\mathcal{O} = \mathcal{O}_d = \mathbb{Z}[\tau]$, $\tau = (d + \sqrt{d})/2$,
-  with $g(x) = x^2 - dx + \frac{d^2 - d}{4}$ the minimal polynomial of $\tau$,
-  $N(\alpha) = \alpha\bar\alpha$ the norm, and
+    QuadraticOrder.isUnit_algebraMap_atPrime_iff_not_dvd_norm}
+  \leanok
+  \uses{notation, lem-3-2-2-norm}
+  Keep the notation of Lemma~\ref{lem-3-2-2-norm}; in particular $p \mid f$ and
+  $\mathfrak{P}$ is the prime of $\mathcal{O}$ containing $p$. Let
+  $\mathcal{O}_{\mathfrak{P}}$ be the localization of $\mathcal{O}$ at
+  $\mathfrak{P}$ and
   $\mathbb{Z}_{(p)} = \{a/t : a, t \in \mathbb{Z},\ p \nmid t\}$.
-  Assume $p$ is a rational prime with $p \mid f$. Then:
   \begin{enumerate}
-    \item[(0)] $\mathcal{O}$ has exactly one prime ideal $\mathfrak{P}$ lying
-      over $p$, namely $\mathfrak{P} = (p, \tau - A_0)$ where $x - A_0$ is the
-      unique monic irreducible factor of $g \bmod p$ ($A_0 = 0$ for odd $p$;
-      $A_0 \equiv d/4 \pmod 2$ for $p = 2$); in particular $p$ is not split in
-      $\mathcal{O}$ and $\mathcal{O}/\mathfrak{P} \cong \mathbb{F}_p$.
-    \item[(i)] (\emph{Integer denominators.}) Every $z$ in the localization
-      $\mathcal{O}_{\mathfrak{P}} = \{\alpha/\beta : \alpha \in \mathcal{O},\
-      \beta \in \mathcal{O} \setminus \mathfrak{P}\} \subseteq K = \mathbb{Q}(\sqrt{d})$
-      can be written $z = \alpha/t$ with $\alpha \in \mathcal{O}$,
-      $t \in \mathbb{Z}$, $p \nmid t$; equivalently, inside $K$,
+    \item[(i)] (\emph{Integer denominators.}) Every
+      $z \in \mathcal{O}_{\mathfrak{P}}$ can be written $z = \alpha/t$ with
+      $\alpha \in \mathcal{O}$, $t \in \mathbb{Z}$ and $p \nmid t$. Conversely
+      every such fraction lies in $\mathcal{O}_{\mathfrak{P}}$, so that
       \[
         \mathcal{O}_{\mathfrak{P}}
           = \mathbb{Z}_{(p)}[\tau]
           = \mathbb{Z}_{(p)} + \mathbb{Z}_{(p)}\tau .
       \]
-    \item[(ii)] (\emph{Unit criterion.}) For $\alpha = x + y\tau \in \mathcal{O}$,
-      the image of $\alpha$ in $\mathcal{O}_{\mathfrak{P}}$ is a unit if and
-      only if $p \nmid N(\alpha) = x^2 + dxy + \frac{d^2 - d}{4}y^2$ in
-      $\mathbb{Z}$.
+    \item[(ii)] (\emph{Unit criterion.}) For $x, y \in \mathbb{Z}$, the image of
+      $x + y\tau$ in $\mathcal{O}_{\mathfrak{P}}$ is a unit if and only if
+      $p \nmid N(x + y\tau) = x^2 + dxy + \frac{d^2 - d}{4}y^2$.
   \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-  \uses{prop-3-2-1}
-  \textbf{Step 0 (uniqueness of the prime over $p$).}
-  By Proposition~\ref{prop-3-2-1}, the primes of $\mathcal{O}$ containing $p$
-  are exactly the ideals $p\mathcal{O} + (g_i(\tau))$ where $\bar g_i$ runs over
-  the monic irreducible factors of $\bar g := g \bmod p$ in $\mathbb{F}_p[x]$.
-  We claim $\bar g$ is the square of a monic linear polynomial. If $p$ is odd,
-  $p \mid f$ gives $p^2 \mid d$, and
-  $v_p\bigl(\frac{d^2-d}{4}\bigr) = v_p(d(d-1)) = v_p(d) \ge 2$ since $v_p(4)=0$
-  and $p \nmid d-1$; hence $\bar g = x^2$. If $p = 2$, then $2 \mid f$ gives
-  $4 \mid f^2 \mid d$, the linear term $-dx$ vanishes mod $2$, and the constant
-  term satisfies $\frac{d^2-d}{4} = \frac{d}{4}(d-1) \equiv \frac{d}{4} \pmod 2$
-  because $d - 1$ is odd; hence $\bar g = x^2$ when $8 \mid d$ and
-  $\bar g = x^2 + 1 = (x+1)^2$ when $v_2(d) = 2$. In all cases
-  $\bar g = (x - \bar A_0)^2$ has a single monic irreducible factor, so
-  $\mathfrak{P} = (p, \tau - A_0)$ is the unique prime of $\mathcal{O}$
-  containing $p$, with $\mathcal{O}/\mathfrak{P} \cong
-  \mathbb{F}_p[x]/(x - \bar A_0) \cong \mathbb{F}_p$. Any prime containing $p$
-  lies over $p$: $\mathfrak{P} \cap \mathbb{Z}$ is a proper ideal of
-  $\mathbb{Z}$ containing the maximal ideal $p\mathbb{Z}$, hence equals
-  $p\mathbb{Z}$. This proves (0); in particular $p$ is not split in
-  $\mathcal{O}$.
+  \uses{lem-3-2-2-norm}
+  (ii) An element $\alpha$ of a commutative ring becomes a unit of the
+  localization at a prime $\mathfrak{P}$ if and only if
+  $\alpha \notin \mathfrak{P}$. By Lemma~\ref{lem-3-2-2-norm}(3) this means
+  $p \nmid N(\alpha)$.
 
-  \textbf{Step 1 ($\mathfrak{P}$ is stable under conjugation).}
-  Conjugation $\iota : \alpha \mapsto \bar\alpha$ restricts to a ring
-  automorphism of $\mathcal{O}$, since $\iota(x + y\tau) = (x + yd) - y\tau
-  \in \mathcal{O}$ and $\iota$ is an involutive field automorphism of $K$.
-  Thus $\iota(\mathfrak{P})$ is a prime ideal of $\mathcal{O}$ containing
-  $\iota(p) = p$, and the uniqueness of Step~0 gives
-  $\iota(\mathfrak{P}) = \mathfrak{P}$.
-
-  \textbf{Step 2 (norm detects membership in $\mathfrak{P}$).}
-  We claim: for $\alpha \in \mathcal{O}$,
-  $\alpha \in \mathfrak{P} \iff p \mid N(\alpha)$.
-  ($\Rightarrow$) If $\alpha \in \mathfrak{P}$ then
-  $\bar\alpha \in \iota(\mathfrak{P}) = \mathfrak{P}$ by Step~1, so
-  $N(\alpha) = \alpha\bar\alpha \in \mathfrak{P} \cap \mathbb{Z} = p\mathbb{Z}$.
-  ($\Leftarrow$) If $p \mid N(\alpha)$ then
-  $\alpha\bar\alpha \in p\mathbb{Z} \subseteq \mathfrak{P}$; since
-  $\mathfrak{P}$ is prime, $\alpha \in \mathfrak{P}$ or
-  $\bar\alpha \in \mathfrak{P}$, and in the latter case applying $\iota$ gives
-  $\alpha = \iota(\bar\alpha) \in \iota(\mathfrak{P}) = \mathfrak{P}$.
-
-  \textbf{Step 3 (proof of (ii)).}
-  Since $\mathcal{O}_{\mathfrak{P}} \subseteq K$ with $K$ a field, an element of
-  $\mathcal{O}_{\mathfrak{P}}$ is a unit iff it is nonzero and its inverse in
-  $K$ lies in $\mathcal{O}_{\mathfrak{P}}$. If $\alpha \notin \mathfrak{P}$,
-  then $\alpha \ne 0$ and $1/\alpha \in \mathcal{O}_{\mathfrak{P}}$ by
-  definition, so $\alpha$ is a unit. If $\alpha \in \mathfrak{P}$ were a unit,
-  write $1/\alpha = \gamma/\delta$ with $\gamma \in \mathcal{O}$,
-  $\delta \notin \mathfrak{P}$; then $\delta = \alpha\gamma \in \mathfrak{P}$,
-  a contradiction. Hence $\alpha$ is a unit in $\mathcal{O}_{\mathfrak{P}}$
-  iff $\alpha \notin \mathfrak{P}$, which by Step~2 holds iff
-  $p \nmid N(\alpha)$. Expanding $N(x + y\tau)$ via
-  $\tau + \bar\tau = d$ and $\tau\bar\tau = \frac{d^2-d}{4}$ gives the stated
-  form.
-
-  \textbf{Step 4 (proof of (i)).}
-  If $t \in \mathbb{Z}$ with $p \nmid t$, then
-  $t \notin \mathfrak{P}$ (as $\mathfrak{P} \cap \mathbb{Z} = p\mathbb{Z}$),
-  so $\alpha/t \in \mathcal{O}_{\mathfrak{P}}$ for all $\alpha \in \mathcal{O}$;
-  this inclusion holds for any prime over any $p$. Conversely, let
-  $z = \alpha/\beta \in \mathcal{O}_{\mathfrak{P}}$ with $\alpha \in \mathcal{O}$
-  and $\beta \in \mathcal{O} \setminus \mathfrak{P}$. By Step~2,
-  $p \nmid N(\beta)$, and $N(\beta) \neq 0$ since $\beta \neq 0$. Then
+  (i) A denominator outside $\mathfrak{P}$ can be replaced by its norm. Let
+  $z = \alpha/\beta$ with $\alpha \in \mathcal{O}$ and
+  $\beta \notin \mathfrak{P}$, and put
+  $t := N(\beta) = \beta\bar\beta \in \mathbb{Z}$. Then $p \nmid t$ by
+  Lemma~\ref{lem-3-2-2-norm}(3), and
   \[
-    z = \frac{\alpha}{\beta}
-      = \frac{\alpha\bar\beta}{\beta\bar\beta}
-      = \frac{\alpha\bar\beta}{N(\beta)},
+    z \cdot t = \frac{\alpha}{\beta}\cdot\beta\bar\beta = \alpha\bar\beta
+      \in \mathcal{O},
   \]
-  with numerator $\alpha\bar\beta \in \mathcal{O}$ and integer denominator
-  $t = N(\beta)$ prime to $p$. Finally, bringing coordinates to a common
-  denominator,
-  $\{\alpha/t : \alpha \in \mathcal{O},\, t \in \mathbb{Z},\, p \nmid t\}
-    = \mathbb{Z}_{(p)} + \mathbb{Z}_{(p)}\tau$,
-  and $\mathbb{Z}_{(p)}[\tau] = \mathbb{Z}_{(p)} + \mathbb{Z}_{(p)}\tau$
-  because $\tau$ satisfies the monic quadratic $g$ over
-  $\mathbb{Z} \subseteq \mathbb{Z}_{(p)}$.
+  so $z = \alpha\bar\beta/t$. Conversely an integer $t$ with $p \nmid t$ is
+  not in $\mathfrak{P}$ by Lemma~\ref{lem-3-2-2-norm}(1), so $\alpha/t \in
+  \mathcal{O}_{\mathfrak{P}}$ for every $\alpha \in \mathcal{O}$. Bringing
+  coordinates to a common denominator, the set of these fractions is
+  $\mathbb{Z}_{(p)} + \mathbb{Z}_{(p)}\tau$, which is the ring
+  $\mathbb{Z}_{(p)}[\tau]$ because $\tau^2 = d\tau - \frac{d^2-d}{4}$.
 \end{proof}
 
-\paragraph{Remark (failure for split $p$; ERRATA E6.2).}
-Both (i) and (ii) are \emph{false} without the hypothesis $p \mid f$ (more
-precisely, without the uniqueness of the prime over $p$ that it forces). For
-$d = -4$, $\mathcal{O} = \mathbb{Z}[i]$, $p = 5 = (2+i)(2-i)$,
-$\mathfrak{P} = (2+i)$: the element $2 - i \notin \mathfrak{P}$ is a unit of
-$\mathcal{O}_{\mathfrak{P}}$ although $5 \mid N(2-i) = 5$, violating (ii); and
-$1/(2-i) = (2+i)/5 \in \mathcal{O}_{\mathfrak{P}}$ admits no integer
-denominator prime to $5$ (from $t(2+i) = 5\alpha$ one gets $t = (2-i)\alpha$,
-whence $t^2 = 5N(\alpha)$ and $5 \mid t$), violating (i). The thesis states the
-lemma for an arbitrary prime with the hypothesis ``$p$ not split in
-$\mathcal{O}$''; following ERRATA E6.2 the blueprint version carries the
-standing hypothesis $p \mid f$ under which non-splitness is proved (Step~0)
-rather than assumed. The thesis's original proof of Step~2 factors
-$N(\beta) = [\mathcal{O} : \beta\mathcal{O}]$ into local indices over the
-primary components of $\beta\mathcal{O}$; the conjugation argument above is an
-equivalent, formalization-friendly replacement resting on the same pivot
-(uniqueness of the prime over $p$).
+\begin{remark}[The hypothesis; failure for a split prime]
+  \label{lem-3-2-2-split}
+  \uses{lem-3-2-2}
+  The hypothesis $p \mid f$ enters only through the uniqueness of the prime
+  containing $p$, so both lemmas hold, with the same proofs, for every rational
+  prime with a single prime of $\mathcal{O}$ over it; this is the generality in
+  which the thesis states Lemma 3.2.2 (``$p$ not split in $\mathcal{O}$'').
+  They are false for a split prime. Take $d = -4$,
+  $\mathcal{O} = \mathbb{Z}[i]$, $p = 5 = (2+i)(2-i)$ and
+  $\mathfrak{P} = (2+i)$. The element $2 - i$ is not in $\mathfrak{P}$, so it
+  is a unit of $\mathcal{O}_{\mathfrak{P}}$, although $5 \mid N(2-i) = 5$; and
+  its inverse $(2+i)/5$ has no integer denominator prime to $5$, since
+  $t(2+i) = 5\alpha$ gives $t = (2-i)\alpha$ and $t^2 = 5N(\alpha)$. Here
+  conjugation exchanges the two primes over $5$.
+
+  The thesis proves $\beta \notin \mathfrak{P} \Rightarrow p \nmid N(\beta)$
+  by factoring $N(\beta) = [\mathcal{O} : \beta\mathcal{O}]$ into local indices
+  over the primary components of $\beta\mathcal{O}$; the conjugation argument
+  rests on the same fact (one prime over $p$) and needs neither the primary
+  decomposition nor the multiplicativity of the index.
+\end{remark}

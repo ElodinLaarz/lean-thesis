@@ -1,3 +1,4 @@
+import ForMathlib.RingTheory.Ideal.LocallyPrincipal
 import QuadraticOrder.Basic
 import QuadraticOrder.Norm
 import QuadraticOrder.Discriminant
@@ -7,19 +8,42 @@ import QuadraticOrder.Domain
 import QuadraticOrder.Defs.Setup
 import QuadraticOrder.Defs.Counting
 import QuadraticOrder.RootCounting
+import QuadraticOrder.RootCounting.CompleteSquare
+import QuadraticOrder.RootCounting.Symbol
+import QuadraticOrder.RootCounting.ConductorValuation
+import QuadraticOrder.RootCounting.Order
 import QuadraticOrder.Prime
 import QuadraticOrder.Prime.ConductorPrime
 import QuadraticOrder.Index.Basic
 import QuadraticOrder.Index.Primary
 import QuadraticOrder.Index.Invertible
+import QuadraticOrder.Index.InvertibleBasic
+import QuadraticOrder.Index.InvertibleCoprime
 import QuadraticOrder.Units
 import QuadraticOrder.CanonicalForm
+import QuadraticOrder.CanonicalForm.Membership
+import QuadraticOrder.CanonicalForm.Index
+import QuadraticOrder.CanonicalForm.Uniqueness
+import QuadraticOrder.CanonicalForm.Existence
+import QuadraticOrder.CanonicalForm.Count
 import QuadraticOrder.CanonicalForm.Bijection
+import QuadraticOrder.CanonicalForm.Invertible
 import QuadraticOrder.Localization
+import QuadraticOrder.RootCounting.IntegerRoots
+import QuadraticOrder.RootCounting.Maximal
+import QuadraticOrder.RootCounting.CoprimeConductor
 import QuadraticOrder.MaximalCase
 import QuadraticOrder.IdealCount
 import QuadraticOrder.InvertibleCount
+import QuadraticOrder.InvertibleCount.Summation
+import QuadraticOrder.InvertibleCount.RootLift
+import QuadraticOrder.InvertibleCount.Levels
+import QuadraticOrder.InvertibleCount.Uniform
+import QuadraticOrder.InvertibleCount.Torus
 import QuadraticOrder.Glue
+import QuadraticOrder.Extensions.LocalFactor
+import QuadraticOrder.Extensions.LocalFactorVectors
+import QuadraticOrder.Extensions.EllFactor
 import QuadraticOrder.Harness.Enumerate
 import QuadraticOrder.Harness.Regression
 import QuadraticOrder.Harness.AxiomAudit
@@ -43,6 +67,6 @@ development order: definitions, arithmetic engines, order infrastructure,
 headline counting results, glue, and finally the independent test oracle and
 the axiom audit.
 
-**Status.** WP-0 import hub.  Frozen statement stubs remain in their owning
-work-package files until those packages are completed.
+**Status.** WP-0 import hub.  Every statement frozen by WP-0 is proved in its
+owning work-package file (the last five by WP-D); the library has no `sorry`.
 -/

@@ -4,10 +4,18 @@ import QuadraticOrder.Index.Basic
 import QuadraticOrder.Index.Primary
 import QuadraticOrder.Units
 import QuadraticOrder.CanonicalForm
+import QuadraticOrder.CanonicalForm.Bijection
 import QuadraticOrder.Discriminant
 import QuadraticOrder.Conj
 import QuadraticOrder.Domain
 import QuadraticOrder.RootCounting
+import QuadraticOrder.IdealCount
+import QuadraticOrder.MaximalCase
+import QuadraticOrder.Index.Invertible
+import QuadraticOrder.InvertibleCount
+import QuadraticOrder.Glue
+import QuadraticOrder.InvertibleCount.Torus
+import QuadraticOrder.Localization
 
 /-!
 # Axiom audit (build-time gate)
@@ -36,8 +44,9 @@ the allowed list.
 headline names to a block below in the same pull request.  A name listed here
 that still depends on `sorry` breaks the build; that is the point.
 
-**Status.** Covers WP-0 foundations, WP-A, WP-A2 and WP-B.  WP-C … WP-H add
-their headlines as they land.
+**Status.** Covers WP-0 foundations, WP-A, WP-A2, WP-B, WP-C, WP-D (D1–D4), WP-E,
+WP-F, WP-G and WP-H (H1, H2, H3).  With WP-D the last frozen `sorry` stubs are
+proved: the library contains no `sorry`.
 -/
 
 open Lean Elab Command in
@@ -85,5 +94,191 @@ assert_standard_axioms
   cardSqrts_prime_pow_even_val cardSqrts_odd_val_eq_zero cardSqrts_zero
   cardSqrts_two cardSqrts_four_odd cardSqrts_eight cardSqrts_two_pow_even_val
   ZMod.sqrtCard_two_pow_unit
+
+/-! ## WP-C: the normal form (Lemma 3.2.4), every prime and every `d`
+
+The first block lists the five statements frozen by WP-0
+(`CanonicalForm/Bijection.lean`); the second the general lemmas C1–C6 they
+specialize (`CanonicalForm/{Membership,Index,Uniqueness,Existence,Count}.lean`). -/
+
+assert_standard_axioms
+  idealIndex_canonicalIdeal canonicalIdeal_minimal_pow exists_canonicalIdeal_eq
+  canonicalIdeal_inj idealCount_prime_pow_eq_sum_rootCount
+
+assert_standard_axioms
+  pow_eq_pow_mul_pow_of_add_eq
+  add_smul_tau_mem_canonicalIdeal_iff intCast_mem_canonicalIdeal_iff
+  natCast_pow_mem_canonicalIdeal_iff_of_prime canonicalIdeal_minimal_pow_of_prime
+  idealIndex_canonicalIdeal_eq_pow
+  canonicalAdmissible_congr canonicalIdeal_eq_of_modEq canonicalIdeal_eq_iff_of_prime
+  exists_canonicalIdeal_eq_of_prime
+  eval_map_poly_intCast_eq_zero_iff canonicalAdmissible_iff_eval_eq_zero
+  canonicalParamIdeal coe_canonicalParamIdeal canonicalParamIdeal_bijective
+  canonicalIdealEquiv coe_canonicalIdealEquiv_apply
+  idealCount_prime_pow_eq_sum_rootCount_of_prime
+
+/-! ## WP-F: Theorem 3.1.2* (headline #1) and the root-count table (F0–F2)
+
+The second block follows the files `RootCounting/{CompleteSquare,Symbol,
+ConductorValuation,Order}.lean`; the rows of Corollary U are in the namespace
+`RootTable`. -/
+
+assert_standard_axioms
+  idealCount_prime_pow_of_le idealCount_prime_pow_ramified idealCount_prime_pow_inert
+  idealCount_prime_pow_split
+
+assert_standard_axioms
+  idealCount_prime_pow_eq_sum_range
+  rootCountMod_eq_card_filter rootCountMod_one rootCountMod_eq_cardSqrts_of_odd
+  rootCountMod_eq_cardSqrts_of_four_dvd rootCountMod_prime_pow_eq_cardSqrts
+  rootCountMod_two_pow_eq_cardSqrts
+  kroneckerAtPrime_of_ne_two kroneckerAtPrime_two kroneckerAtPrime_eq_zero_iff_of_ne_two
+  kroneckerAtPrime_two_eq_one_iff kroneckerAtPrime_two_eq_neg_one_iff
+  kroneckerAtPrime_two_eq_zero_iff_of_emod_four kroneckerAtPrime_two_eq_zero_iff
+  not_dvd_of_kroneckerAtPrime_ne_zero IsInert.not_dvd IsSplit.not_dvd
+  IsFundamentalDiscriminant.emod_four IsFundamentalDiscriminant.emod_eight_cases
+  IsFundamentalDiscriminant.not_sq_dvd_of_ne_two
+  ConductorPrimeSetup.emod_four ConductorPrimeSetup.padicValNat_pos
+  ConductorPrimeSetup.exists_eq_pow_mul ConductorPrimeSetup.four_dvd_of_two
+  exists_eq_pow_mul_of_not_dvd exists_eq_pow_mul_of_ne_two_of_dvd exists_div_four_eq_pow_mul
+  exists_div_four_eq_pow_mul_of_four_mod_eight exists_div_four_eq_pow_mul_of_zero_mod_eight
+  valD4_of_ne_two valD4_two exists_eq_pow_valD4_mul_of_ne_two exists_div_four_eq_pow_valD4_mul
+  valD4_of_ne_two_of_not_dvd valD4_of_ne_two_of_dvd valD4_two_of_odd
+  valD4_two_of_four_mod_eight valD4_two_of_zero_mod_eight
+  two_mul_padicValNat_le_valD4_add_two two_mul_padicValNat_le_valD4_of_ramified
+  exists_rootCountMod_eq_cardSqrts_pow_valD4_mul
+  rootCountMod_prime_pow_of_le_valD4 rootCountMod_prime_pow_eq_zero_of_odd_valD4
+  rootCountMod_prime_pow_eq_zero_of_ne_two_of_inert rootCountMod_prime_pow_of_ne_two_of_split
+  rootCountMod_two_pow_valD4_add_one_of_four_mod_eight
+  rootCountMod_two_pow_eq_zero_of_four_mod_eight
+  rootCountMod_two_pow_valD4_add_one_of_odd rootCountMod_two_pow_valD4_add_two_of_odd
+  rootCountMod_two_pow_eq_zero_of_five_mod_eight rootCountMod_two_pow_of_one_mod_eight
+  RootTable.up_to_threshold RootTable.Ramified.at_threshold_succ RootTable.Ramified.above
+  RootTable.Inert.above RootTable.Split.above
+
+/-! ## WP-E: Proposition 3.1.1 (maximal order), by root counts (route R2)
+
+The first block lists the three statements frozen by WP-0 (`MaximalCase.lean`);
+the second the root-count lemmas E1 they rest on
+(`RootCounting/{IntegerRoots,Maximal}.lean`). -/
+
+assert_standard_axioms
+  maximalIdealCount_split maximalIdealCount_inert maximalIdealCount_ramified
+
+assert_standard_axioms
+  eval_map_poly_eq_zero_iff_dvd_normEval rootCountMod_eq_zero rootCountMod_eq_one
+  rootCountMod_eq_two rootCountMod_pow_zero
+  four_mul_normEval normEval_eq_mul_add normEval_add
+  not_dvd_and_exists_dvd_normEval_of_kroneckerAtPrime_eq_one
+  not_dvd_normEval_of_kroneckerAtPrime_eq_neg_one dvd_of_kroneckerAtPrime_eq_zero
+  not_dvd_two_mul_sub_of_dvd_normEval exists_dvd_normEval_pow_succ exists_dvd_normEval_pow
+  dvd_normEval_pow_iff rootCountMod_prime_pow_eq_two rootCountMod_prime_pow_eq_zero
+  exists_dvd_normEval_of_dvd dvd_two_mul_sub_of_dvd_normEval dvd_sub_of_dvd_normEval
+  rootCountMod_prime_eq_one not_sq_dvd_normEval rootCountMod_prime_pow_eq_zero_of_dvd
+  rootCountMod_prime_pow_of_kroneckerAtPrime_eq_one
+  rootCountMod_prime_pow_of_kroneckerAtPrime_eq_neg_one
+  rootCountMod_prime_of_kroneckerAtPrime_eq_zero
+  rootCountMod_prime_pow_of_kroneckerAtPrime_eq_zero
+
+/-! ## WP-G: Corollary 3.1.3* (headline #2) and invertibility, by route R3
+
+The first block lists the five statements frozen by WP-0 (`InvertibleCount.lean`,
+`Index/Invertible.lean`).  The second lists the lemmas G0–G5 they rest on: the
+calculus of invertible ideals (`Index/InvertibleBasic.lean`), the criterion for
+normal-form ideals (`CanonicalForm/Invertible.lean`), the coprime-to-conductor
+induction (`Index/InvertibleCoprime.lean`, with the two-factor CRT bijection exported
+from `Index/Basic.lean`), and the count
+(`InvertibleCount/{Summation,RootLift,Levels,Uniform}.lean`; the table of `E_s` is the
+namespace `ExactRoots`, and (V3) is in `RootCounting/ConductorValuation.lean`). -/
+
+assert_standard_axioms
+  invertibleIdealCount_prime_pow_trivial invertibleIdealCount_prime_pow_ramified
+  invertibleIdealCount_prime_pow_inert invertibleIdealCount_prime_pow_split
+  isInvertibleIdeal_of_coprime_conductor
+
+assert_standard_axioms
+  IsInvertibleIdeal.ne_bot isInvertibleIdeal_span_singleton isInvertibleIdeal_top
+  IsInvertibleIdeal.of_mul_left IsInvertibleIdeal.of_mul_right IsInvertibleIdeal.mul
+  isInvertibleIdeal_mul_iff isInvertibleIdeal_of_mul_eq_span_natCast
+  exists_mul_eq_span_natCast_mul
+  tau_sub_mul_tauConj_sub canonicalIdeal_eq_span_pow_of_eq_two_mul
+  isInvertibleIdeal_canonicalIdeal_of_eq_two_mul canonicalIdeal_mul_span_eq_span_pow
+  isInvertibleIdeal_canonicalIdeal_of_not exists_mem_canonicalIdeal_tau_sub_mul_eq
+  not_isInvertibleIdeal_canonicalIdeal isInvertibleIdeal_canonicalIdeal_iff
+  isInvertibleIdeal_canonicalIdeal_iff_of_dvd
+  sup_span_natCast_mul_sup_span_natCast idealIndex_sup_span_natCast
+  mul_sup_span_natCast_eq_left idealSplitEquiv coe_idealSplitEquiv_fst
+  coe_idealSplitEquiv_snd coe_idealSplitEquiv_symm
+  not_sq_dvd_normEval_of_not_dvd_conductor
+  exists_mul_eq_span_natCast_of_idealIndex_prime_pow
+  exists_mul_eq_span_natCast_of_coprime_conductor
+  card_filter_val_eq_card_filter_range invertibleRootCount invertibleRootCount_zero
+  invertibleRootCount_of_pos card_isInvertibleIdeal_canonicalIdeal
+  invertibleIdealCount_prime_pow_eq_sum_invertibleRootCount
+  invertibleIdealCount_prime_pow_eq_sum_range
+  rootCountMod_eq_card_filter_range card_filter_range_mul_of_mod
+  pow_succ_dvd_normEval_iff_mod mul_invertibleRootCount_add_rootCountMod
+  ConductorPrimeSetup.natCast_dvd ConductorPrimeSetup.isDiscriminant
+  mul_invertibleRootCount_add_rootCountMod_of_setup
+  ExactRoots.below_even ExactRoots.below_odd
+  ExactRoots.Ramified.at_threshold ExactRoots.Ramified.at_threshold_succ
+  ExactRoots.Ramified.above ExactRoots.Inert.at_threshold ExactRoots.Inert.above
+  ExactRoots.Split.at_threshold ExactRoots.Split.above
+  sum_range_invertibleRootCount_two_mul invertibleIdealCount_prime_pow_of_lt_two_mul
+  invertibleIdealCount_prime_pow_of_ramified invertibleIdealCount_prime_pow_of_inert
+  invertibleIdealCount_prime_pow_of_split
+  valD4_le_two_mul_add_one kroneckerAtPrime_eq_zero_of_two_mul_lt_valD4
+
+/-! ## WP-H: prime-power factorization (H1, H2) and transfer to the maximal order (H3)
+
+The first block lists the three statements frozen by WP-0 (`Glue.lean`); the second
+the general forms and the lemmas they rest on. -/
+
+assert_standard_axioms
+  idealCount_eq_prod_primeFactors idealCount_eq_of_coprime_conductor
+  invertibleIdealCount_eq_prod_primeFactors
+
+assert_standard_axioms
+  idealCount_one idealCount_eq_prod_primeFactors_of_pos
+  emod_four_mul_sq normEval_mul_sq_conductor rootCountMod_eq_of_coprime_conductor
+  idealCount_eq_of_coprime_of_eq_mul_sq
+  invertibleIdealCount_one isInvertibleIdeal_iff_sup_span_natCast
+  invertibleIdealCount_multiplicative invertibleIdealCount_eq_prod_primeFactors_of_pos
+
+/-! ## WP-D: the localization suite (Lemmas 3.2.2, 3.2.7, 3.2.8) and Theorem 3
+
+The first block lists the five statements frozen by WP-0 (`Localization/{Basic,
+PrincipalMin,PrincipalEq}.lean`, `Index/Invertible.lean`); the second the lemmas they
+rest on; the third the statements about a general commutative ring behind
+`isInvertibleIdeal_iff_isLocallyPrincipal`
+(`ForMathlib/RingTheory/Ideal/LocallyPrincipal.lean`). -/
+
+assert_standard_axioms
+  exists_int_denominator isUnit_algebraMap_atPrime_iff_not_dvd_norm
+  comap_map_span_tau_sub_eq_canonicalIdeal map_span_tau_sub_eq_iff
+  isInvertibleIdeal_iff_isLocallyPrincipal
+
+assert_standard_axioms
+  intCast_mem_iff_dvd_of_natCast_mem conj_mem_iff_of_natCast_mem
+  add_smul_tau_mem_iff_dvd_normForm exists_mul_conj_eq_intCast_of_notMem
+  normEval_ne_zero canonicalAdmissible_add_padicValInt
+  comap_map_eq_self_of_natCast_pow_mem map_canonicalIdeal_eq_map_span_tau_sub
+  algebraMap_natCast_pow_mem_map_span_tau_sub_iff
+  map_span_tau_sub_eq_iff_canonicalIdeal_eq
+
+assert_standard_axioms
+  Ideal.isPrincipal_of_mul_eq_span_singleton Ideal.exists_mem_forall_mul_mem_of_fg
+  Ideal.isPrincipal_map_of_mul_eq_span_singleton
+  Ideal.mul_colon_eq_span_singleton_of_isPrincipal_map
+  Ideal.exists_mul_eq_span_singleton_iff_isPrincipal_map
+
+/-! ## Research layer: the torus factor (Proposition E of `proofs/q-3-0-1.md`, thesis §3.4)
+
+For `m ≥ 2w` the number of invertible ideals of norm `p^m` is `#T(ℤ/p^w)` times the
+number of ideals of norm `p^{m−2w}` of the maximal order. -/
+
+assert_standard_axioms
+  kroneckerAtPrime_trichotomy torusCard_of_ramified torusCard_of_inert torusCard_of_split
+  torusCard_cast invertibleIdealCount_prime_pow_eq_torusCard_mul
 
 end QuadraticOrder

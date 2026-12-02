@@ -23,12 +23,14 @@ stubs.
 | `QuadraticOrder/Coords.lean`, `Conj.lean`, `Domain.lean` | Coordinates `x + yτ`, conjugation, positive definiteness, `O_d` is a domain |
 | `QuadraticOrder/Defs/` | **Frozen** definitions: standing hypotheses, counting quantities |
 | `QuadraticOrder/Prime/` | Primes of `O_d` over a rational prime (Prop 3.2.1) |
-| `QuadraticOrder/RootCounting/` | Square roots mod `p^s` (Lemma 3.2.6) |
+| `QuadraticOrder/RootCounting/` | Square roots mod `p^s` (Lemma 3.2.6); the splitting symbol (`Symbol.lean`); roots of `g` modulo `p^i` (the tables behind Thm 3.1.2\* and Prop 3.1.1) |
 | `QuadraticOrder/Index/` | Index layer, primary bridge, invertibility interface |
 | `QuadraticOrder/Units.lean` | Units of imaginary quadratic orders |
 | `QuadraticOrder/CanonicalForm*` | Normal form of ideals (Lemma 3.2.4) |
 | `QuadraticOrder/Localization/` | Lemmas 3.2.2, 3.2.7, 3.2.8 |
 | `QuadraticOrder/MaximalCase.lean`, `IdealCount.lean`, `InvertibleCount.lean`, `Glue.lean` | Prop 3.1.1, Thm 3.1.2\*, Cor 3.1.3\*, arbitrary norms |
+| `QuadraticOrder/InvertibleCount/` | Invertible ideals of norm `p^m`: summation formula, the table of exact root counts, the `p`-uniform count, the torus factor of §3.4 |
+| `QuadraticOrder/Extensions/` | Research layer (Question 3.0.1): the closed forms `localFactor` and `ellFactor`, as definitions pinned by `decide` rows |
 | `QuadraticOrder/Harness/` | Brute-force enumerator and regression vectors (test oracle) |
 | `ForMathlib/` | Upstream candidates, at their intended Mathlib paths |
 | `LeanThesisBlueprint.lean` | Import shim for `leanblueprint checkdecls` |

@@ -48,6 +48,21 @@ unstated bridge lemma recorded as ERRATA E6.4(a). See the Remarks.
 > and the counting function $r(n) := \#\{\mathfrak a : [\mathcal O:\mathfrak a] = n\}$ is
 > multiplicative: $r(n_1 n_2) = r(n_1)\, r(n_2)$ whenever $\gcd(n_1, n_2) = 1$.
 >
+> **(3′) Two-factor form of (3)** (`idealSplitEquiv`). Let $m, n \ge 1$ be coprime integers.
+> For an ideal $\mathfrak a$ of index $mn$ put
+> $\mathfrak a_1 := \mathfrak a + m\mathcal O$ and $\mathfrak a_2 := \mathfrak a + n\mathcal O$.
+> Then $[\mathcal O : \mathfrak a_1] = m$, $[\mathcal O : \mathfrak a_2] = n$ and
+> $\mathfrak a_1 \mathfrak a_2 = \mathfrak a$. Conversely, if $\mathfrak b_1, \mathfrak b_2$ are
+> ideals of indices $m, n$, then $[\mathcal O : \mathfrak b_1\mathfrak b_2] = mn$,
+> $\mathfrak b_1\mathfrak b_2 + m\mathcal O = \mathfrak b_1$ and
+> $\mathfrak b_1\mathfrak b_2 + n\mathcal O = \mathfrak b_2$. Hence
+> $\mathfrak a \mapsto (\mathfrak a_1, \mathfrak a_2)$ is a bijection
+> $$\{\mathfrak a : [\mathcal O : \mathfrak a] = mn\} \;\xrightarrow{\;\sim\;}\; \{\mathfrak b_1 : [\mathcal O : \mathfrak b_1] = m\} \times \{\mathfrak b_2 : [\mathcal O : \mathfrak b_2] = n\}$$
+> with inverse $(\mathfrak b_1, \mathfrak b_2) \mapsto \mathfrak b_1\mathfrak b_2$. This is the
+> form in which (3) is formalized, and the bijection itself (not only the equality of
+> cardinalities) is what the invertibility arguments consume (docs *infra-invertibility*,
+> Theorem 6, and *infra-glue*, Step 1.6). It holds for every integer $d$.
+>
 > **(4) Bridge lemma** (ERRATA E6.4(a); `isPrimary_of_idealIndex_prime_pow`). Suppose
 > $p \mid f$. Then:
 > * $g(x) \equiv (x - A)^2 \pmod p$ for some integer $A$, and $\mathcal O$ has a **unique**
@@ -274,6 +289,46 @@ $\#\{\mathfrak b : [\mathcal O : \mathfrak b] = p^0 = 1\} = \#\{\mathcal O\} = 1
 (Lemma 0(4)), so the product may equivalently be extended over all primes.
 $\qquad\blacksquare$
 
+### Proof of (3′) — the two-factor form
+
+This is the argument the Lean development uses (it is the case of two coprime factors of the
+proof of (3), carried out directly, without the primary decomposition of
+$\mathcal O/\mathfrak a$). Let $m, n \ge 1$ be coprime and choose integers $u, v$ with
+$um + vn = 1$; thus $m\mathcal O + n\mathcal O = \mathcal O$. We use Lemma 0(1), (3), part (2),
+Step 1 of the proof of (2) ($IJ = I \cap J$ for comaximal $I, J$), and the fact that for ideals
+$\mathfrak c \subseteq \mathfrak c'$ of finite index, $[\mathcal O : \mathfrak c']$ divides
+$[\mathcal O : \mathfrak c]$ (Lagrange for the subgroup $\mathfrak c'/\mathfrak c$ of
+$\mathcal O/\mathfrak c$).
+
+**(a) $\mathfrak a_1\mathfrak a_2 = \mathfrak a$.** Let $[\mathcal O : \mathfrak a] = mn$,
+$\mathfrak a_1 = \mathfrak a + m\mathcal O$, $\mathfrak a_2 = \mathfrak a + n\mathcal O$. Expanding
+the product,
+$$\mathfrak a_1\mathfrak a_2 \subseteq \mathfrak a\mathfrak a + n\,\mathfrak a + m\,\mathfrak a + mn\,\mathcal O \subseteq \mathfrak a,$$
+because $mn \in \mathfrak a$ (Lemma 0(3)). Conversely
+$\mathfrak a_1 + \mathfrak a_2 \supseteq m\mathcal O + n\mathcal O = \mathcal O$, so
+$\mathfrak a_1\mathfrak a_2 = \mathfrak a_1 \cap \mathfrak a_2 \supseteq \mathfrak a$.
+
+**(b) The indices.** By (a) and part (2),
+$[\mathcal O : \mathfrak a_1]\,[\mathcal O : \mathfrak a_2] = [\mathcal O : \mathfrak a] = mn$.
+Since $m\mathcal O \subseteq \mathfrak a_1$, the index $[\mathcal O : \mathfrak a_1]$ divides
+$[\mathcal O : m\mathcal O] = m^2$ (Lemma 0(1)); it is therefore coprime to $n$, and as it
+divides $mn$ it divides $m$. Likewise $[\mathcal O : \mathfrak a_2]$ divides $n$. Two positive
+integers dividing $m$ and $n$ respectively, with product $mn$, are $m$ and $n$.
+
+**(c) The inverse.** Let $[\mathcal O : \mathfrak b_1] = m$ and $[\mathcal O : \mathfrak b_2] = n$.
+Then $m \in \mathfrak b_1$ and $n \in \mathfrak b_2$ (Lemma 0(3)), so
+$\mathfrak b_1 + \mathfrak b_2 = \mathcal O$ and $[\mathcal O : \mathfrak b_1\mathfrak b_2] = mn$
+by part (2). Moreover $\mathfrak b_1\mathfrak b_2 + m\mathcal O \subseteq \mathfrak b_1$, and
+conversely, because $\mathfrak b_2 + m\mathcal O \supseteq n\mathcal O + m\mathcal O = \mathcal O$,
+$$\mathfrak b_1 = \mathfrak b_1(\mathfrak b_2 + m\mathcal O) = \mathfrak b_1\mathfrak b_2 + m\,\mathfrak b_1 \subseteq \mathfrak b_1\mathfrak b_2 + m\mathcal O .$$
+So $\mathfrak b_1\mathfrak b_2 + m\mathcal O = \mathfrak b_1$, and symmetrically
+$\mathfrak b_1\mathfrak b_2 + n\mathcal O = \mathfrak b_2$.
+
+By (a) and (b) the map $\mathfrak a \mapsto (\mathfrak a_1, \mathfrak a_2)$ is well defined and
+$(\mathfrak b_1, \mathfrak b_2) \mapsto \mathfrak b_1\mathfrak b_2$ is a left inverse; by (c) it
+is a right inverse. Nothing in the argument uses $d < 0$ or $d \equiv 0, 1 \pmod 4$.
+$\qquad\blacksquare$
+
 ### Proof of (4) — the bridge lemma
 
 Assume $p \mid f$, and recall $w = v_p(f) \ge 1$.
@@ -406,11 +461,13 @@ Proposition 3.2.1). Parts (1)–(3) are `ForMathlib/` candidates.
 
 ## Lean correspondence
 
-The definition `idealIndex` already exists as final API (WP-0 statement freeze) in
+The definition `idealIndex` is final API (WP-0 statement freeze) in
 `QuadraticOrder/Defs/Counting.lean`; the four theorems are stated in
 `QuadraticOrder/Index/Basic.lean` and `QuadraticOrder/Index/Primary.lean` in the
 `singular_moduli` Lake project and were proved in WP-A without changing their frozen
-statements. Names are relative to the `QuadraticOrder` namespace.
+statements. The two-factor form (3′) was proved by WP-A inside the proof of (3) and was made
+a public definition, with its companion lemmas, by WP-G/WP-H. Names are relative to the
+`QuadraticOrder` namespace.
 
 | Statement | Lean declaration | File | Status |
 |---|---|---|---|
@@ -418,6 +475,11 @@ statements. Names are relative to the `QuadraticOrder` namespace.
 | (1) finiteness of $\{\mathfrak a : [\mathcal O:\mathfrak a] = n\}$, $n \ge 1$ | `QuadraticOrder.finite_setOf_idealIndex_eq` | `QuadraticOrder/Index/Basic.lean` | **Proved** (WP-A; sorry-free). |
 | (2) $I + J = \mathcal O \Rightarrow [\mathcal O : IJ] = [\mathcal O:I][\mathcal O:J]$ | `QuadraticOrder.idealIndex_mul_of_codisjoint` | `QuadraticOrder/Index/Basic.lean` | **Proved** (WP-A; sorry-free). |
 | (3) $\#\{[\mathcal O:\mathfrak a] = n\} = \prod_p \#\{[\mathcal O:\mathfrak a] = p^{v_p(n)}\}$ (the frozen Lean statement is the equivalent coprime-multiplicativity form `idealCount d (m*n) = idealCount d m * idealCount d n` for coprime `m, n ≥ 1`) | `QuadraticOrder.idealCount_multiplicative` | `QuadraticOrder/Index/Basic.lean` | **Proved** (WP-A; sorry-free). |
+| Lemma 0(3) (Lagrange): an ideal of index $n$ contains $n$ | `QuadraticOrder.span_nat_le_of_idealIndex_eq`, `QuadraticOrder.natCast_mem_of_idealIndex_eq` | `QuadraticOrder/Index/Basic.lean` | **Proved** (WP-A; public since WP-A2). |
+| (3′)(a) $\mathfrak a_1\mathfrak a_2 = \mathfrak a$ | `QuadraticOrder.sup_span_natCast_mul_sup_span_natCast` | `QuadraticOrder/Index/Basic.lean` | **Proved** (WP-A; public since WP-G). |
+| (3′)(b) the indices of $\mathfrak a + m\mathcal O$ and $\mathfrak a + n\mathcal O$ | `QuadraticOrder.idealIndex_sup_span_natCast` | `QuadraticOrder/Index/Basic.lean` | **Proved** (WP-A; public since WP-G). |
+| (3′)(c) $\mathfrak b_1\mathfrak b_2 + m\mathcal O = \mathfrak b_1$ | `QuadraticOrder.mul_sup_span_natCast_eq_left` | `QuadraticOrder/Index/Basic.lean` | **Proved** (WP-A; public since WP-G). |
+| (3′) the bijection $\mathfrak a \mapsto (\mathfrak a + m\mathcal O, \mathfrak a + n\mathcal O)$, inverse $(\mathfrak b_1, \mathfrak b_2) \mapsto \mathfrak b_1\mathfrak b_2$ | `QuadraticOrder.idealSplitEquiv`, with `QuadraticOrder.coe_idealSplitEquiv_fst`, `QuadraticOrder.coe_idealSplitEquiv_snd`, `QuadraticOrder.coe_idealSplitEquiv_symm` | `QuadraticOrder/Index/Basic.lean` | **Proved** (WP-A; a public definition since WP-G/WP-H). |
 | (4) $p \mid f$, $[\mathcal O : \mathfrak a] = p^m$, $m \ge 1$ $\Rightarrow$ $\mathfrak a$ is $\mathfrak P\text{-primary}$ | `QuadraticOrder.isPrimary_of_idealIndex_prime_pow` | `QuadraticOrder/Index/Primary.lean` | **Proved** (WP-A; sorry-free). |
 
 Implementation notes. `idealIndex` is `Nat.card` of the quotient ring (equal to
@@ -429,18 +491,23 @@ the formal proof first uses `QuadraticOrder.existsUnique_isPrime_mem_of_dvd_cond
 (`QuadraticOrder/Prime/ConductorPrime.lean`, blueprint node `prop-3-2-1-unique-prime`) to
 show that every prime above $\mathfrak a$ equals $\mathfrak P$, and hence identifies
 $\sqrt{\mathfrak a}=\mathfrak P$ before applying the primary-ideal criterion.
-Useful Mathlib ingredients:
-`Ideal.quotientInfEquivQuotientProd` (CRT), `Ideal.mul_eq_inf_of_coprime` (Step 1 of the
-proof of (2)), `Nat.card_prod`, `Nat.card_congr`, `Ideal.isPrimary_of_isMaximal_radical` and
-`Ideal.radical_eq_sInf` for (4), and `Submodule.smithNormalFormOfLE` as an alternative route
-to (1). Lemma 0 and Lemma 0′ will appear as unbundled private helper lemmas; the auxiliary
-facts A/B in the proof of (3) correspond to the primary (Sylow) decomposition of a finite
-module, for which Mathlib has torsion-submodule machinery
-(`Module.IsTorsionBySet`, `Submodule.torsionBy`; also `AddCommGroup.torsion` piecewise) —
-the Lean proof may instead follow the equivalent product-ring route
-(ideals of $\mathcal O/n\mathcal O \cong \prod_p \mathcal O/p^{m_p}\mathcal O$ are products
-of ideals), which avoids Fact A entirely; both are faithful to the proof above, which only
-needs Facts A/B for the quotient by each individual ideal.
+Mathlib ingredients actually used:
+`Ideal.quotientMulEquivQuotientProd` (CRT for the quotient by a product of comaximal ideals)
+and `Ideal.mul_eq_inf_of_coprime` (Step 1 of the proof of (2)), `Nat.card_prod`,
+`Nat.card_congr`, `AddSubgroup.index_dvd_of_le` (the divisibility of indices used in (3′)(b)),
+and `ModN.natCard_eq` for Lemma 0(1). Lemma 0(1) is a private helper lemma of
+`QuadraticOrder/Index/Basic.lean`; Lemma 0(3) is public (table above); Lemma 0′ is not needed.
+
+**How (3) is formalized.** The Lean proof does not build the multi-prime bijection of the
+proof of (3), nor the primary decomposition of $\mathcal O/\mathfrak a$ (Facts A and B). It
+proves the two-factor form (3′) by the direct argument given above — parts (a), (b), (c) are
+the three lemmas of the table — packages it as the equivalence `idealSplitEquiv`, and obtains
+the frozen statement `idealCount_multiplicative` (multiplicativity on coprime arguments) by
+taking cardinalities. The product over all primes dividing $n$ is then
+`idealCount_eq_prod_primeFactors` (doc *infra-glue*, Step 1.5), by induction on the
+factorization. So of the proof of (3) as written above, the formal development checks the
+statement and the case of two coprime factors; the multi-prime bookkeeping (Facts A, B, steps
+(i)–(v)) is prose only.
 
 ## References
 

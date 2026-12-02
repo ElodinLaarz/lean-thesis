@@ -237,3 +237,69 @@ check against the originals:
   `4/(w₁w₂)` with a compensating `1/(2e)`; §2.1 says `4/(w₁w₂)` suffices unless some
   `D_i = −4`.
 - **Thm 2.3.1**: the meaning of `χ_{D₁/p}` and the range of the `x`-sum.
+
+## E8–E10. Chapter 2 statements, checked against the source and against computation (2026-12-01)
+
+[LV15b] (arXiv:1206.6942) was read in full and the thesis's transcriptions of
+Theorems 2.4.1, 2.4.2 and Conjecture 2.4.3 agree with it; so the three items below are
+errata of **[LV15b] as printed**, inherited by the thesis. Each was found by
+`python3 scripts/audit_singular_moduli.py`, which compares the formulas with the
+`ℓ`-adic valuation of the resultant of the two Hilbert class polynomials (that resultant
+is `J(d₁, d₂)` exactly) for every pair of distinct discriminants up to a bound.
+**They need the confirmation of the authors of [LV15b]**; the corrected forms are what
+`proofs/q-3-0-1.md` proves and what WP-I should state.
+
+### E8. Theorem 2.4.2 = [LV15b, Thm 1.5, (1.2)]: the exponent when `ℓ ∣ cond(d₂)`
+
+Printed: `v_ℓ(F(m)) = ρ(m)·𝔄(m/ℓ^{1+v(cond(d₂))})`. Correct:
+`ρ(m)·𝔄(m/ℓ^{1+2v_ℓ(cond(d₂))})` — the exponent is `1 + v_ℓ(d₂/d̃₂)`, not
+`1 + v_ℓ(cond(d₂))`, where `d̃₂ := d₂·ℓ^{−2v_ℓ(cond(d₂))}` is the discriminant of the
+order containing `O_{d₂}` that is maximal at `ℓ` ([LV15b, §1.4]). With the local factors
+of [LV15b, Prop. 7.12] this is simply `e·∏_{p ∣ m, p ≠ ℓ}(local factor)` whenever `ℓ` is
+the only finite prime `p` with `(d₁, −m)_p = −1`, where `e` is the ramification index of
+`ℓ` in `ℚ(√d₁)`.
+
+| d₁ | d₂ | ℓ | actual `v_ℓ(J^{8/(w₁w₂)})` | printed formula |
+|----|----|---|------|------|
+| −7 | −27 | 3 | 2 | 0 |
+| −3 | −16 | 2 | 2 | 0 |
+| −11 | −12 | 2 | 8 | 0 |
+
+(For `d₁ = −7`, `d₂ = −27`: the contributions come from `x = ±9`, `m = 27`;
+`m/3^{1+1} = 3` has odd valuation at the inert prime 3, so the printed term vanishes,
+while `m/3^{1+2} = 1` gives 1 for each sign of `x`.)
+
+### E9. Conjecture 2.4.3, and [LV15b, Cor 1.6, Conj 1.7]: the term `H`
+
+Printed: `H = (2/w₁)·#Pic(O_{d₁})` when `d₂ = d₁ℓ^{2k}`. Correct: `(4/w₁)·#Pic(O_{d₁})`.
+The value `v_ℓ(F(0)) = (2/w₁)·#Pic(O_{d₁})` of Theorem 1.5 is right, but in the product
+(1.1) over `x² ≤ d₁d₂` the argument `m = 0` occurs twice, at `x = ±√(d₁d₂)`.
+
+| d₁ | d₂ | ℓ | actual | with `H = 2h/w₁` | with `H = 4h/w₁` |
+|----|----|---|------|------|------|
+| −7 | −28 | 2 | 2 | 1 | 2 |
+| −15 | −60 | 2 | 4 | 2 | 4 |
+| −3 | −12 | 2 | 8/3 | 7/3 | 8/3 |
+
+(`J(−7, −28) = −3375 − 16581375 = −2·3⁶·5³·7·13`, so `v₂(J²) = 2`; and [LV15b, Rem 1.2]
+itself gives `F(0) = 2^{1/3}` for `(−3, −12)`, which must be counted twice to reach
+`v₂(J^{2/3}) = 8/3`, `J(−3, −12) = 54000`.)
+
+### E10. Conjecture 2.4.3 = [LV15b, Conj 1.7]: the factor `ε_ℓ(x)`
+
+The local factors at `p ≠ ℓ` printed in the conjecture are correct (they are case (c) of
+Theorem B in `proofs/q-3-0-1.md`). The factor at `ℓ` is not: besides the misprinted
+subscripts noted in E7, its last line ("1 otherwise", i.e. for `ℓ ∣ f`) should be the
+ramification index `e ∈ {1, 2}` of `ℓ` in `ℚ(√d_{(ℓ)})`, and the factor must vanish unless
+`ℓ` is the only finite prime `p` with `(d_{(ℓ)}, −m_x)_p = −1`. The correct factor is `E_ℓ(m_x)`
+of Theorem A. On the audit grid the conjecture with its printed `ε_ℓ` fails in a small
+number of cases, all with `ℓ ∣ f`; with `E_ℓ` it holds in every case.
+
+### What E7 asked to be checked, now answered
+
+- `ρ(m)` in Theorem 2.4.2 is `0` if `(d₁, −m)_p = −1` for **some** `p ∣ d₁`, `p ∤ f₁ℓ`.
+- In `c_p` of Conjecture 2.4.3 the condition is `v_p(m) = 2` exactly ([LV15b, Prop. 7.12]
+  prints `v_p(m) ≤ 2`; `v_p(m) ≥ 2` is automatic there).
+- `m` in `v_p(m)`, `v_ℓ(m)`, `(d_{(p)}, −m)_p` is `m_x`; `d_ℓ` is `d_{(ℓ)}`.
+- Normalization: with `J^{8/(w₁w₂)}` the product runs over both signs of `x`
+  ([LV15b, §2]: `v(F(m)) = (4/(C w₁w₂))·Σ…` with `C = 2` unless `x = 0`).
