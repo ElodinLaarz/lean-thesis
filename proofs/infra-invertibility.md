@@ -678,7 +678,8 @@ document).
    index — which is false for non-invertible ideals of $\mathcal{O}_d$ and is Dedekind-gated in
    Mathlib (`Ideal.absNorm`). Only (I1)–(I3) from the index layer are consumed.
 5. *Lemma 8 genuinely needs $q \nmid f$.* At a prime $\mathfrak{p}$ over $p \mid f$ the local
-   ring $\mathcal{O}_\mathfrak{p}$ is *not* a DVR (WP‑D's guardrail lemma); there exist
+   ring $\mathcal{O}_\mathfrak{p}$ is *not* a DVR (doc *lem-3-2-2*, Remark 4; not formalized —
+   task D5 of WP‑D was optional and is open); there exist
    non-invertible ideals of $p\text{-power}$ index, which is why Theorem 3.1.2\* and Corollary
    3.1.3\* differ. No step of Lemma 8 survives without the coprimality hypothesis: for
    $q \mid f$, $O_K \not\subseteq \mathcal{O}_\mathfrak{p}$.
@@ -689,10 +690,12 @@ document).
 
 ## Lean correspondence
 
-All declarations are in the namespace `QuadraticOrder`. Files, relative to
-`singular_moduli/QuadraticOrder/`: `DC` = `Defs/Counting.lean`, `IB` =
+Declarations are in the namespace `QuadraticOrder` unless they carry the prefix `Ideal.`.
+Files, relative to `singular_moduli/QuadraticOrder/`: `DC` = `Defs/Counting.lean`, `IB` =
 `Index/InvertibleBasic.lean`, `CI` = `CanonicalForm/Invertible.lean`, `ICo` =
-`Index/InvertibleCoprime.lean`, `II` = `Index/Invertible.lean`. $g_d(A)$ is `normEval d A`;
+`Index/InvertibleCoprime.lean`, `II` = `Index/Invertible.lean`; and `FM` =
+`singular_moduli/ForMathlib/RingTheory/Ideal/LocallyPrincipal.lean`, which holds the statements
+about a general commutative ring. $g_d(A)$ is `normEval d A`;
 $\bar\tau$ is `tauConj`; the ideal $(p^k, p^{m-k}(\tau - A))$ is `canonicalIdeal d p k m A`, and
 the hypothesis $p^{s} \mid g_d(A)$ is `CanonicalAdmissible d p k m A`.
 
@@ -707,8 +710,12 @@ the hypothesis $p^{s} \mid g_d(A)$ is `CanonicalAdmissible d p k m A`.
 | Proposition 2 (g) | `Ideal.isPrincipal_of_mul_eq_span_singleton` | `FM` | **proved** (WP‑D, D4), for a local domain |
 | Proposition 9 (b) | `isInvertibleIdeal_of_mul_eq_span_natCast` | `IB` | **proved** (WP‑G, G0), every $d$ |
 | Proposition 9 (c) | `exists_mul_eq_span_natCast_mul` (and `isInvertibleIdeal_top` for $\mathcal{O}$) | `IB` | **proved** (WP‑G, G0), every $d$ |
-| Theorem 3 | `isInvertibleIdeal_iff_isLocallyPrincipal`, with the definition `IsLocallyPrincipal` | `II` | statement frozen (WP‑0); `sorry` stub, owned by WP‑D (task D4) |
-| Lemma 4, Corollary 5 | — | — | not formalized; planned with WP‑D if Theorem 3 needs them |
+| (L7) uniform denominators | `Ideal.exists_mem_forall_mul_mem_of_fg` | `FM` | **proved** (WP‑D, D4), any commutative ring and any submonoid |
+| Theorem 3, (i) $\Rightarrow$ (ii) | `Ideal.isPrincipal_map_of_mul_eq_span_singleton` | `FM` | **proved** (WP‑D, D4), for a domain |
+| Theorem 3, (iii) $\Rightarrow$ (i) with the "moreover" clause $I \cdot (aR : I) = aR$ | `Ideal.mul_colon_eq_span_singleton_of_isPrincipal_map` | `FM` | **proved** (WP‑D, D4), any commutative ring, $I$ finitely generated |
+| Theorem 3, (i) $\iff$ (ii) | `Ideal.exists_mul_eq_span_singleton_iff_isPrincipal_map` | `FM` | **proved** (WP‑D, D4), for a domain, $I \neq 0$ finitely generated |
+| Theorem 3 for $\mathcal{O}_d$ | `isInvertibleIdeal_iff_isLocallyPrincipal`, with the definition `IsLocallyPrincipal` | `II` | **proved** (WP‑D, D4); statement frozen by WP‑0, unchanged |
+| Theorem 3, conditions (iv) and (v); Lemma 4, Corollary 5 | — | — | not formalized |
 | Identity (N) | `tau_sub_mul_tauConj_sub` | `CI` | **proved** (WP‑G, G1), every $d$ |
 | Theorem 10 (a) | `canonicalIdeal_eq_span_pow_of_eq_two_mul`, `isInvertibleIdeal_canonicalIdeal_of_eq_two_mul` | `CI` | **proved** (WP‑G, G1), every $d$ |
 | Theorem 10 (b) | `canonicalIdeal_mul_span_eq_span_pow`, `isInvertibleIdeal_canonicalIdeal_of_not` | `CI` | **proved** (WP‑G, G1), every $d$ |
@@ -731,10 +738,14 @@ def IsInvertibleIdeal (I : Ideal (QuadraticOrder d)) : Prop :=
     x ≠ 0 ∧ I * J = Ideal.span {x}
 ```
 
-Notes. (1) What is machine-checked: Proposition 2 (a)–(d), Proposition 9, Theorem 10, Lemma 11
-and Theorem 6 (first proof). What is not: Theorem 3 (a frozen `sorry` stub, WP‑D), and with it
-Proposition 2 (e)–(g), Lemma 4, Corollary 5, Lemmas 7–8 and the second proof of Theorem 6 —
-none of which the counting theorems use. (2) The frozen statement of Theorem 6 assumes
+Notes. (1) What is machine-checked: Proposition 2 (a)–(d) and (g), Proposition 9, Theorem 10,
+Lemma 11, Theorem 6 (first proof), and Theorem 3 in the form (i) $\iff$ (ii) together with its
+"moreover" clause. What is not: Proposition 2 (e)–(f), conditions (iv)–(v) of Theorem 3,
+Lemma 4, Corollary 5, Lemmas 7–8 and the second proof of Theorem 6 — none of which the counting
+theorems use. In the Lean proof of Theorem 3, (L1) and (L6) are Mathlib's
+`IsLocalization.mem_map_algebraMap_iff` and `IsLocalization.algebraMap_mem_map_algebraMap_iff`,
+(L4) is `Ideal.map_mul`, (L8) is `Ideal.mem_of_localization_maximal`, and the colon ideal is
+`Submodule.colon`. (2) The frozen statement of Theorem 6 assumes
 `0 < f`, which its proof does not need; the general form is
 `exists_mul_eq_span_natCast_of_coprime_conductor`, which also returns the integer witness.
 (3) The two-factor decomposition used in the first proof of Theorem 6 is
@@ -742,8 +753,9 @@ none of which the counting theorems use. (2) The frozen statement of Theorem 6 a
 (`Index/Basic.lean`; doc *infra-index*, (3′)); the normal form is
 `exists_canonicalIdeal_eq_of_prime` (`CanonicalForm/Existence.lean`); the two facts about
 $g_D$ and $g_d$ are `not_sq_dvd_normEval` (`RootCounting/Maximal.lean`) and
-`normEval_mul_sq_conductor` (`RootCounting/CoprimeConductor.lean`). (4) Theorem 3 stated over a
-general integral domain is a `ForMathlib/` upstreaming candidate.
+`normEval_mul_sq_conductor` (`RootCounting/CoprimeConductor.lean`). (4) The statements of `FM`
+are about arbitrary commutative rings and are candidates for Mathlib; they are recorded as
+`TODO(upstream)` in that file.
 
 ## References
 

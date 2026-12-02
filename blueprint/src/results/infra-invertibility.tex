@@ -89,25 +89,36 @@ possible.
   for $a \in A$ write $xa = xb$, $b \in B$, and cancel $x$ in the domain.
   Hence $A \subseteq B$, and symmetrically.
 
-  For (f) and (g), let $IJ = xR$, $x \neq 0$. Since $x \in IJ$, write
+  (f) Let $IJ = xR$, $x \neq 0$. Since $x \in IJ$, write
   $x = \sum_{i=1}^n a_i c_i$ with $a_i \in I$, $c_i \in J$, and set
   $b_i := c_i / x \in F$. Then
   \[ \sum_{i=1}^n a_i b_i = 1
      \qquad\text{and}\qquad
      b_i I = \tfrac{1}{x} c_i I \subseteq \tfrac{1}{x} J I = R
-     \quad (1 \leq i \leq n). \tag{$\ast$} \]
-  (f) For $a \in I$: $a = \sum_i a_i (a b_i)$ with $a b_i \in R$ by $(\ast)$;
-  so $I = (a_1, \dots, a_n)$.
-  (g) Let $\mathfrak{m}$ be the maximal ideal. Each $a_i b_i$ lies in $R$ by
-  $(\ast)$; were all of them in $\mathfrak{m}$, we would get
-  $1 = \sum_i a_i b_i \in \mathfrak{m}$. So $u := a_{i_0} b_{i_0}$ is a unit
-  for some $i_0$, and every $a \in I$ satisfies
-  $a = a_{i_0} \cdot \bigl( u^{-1} (b_{i_0} a) \bigr) \in a_{i_0} R$
-  since $b_{i_0} a \in R$. Hence $I = a_{i_0} R$ with $a_{i_0} \in I$.
+     \quad (1 \leq i \leq n), \]
+  so every $a \in I$ is $a = \sum_i a_i (a b_i)$ with $a b_i \in R$, and
+  $I = (a_1, \dots, a_n)$.
+
+  (g) Let $\mathfrak{m}$ be the maximal ideal and $IJ = xR$ with $x \neq 0$.
+  In a local ring one of the products $ab$ ($a \in I$, $b \in J$) already
+  generates $xR$. Indeed, if all of them lay in the ideal $\mathfrak{m}x$, then
+  $xR = IJ \subseteq \mathfrak{m}x$, so $x = mx$ with $m \in \mathfrak{m}$ and
+  $(1 - m)x = 0$; as $1 - m$ is a unit, $x = 0$. Hence there are $a_0 \in I$,
+  $b_0 \in J$ with $a_0 b_0 = ux$ and $u \notin \mathfrak{m}$, a unit. Now
+  $b_0 \neq 0$, and for $a \in I$ we have $a b_0 \in IJ = xR$, say
+  $a b_0 = ex = e u^{-1} a_0 b_0$; cancelling $b_0$ in the domain gives
+  $a = e u^{-1} a_0$. Hence $I = a_0 R$ with $a_0 \in I$.
 \end{proof}
 
 \begin{theorem}[Invertible iff locally principal]\label{infra-invertibility}
-  \lean{QuadraticOrder.isInvertibleIdeal_iff_isLocallyPrincipal}
+  \lean{QuadraticOrder.IsLocallyPrincipal,
+    QuadraticOrder.isInvertibleIdeal_iff_isLocallyPrincipal,
+    Ideal.isPrincipal_of_mul_eq_span_singleton,
+    Ideal.exists_mem_forall_mul_mem_of_fg,
+    Ideal.isPrincipal_map_of_mul_eq_span_singleton,
+    Ideal.mul_colon_eq_span_singleton_of_isPrincipal_map,
+    Ideal.exists_mul_eq_span_singleton_iff_isPrincipal_map}
+  \leanok
   \uses{infra-invertibility-def, notation, infra-index}
   Let $R$ be an integral domain and $I \subseteq R$ a nonzero finitely
   generated ideal. The following are equivalent:
@@ -121,14 +132,22 @@ possible.
       for every maximal ideal $\mathfrak{m}$.
   \end{enumerate}
   The implications (i) $\Rightarrow$ (ii), (iii), (iv), (v) hold without finite
-  generation. Moreover, when these conditions hold, then with
+  generation. Moreover, when these conditions hold, then for every $a \in I$
+  the colon ideal $(aR : I) := \{ r \in R : rI \subseteq aR \}$ satisfies
+  \[
+    I \cdot (aR : I) = aR ,
+  \]
+  so that $J := (aR : I)$ and $x := a$ exhibit the invertibility of $I$ as soon
+  as $a \neq 0$. In terms of
   $I^{-1} := (R :_F I) = \{ \beta \in F : \beta I \subseteq R \}$ one has
-  $I \, I^{-1} = R$, and for every nonzero $a \in I$ the ideal
-  $J := a I^{-1} \subseteq R$ satisfies $I J = a R$.
+  $(aR : I) = a I^{-1}$ for $a \neq 0$, and the identity says
+  $I \, I^{-1} = R$.
 
   In particular, invertibility is a local property, and since $\mathcal{O}_d$
   is a Noetherian domain the equivalence applies to every nonzero ideal of
-  $\mathcal{O}_d$; the Lean declaration is this instance.
+  $\mathcal{O}_d$. The formal statements are the equivalence
+  (i) $\Leftrightarrow$ (ii), for a domain and for $\mathcal{O}_d$, and the
+  identity $I \cdot (aR : I) = aR$.
 \end{theorem}
 
 \begin{proof}
@@ -140,7 +159,15 @@ possible.
   extension of ideals is multiplicative,
   $(IJ) R_{\mathfrak{p}} = (I R_{\mathfrak{p}})(J R_{\mathfrak{p}})$; and
   $I \neq 0$ implies $I R_{\mathfrak{p}} \neq 0$ (a domain injects into its
-  localizations).
+  localizations). Three more facts are used for the last implication. For
+  $y \in R$ and an ideal $N$, $y \in N R_{\mathfrak{p}}$ if and only if
+  $ty \in N$ for some $t \notin \mathfrak{p}$. If $I$ is finitely generated and
+  every $y \in I$ has a $t_y \notin \mathfrak{p}$ with $t_y y \in N$, then a
+  single $t \notin \mathfrak{p}$ satisfies $tI \subseteq N$ (take $t = t_y$ for
+  $I = yR$, and the product of the two denominators for a sum of two ideals).
+  And an element $y$ lies in $N$ as soon as $y \in N R_{\mathfrak{m}}$ for every
+  maximal $\mathfrak{m}$, because the ideal $\{ t : ty \in N \}$ is then
+  contained in no maximal ideal.
 
   (i) $\Rightarrow$ (v): from $IJ = xR$, extension gives
   $(I R_{\mathfrak{m}})(J R_{\mathfrak{m}}) = x R_{\mathfrak{m}}$ with
@@ -154,21 +181,23 @@ possible.
   $s \in I \setminus \mathfrak{m}$ is a unit of $R_{\mathfrak{m}}$ lying in
   $I R_{\mathfrak{m}}$, so $I R_{\mathfrak{m}} = R_{\mathfrak{m}}$ is principal.
 
-  (iii) $\Rightarrow$ (i): here $I = (x_1, \dots, x_r) \neq 0$. The set
-  $I \, I^{-1}$ of finite sums $\sum_k \alpha_k \beta_k$
-  ($\alpha_k \in I$, $\beta_k \in I^{-1}$) is an ideal of $R$ by definition of
-  $I^{-1}$. Suppose $I \, I^{-1} \neq R$; choose a maximal ideal
-  $\mathfrak{m} \supseteq I \, I^{-1}$. By (iii) and clearing denominators,
-  $I R_{\mathfrak{m}} = a R_{\mathfrak{m}}$ for some $a \in I$, and $a \neq 0$
-  since $I R_{\mathfrak{m}} \neq 0$. For each generator
-  $x_j \in I R_{\mathfrak{m}}$ write $x_j = a r_j / s_j$ with $r_j \in R$,
-  $s_j \notin \mathfrak{m}$, i.e.\ $s_j x_j \in aR$. With
-  $s := s_1 \cdots s_r \notin \mathfrak{m}$ we get $s I \subseteq a R$, hence
-  $s/a \in I^{-1}$ and
-  $s = a \cdot (s/a) \in I \, I^{-1} \subseteq \mathfrak{m}$, a contradiction.
-  Therefore $I \, I^{-1} = R$. Finally, for any nonzero $a \in I$ put
-  $J := a I^{-1}$; then $J \subseteq I \, I^{-1} = R$ is an integral ideal and
-  $I J = a (I \, I^{-1}) = a R$, proving (i) and the ``moreover'' clause.
+  (iii) $\Rightarrow$ (i): here $I$ is finitely generated. Fix $a \in I$ and
+  put $J := (aR : I)$. Then $IJ \subseteq aR$ by definition, and it remains to
+  show $a \in IJ$; taking $a \neq 0$ this proves (i) and the ``moreover''
+  clause. By the facts recalled above it suffices to find, for each maximal
+  ideal $\mathfrak{m}$, an element $s \notin \mathfrak{m}$ with $sa \in IJ$.
+  Fix $\mathfrak{m}$. By (iii) and clearing the denominator of a generator,
+  $I R_{\mathfrak{m}} = i_0 R_{\mathfrak{m}}$ for some $i_0 \in I$. So every
+  $y \in I$ has a $t_y \notin \mathfrak{m}$ with $t_y y \in i_0 R$, and since
+  $I$ is finitely generated there is a single $t \notin \mathfrak{m}$ with
+  $tI \subseteq i_0 R$. Write $ta = c\, i_0$ with $c \in R$. Then $tc \in J$:
+  for $y \in I$, writing $ty = e\, i_0$,
+  \[
+    (tc)\, y = c\,(ty) = c\, e\, i_0 = e\,(c\, i_0) = e\, t\, a \in aR .
+  \]
+  Hence $i_0 \cdot (tc) \in IJ$, and $i_0 \cdot tc = t\,(c\, i_0) = t^2 a$ with
+  $t^2 \notin \mathfrak{m}$. This implication uses no cancellation and holds in
+  every commutative ring.
   (Under hypothesis (i), finite generation holds by
   Proposition~\ref{infra-invertibility-arith}(f), so the ``moreover'' clause is
   unconditional for invertible ideals.)
