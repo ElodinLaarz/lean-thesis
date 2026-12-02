@@ -22,6 +22,13 @@ order).
 * `idealIndex_mul_of_codisjoint` — CRT multiplicativity: `[O : I·J] = [O : I]·[O : J]`
   for comaximal `I, J`
 * `finite_setOf_idealIndex_eq` — finitely many ideals of a given index `n ≥ 1`
+* `sup_span_natCast_mul_sup_span_natCast`, `idealIndex_sup_span_natCast`,
+  `mul_sup_span_natCast_eq_left` — the two-factor decomposition (3′): an ideal
+  of index `m·n` (`m, n` coprime) is the product of `I + m·O` and `I + n·O`,
+  of indices `m` and `n`
+* `idealSplitEquiv` (with `coe_idealSplitEquiv_fst`, `coe_idealSplitEquiv_snd`,
+  `coe_idealSplitEquiv_symm`) — the two-factor CRT bijection
+  `I ↦ (I + m·O, I + n·O)`, inverse `(A, B) ↦ A·B`
 * `idealCount_multiplicative` — `idealCount d (m·n) = idealCount d m · idealCount d n`
   for coprime `m, n`
 
@@ -31,10 +38,14 @@ order).
 `n·O_d`, and the sublattices of `ℤ²` between `n·ℤ²` and `ℤ²` are finite (Smith
 normal form: `Submodule.smithNormalFormOfLE` exists in Mathlib);
 count-multiplicativity from the bijection `I ↦ (I + m·O, I + n·O)` whose
-inverse is intersection — the primary-decomposition bookkeeping is written out
-in `proofs/infra-index.md`.
+inverse is the product (= intersection) — statement (3′) of
+`proofs/infra-index.md`, where the multi-prime bookkeeping of (3) is also
+written out.
 
-**Status.** WP-A proved. Statements frozen by WP-0.
+**Status.** WP-A proved. Statements frozen by WP-0.  The two-factor bijection,
+built inside the proof of `idealCount_multiplicative` by WP-A, was made a
+public definition by WP-G/WP-H (it is restricted to invertible ideals in
+`Glue.lean` and drives the induction of `Index/InvertibleCoprime.lean`).
 -/
 
 namespace QuadraticOrder
@@ -242,67 +253,106 @@ theorem finite_setOf_idealIndex_eq (d : ℤ) {n : ℕ} (hn : 0 < n) :
         congrArg (fun L => Ideal.comap (Ideal.Quotient.mk K) L) hmap
       _ = J := Ideal.comap_map_mk hKJ
 
+/-! ### The two-factor CRT bijection (statement (3′) of `proofs/infra-index.md`) -/
+
+/-- **(3′) (a).** If `I` has index `m·n` with `m, n` coprime, then `I` is the
+product of its two parts: `(I + m·O)·(I + n·O) = I`. -/
+theorem sup_span_natCast_mul_sup_span_natCast (I : Ideal (QuadraticOrder d)) {m n : ℕ}
+    (h : m.Coprime n) (hI : idealIndex I = m * n) :
+    (I ⊔ Ideal.span {(m : QuadraticOrder d)}) * (I ⊔ Ideal.span {(n : QuadraticOrder d)}) = I :=
+  split_mul_eq I h (span_nat_le_of_idealIndex_eq hI)
+
+/-- **(3′) (b).** If `I` has index `m·n` with `m, n ≥ 1` coprime, then its two
+parts `I + m·O` and `I + n·O` have indices `m` and `n`. -/
+theorem idealIndex_sup_span_natCast (I : Ideal (QuadraticOrder d)) {m n : ℕ}
+    (h : m.Coprime n) (hm : 0 < m) (hn : 0 < n) (hI : idealIndex I = m * n) :
+    idealIndex (I ⊔ Ideal.span {(m : QuadraticOrder d)}) = m ∧
+      idealIndex (I ⊔ Ideal.span {(n : QuadraticOrder d)}) = n :=
+  split_index_eq I h hm hn hI
+
+/-- **(3′) (c).** If `A` contains `m` and `B` contains `n`, with `m, n`
+coprime, then `A·B + m·O = A`. -/
+theorem mul_sup_span_natCast_eq_left (A B : Ideal (QuadraticOrder d)) {m n : ℕ}
+    (h : m.Coprime n) (hmA : Ideal.span {(m : QuadraticOrder d)} ≤ A)
+    (hnB : Ideal.span {(n : QuadraticOrder d)} ≤ B) :
+    A * B ⊔ Ideal.span {(m : QuadraticOrder d)} = A :=
+  mul_sup_span_eq_left A B h hmA hnB
+
+/-- Ideals of coprime indices `m` and `n` are comaximal: they contain `m` and
+`n` respectively (Lagrange). -/
+private lemma sup_eq_top_of_idealIndex_coprime {A B : Ideal (QuadraticOrder d)} {m n : ℕ}
+    (h : m.Coprime n) (hA : idealIndex A = m) (hB : idealIndex B = n) : A ⊔ B = ⊤ :=
+  top_unique <| (span_nat_sup_eq_top (d := d) h).symm.le.trans
+    (sup_le_sup (span_nat_le_of_idealIndex_eq hA) (span_nat_le_of_idealIndex_eq hB))
+
 set_option maxHeartbeats 400000 in
 -- The explicit CRT equivalence below elaborates several nested quotient-ideal
 -- maps; the extra budget is for elaboration, not for an unbounded proof search.
+/-- **The two-factor CRT bijection** ((3′) of `proofs/infra-index.md`): for
+coprime `m, n ≥ 1`, the map `I ↦ (I + m·O, I + n·O)` is a bijection from the
+ideals of index `m·n` onto the pairs of ideals of indices `m` and `n`, with
+inverse `(A, B) ↦ A·B`. -/
+noncomputable def idealSplitEquiv (d : ℤ) {m n : ℕ} (h : m.Coprime n) (hm : 0 < m)
+    (hn : 0 < n) :
+    {I : Ideal (QuadraticOrder d) // idealIndex I = m * n} ≃
+      {I : Ideal (QuadraticOrder d) // idealIndex I = m} ×
+        {I : Ideal (QuadraticOrder d) // idealIndex I = n} where
+  toFun I :=
+    (⟨I.1 ⊔ Ideal.span {(m : QuadraticOrder d)}, (split_index_eq I.1 h hm hn I.2).1⟩,
+      ⟨I.1 ⊔ Ideal.span {(n : QuadraticOrder d)}, (split_index_eq I.1 h hm hn I.2).2⟩)
+  invFun AB := ⟨AB.1.1 * AB.2.1, by
+    rw [idealIndex_mul_of_codisjoint _ _ (sup_eq_top_of_idealIndex_coprime h AB.1.2 AB.2.2),
+      AB.1.2, AB.2.2]⟩
+  left_inv I := Subtype.ext (split_mul_eq I.1 h (span_nat_le_of_idealIndex_eq I.2))
+  right_inv := by
+    rintro ⟨A, B⟩
+    apply Prod.ext
+    · apply Subtype.ext
+      change A.1 * B.1 ⊔ Ideal.span {(m : QuadraticOrder d)} = A.1
+      exact mul_sup_span_eq_left A.1 B.1 h
+        (span_nat_le_of_idealIndex_eq A.2)
+        (span_nat_le_of_idealIndex_eq B.2)
+    · apply Subtype.ext
+      change A.1 * B.1 ⊔ Ideal.span {(n : QuadraticOrder d)} = B.1
+      rw [mul_comm]
+      exact mul_sup_span_eq_left B.1 A.1 h.symm
+        (span_nat_le_of_idealIndex_eq B.2)
+        (span_nat_le_of_idealIndex_eq A.2)
+
+/-- The first component of the two-factor CRT bijection is `I + m·O`. -/
+@[simp]
+theorem coe_idealSplitEquiv_fst {m n : ℕ} (h : m.Coprime n) (hm : 0 < m) (hn : 0 < n)
+    (I : {I : Ideal (QuadraticOrder d) // idealIndex I = m * n}) :
+    ((idealSplitEquiv d h hm hn I).1 : Ideal (QuadraticOrder d)) =
+      I.1 ⊔ Ideal.span {(m : QuadraticOrder d)} :=
+  rfl
+
+/-- The second component of the two-factor CRT bijection is `I + n·O`. -/
+@[simp]
+theorem coe_idealSplitEquiv_snd {m n : ℕ} (h : m.Coprime n) (hm : 0 < m) (hn : 0 < n)
+    (I : {I : Ideal (QuadraticOrder d) // idealIndex I = m * n}) :
+    ((idealSplitEquiv d h hm hn I).2 : Ideal (QuadraticOrder d)) =
+      I.1 ⊔ Ideal.span {(n : QuadraticOrder d)} :=
+  rfl
+
+/-- The inverse of the two-factor CRT bijection is the product `(A, B) ↦ A·B`. -/
+@[simp]
+theorem coe_idealSplitEquiv_symm {m n : ℕ} (h : m.Coprime n) (hm : 0 < m) (hn : 0 < n)
+    (AB : {I : Ideal (QuadraticOrder d) // idealIndex I = m} ×
+      {I : Ideal (QuadraticOrder d) // idealIndex I = n}) :
+    (((idealSplitEquiv d h hm hn).symm AB : {I : Ideal (QuadraticOrder d) //
+      idealIndex I = m * n}) : Ideal (QuadraticOrder d)) = AB.1.1 * AB.2.1 :=
+  rfl
+
 /-- The ideal count is multiplicative over coprime indices:
 `idealCount d (m·n) = idealCount d m · idealCount d n` for `gcd(m,n) = 1`.
 
-Via the CRT bijection `I ↦ (I + m·O, I + n·O)`; the proof is written out in
-`proofs/infra-index.md`. -/
+Via the CRT bijection `I ↦ (I + m·O, I + n·O)` (`idealSplitEquiv`); the proof
+is written out in `proofs/infra-index.md`. -/
 theorem idealCount_multiplicative (d : ℤ) {m n : ℕ} (h : m.Coprime n)
     (hm : 0 < m) (hn : 0 < n) :
     idealCount d (m * n) = idealCount d m * idealCount d n := by
-  let split : {I : Ideal (QuadraticOrder d) // idealIndex I = m * n} →
-      {I : Ideal (QuadraticOrder d) // idealIndex I = m} ×
-        {I : Ideal (QuadraticOrder d) // idealIndex I = n} := fun I => by
-    have hs := split_index_eq (d := d) (m := m) (n := n) I.1 h hm hn I.2
-    exact (⟨I.1 ⊔ Ideal.span {(m : QuadraticOrder d)}, hs.1⟩,
-      ⟨I.1 ⊔ Ideal.span {(n : QuadraticOrder d)}, hs.2⟩)
-  let combine :
-      {I : Ideal (QuadraticOrder d) // idealIndex I = m} ×
-        {I : Ideal (QuadraticOrder d) // idealIndex I = n} →
-      {I : Ideal (QuadraticOrder d) // idealIndex I = m * n} := fun AB => by
-    let A := AB.1.1
-    let B := AB.2.1
-    have hmA : Ideal.span {(m : QuadraticOrder d)} ≤ A :=
-      span_nat_le_of_idealIndex_eq AB.1.2
-    have hnB : Ideal.span {(n : QuadraticOrder d)} ≤ B :=
-      span_nat_le_of_idealIndex_eq AB.2.2
-    have hAB : A ⊔ B = ⊤ := by
-      apply top_unique
-      calc
-        (⊤ : Ideal (QuadraticOrder d)) =
-            Ideal.span {(m : QuadraticOrder d)} ⊔
-              Ideal.span {(n : QuadraticOrder d)} :=
-          (span_nat_sup_eq_top (d := d) h).symm
-        _ ≤ A ⊔ B := sup_le_sup hmA hnB
-    exact ⟨A * B, by rw [idealIndex_mul_of_codisjoint A B hAB, AB.1.2, AB.2.2]⟩
-  let e : {I : Ideal (QuadraticOrder d) // idealIndex I = m * n} ≃
-      {I : Ideal (QuadraticOrder d) // idealIndex I = m} ×
-        {I : Ideal (QuadraticOrder d) // idealIndex I = n} := {
-    toFun := split
-    invFun := combine
-    left_inv := by
-      intro I
-      apply Subtype.ext
-      exact split_mul_eq I.1 h (span_nat_le_of_idealIndex_eq I.2)
-    right_inv := by
-      rintro ⟨A, B⟩
-      apply Prod.ext
-      · apply Subtype.ext
-        change A.1 * B.1 ⊔ Ideal.span {(m : QuadraticOrder d)} = A.1
-        exact mul_sup_span_eq_left A.1 B.1 h
-          (span_nat_le_of_idealIndex_eq A.2)
-          (span_nat_le_of_idealIndex_eq B.2)
-      · apply Subtype.ext
-        change A.1 * B.1 ⊔ Ideal.span {(n : QuadraticOrder d)} = B.1
-        rw [mul_comm]
-        exact mul_sup_span_eq_left B.1 A.1 h.symm
-          (span_nat_le_of_idealIndex_eq B.2)
-          (span_nat_le_of_idealIndex_eq A.2)
-    }
   unfold idealCount
-  rw [Nat.card_congr e, Nat.card_prod]
+  rw [Nat.card_congr (idealSplitEquiv d h hm hn), Nat.card_prod]
 
 end QuadraticOrder

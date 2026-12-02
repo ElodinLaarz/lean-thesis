@@ -251,6 +251,36 @@ $\mathcal{O}_d := \mathbb{Z}[x]/(g_d)$ and $g_d(x) := x^2 - dx + \lfloor (d^2 - 
 This generality is used in the proof of Theorem 2, where the identity is applied to
 $\mathcal{O}_D$ as well as to $\mathcal{O}_d$.
 
+**Step 1.6 (the invertible count, as it is formalized).** The Lean proof of
+$r_d^{\times}(n) = \prod_{p \mid n} r_d^{\times}(p^{v_p(n)})$ likewise uses only the two-factor
+case of Steps 1.1–1.4, but here the bijection itself is needed, not only the equality of
+cardinalities. Invertibility is taken in the fraction-free form of [infra-invertibility],
+Definition 1: $\mathfrak{a}$ is invertible if $\mathfrak{a}\mathfrak{c} = x\mathcal{O}$ for some
+ideal $\mathfrak{c}$ and some $x \neq 0$ (for a nonzero ideal of the domain $\mathcal{O}_d$,
+$d < 0$, this agrees with the definition of the Setting: [infra-invertibility], Remark 2).
+
+* **(B) the two-factor bijection** ([infra-index], (3′); Lean `idealSplitEquiv`). Let
+  $n_1, n_2 \geq 1$ be coprime. The map
+  $\mathfrak{a} \mapsto (\mathfrak{a} + n_1\mathcal{O},\ \mathfrak{a} + n_2\mathcal{O})$ is a
+  bijection from the ideals of index $n_1 n_2$ onto the pairs of ideals of indices $n_1$ and
+  $n_2$, with inverse $(\mathfrak{b}_1, \mathfrak{b}_2) \mapsto \mathfrak{b}_1\mathfrak{b}_2$; in
+  particular $\mathfrak{a} = (\mathfrak{a} + n_1\mathcal{O})(\mathfrak{a} + n_2\mathcal{O})$.
+* **(I) invertibility passes through (B).** Let $\mathfrak{a}$ have index $n_1 n_2$ and write
+  $\mathfrak{a} = \mathfrak{a}_1\mathfrak{a}_2$ as in (B). If $\mathfrak{a}$ is invertible, so are
+  its factors $\mathfrak{a}_1$ and $\mathfrak{a}_2$; if $\mathfrak{a}_1$ and $\mathfrak{a}_2$ are
+  invertible, so is their product $\mathfrak{a}$ ([infra-invertibility], Proposition 2 (d) and
+  (c); the second uses that $\mathcal{O}_d$ is an integral domain, which is where $d < 0$
+  enters). Hence (B) restricts to a bijection between the invertible ideals of index $n_1 n_2$
+  and the pairs of invertible ideals of indices $n_1$, $n_2$:
+  * **(M$^\times$)** $r_d^{\times}(n_1 n_2) = r_d^{\times}(n_1)\, r_d^{\times}(n_2)$ for coprime
+    $n_1, n_2 \geq 1$.
+* **(U$^\times$)** $r_d^{\times}(1) = 1$: the only ideal of index $1$ is $\mathcal{O}$ (by (U)),
+  and $\mathcal{O} = 1 \cdot \mathcal{O}$ is invertible.
+
+The induction on the number of prime divisors of $n$ described in Step 1.5 applies verbatim to
+$F = r_d^{\times}$ with (M$^\times$) and (U$^\times$), and gives
+$r_d^{\times}(n) = \prod_{p \mid n} r_d^{\times}(p^{v_p(n)})$ for every $n \geq 1$.
+
 ### Part 2: transfer to the maximal order — the root bijection
 
 For an integer $e \equiv 0, 1 \pmod 4$ write
@@ -314,8 +344,9 @@ Since $p \mid n$ and $\gcd(n, f) = 1$, we have $p \nmid f$, hence $\gcd(p^i, f) 
 $i \geq 0$, and Lemma 2.2 gives $\rho_d(p^i) = \rho_D(p^i)$. The two sums agree term by term.
 
 *Invertibility.* Every ideal of $\mathcal{O}_d$ of index $n$ coprime to $f$ is invertible by
-Theorem 6 of [infra-invertibility] (Lean `isInvertibleIdeal_of_coprime_conductor`, WP-G); a
-second, self-contained proof is in Remark 8. Hence $r_d^{\times}(n) = r_d(n)$; and
+Theorem 6 of [infra-invertibility] (Lean `isInvertibleIdeal_of_coprime_conductor`, proved in
+WP-G by the elementary route: normal form, invertibility criterion, two-factor decomposition);
+another self-contained proof, through the maximal order, is in Remark 8. Hence $r_d^{\times}(n) = r_d(n)$; and
 $\mathcal{O}_K$ is a Dedekind domain (equivalently: apply the same theorem with $f = 1$), so
 $r_D^{\times}(n) = r_D(n)$. $\blacksquare$
 
@@ -415,8 +446,11 @@ where Mathlib's conductor machinery would apply (`conductor`,
 `comap_map_eq_map_adjoin_of_coprime_conductor`), at the cost of transporting index computations
 across localizations. Proposition 1 (total count) is formalized as in Step 1.5, from the
 two-factor multiplicativity `idealCount_multiplicative` and `Nat.multiplicative_factorization`.
-The multi-component bijection of Steps 1.1–1.4 is the route for the *invertible* count, which
-needs the bijection itself (WP-H, task H2). Proposition 1 holds verbatim for any commutative
+Proposition 1 (invertible count) is formalized as in Step 1.6 (WP-H, task H2): the two-factor
+bijection `idealSplitEquiv` of the index layer is restricted to invertible ideals with the
+calculus of [infra-invertibility], Proposition 2 (c), (d), and
+`Nat.multiplicative_factorization` is applied again; the multi-component bijection of Steps
+1.1–1.4 is not built. Proposition 1 holds verbatim for any commutative
 ring in which the relevant ideals have finite index — it is a candidate `ForMathlib/` lemma.
 
 **Remark 6 (conventions).** $\varepsilon(m) = 1$ for $m$ *even* (thesis convention,
@@ -566,13 +600,18 @@ and $\rho_e(N)$ is `rootCountMod e N`.
 | Step 1.5 (U): $r_d(1) = 1$ | `idealCount_one` | `Glue` | **proved** (WP-H, H1) |
 | Proposition 1 (total counts), every integer $d$ | `idealCount_eq_prod_primeFactors_of_pos` | `Glue` | **proved** (WP-H, H1) |
 | Proposition 1 (total counts), frozen form | `idealCount_eq_prod_primeFactors` | `Glue` | **proved** (WP-H, H1; frozen statement unchanged) |
-| Proposition 1 (invertible counts) | `invertibleIdealCount_eq_prod_primeFactors` | `Glue` | statement frozen (WP-0); proof is a `sorry` stub (WP-H, H2 — needs the invertibility API G0 of WP-G) |
+| Step 1.6 (B): the two-factor bijection | `idealSplitEquiv`, `coe_idealSplitEquiv_fst`, `coe_idealSplitEquiv_snd`, `coe_idealSplitEquiv_symm` | `Index/Basic.lean` | **proved** (WP-A; made public for H2) |
+| Step 1.6 (I): invertibility through (B) | `isInvertibleIdeal_iff_sup_span_natCast` | `Glue` | **proved** (WP-H, H2) |
+| Step 1.6 (M$^\times$) | `invertibleIdealCount_multiplicative` | `Glue` | **proved** (WP-H, H2) |
+| Step 1.6 (U$^\times$): $r_d^{\times}(1) = 1$ | `invertibleIdealCount_one` | `Glue` | **proved** (WP-H, H2) |
+| Proposition 1 (invertible counts), for a domain $\mathcal{O}_d$ | `invertibleIdealCount_eq_prod_primeFactors_of_pos` | `Glue` | **proved** (WP-H, H2) |
+| Proposition 1 (invertible counts), frozen form | `invertibleIdealCount_eq_prod_primeFactors` | `Glue` | **proved** (WP-H, H2; frozen statement unchanged) |
 | Lemma 2.1, first sentence: $Df^2 \equiv 0, 1 \pmod 4$ | `emod_four_mul_sq` | `CC` | **proved** (WP-H, H3) |
 | Lemma 2.1: $g_d(fy + c_0) = f^2 g_D(y)$ | `normEval_mul_sq_conductor` | `CC` | **proved** (WP-H, H3) |
 | Lemma 2.2: $\rho_d(N) = \rho_D(N)$ for $\gcd(N, f) = 1$ | `rootCountMod_eq_of_coprime_conductor` | `CC` | **proved** (WP-H, H3) |
 | Theorem 2 (counts), for $D \equiv 0, 1 \pmod 4$ | `idealCount_eq_of_coprime_of_eq_mul_sq` | `Glue` | **proved** (WP-H, H3) |
 | Theorem 2 (counts), frozen form | `idealCount_eq_of_coprime_conductor` | `Glue` | **proved** (WP-H, H3; frozen statement unchanged) |
-| Theorem 2 (invertibility clause) | `isInvertibleIdeal_of_coprime_conductor` | `Index/Invertible.lean` | statement frozen (WP-0); `sorry` stub (WP-G, G5) |
+| Theorem 2 (invertibility clause) | `isInvertibleIdeal_of_coprime_conductor` | `Index/Invertible.lean` | **proved** (WP-G, G5; frozen statement unchanged) |
 | (CS) completing the square | `four_mul_normEval` | `RootCounting/IntegerRoots.lean` | **proved** (WP-E) |
 | (CF) counting formula, every prime | `idealCount_prime_pow_eq_sum_rootCount_of_prime` | `CanonicalForm/Count.lean` | **proved** (WP-C) |
 | Theorem 3 | no dedicated declaration: obtained by rewriting `idealCount_eq_prod_primeFactors` / `invertibleIdealCount_eq_prod_primeFactors` with `idealCount_eq_of_coprime_conductor` and the closed forms of [prop-3-1-1], [thm-3-1-2], [cor-3-1-3] | — | derived |

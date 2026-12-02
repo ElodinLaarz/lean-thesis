@@ -48,6 +48,21 @@ unstated bridge lemma recorded as ERRATA E6.4(a). See the Remarks.
 > and the counting function $r(n) := \#\{\mathfrak a : [\mathcal O:\mathfrak a] = n\}$ is
 > multiplicative: $r(n_1 n_2) = r(n_1)\, r(n_2)$ whenever $\gcd(n_1, n_2) = 1$.
 >
+> **(3′) Two-factor form of (3)** (`idealSplitEquiv`). Let $m, n \ge 1$ be coprime integers.
+> For an ideal $\mathfrak a$ of index $mn$ put
+> $\mathfrak a_1 := \mathfrak a + m\mathcal O$ and $\mathfrak a_2 := \mathfrak a + n\mathcal O$.
+> Then $[\mathcal O : \mathfrak a_1] = m$, $[\mathcal O : \mathfrak a_2] = n$ and
+> $\mathfrak a_1 \mathfrak a_2 = \mathfrak a$. Conversely, if $\mathfrak b_1, \mathfrak b_2$ are
+> ideals of indices $m, n$, then $[\mathcal O : \mathfrak b_1\mathfrak b_2] = mn$,
+> $\mathfrak b_1\mathfrak b_2 + m\mathcal O = \mathfrak b_1$ and
+> $\mathfrak b_1\mathfrak b_2 + n\mathcal O = \mathfrak b_2$. Hence
+> $\mathfrak a \mapsto (\mathfrak a_1, \mathfrak a_2)$ is a bijection
+> $$\{\mathfrak a : [\mathcal O : \mathfrak a] = mn\} \;\xrightarrow{\;\sim\;}\; \{\mathfrak b_1 : [\mathcal O : \mathfrak b_1] = m\} \times \{\mathfrak b_2 : [\mathcal O : \mathfrak b_2] = n\}$$
+> with inverse $(\mathfrak b_1, \mathfrak b_2) \mapsto \mathfrak b_1\mathfrak b_2$. This is the
+> form in which (3) is formalized, and the bijection itself (not only the equality of
+> cardinalities) is what the invertibility arguments consume (docs *infra-invertibility*,
+> Theorem 6, and *infra-glue*, Step 1.6). It holds for every integer $d$.
+>
 > **(4) Bridge lemma** (ERRATA E6.4(a); `isPrimary_of_idealIndex_prime_pow`). Suppose
 > $p \mid f$. Then:
 > * $g(x) \equiv (x - A)^2 \pmod p$ for some integer $A$, and $\mathcal O$ has a **unique**
@@ -272,6 +287,46 @@ $v_p(n_i)$; grouping the factors of the product formula for $n_1 n_2$ accordingl
 $r(n_1 n_2) = r(n_1) r(n_2)$. Finally, for $p \nmid n$ the factor
 $\#\{\mathfrak b : [\mathcal O : \mathfrak b] = p^0 = 1\} = \#\{\mathcal O\} = 1$
 (Lemma 0(4)), so the product may equivalently be extended over all primes.
+$\qquad\blacksquare$
+
+### Proof of (3′) — the two-factor form
+
+This is the argument the Lean development uses (it is the case of two coprime factors of the
+proof of (3), carried out directly, without the primary decomposition of
+$\mathcal O/\mathfrak a$). Let $m, n \ge 1$ be coprime and choose integers $u, v$ with
+$um + vn = 1$; thus $m\mathcal O + n\mathcal O = \mathcal O$. We use Lemma 0(1), (3), part (2),
+Step 1 of the proof of (2) ($IJ = I \cap J$ for comaximal $I, J$), and the fact that for ideals
+$\mathfrak c \subseteq \mathfrak c'$ of finite index, $[\mathcal O : \mathfrak c']$ divides
+$[\mathcal O : \mathfrak c]$ (Lagrange for the subgroup $\mathfrak c'/\mathfrak c$ of
+$\mathcal O/\mathfrak c$).
+
+**(a) $\mathfrak a_1\mathfrak a_2 = \mathfrak a$.** Let $[\mathcal O : \mathfrak a] = mn$,
+$\mathfrak a_1 = \mathfrak a + m\mathcal O$, $\mathfrak a_2 = \mathfrak a + n\mathcal O$. Expanding
+the product,
+$$\mathfrak a_1\mathfrak a_2 \subseteq \mathfrak a\mathfrak a + n\,\mathfrak a + m\,\mathfrak a + mn\,\mathcal O \subseteq \mathfrak a,$$
+because $mn \in \mathfrak a$ (Lemma 0(3)). Conversely
+$\mathfrak a_1 + \mathfrak a_2 \supseteq m\mathcal O + n\mathcal O = \mathcal O$, so
+$\mathfrak a_1\mathfrak a_2 = \mathfrak a_1 \cap \mathfrak a_2 \supseteq \mathfrak a$.
+
+**(b) The indices.** By (a) and part (2),
+$[\mathcal O : \mathfrak a_1]\,[\mathcal O : \mathfrak a_2] = [\mathcal O : \mathfrak a] = mn$.
+Since $m\mathcal O \subseteq \mathfrak a_1$, the index $[\mathcal O : \mathfrak a_1]$ divides
+$[\mathcal O : m\mathcal O] = m^2$ (Lemma 0(1)); it is therefore coprime to $n$, and as it
+divides $mn$ it divides $m$. Likewise $[\mathcal O : \mathfrak a_2]$ divides $n$. Two positive
+integers dividing $m$ and $n$ respectively, with product $mn$, are $m$ and $n$.
+
+**(c) The inverse.** Let $[\mathcal O : \mathfrak b_1] = m$ and $[\mathcal O : \mathfrak b_2] = n$.
+Then $m \in \mathfrak b_1$ and $n \in \mathfrak b_2$ (Lemma 0(3)), so
+$\mathfrak b_1 + \mathfrak b_2 = \mathcal O$ and $[\mathcal O : \mathfrak b_1\mathfrak b_2] = mn$
+by part (2). Moreover $\mathfrak b_1\mathfrak b_2 + m\mathcal O \subseteq \mathfrak b_1$, and
+conversely, because $\mathfrak b_2 + m\mathcal O \supseteq n\mathcal O + m\mathcal O = \mathcal O$,
+$$\mathfrak b_1 = \mathfrak b_1(\mathfrak b_2 + m\mathcal O) = \mathfrak b_1\mathfrak b_2 + m\,\mathfrak b_1 \subseteq \mathfrak b_1\mathfrak b_2 + m\mathcal O .$$
+So $\mathfrak b_1\mathfrak b_2 + m\mathcal O = \mathfrak b_1$, and symmetrically
+$\mathfrak b_1\mathfrak b_2 + n\mathcal O = \mathfrak b_2$.
+
+By (a) and (b) the map $\mathfrak a \mapsto (\mathfrak a_1, \mathfrak a_2)$ is well defined and
+$(\mathfrak b_1, \mathfrak b_2) \mapsto \mathfrak b_1\mathfrak b_2$ is a left inverse; by (c) it
+is a right inverse. Nothing in the argument uses $d < 0$ or $d \equiv 0, 1 \pmod 4$.
 $\qquad\blacksquare$
 
 ### Proof of (4) — the bridge lemma
