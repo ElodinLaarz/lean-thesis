@@ -22,14 +22,14 @@ of each file lives in `blueprint/src/results/<id>.tex`.
 | `lem-3-2-8` | Equality criterion for principal local ideals | `Localization/PrincipalEq.lean` | WP-D |
 | `prop-3-1-1` | Ideal counts in the maximal order | `MaximalCase.lean`, `RootCounting/{IntegerRoots,Maximal}.lean` | proved (WP-E) |
 | `thm-3-1-2` | **Theorem 3.1.2\*** — all ideals of norm p^m (corrected) | `IdealCount.lean`, `RootCounting/{CompleteSquare,ConductorValuation,Order}.lean` | proved (WP-F) |
-| `cor-3-1-3` | **Corollary 3.1.3\*** — invertible ideals (corrected) | `InvertibleCount.lean` | WP-G |
-| `infra-invertibility` | Invertible ⇔ locally principal interface | `Index/Invertible.lean` | WP-G, WP-D |
-| `infra-glue` | Counts for arbitrary norm n | `Glue.lean`, `RootCounting/CoprimeConductor.lean` | H1, H3 proved; H2 WP-H |
+| `cor-3-1-3` | **Corollary 3.1.3\*** — invertible ideals (corrected) | `InvertibleCount.lean`, `InvertibleCount/{Summation,RootLift,Levels,Uniform}.lean` | proved (WP-G) |
+| `infra-invertibility` | Invertible ideals: calculus, the criterion for normal-form ideals, coprime to the conductor ⇒ invertible; invertible ⇔ locally principal | `Index/{Invertible,InvertibleBasic,InvertibleCoprime}.lean`, `CanonicalForm/Invertible.lean` | proved (WP-G), except the locally-principal equivalence (WP-D) |
+| `infra-glue` | Counts for arbitrary norm n | `Glue.lean`, `RootCounting/CoprimeConductor.lean` | proved (WP-H) |
 | `q-3-0-1` | **Question 3.0.1** — the local factor at conductor primes; Lauter–Viray's count without the coprimality hypothesis; invertible ideals at a conductor prime | `Extensions/LocalFactor.lean` (closed form only) | research (WP-L): prose proof + numerical audit, not formalized |
 
 Chapter 2 documents (Gross–Zagier, Dorman, Lauter–Viray statements) are added by WP-I;
 the statements have been checked against [LV15b] and against computation (ERRATA E7–E10).
 
-Some proofs here are still scheduled for a doc-first rewrite to shorter routes before
-their Lean work starts — Corollary 3.1.3 Step 1 and Lemmas 3.2.7/3.2.8; see
-[WORKPLAN.md](../WORKPLAN.md) §3 (R1–R5) and the "Docs first" line of each package.
+Lemmas 3.2.7/3.2.8 are still scheduled for a doc-first rewrite to shorter routes before
+their Lean work starts (WP-D); see [WORKPLAN.md](../WORKPLAN.md) §3 (R5) and the "Docs
+first" line of that package.

@@ -16,14 +16,18 @@ replaces three proof routes with strictly simpler ones (§3). Nothing frozen cha
 
 **Later the same day:** WP-C, WP-F, WP-E and H1/H3 of WP-H landed — **headline #1,
 Theorem 3.1.2\*, is proved** — and Question 3.0.1 has an answer with a prose proof and a
-numerical audit ([proofs/q-3-0-1.md](proofs/q-3-0-1.md), §6 "WP-L"). 11 `sorry`s remain.
+numerical audit ([proofs/q-3-0-1.md](proofs/q-3-0-1.md), §6 "WP-L").
+
+**2026-12-02:** WP-G and H2 landed — **headline #2, Corollary 3.1.3\*, is proved**, and
+with it every counting statement of Chapter 3 (milestone M2). 5 `sorry`s remain, all in
+the localization package WP-D.
 
 ---
 
 ## 1. Status board
 
 Build: `cd singular_moduli && lake exe cache get && lake build` — green on Lean 4.28.0 /
-Mathlib `v4.28.0`, 2204 jobs, no warnings other than the frozen `sorry`s.
+Mathlib `v4.28.0`, 2212 jobs, no warnings other than the frozen `sorry`s.
 
 | WP | Milestone | State | `sorry`s left | Where |
 |----|-----------|-------|:---:|-------|
@@ -35,15 +39,16 @@ Mathlib `v4.28.0`, 2204 jobs, no warnings other than the frozen `sorry`s.
 | F0–F2 root-count table | M2 | ✅ done (2026-12-01) | — | `RootCounting/{CompleteSquare,ConductorValuation,Order}.lean` |
 | **WP-F Theorem 3.1.2\*** (headline #1) | M2 | ✅ done (2026-12-01) | — | `IdealCount.lean` |
 | WP-E Proposition 3.1.1 | M1 | ✅ done (2026-12-01) | — | `MaximalCase.lean`, `RootCounting/{IntegerRoots,Maximal}.lean` |
-| WP-H glue for arbitrary `n` | M2 | H1, H3 ✅; H2 blocked on G0 | 1 | `Glue.lean`, `RootCounting/CoprimeConductor.lean` |
-| **WP-G** Corollary 3.1.3\* + invertibility | M2 | ⏭ next | 4 + 1 | `InvertibleCount.lean`, `Index/Invertible.lean` |
-| WP-D localization (Lem 3.2.2/7/8) | M1 | can start; **off critical path** | 4 + 1 | `Localization/*`, `Index/Invertible.lean` |
+| WP-H glue for arbitrary `n` | M2 | ✅ done (2026-12-02) | — | `Glue.lean`, `RootCounting/CoprimeConductor.lean` |
+| **WP-G Corollary 3.1.3\*** (headline #2) + invertibility | M2 | ✅ done (2026-12-02) | — | `InvertibleCount.lean`, `InvertibleCount/{Summation,RootLift,Levels,Uniform}.lean`, `CanonicalForm/Invertible.lean`, `Index/{InvertibleBasic,InvertibleCoprime}.lean` |
+| **WP-D** localization (Lem 3.2.2/7/8) | M1 | ⏭ next; **off critical path** | 4 + 1 | `Localization/*`, `Index/Invertible.lean` |
 | WP-L Question 3.0.1 | M4 | answered in prose + audited; closed form defined in Lean | — | `proofs/q-3-0-1.md`, `Extensions/LocalFactor.lean`, `scripts/audit_singular_moduli.py` |
 | WP-I, WP-J, WP-K, WP-M | M3–M4 | not started | — | — |
 
-Total: **11 `sorry`s in 6 files**, all of them frozen WP-0 statement stubs:
-`InvertibleCount.lean` 4, `Index/Invertible.lean` 2, `Localization/Basic.lean` 2,
-`Localization/PrincipalMin.lean` 1, `Localization/PrincipalEq.lean` 1, `Glue.lean` 1.
+Total: **5 `sorry`s in 4 files**, all of them frozen WP-0 statement stubs owned by WP-D:
+`Localization/Basic.lean` 2, `Localization/PrincipalMin.lean` 1,
+`Localization/PrincipalEq.lean` 1, and `isInvertibleIdeal_iff_isLocallyPrincipal` in
+`Index/Invertible.lean`.
 
 ## 2. Statement audit (2026-12-01)
 
@@ -158,7 +163,7 @@ index (WP-C); 3.2.8 from 3.2.7 plus uniqueness of normal forms.
 |--|-----------|----------|---------|
 | M0 | Scaffold | WP-0 ✅ | Blueprint + CI + harness; statements frozen |
 | M1 | Chapter 3 preliminaries | WP-A ✅, WP-B ✅, WP-A2 ✅, WP-C ✅, WP-E ✅, WP-D | Every §3.2 lemma + Prop 3.1.1 sorry-free |
-| M2 | **Headline counting theorems** | WP-F, WP-G, WP-H | Thesis Ch. 3 fully formal (corrected statements) |
+| M2 | **Headline counting theorems** ✅ | WP-F ✅, WP-G ✅, WP-H ✅ | Thesis Ch. 3 counting statements fully formal (corrected statements); reached 2026-12-02 |
 | M3 | Conjecture stated | WP-I (+WP-J stretch) | LV Conj 1.7 stated over audited axioms |
 | M4 | Research | WP-K, WP-L, WP-M | Question 3.0.1 instrumentation + extensions |
 
@@ -183,9 +188,9 @@ flowchart LR
 ```
 
 **Order of attack** (one owner): WP-A2 ✅ → WP-C ✅ → F1–F2 ✅ → WP-F ✅ → WP-E ✅ →
-H1, H3 ✅ → **G0–G5** → H2 → WP-D. Headline #1 is proved; headline #2 is WP-G, which now
-has everything it needs (the `p`-uniform root-count lemmas of `RootCounting/Order.lean`
-give `R(i)` and `R(i+1)` directly). WP-D can run in parallel.
+H1, H3 ✅ → G0–G5 ✅ → H2 ✅ → **WP-D**. Both headlines are proved. What is left of the
+thesis's Chapter 3 is the localization suite WP-D (Lemmas 3.2.2, 3.2.7, 3.2.8 and
+"invertible ⟺ locally principal"), which nothing else consumes.
 
 ## 5. Working agreements (every package)
 
@@ -376,13 +381,29 @@ and `D` is odd); the statement is untouched.
 correspondence table and point Steps 2 and 5 at F1/F2 by name.
 **Done when:** `IdealCount.lean` sorry-free; `#print axioms` clean; audit + regression green.
 
-### WP-G — Invertibility + Corollary 3.1.3\* (headline #2) (M)
+### WP-G — Invertibility + Corollary 3.1.3\* (headline #2) (M) ✅
 
 **Depends on:** WP-A2, WP-C, F1–F2. **Unblocks:** WP-H, WP-I (`A(N)`), WP-L.
+**Done 2026-12-02.** G0 `Index/InvertibleBasic.lean` (`IsInvertibleIdeal.ne_bot`,
+`.of_mul_left`, `.of_mul_right`, `.mul`, `isInvertibleIdeal_span_singleton`); G1–G2
+`CanonicalForm/Invertible.lean` (`isInvertibleIdeal_canonicalIdeal_iff`, with the two
+directions separate and (⇐) free of `IsDiscriminant`; `…_iff_of_dvd` for `p ∣ d`); G3
+`InvertibleCount/Summation.lean` (`invertibleRootCount`,
+`invertibleIdealCount_prime_pow_eq_sum_range`) and `RootLift.lean`
+(`mul_invertibleRootCount_add_rootCountMod`: `p·E_s + R(s+1) = p·R(s)`); G4
+`InvertibleCount/Levels.lean` (the table of `E_s`) and `Uniform.lean`; G5
+`Index/InvertibleCoprime.lean`.
 
-- [ ] **G0 API** for the frozen `IsInvertibleIdeal`: principal nonzero ⇒ invertible;
+`InvertibleCount/Uniform.lean` proves more than the frozen statements need — a
+`p`-uniform form with threshold `2w` and **no special regime at `p = 2`**:
+`invertibleIdealCount_prime_pow_of_lt_two_mul` (`p^{m/2}` or `0` for `m < 2w`), and for
+`m ≥ 2w` `…_of_ramified` (`p^w`), `…_of_inert` (`p^w + p^{w−1}` or `0`), `…_of_split`
+(`(p^w − p^{w−1})(m + 1 − 2w)`). These are the four regimes of Proposition E of
+`proofs/q-3-0-1.md`; the frozen `valD4`-regime statements are derived from them.
+
+- [x] **G0 API** for the frozen `IsInvertibleIdeal`: principal nonzero ⇒ invertible;
   `I, J` invertible ⇒ `I * J` invertible; `I * J` invertible ⇒ `I` invertible.
-- [ ] **G1 the criterion** (R3):
+- [x] **G1 the criterion** (R3):
   ```lean
   theorem isInvertibleIdeal_canonicalIdeal_iff (hd : IsDiscriminant d) {p : ℕ}
       (hp : p.Prime) {k m : ℕ} {A : ℤ} (h1 : m < 2 * k) (h2 : k ≤ m)
@@ -393,9 +414,9 @@ correspondence table and point Steps 2 and 5 at F1/F2 by name.
   and the `m = 2k` case (`= (p^k)`, invertible). Only (⇒) uses the domain, so prove the
   two directions as separate lemmas: (⇐) must hold without `hd`, because G5's frozen
   statement carries no sign hypothesis.
-- [ ] **G2** for `p ∣ f`: `p ∣ g(A) ⇒ p ∣ 2A − d`; so for `s = 2k − m ≥ 1` the criterion
+- [x] **G2** for `p ∣ f`: `p ∣ g(A) ⇒ p ∣ 2A − d`; so for `s = 2k − m ≥ 1` the criterion
   is `v_p(g(A)) = s`, well defined on classes mod `p^s`.
-- [ ] **G3 invertible summation formula** (audited). The classes mod `p^s` with
+- [x] **G3 invertible summation formula** (audited). The classes mod `p^s` with
   `p^(s+1) ∣ g(A)` are exactly the reductions of the roots mod `p^(s+1)`, `p` to one:
   ```lean
   theorem invertibleIdealCount_prime_pow_eq_sum [ConductorPrimeSetup d D f p] (m : ℕ) :
@@ -406,11 +427,11 @@ correspondence table and point Steps 2 and 5 at F1/F2 by name.
               - rootCountMod d (p ^ (2 * k - m + 1)) / p)
   ```
   (statement shape not frozen — a subtraction-free ℕ form is fine).
-- [ ] **G4 the four sums** from the F2 table ⇒ ❄ `invertibleIdealCount_prime_pow_trivial`,
+- [x] **G4 the four sums** from the F2 table ⇒ ❄ `invertibleIdealCount_prime_pow_trivial`,
   `_ramified`, `_inert`, `_split`. Steps 4–6 of `proofs/cor-3-1-3.md` are this
   computation. The corrected regime falls out: for `p = 2`, `D` odd, the boundary
   `m = v` still lies in the telescoping block.
-- [ ] **G5** ❄ `isInvertibleIdeal_of_coprime_conductor`, elementarily: split `I` into
+- [x] **G5** ❄ `isInvertibleIdeal_of_coprime_conductor`, elementarily: split `I` into
   prime-power-index factors (WP-A's CRT decomposition), each is canonical (C5) and
   satisfies the criterion because `D` is fundamental (`ℓ² ∣ D` is impossible for odd `ℓ`;
   for `ℓ = 2` the residues of `D/4` mod 4 exclude it), then G0.
@@ -451,7 +472,9 @@ unique-factorization proof as a remark, noting it needs `D ≠ 1`.
   (`Glue.lean`) hold for every integer `d` and use only the CRT multiplicativity of the
   index layer; `proofs/infra-glue.md` flags the statement as a `ForMathlib/` candidate.
   Recorded here per AGENTS §6 — the human decides if and when to open a PR.
-- [ ] **H2** ❄ `invertibleIdealCount_eq_prod_primeFactors`: expose WP-A's private CRT
+- [x] **H2** ❄ `invertibleIdealCount_eq_prod_primeFactors` (done 2026-12-02, with
+  `isInvertibleIdeal_iff_sup_span_natCast`, `invertibleIdealCount_multiplicative`,
+  `invertibleIdealCount_one`, `invertibleIdealCount_eq_prod_primeFactors_of_pos`): expose WP-A's private CRT
   `Equiv` (`Index/Basic.lean`) and restrict it to invertible ideals with G0.
 - [x] **H3** ❄ `idealCount_eq_of_coprime_conductor` (R4), from
   ```lean
@@ -539,7 +562,9 @@ it, 131 of them counts found by direct enumeration of maximal orders
   at `p ≠ ℓ` are still defined; the factor at `ℓ` is unknown. The assumption to relax is
   [LV15b, §6]'s `End(E mod π^n) = 𝒪 + ℓ^{n−1}R`, i.e. quasi-canonical liftings at a
   conductor prime. The oracle already produces the target numbers (77 cases at bound 100).
-- [ ] **L3** Proposition E in Lean from the frozen closed forms (needs WP-G).
+- [ ] **L3** Proposition E in Lean. Its four regimes are proved
+  (`InvertibleCount/Uniform.lean`, see WP-G); what is left is the product form
+  `#T(ℤ/p^w)·r_D(p^{m−2w})`, a corollary of those and of `maximalIdealCount_*`.
 - [ ] **L4** Theorem B in Lean. Needs the tree of lattices, which is not on the Mathlib
   pin. `anthropics/fermats-last-theorem` (Apache-2.0, Lean 4.33.1 / Mathlib v4.33.0)
   contains one — `LT.LatticeTree` and `CerednikDrinfeld.BruhatTits` (vertices as classes
@@ -581,8 +606,10 @@ Out of bounds until M2 is reached:
    removes the 2-adic case split from WP-F and WP-G.
 4. **ERRATA not yet author-confirmed.** *Mitigation:* three independent enumerations
    agree; the audit script is in the repo for the author to run.
-5. **ℕ-subtraction in frozen statements.** Audited on the grid with truncating
-   semantics; keep the regime hypotheses in scope when unfolding.
+5. ~~**ℕ-subtraction in frozen statements.**~~ Retired for Chapter 3: every frozen
+   closed form is proved, and `proofs/cor-3-1-3.md` Remark 5 lists the four truncated
+   subtractions and why each is exact in its regime. Consumers (WP-I, WP-L) should use
+   the subtraction-free forms of `InvertibleCount/Uniform.lean` where they can.
 
 ## 9. Open decisions for the driver
 
@@ -595,11 +622,12 @@ Out of bounds until M2 is reached:
 | O5 | Source papers in `papers/` for WP-I | Needed for E7 |
 | O6 | GitHub mirror hygiene: stale open PRs and issues from the pre-WP numbering, old `fleet/scan-*` branches | PRs and issues closed 2026-12-01. The 19 stale branches still need deleting by the repository owner |
 | O7 | Review of `proofs/q-3-0-1.md` (answer to Question 3.0.1) and of ERRATA E8–E10 (errata in [LV15b] as printed) by the author; E8–E10 then go to the authors of [LV15b] | Needed before either is cited as established. Journal: the answer was derived and audited on 2026-12-01; it is labelled "prose proof, not refereed" everywhere |
-| O8 | Pin bump to Mathlib `v4.33.0` and vendoring of the lattice tree and quaternion-order files of `anthropics/fermats-last-theorem` (Apache-2.0), to formalize Theorem B and the local–global step of Theorem A | Defer until M2 (WP-G) is done; then spike on `LT.LatticeTree` alone |
+| O8 | Pin bump to Mathlib `v4.33.0` and vendoring of the lattice tree and quaternion-order files of `anthropics/fermats-last-theorem` (Apache-2.0), to formalize Theorem B and the local–global step of Theorem A | M2 was reached on 2026-12-02, so this is now open: spike on `LT.LatticeTree` alone, on a branch, before deciding |
 | O9 | Docstrings of frozen declarations: one was corrected by WP-F (a false remark about `m ≥ 2w + 1`); the statement is unchanged | Accept; docstrings are not frozen, statements are |
 | O10 | The cloud environment's network allowlist gained `arxiv.org` and `digital.lib.washington.edu` (approved in-session) so the thesis and [LV15b] could be read | Keep; `papers/` is still untracked |
 | O11 | Duplicate helpers between WP-E and WP-F files (`emod_four_of_isFundamentalDiscriminant` vs `IsFundamentalDiscriminant.emod_four`; three private `emod_eight_of_kroneckerAtPrime_two_eq_*` vs the public `kroneckerAtPrime_two_eq_*_iff`; the odd-`p` squarefree step in `not_sq_dvd_normEval`) | Dedup in WP-G's first PR; not urgent ("do not polish yet") |
 | O12 | Two frozen statements in `Glue.lean` carry hypotheses their proofs do not use (`hd`; `hf`, and fundamentality beyond `D ≡ 0, 1 mod 4`); handled with a scoped `set_option linter.unusedVariables false in` | Leave frozen (extends O3) |
+| O13 | Naming of non-frozen helper lemmas: nested namespaces per table (`ExactRoots.Ramified.at_threshold`, …) and `abbrev`s `IsRamified`/`IsInert`/`IsSplit` over `kroneckerAtPrime`, as suggested in review of PR 40 | Adopted for the cleanup push; frozen statements and `cardSqrts_*` unchanged |
 
 ## 10. Assignment sheet
 
@@ -609,14 +637,16 @@ Out of bounds until M2 is reached:
 | WP-C | M1 | M | ✅ done | — |
 | F1–F2 | M2 | M | ✅ done | — |
 | WP-F | M2 | M | ✅ done | — |
-| WP-G | M2 | M | **now** | — |
+| WP-G | M2 | M | ✅ done | — |
 | WP-E | M1 | S | ✅ done | — |
-| WP-H | M2 | S–M | H1, H3 ✅; H2 after G0 | G0 |
-| WP-D | M1 | M | now | — |
+| WP-H | M2 | S–M | ✅ done | — |
+| WP-D | M1 | M | **now** | — |
 | WP-I | M3 | L | transcription check when `papers/` exists | WP-G interface |
 | WP-J | stretch | L | after a pin bump | — |
 | WP-K | M4 | L | after M2 | WP-G |
 | WP-L | M4 | XL | answered in prose; L1–L5 open | O7, O8 |
 | WP-M | M4 | S | after WP-H | WP-H |
 
-Next up: **WP-G** (headline #2), then H2. **WP-D** can run in parallel.
+Next up: the Lean cleanup requested in review of PR 40 (shared symbol lemmas into
+`RootCounting/Symbol.lean`, namespaces per table, `IsRamified`/`IsInert`/`IsSplit`), then
+**WP-D**; in parallel the open items L1–L5 of WP-L.

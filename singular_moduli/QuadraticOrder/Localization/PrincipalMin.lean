@@ -5,8 +5,9 @@ import QuadraticOrder.Defs.Counting
 /-!
 # Contraction of a principal local ideal (Lemma 3.2.7)
 
-**Thesis.** Lemma 3.2.7, restated at the level of ideals of `O_d` (the form
-Corollary 3.1.3* actually consumes): the contraction to `O_d` of the local
+**Thesis.** Lemma 3.2.7, restated at the level of ideals of `O_d` (the form the
+thesis's proof of Corollary 3.1.3 uses; the Lean proof of Corollary 3.1.3* does not
+consume it — route R3 of `WORKPLAN.md`): the contraction to `O_d` of the local
 principal ideal `(p^r(τ − a))·(O_d)_P` is the canonical ideal
 `(p^{r+ν}, p^r(τ − a))` where `ν = v_p(N(τ − a)) = v_p(g(a))` — equivalently,
 `p^{r+ν}` is the minimal `p`-power in the local ideal.
@@ -20,7 +21,7 @@ collision with Lemma 3.2.6's modulus exponent (ERRATA E6.7).
 **This file states:**
 
 * `comap_map_span_tau_sub_eq_canonicalIdeal` — the contraction form of
-  Lemma 3.2.7 used by the invertible-ideal count.
+  Lemma 3.2.7 (in the thesis, the input to the invertible-ideal count).
 
 **Proof strategy** (WP-D): `p^r(τ−a)·(τ̄−a) = p^r·g(a)` gives containment; for
 minimality, the determinant/rank-1 argument of the thesis (any `β` with

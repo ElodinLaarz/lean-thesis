@@ -8,8 +8,8 @@ Lean form is narrower, wider, or corrected.
 What to build next lives in [WORKPLAN.md](WORKPLAN.md); the binding write-up and
 file-header rules live in [AGENTS.md](AGENTS.md) §3. This file is the *reference*.
 
-Last synchronized with the tree: 2026-12-01, after WP-C, WP-F, WP-E and H1/H3 of WP-H
-(11 `sorry`s, all frozen statement stubs).
+Last synchronized with the tree: 2026-12-02, after WP-G and WP-H (5 `sorry`s, all frozen
+statement stubs of WP-D).
 
 Legend: ✅ proved · 🧊 statement frozen, proof is a `sorry` stub · ⚠️ partially covered ·
 ⛔ no Lean declaration yet. "WP-x" names the owning work package.
@@ -53,7 +53,7 @@ that must be checked against the source papers.
 | Question 3.0.1 | `LocusType`, `sphere`, `localFactor` (the closed form of the answer, as a definition with `decide` rows) | `Extensions/LocalFactor.lean` | ⚠️ **Answered in prose**, not formalized: [proofs/q-3-0-1.md](proofs/q-3-0-1.md), Theorems A and B, audited by `scripts/audit_singular_moduli.py` (WP-L) |
 | Prop 3.1.1 (maximal order) | `maximalIdealCount_split`, `_inert`, `_ramified` | `MaximalCase.lean`, `RootCounting/{IntegerRoots,Maximal}.lean` | ✅ WP-E, by root counts (route R2). Stated for any fundamental `D` (no `D < 0`), `p`-uniformly via `kroneckerAtPrime` |
 | **Thm 3.1.2** (all ideals of norm `p^m`) | `idealCount_prime_pow_of_le`, `_ramified`, `_inert`, `_split` | `IdealCount.lean` | ✅ WP-F. **Corrected** `p`-uniform statement (ERRATA E1, E2, E4) |
-| **Cor 3.1.3** (invertible ideals) | `invertibleIdealCount_prime_pow_trivial`, `_ramified`, `_inert`, `_split` | `InvertibleCount.lean` | 🧊 WP-G. **Corrected** regime, inert-odd case added (ERRATA E5, E6.1) |
+| **Cor 3.1.3** (invertible ideals) | `invertibleIdealCount_prime_pow_trivial`, `_ramified`, `_inert`, `_split` | `InvertibleCount.lean`; `p`-uniform forms `invertibleIdealCount_prime_pow_of_lt_two_mul`, `_of_ramified`, `_of_inert`, `_of_split` in `InvertibleCount/Uniform.lean` | ✅ WP-G. **Corrected** regime, inert-odd case added (ERRATA E5, E6.1) |
 
 ### §3.2 Preliminary results
 
@@ -74,8 +74,8 @@ that must be checked against the source papers.
 |--------|------|:--:|
 | §3.3 `𝔯(p^m) = Σ_k 𝔯_k(p^m)` | `idealCount_prime_pow_eq_sum_rootCount`, `idealCount_prime_pow_eq_sum_range` | ✅ WP-C, WP-F |
 | §3.3 completing the square, the `κ` split | `rootCountMod_eq_cardSqrts_of_odd`, `rootCountMod_eq_cardSqrts_of_four_dvd`; the root-count table and its `p`-uniform form in `RootCounting/Order.lean` | ✅ WP-F. The Lean sums run over `j` with the `p`-uniform table instead of the thesis's `κ` split |
-| §3.3 `ℜ(p^m)`, exact-valuation count | — | ⛔ WP-G (criterion G1, summation G3) |
-| §3.4 `G_a`, `G_m`, `P¹(ℤ/p^r)` observation | — | ⚠️ proved in prose as Proposition E of [proofs/q-3-0-1.md](proofs/q-3-0-1.md): the factor is `[𝒪_{K,p}^× : 𝒪_p^×] = #T(ℤ/p^w)`; Lean after WP-G (WP-M) |
+| §3.3 `ℜ(p^m)`, exact-valuation count | `isInvertibleIdeal_canonicalIdeal_iff` (criterion), `invertibleRootCount`, `invertibleIdealCount_prime_pow_eq_sum_range`, `mul_invertibleRootCount_add_rootCountMod` | ✅ WP-G (`CanonicalForm/Invertible.lean`, `InvertibleCount/{Summation,RootLift,Levels}.lean`). By an elementary criterion instead of Lemmas 3.2.7/3.2.8 (route R3) |
+| §3.4 `G_a`, `G_m`, `P¹(ℤ/p^r)` observation | — | ⚠️ proved in prose as Proposition E of [proofs/q-3-0-1.md](proofs/q-3-0-1.md): the factor is `[𝒪_{K,p}^× : 𝒪_p^×] = #T(ℤ/p^w)`. In Lean the four regimes are proved (`InvertibleCount/Uniform.lean`); the product form with `r_D` is still to state (WP-M) |
 | §3.4 genus class of invertible ideals meeting the conductor | — | ⚠️ Proposition D of [proofs/q-3-0-1.md](proofs/q-3-0-1.md) (odd `p`), prose + audit |
 
 ## Infrastructure not in the thesis
@@ -85,8 +85,8 @@ that must be checked against the source papers.
 | Positive definiteness of the norm; `O_d` is an integral domain | `four_mul_normForm`, `normForm_nonneg`, `normForm_eq_zero_iff`, `isDomain_of_isDiscriminant` | `Domain.lean` | ✅ |
 | CRT multiplicativity of the index; finiteness; multiplicativity of the count | `idealIndex_mul_of_codisjoint`, `finite_setOf_idealIndex_eq`, `idealCount_multiplicative` | `Index/Basic.lean` | ✅ |
 | Bridge: index `p^m` ⇒ primary, for `p ∣ f` (ERRATA E6.4a) | `isPrimary_of_idealIndex_prime_pow` | `Index/Primary.lean` | ✅ |
-| Invertible ⇔ locally principal; coprime to conductor ⇒ invertible | `IsLocallyPrincipal`, `isInvertibleIdeal_iff_isLocallyPrincipal`, `isInvertibleIdeal_of_coprime_conductor` | `Index/Invertible.lean` | 🧊 WP-D, WP-G |
-| Counts for arbitrary `n`; transfer to the maximal order | `idealCount_eq_prod_primeFactors`, `idealCount_eq_of_coprime_conductor` (general forms `idealCount_eq_prod_primeFactors_of_pos`, `rootCountMod_eq_of_coprime_conductor`, `idealCount_eq_of_coprime_of_eq_mul_sq`); `invertibleIdealCount_eq_prod_primeFactors` | `Glue.lean`, `RootCounting/CoprimeConductor.lean` | ✅ H1, H3 (WP-H); 🧊 the invertible count (H2, needs WP-G) |
+| Invertible ⇔ locally principal; coprime to conductor ⇒ invertible; calculus of invertible ideals | `IsLocallyPrincipal`, `isInvertibleIdeal_iff_isLocallyPrincipal`; `isInvertibleIdeal_of_coprime_conductor`; `IsInvertibleIdeal.ne_bot`, `.of_mul_left`, `.of_mul_right`, `.mul` | `Index/Invertible.lean`, `Index/{InvertibleBasic,InvertibleCoprime}.lean` | ✅ coprime-to-conductor and the calculus (WP-G); 🧊 the locally-principal equivalence (WP-D) |
+| Counts for arbitrary `n`; transfer to the maximal order | `idealCount_eq_prod_primeFactors`, `idealCount_eq_of_coprime_conductor`, `invertibleIdealCount_eq_prod_primeFactors` (general forms `idealCount_eq_prod_primeFactors_of_pos`, `rootCountMod_eq_of_coprime_conductor`, `idealCount_eq_of_coprime_of_eq_mul_sq`, `invertibleIdealCount_multiplicative`, `invertibleIdealCount_eq_prod_primeFactors_of_pos`) | `Glue.lean`, `RootCounting/CoprimeConductor.lean` | ✅ WP-H |
 | Brute-force enumerator and regression vectors | `Harness.idealCountBrute`, `Harness.invertibleIdealCountBrute`, `Harness.rootCountBrute` | `Harness/*` | ✅ (test oracle, `native_decide`) |
 | Independent audit of every frozen statement | — | `scripts/audit_counts.py` | ✅ (Python oracle, outside Lean) |
 | Audit of the Chapter 2 formulas and of the answer to Question 3.0.1 against class-polynomial resultants | — | `scripts/audit_singular_moduli.py` | ✅ (Python + PARI oracle, outside Lean) |
@@ -99,4 +99,4 @@ that must be checked against the source papers.
 | `Norm.lean` | The norm form is *derived* from the conjugate and Vieta, and shown multiplicative. |
 | `Prime/QuotientIso.lean` | The split/inert/ramified trichotomy is transported across one ring isomorphism `O/(p) ≅ 𝔽_p[X]/(ḡ)`, replacing the thesis's index computations. |
 | `IdealCount.lean`, `InvertibleCount.lean` | Statements follow ERRATA, not the thesis: one `p`-uniform theorem, corrected 2-adic values, corrected boundary regime. |
-| WP-C, WP-E, WP-H (done), WP-G (planned) | Proof routes R1–R4 of WORKPLAN §3: coordinates instead of `ℤ/p^k[x]/(g)`; root counts instead of unique factorization; an elementary invertibility criterion instead of localization; a root bijection instead of an ideal correspondence. |
+| WP-C, WP-E, WP-G, WP-H | Proof routes R1–R4 of WORKPLAN §3: coordinates instead of `ℤ/p^k[x]/(g)`; root counts instead of unique factorization; an elementary invertibility criterion instead of localization; a root bijection instead of an ideal correspondence. |
