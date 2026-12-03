@@ -232,8 +232,9 @@ in every connected graph, and are stated so.
 
 ## Lean correspondence
 
-Names of the first three files are in the namespace `SimpleGraph`; those of the last in
-`QuadraticOrder`. Paths are relative to `singular_moduli/`.
+Names of the files under `ForMathlib/` are in the namespace `SimpleGraph`; those of
+`QuadraticOrder/Extensions/Tree/` in `QuadraticOrder`. Paths are relative to
+`singular_moduli/`.
 
 | Statement | Lean declaration | File | Status |
 |---|---|---|---|
@@ -251,8 +252,9 @@ Names of the first three files are in the namespace `SimpleGraph`; those of the 
 | (6) segment | `SimpleGraph.segment`, `SimpleGraph.IsTree.isConvex_segment`, `SimpleGraph.IsTree.finite_segment`, `SimpleGraph.left_mem_segment`, `SimpleGraph.right_mem_segment` | `ForMathlib/Combinatorics/SimpleGraph/Tree/Segment.lean` | proved |
 | (7) count of neighbours | `SimpleGraph.IsTree.ncard_setOf_adj_dist_eq_add_one` | `ForMathlib/Combinatorics/SimpleGraph/Tree/Regular.lean` | proved |
 | (7) branches | `SimpleGraph.IsTree.finite_branch`, `SimpleGraph.IsTree.ncard_branch` | same | proved |
-| (8) fibres | `QuadraticOrder.finite_gateFibre`, `QuadraticOrder.ncard_gateFibre` | `QuadraticOrder/Extensions/Tree/GateCount.lean` | proved |
-| (9) counting formula | `QuadraticOrder.ncard_setOf_distTo_eq_sum` | same | proved |
+| (8) fibres, $h = 0$ and $h \ge 1$ | `SimpleGraph.Connected.gateFibre_zero`, `SimpleGraph.IsTree.finite_gateFibre`, `SimpleGraph.IsTree.ncard_gateFibre_succ` | same | proved |
+| (8) fibres, with $\sigma_k(h)$ | — | `QuadraticOrder/Extensions/Tree/GateCount.lean` | not yet in Lean |
+| (9) counting formula | — | same | not yet in Lean |
 
 Mathlib supplies (M) as `SimpleGraph.IsTree.dist_eq_dist_add_one_of_adj`, the uniqueness
 of paths as `SimpleGraph.IsAcyclic.path_unique`, and "a walk of length the distance is a

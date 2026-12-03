@@ -16,6 +16,8 @@ import QuadraticOrder.InvertibleCount
 import QuadraticOrder.Glue
 import QuadraticOrder.InvertibleCount.Torus
 import QuadraticOrder.Localization
+import ForMathlib.Combinatorics.SimpleGraph.Tree.Segment
+import QuadraticOrder.Extensions.Tree.GateCount
 
 /-!
 # Axiom audit (build-time gate)
@@ -45,8 +47,8 @@ headline names to a block below in the same pull request.  A name listed here
 that still depends on `sorry` breaks the build; that is the point.
 
 **Status.** Covers WP-0 foundations, WP-A, WP-A2, WP-B, WP-C, WP-D (D1–D4), WP-E,
-WP-F, WP-G and WP-H (H1, H2, H3).  With WP-D the last frozen `sorry` stubs are
-proved: the library contains no `sorry`.
+WP-F, WP-G and WP-H (H1, H2, H3), and WP-N (N1, N2).  With WP-D the last frozen
+`sorry` stubs are proved: the library contains no `sorry`.
 -/
 
 open Lean Elab Command in
@@ -280,5 +282,47 @@ number of ideals of norm `p^{m−2w}` of the maximal order. -/
 assert_standard_axioms
   kroneckerAtPrime_trichotomy torusCard_of_ramified torusCard_of_inert torusCard_of_split
   torusCard_cast invertibleIdealCount_prime_pow_eq_torusCard_mul
+
+/-! ## WP-N: the tree toolkit (N1) and the counting engine (N2), `proofs/infra-tree.md`
+
+The first block is the metric toolkit for trees
+(`ForMathlib/Combinatorics/SimpleGraph/Tree/{Metric,Convex,Segment}.lean`): the neighbour
+towards a vertex, separation by an edge, convex sets, gates, unions, segments.  The
+second is the counting engine in a tree whose vertices all have `p + 1` neighbours
+(`ForMathlib/Combinatorics/SimpleGraph/Tree/Regular.lean`,
+`Extensions/Tree/GateCount.lean`): branches, fibres of the gate map, and the counting
+formula. -/
+
+assert_standard_axioms
+  SimpleGraph.Connected.exists_adj_dist_add_one_eq
+  SimpleGraph.IsTree.eq_of_adj_of_dist_add_one_eq
+  SimpleGraph.IsTree.dist_eq_add_one_or_of_adj
+  SimpleGraph.Connected.dist_add_one_eq_of_dist_add_dist_eq
+  SimpleGraph.IsTree.dist_eq_of_adj_of_sides
+  SimpleGraph.IsConvex SimpleGraph.distTo
+  SimpleGraph.distTo_le SimpleGraph.exists_mem_dist_eq_distTo
+  SimpleGraph.distTo_eq_zero_of_mem SimpleGraph.Connected.distTo_eq_zero_iff
+  SimpleGraph.distTo_singleton SimpleGraph.distTo_eq_add_distTo
+  SimpleGraph.distTo_eq_dist_add_distTo_of_gate SimpleGraph.distTo_eq_dist_of_gate
+  SimpleGraph.IsTree.dist_eq_dist_add_one_of_isConvex
+  SimpleGraph.IsTree.exists_gate SimpleGraph.Connected.eq_of_gate
+  SimpleGraph.IsTree.existsUnique_gate
+  SimpleGraph.IsTree.mem_of_isConvex_of_dist_add_dist_eq
+  SimpleGraph.IsTree.isConvex_union
+  SimpleGraph.isConvex_empty SimpleGraph.isConvex_singleton SimpleGraph.isConvex_pair
+  SimpleGraph.Connected.isConvex_univ
+  SimpleGraph.segment SimpleGraph.mem_segment
+  SimpleGraph.left_mem_segment SimpleGraph.right_mem_segment SimpleGraph.segment_comm
+  SimpleGraph.Connected.segment_self SimpleGraph.IsTree.segment_eq_insert
+  SimpleGraph.IsTree.isConvex_segment SimpleGraph.IsTree.finite_segment
+  SimpleGraph.IsTree.ncard_segment SimpleGraph.IsTree.segment_subset_of_isConvex
+
+assert_standard_axioms
+  Set.Finite.ncard_biUnion_of_ncard_eq
+  SimpleGraph.IsTree.ncard_setOf_adj_dist_eq_add_one
+  SimpleGraph.IsTree.finite_branch SimpleGraph.IsTree.ncard_branch
+  SimpleGraph.Connected.gateFibre_zero SimpleGraph.IsTree.finite_gateFibre
+  SimpleGraph.IsTree.ncard_gateFibre_succ
+  ncard_gateFibre ncard_setOf_distTo_eq_sum
 
 end QuadraticOrder
