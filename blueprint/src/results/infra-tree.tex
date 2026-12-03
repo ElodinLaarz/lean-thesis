@@ -70,7 +70,8 @@ two shortest paths and the edge would close a cycle of odd length.
 \end{proof}
 
 \begin{definition}[Convex sets]\label{infra-tree-convex}
-  \lean{SimpleGraph.IsConvex, SimpleGraph.distTo}
+  \lean{SimpleGraph.IsConvex, SimpleGraph.distTo,
+    SimpleGraph.IsTree.mem_of_isConvex_of_adj}
   \leanok
   \uses{infra-tree}
   A set $S$ of vertices is \emph{convex} if for all $c \neq t$ in $S$ the neighbour of
@@ -165,6 +166,34 @@ two shortest paths and the edge would close a cycle of odd length.
   the neighbour of $a$ towards $x$ is $a'$ by Lemma~\ref{infra-tree-between}(a), which
   gives $d(a', x) + d(x, b) = d(a', b)$; the other inclusion is the triangle inequality.
   So $[a, b] = \{a, a'\} \cup [a', b]$ is finite, and convex by (a) and (b).
+\end{proof}
+
+\begin{lemma}[A segment is a path]\label{infra-tree-segment}
+  \lean{SimpleGraph.IsTree.segment_eq_insert, SimpleGraph.IsTree.ncard_segment,
+    SimpleGraph.IsTree.existsUnique_mem_segment_dist_eq,
+    SimpleGraph.IsTree.dist_add_dist_eq_of_mem_segment,
+    SimpleGraph.IsTree.segment_subset_of_isConvex}
+  \leanok
+  \uses{infra-tree-union, infra-tree-between}
+  Let $a$, $b$ be vertices of $T$.
+  \begin{enumerate}
+    \item[(a)] The segment $[a, b]$ has $d(a, b) + 1$ points, and for every
+      $k \leq d(a, b)$ exactly one of them is at distance $k$ from $a$.
+    \item[(b)] If $x, y \in [a, b]$ and $d(a, x) \leq d(a, y)$, then
+      $d(a, x) + d(x, y) = d(a, y)$.
+    \item[(c)] A convex set that contains $a$ and $b$ contains $[a, b]$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{infra-tree-union, infra-tree-between}
+  (a) By induction, from the decomposition $[a, b] = \{a\} \cup [a', b]$ in the proof of
+  Proposition~\ref{infra-tree-union}(c): $a \notin [a', b]$, and
+  $d(a, x) = d(a', x) + 1$ for $x \in [a', b]$.
+  (c) is Lemma~\ref{infra-tree-between}(b).
+  (b) The point of $[a, y]$ at distance $d(a, x)$ from $a$ lies in $[a, b]$ by (c),
+  because $[a, b]$ is convex; by (a) it is $x$. So $x \in [a, y]$.
 \end{proof}
 
 From now on every vertex of $T$ has exactly $p + 1$ neighbours, for an integer

@@ -688,8 +688,17 @@ position (non-vacuity) before N5; upstreaming.
 N1–N4. `Set.ncard` is an acceptable way to state the counts. A hypothesis `0 < p` (or
 `p.Prime`) may be added to N4 if a degenerate tree needs it.
 
-- [ ] **N1** metric toolkit
-- [ ] **N2** counting engine
+- [x] **N1** metric toolkit — done 2026-12-03:
+  `ForMathlib/Combinatorics/SimpleGraph/Tree/{Metric,Convex,Segment}.lean`. The neighbour
+  towards a vertex (`Connected.exists_adj_dist_add_one_eq`,
+  `IsTree.eq_of_adj_of_dist_add_one_eq`), the separation lemma
+  (`IsTree.dist_eq_of_adj_of_sides`), `IsConvex`, `distTo`, gates
+  (`IsTree.existsUnique_gate`), unions (`IsTree.isConvex_union`), segments.
+- [x] **N2** counting engine — done 2026-12-03: `Tree/Regular.lean`
+  (`IsTree.ncard_branch`: `p^k` vertices at depth `k`) and
+  `QuadraticOrder/Extensions/Tree/GateCount.lean` (`ncard_gateFibre`,
+  `ncard_setOf_distTo_eq_sum`: the count as a finite sum over a convex skeleton). No
+  hypothesis on `p` was needed. Prose: `proofs/infra-tree.md`.
 - [ ] **N3** Definition 1 in Lean
 - [ ] **N4** Theorem B
 - [x] **N5–N6 spike** (2026-12-03, read-only). On the pin: `ℤ_[p]` is a DVR with

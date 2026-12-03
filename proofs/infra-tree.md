@@ -216,8 +216,9 @@ never a function in Lean: it appears as a vertex `w` with `G.Adj v w` and
 `G.dist w u + 1 = G.dist v u`, and (1) is the pair of lemmas "exists" and "unique".
 Convexity is stated in the same shape. $d(v, A)$ is `G.distTo A v`, an infimum in `ℕ`; it
 is `0` for empty `A`, and the statements that use it assume `A` nonempty. Cardinalities
-are `Set.ncard`; statements (7) and (8) come with separate finiteness lemmas because
-`ncard` of an infinite set is `0` and $p^k = 0$ is possible for $p = 0$.
+are `Set.ncard`; statements (7), (8) and (9) come with separate finiteness lemmas
+because `ncard` of an infinite set is `0`, while $p^k = 0$ is possible for $p = 0$ and
+the sum in (9) can be `0`.
 
 **Remark 2 ($p = 0$).** Nothing in (7)–(9) needs $p \ge 1$. For $p = 0$ the tree is a
 single edge and the formulas hold with $0^0 = 1$.
