@@ -692,8 +692,33 @@ N1–N4. `Set.ncard` is an acceptable way to state the counts. A hypothesis `0 <
 - [ ] **N2** counting engine
 - [ ] **N3** Definition 1 in Lean
 - [ ] **N4** Theorem B
-- [ ] **N5–N6 spike** what the pin and decision O8 offer for lattices and orders
-- [ ] **N5**, **N6**, **N7**, **N8**
+- [x] **N5–N6 spike** (2026-12-03, read-only). On the pin: `ℤ_[p]` is a DVR with
+  uniformizer `p` and reduction maps `PadicInt.toZModPow`; `Submodule.IsLattice`
+  (lattices over `R` in a `K`-space, closed under homothety, free) exists, and its
+  docstring names the Bruhat–Tits tree as the intended use, but no vertex type, adjacency
+  or tree is defined; Smith normal form exists (`Submodule.exists_smith_normal_form_of_rank_eq`)
+  **without** uniqueness of the elementary divisors; there is no notion of an order or
+  of a maximal order of a matrix algebra, no `ℙ¹` over a ring, and nothing about regular
+  trees. The Fermat repository has all of it by file name (`tree_isTree`, distance by
+  determinant, "maximal order = stabilizer of a lattice"), on Lean 4.33.1; its clone
+  here has no file contents, so nothing can be read or reused offline.
+- [ ] **N5**, **N6** — design after the spike (provisional, to confirm when N4 lands):
+  the **rooted model**. Fix a lattice `L₀ = ℤ_p²` stable under both quadratic orders;
+  the vertices at distance `n` from it are the sublattices `L ⊆ L₀` with `L₀/L ≅ ℤ/p^n`,
+  i.e. the points of `ℙ¹(ℤ/p^n)`, and the parent of `L` is its reduction modulo
+  `p^{n−1}`. A graph given by a parent map on levels is a tree, and regularity is the
+  count of lines; this avoids homothety classes, the uniqueness of elementary divisors
+  and the general theory of maximal orders ("maximal order" is `End(L)` by definition).
+  For one quadratic order with `L₀ = ℤ_p[τ]`, the stable vertices at depth `n` are the
+  ideals `(p^n, τ − A)` with `g(A) ≡ 0 (mod p^n)` — the normal form of Lemma 3.2.4 and
+  the root counts of Chapter 3 — and "multiplier ring exactly `ℤ_p[τ]`" is the
+  invertibility criterion of WP-G. So the dictionary for one order is largely Chapter 3
+  re-read as geometry; the genuinely new part is the second order acting on the same
+  lattice (Lemma 1: the position of the two loci from `v_p(m)`), which needs `ℤ_[p]`
+  matrices or a formulation modulo `p^N`. Fallback if a base-point-free tree is wanted:
+  decision O8 (pin bump and vendoring), which needs network access to the Fermat
+  repository's contents.
+- [ ] **N7**, **N8**
 
 ### WP-J, WP-K, WP-M
 
