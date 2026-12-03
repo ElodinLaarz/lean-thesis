@@ -47,6 +47,7 @@ Mathlib `v4.28.0`, 2379 jobs, **no warnings** (there is no `sorry` left).
 | WP-D localization (Lem 3.2.2/7/8), invertible ⟺ locally principal | M1 | ✅ done (2026-12-02) | — | `Localization/{Basic,PrincipalMin,PrincipalEq}.lean`, `Index/Invertible.lean`, `ForMathlib/RingTheory/Ideal/LocallyPrincipal.lean` |
 | WP-L Question 3.0.1 | M4 | answered in prose + audited, for every prime and every pair of conductors (Theorem F, 2026-12-02); closed forms defined in Lean | — | `proofs/q-3-0-1.md`, `Extensions/{LocalFactor,EllFactor}.lean`, `scripts/audit_singular_moduli.py` |
 | WP-I, WP-J, WP-K | M3–M4 | not started | — | — |
+| **WP-N** the answer to Question 3.0.1 in Lean | M5 | ⏭ **current** (started 2026-12-03): N1–N4, the count in the tree | — | `ForMathlib/Combinatorics/SimpleGraph/Tree/`, `QuadraticOrder/Extensions/` |
 | WP-M `𝔾_a`/`𝔾_m`/`ℙ¹` observation | M4 | counting statement proved (2026-12-02, item L3 of WP-L); the torsor structure is prose only | — | `InvertibleCount/Torus.lean` |
 
 Total: **0 `sorry`s.** The 25 frozen stubs of WP-0 are all proved; `check_frozen`-style
@@ -625,6 +626,75 @@ checks `ellFactor = ellFactorGK` by `decide` on a grid of the inputs that occur.
   only; not built or reviewed here.*
 - [ ] **L5** Proposition D at `p = 2`.
 
+### WP-N — The answer to Question 3.0.1 in Lean (XL) — current
+
+**Goal** (owner's direction, 2026-12-03): formalize the solution of Question 3.0.1,
+starting with the counting problem; the readable prose comes afterwards, with the Lean
+correspondence moved to an appendix. So: Lean first, documents kept to the minimum the
+three-layer rule requires.
+
+**What "the counting problem" is.** `N_p` of Definition 1 of `proofs/q-3-0-1.md` is a
+count of vertices of the `(p+1)`-regular tree: those at distance `w₁` from a locus `A₁`
+and `w₂` from a locus `A₂` (a vertex, an edge or a line each), the two loci being in a
+relative position fixed by `μ = v_p(m)`. Theorem B says this count is `localFactor`.
+The link to arithmetic is separate: Lemma 1 and Corollary 2 identify the vertices with
+maximal orders of `M₂(ℚ_p)` and the position with `v_p(m)`.
+
+**Milestones, in priority order.**
+
+| # | Milestone | Done when |
+|---|-----------|-----------|
+| N1 | Metric toolkit for trees (any `SimpleGraph` that `IsTree`): the unique neighbour towards a vertex; the separation lemma for an edge; convex sets, gates, unions | sorry-free, in the axiom audit |
+| N2 | Counting engine in a `(p+1)`-regular tree: a branch has `p^k` vertices at depth `k`; the fibre of the gate map over a point of degree `k` in a convex set has `sphere p k h` vertices at height `h`; the count of `{v : d(v,A₁) = w₁, d(v,A₂) = w₂}` as a finite sum over a convex skeleton | the general formula is one theorem |
+| N3 | Definition 1 in Lean: loci (`IsLocus`), distance to a set, the relative position `InPosition … μ` | definitions + basic lemmas (a locus is convex, its points have degree `t.deg` in it, its profile of distances) |
+| N4 | **Theorem B**: in every `(p+1)`-regular tree, for loci in position, the count equals `localFactor p t₁ w₁ t₂ w₂ μ` | one theorem, standard axioms |
+| N5 | The Bruhat–Tits tree: homothety classes of `ℤ_p`-lattices in `ℚ_p²` form a `(p+1)`-regular tree; vertices ↔ maximal orders of `M₂(ℚ_p)` | instance of the abstract tree of N1–N4 |
+| N6 | Lemma 1 and Corollary 2: the locus of a quadratic order; optimal embedding of conductor `p^w` ⟺ distance `w`; the position of two loci from `v_p(m)` | `N_p` as a count of maximal orders equals `localFactor` |
+| N7 | Theorems A and F as Lean statements over the cited inputs ([LV15b] §§2–4, 6, 8; Gross; Gross–Keating) stated as explicit hypotheses, never as `axiom` | statement layer, alongside WP-I |
+| N8 | Proposition D (the ideal form) and Lemma G in Lean | later |
+
+**Order of attack.** N1 → N2 → N3 → N4 is one self-contained block with no number
+theory in it and no dependency outside the Mathlib pin; it is the walking skeleton of
+the counting theorem and comes first. N5–N6 are the risky part (lattices over `ℤ_p`,
+orders of `M₂(ℚ_p)` — nothing of this is on the pin): a read-only spike on what the pin
+offers and on decision O8 runs in parallel with N1–N4, and the plan for N5–N6 is fixed
+only after it reports.
+
+**Design decisions (journal).**
+- The tree is abstract: any `G : SimpleGraph V` with `G.IsTree` and all degrees `p + 1`.
+  The Bruhat–Tits tree becomes an instance in N5. This decouples the count from the
+  `p`-adic infrastructure.
+- All tree geometry is done through the metric `G.dist` and two facts — adjacent
+  vertices have distances to a third differing by exactly one (Mathlib), and the
+  neighbour towards a vertex is unique — not through walks. Convexity is "the neighbour
+  of `c` towards `t` stays in the set".
+- The loci are handled uniformly through their type's degree (`0, 1, 2`) and the number
+  of their points at each distance from a given point (`0`; `1` at distance one; `2` at
+  every distance). Then only four configurations need a proof: a bridge of length
+  `D ≥ 0` (apart or touching, every pair of types), the same edge twice, an edge on a
+  line, two lines sharing `n ≥ 1` edges.
+- `localFactor` is the target as it stands (it is pinned by 149 `decide` rows). If the
+  proof finds an input in a defined position where it disagrees with the tree, that is a
+  finding to report, not something to adjust silently.
+- No `sorry` is ever written into the repository (CI rejects it): drafts live outside
+  the tree until they compile; what is not yet proved is absent, not stubbed.
+
+**Do not polish yet.** The prose of the new documents (a short complete proof is
+enough; the readable rewrite of the whole write-up is a later phase); names and file
+layout of the toolkit; generality beyond what N4 uses; a concrete tree exhibiting every
+position (non-vacuity) before N5; upstreaming.
+
+**Assumptions** (to revisit if they bite). The pin stays at Mathlib `v4.28.0` for
+N1–N4. `Set.ncard` is an acceptable way to state the counts. A hypothesis `0 < p` (or
+`p.Prime`) may be added to N4 if a degenerate tree needs it.
+
+- [ ] **N1** metric toolkit
+- [ ] **N2** counting engine
+- [ ] **N3** Definition 1 in Lean
+- [ ] **N4** Theorem B
+- [ ] **N5–N6 spike** what the pin and decision O8 offer for lattices and orders
+- [ ] **N5**, **N6**, **N7**, **N8**
+
 ### WP-J, WP-K, WP-M
 
 Unchanged; see PLAN §7 Phase 3–4. Notes from the pin check: the modular discriminant and
@@ -702,5 +772,7 @@ M2 was reached on 2026-12-02; these deferred polish and upstreaming items are no
 The Lean cleanup requested in review of PR 40 is done (shared symbol lemmas in
 `RootCounting/Symbol.lean`, namespaces per table — `RootTable`, `ExactRoots` —,
 `IsRamified`/`IsInert`/`IsSplit`). Chapter 3 is complete. Next up: **WP-I** once the
-source papers are in `papers/`; in parallel the open items L1, L2′, L4, L5 of WP-L and a
-second prose round for the documents the style pass has not reached.
+source papers are in `papers/`; in parallel the open items L1, L2′, L5 of WP-L. **Current
+(2026-12-03): WP-N**, the formalization of the answer to Question 3.0.1, which subsumes
+L4. The readable rewrite of the prose, with the Lean correspondence in an appendix, comes
+after it.
