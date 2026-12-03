@@ -1,0 +1,58 @@
+% thm-tree-count — Theorem B of q-3-0-1 in an abstract (p+1)-regular tree.
+% Prose twin: proofs/thm-tree-count.md.
+%
+% Lean: ForMathlib/Combinatorics/SimpleGraph/Tree/Glue.lean (complements on convex sets,
+% namespace SimpleGraph) and QuadraticOrder/Extensions/Tree/{Locus,LocusLine,Position,
+% Skeleton,Apart,Meet,CountArith,TreeCount}.lean (namespace QuadraticOrder).
+
+The closed form of Definition~\ref{q-3-0-1-closed-def} is now proved to be the count of
+Definition~\ref{q-3-0-1-def} in every tree whose vertices all have $p + 1$ neighbours.
+Notation is that of the preceding section; $\deg_S(c)$ is the number of neighbours of
+$c$ in a set $S$.
+
+\begin{lemma}[Complements on convex sets]\label{thm-tree-count-glue}
+  \lean{SimpleGraph.IsTree.isConvex_inter, SimpleGraph.IsTree.exists_gate_mem_inter,
+    SimpleGraph.IsTree.distTo_eq_distTo_inter, SimpleGraph.IsTree.mem_of_adj_of_notMem,
+    SimpleGraph.IsTree.neighborSet_inter_union_of_notMem,
+    SimpleGraph.ncard_neighborSet_inter_union,
+    SimpleGraph.IsTree.dist_eq_of_isConvex_of_forall_le,
+    SimpleGraph.IsTree.adj_iff_of_mem_segment,
+    SimpleGraph.IsTree.ncard_neighborSet_inter_segment}
+  \leanok
+  \uses{infra-tree-gate, infra-tree-between, infra-tree-separation, infra-tree-segment}
+  Let $X$, $Y$ be convex sets of a tree.
+  \begin{enumerate}
+    \item[(a)] $X \cap Y$ is convex.
+    \item[(b)] If $X \cap Y \neq \emptyset$ and $c \in X$, the gate of $c$ in $Y$ lies in
+      $X \cap Y$, and $d(c, Y) = d(c, X \cap Y)$.
+    \item[(c)] If $X \cap Y \neq \emptyset$ and $c \in X \setminus Y$, every neighbour of
+      $c$ in $Y$ lies in $X$, so $\deg_{X \cup Y}(c) = \deg_X(c)$. For every vertex $c$
+      with finitely many neighbours,
+      $\deg_{X \cup Y}(c) + \deg_{X \cap Y}(c) = \deg_X(c) + \deg_Y(c)$.
+    \item[(d)] If $a_1 \in X$, $a_2 \in Y$, $D = d(a_1, a_2) \geq 1$ and
+      $D \leq d(b_1, b_2)$ for all $b_1 \in X$, $b_2 \in Y$, then
+      $d(b_1, b_2) = d(b_1, a_1) + D + d(a_2, b_2)$ for all $b_1 \in X$, $b_2 \in Y$.
+    \item[(e)] Two points $c$, $x$ of a segment $[a, b]$ are adjacent if and only if
+      $d(a, x) = d(a, c) \pm 1$, and $\deg_{[a, b]}(c) = [c \neq a] + [c \neq b]$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{infra-tree-gate, infra-tree-between, infra-tree-separation, infra-tree-segment}
+  (a) The neighbour of $c$ towards $t$ lies in both sets.
+  (b) Let $x_0 \in X \cap Y$ and let $g$ be the gate of $c$ in $Y$. The gate equation at
+  $x_0$ puts $g$ between $c$ and $x_0$, so $g \in X$ by Lemma~\ref{infra-tree-between};
+  both distances are $d(c, g)$.
+  (c) For a neighbour $c' \in Y$ of $c$, $1 = d(c, g) + d(g, c')$ and $d(c, g) \geq 1$,
+  so $c' = g \in X$. The second statement is inclusion--exclusion.
+  (d) Let $u$ be the neighbour of $a_1$ towards $a_2$; it is outside $X$ because
+  $d(u, a_2) < D$, so $d(b_1, u) = d(b_1, a_1) + 1$ by
+  Proposition~\ref{infra-tree-gate}(a). The gate of $a_1$ in $Y$ is $a_2$, by
+  minimality of $D$; hence $d(u, b_2) \leq d(a_1, b_2) - 1$ and, by
+  \eqref{infra-tree-parity}, $d(b_2, a_1) = d(b_2, u) + 1$.
+  Lemma~\ref{infra-tree-separation} at the edge $a_1 \sim u$ concludes.
+  (e) By \eqref{infra-tree-parity} and Lemma~\ref{infra-tree-segment}: the distance
+  between two points of the segment is the difference of their distances from $a$, and
+  there is one point at each distance $0, \dots, d(a, b)$.
+\end{proof}

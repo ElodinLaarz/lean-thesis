@@ -49,6 +49,9 @@ import QuadraticOrder.Extensions.LocalFactor
 import QuadraticOrder.Extensions.LocalFactorVectors
 import QuadraticOrder.Extensions.EllFactor
 import QuadraticOrder.Extensions.Tree.GateCount
+import QuadraticOrder.Extensions.Tree.Locus
+import QuadraticOrder.Extensions.Tree.LocusProfile
+import QuadraticOrder.Extensions.Tree.Skeleton
 import QuadraticOrder.Harness.Enumerate
 import QuadraticOrder.Harness.Regression
 import QuadraticOrder.Harness.AxiomAudit
