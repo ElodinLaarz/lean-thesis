@@ -1,3 +1,7 @@
+import ForMathlib.Combinatorics.SimpleGraph.Tree.Metric
+import ForMathlib.Combinatorics.SimpleGraph.Tree.Convex
+import ForMathlib.Combinatorics.SimpleGraph.Tree.Segment
+import ForMathlib.Combinatorics.SimpleGraph.Tree.Regular
 import ForMathlib.RingTheory.Ideal.LocallyPrincipal
 import QuadraticOrder.Basic
 import QuadraticOrder.Norm
@@ -44,6 +48,15 @@ import QuadraticOrder.Glue
 import QuadraticOrder.Extensions.LocalFactor
 import QuadraticOrder.Extensions.LocalFactorVectors
 import QuadraticOrder.Extensions.EllFactor
+import QuadraticOrder.Extensions.Tree.GateCount
+import QuadraticOrder.Extensions.Tree.Locus
+import QuadraticOrder.Extensions.Tree.LocusProfile
+import QuadraticOrder.Extensions.Tree.Skeleton
+import QuadraticOrder.Extensions.Tree.Bridge
+import QuadraticOrder.Extensions.Tree.Apart
+import QuadraticOrder.Extensions.Tree.Meet
+import QuadraticOrder.Extensions.Tree.CountArith
+import QuadraticOrder.Extensions.Tree.TreeCount
 import QuadraticOrder.Harness.Enumerate
 import QuadraticOrder.Harness.Regression
 import QuadraticOrder.Harness.AxiomAudit
