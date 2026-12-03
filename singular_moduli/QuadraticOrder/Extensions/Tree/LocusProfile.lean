@@ -23,7 +23,6 @@ points of a locus at a given distance from it is known.
   `γ i₁`
 * `distTo_image_Icc_line`, `setOf_distTo_image_Icc_line` — (L5) for a line: the distance
   from `γ j` to `γ '' [i₀, i₁]`, and the two points at distance `k ≥ 1` from it
-* `segment_eq_pair` — the segment between the ends of an edge is the edge
 * `IsLocus.exists_segment_eq` — (L4): a nonempty finite convex subset of a locus is a
   segment
 * `IsLocus.setOf_distTo_eq` — (L5), the side profile: finiteness and cardinality of the
@@ -146,12 +145,6 @@ end Line
 
 variable {t : LocusType} {A : Set V}
 
-/-- The segment between the two ends of an edge is the edge. -/
-theorem segment_eq_pair (hG : G.IsTree) {a b : V} (h : G.Adj a b) :
-    G.segment a b = {a, b} := by
-  rw [hG.segment_eq_insert h (by simp [dist_eq_one_iff_adj.mpr h]),
-    hG.isConnected.segment_self]
-
 /-- **(L4) of `proofs/thm-tree-count.md`.**  A nonempty finite convex subset of a locus
 of a tree is a segment. -/
 theorem IsLocus.exists_segment_eq (hG : G.IsTree) (h : IsLocus G t A) {I : Set V}
@@ -166,7 +159,7 @@ theorem IsLocus.exists_segment_eq (hG : G.IsTree) (h : IsLocus G t A) {I : Set V
     · exact absurd hne Set.not_nonempty_empty
     · exact ⟨a, a, (hconn.segment_self a).symm⟩
     · exact ⟨b, b, (hconn.segment_self b).symm⟩
-    · exact ⟨a, b, (segment_eq_pair hG hab).symm⟩
+    · exact ⟨a, b, (hG.segment_eq_pair hab).symm⟩
   | line γ hinj hadj =>
     obtain ⟨i₀, i₁, h01, rfl⟩ :=
       exists_eq_image_Icc_of_subset_range_line hG hinj hadj hI hfin hne hsub

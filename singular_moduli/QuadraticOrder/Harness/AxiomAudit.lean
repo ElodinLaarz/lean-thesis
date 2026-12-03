@@ -18,6 +18,7 @@ import QuadraticOrder.InvertibleCount.Torus
 import QuadraticOrder.Localization
 import ForMathlib.Combinatorics.SimpleGraph.Tree.Segment
 import QuadraticOrder.Extensions.Tree.GateCount
+import QuadraticOrder.Extensions.Tree.TreeCount
 
 /-!
 # Axiom audit (build-time gate)
@@ -47,7 +48,7 @@ headline names to a block below in the same pull request.  A name listed here
 that still depends on `sorry` breaks the build; that is the point.
 
 **Status.** Covers WP-0 foundations, WP-A, WP-A2, WP-B, WP-C, WP-D (D1–D4), WP-E,
-WP-F, WP-G and WP-H (H1, H2, H3), and WP-N (N1, N2).  With WP-D the last frozen
+WP-F, WP-G and WP-H (H1, H2, H3), and WP-N (N1–N4).  With WP-D the last frozen
 `sorry` stubs are proved: the library contains no `sorry`.
 -/
 
@@ -327,5 +328,60 @@ assert_standard_axioms
   SimpleGraph.Connected.gateFibre_zero SimpleGraph.IsTree.finite_gateFibre
   SimpleGraph.IsTree.ncard_gateFibre_succ
   ncard_gateFibre finite_setOf_distTo_eq ncard_setOf_distTo_eq_sum
+
+/-! ## WP-N: Definition 1 (N3) and Theorem B (N4), `proofs/thm-tree-count.md`
+
+Complements on convex sets (`ForMathlib/Combinatorics/SimpleGraph/Tree/Glue.lean`); loci
+and their relative position (`Extensions/Tree/{Locus,LocusProfile}.lean`); the count for
+loci apart and for loci meeting
+(`Extensions/Tree/{Skeleton,Bridge,Apart,Meet}.lean`); the comparison with `localFactor`
+(`Extensions/Tree/CountArith.lean`); and Theorem B itself
+(`Extensions/Tree/TreeCount.lean`). -/
+
+assert_standard_axioms
+  SimpleGraph.IsTree.isConvex_inter SimpleGraph.IsTree.exists_gate_mem_inter
+  SimpleGraph.IsTree.distTo_eq_distTo_inter SimpleGraph.IsTree.mem_of_adj_of_notMem
+  SimpleGraph.IsTree.neighborSet_inter_union_of_notMem
+  SimpleGraph.ncard_neighborSet_inter_union
+  SimpleGraph.IsTree.dist_eq_of_isConvex_of_forall_le
+  SimpleGraph.IsTree.segment_eq_pair
+  SimpleGraph.IsTree.exists_setOf_mem_segment_dist_eq
+  SimpleGraph.IsTree.adj_iff_of_mem_segment
+  SimpleGraph.IsTree.ncard_neighborSet_inter_segment
+
+assert_standard_axioms
+  IsLocus LocusType.profile InPosition
+  dist_line adj_line_iff isConvex_range_line neighborSet_inter_range_line
+  IsLocus.nonempty IsLocus.isConvex IsLocus.ncard_neighborSet_inter
+  sideProfile exists_eq_image_Icc_of_subset_range_line segment_line
+  distTo_image_Icc_line setOf_distTo_image_Icc_line
+  IsLocus.exists_segment_eq IsLocus.setOf_distTo_eq IsLocus.setOf_dist_eq
+
+assert_standard_axioms
+  ncard_setOf_distTo_eq_sum_toFinset ncard_setOf_distTo_eq_ncard_mul
+  mem_union_and_contributing_iff
+  IsBridge IsBridge.of_forall_le IsBridge.symm IsBridge.skeleton_comm
+  IsBridge.isConvex_left_union IsBridge.isConvex_skeleton
+  IsBridge.dist_eq_of_mem_left IsBridge.distTo_right_of_mem_left
+  IsBridge.distTo_left_of_mem_segment IsBridge.eq_of_mem_left_of_mem_segment
+  IsBridge.notMem_right_of_mem_left IsBridge.neighborSet_inter_skeleton_of_mem_left
+  IsBridge.ncard_neighborSet_inter_skeleton_left
+  IsBridge.ncard_neighborSet_inter_skeleton_of_mem_segment
+  apartCount ncard_setOf_distTo_of_forall_dist_le
+  meetCount ncard_setOf_distTo_of_inter_finite
+
+assert_standard_axioms
+  sphere_one sideCount_eq localFactor_of_lt apartCount_eq_localFactor
+  meetCount_zero localFactor_two_mul_add meetCount_zero_eq_localFactor
+  meetCount_vertex_vertex meetCount_edge_edge meetCount_edge_line meetCount_line_edge
+  meetCount_line_line
+  ncard_setOf_distTo_eq_localFactor_of_apart IsLocus.deg_add_deg_le
+  ncard_setOf_distTo_eq_localFactor_of_inter_eq_singleton
+  ncard_setOf_distTo_eq_localFactor_of_eq_vertex
+  ncard_setOf_distTo_eq_localFactor_of_eq_edge
+  ncard_setOf_distTo_eq_localFactor_of_edge_subset_line
+  ncard_setOf_distTo_eq_localFactor_of_line_supset_edge
+  ncard_setOf_distTo_eq_localFactor_of_line_line
+  ncard_setOf_distTo_eq_localFactor
 
 end QuadraticOrder

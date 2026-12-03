@@ -22,9 +22,10 @@ distances and numbers of neighbours in such a union.
 * `IsTree.dist_eq_of_isConvex_of_forall_le` — (13), the bridge: if `a₁ ∈ X₁`, `a₂ ∈ X₂`
   realize the least distance between two convex sets and that distance is positive, then
   `dist b₁ b₂ = dist b₁ a₁ + dist a₁ a₂ + dist a₂ b₂` for all `b₁ ∈ X₁`, `b₂ ∈ X₂`
-* `IsTree.exists_setOf_mem_segment_dist_eq`, `IsTree.adj_iff_of_mem_segment`,
-  `IsTree.ncard_neighborSet_inter_segment` — (14): two points of a segment are adjacent
-  exactly when their distances from an end differ by one, and a point of `[a, b]` has
+* `IsTree.segment_eq_pair`, `IsTree.exists_setOf_mem_segment_dist_eq`,
+  `IsTree.adj_iff_of_mem_segment`, `IsTree.ncard_neighborSet_inter_segment` — (14): the
+  segment between the ends of an edge is the edge; two points of a segment are adjacent
+  exactly when their distances from an end differ by one; a point `c` of `[a, b]` has
   `[c ≠ a] + [c ≠ b]` neighbours in the segment
 
 **Proof strategy.** As in the companion.  (11) is betweenness applied to the gate
@@ -148,6 +149,12 @@ theorem IsTree.dist_eq_of_isConvex_of_forall_le (hG : G.IsTree) {X₁ X₂ : Set
   omega
 
 /-! ### Neighbours in a segment -/
+
+/-- In a tree, the segment between the two ends of an edge is the edge. -/
+theorem IsTree.segment_eq_pair (hG : G.IsTree) {a b : V} (h : G.Adj a b) :
+    G.segment a b = {a, b} := by
+  rw [hG.segment_eq_insert h (by simp [dist_eq_one_iff_adj.mpr h]),
+    hG.isConnected.segment_self]
 
 /-- In a tree, the points of the segment from `a` to `b` at a given distance `k ≤ dist a b`
 from `a` form a one-point set. -/
