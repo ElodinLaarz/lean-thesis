@@ -16,6 +16,7 @@ sum of values of `sphere` over the points of a convex set containing both.
 * `ncard_gateFibre` — (8): for a convex set `S` of a tree whose vertices all have
   `p + 1` neighbours and a point `c ∈ S` with `k` neighbours in `S`, the vertices with
   gate `c` at distance `h` from `c` number `sphere p k h`
+* `finite_setOf_distTo_eq` — (9), finiteness of the set counted
 * `ncard_setOf_distTo_eq_sum` — (9), the counting formula: for nonempty `A₁, A₂ ⊆ S`,
   the number of vertices at distance `w₁` from `A₁` and `w₂` from `A₂` is the sum, over
   the points `c` of `S` with `distTo A₁ c ≤ w₁`, `distTo A₂ c ≤ w₂` and
@@ -62,23 +63,19 @@ theorem ncard_gateFibre (hG : G.IsTree) (hreg : ∀ v, (G.neighborSet v).ncard =
     rw [hG.ncard_gateFibre_succ hreg hS hc h]
     simp [sphere]
 
-/-- **Statement (9) of `proofs/infra-tree.md` (the counting formula).**  Let `G` be a
-tree whose vertices all have `p + 1` neighbours, `S` a convex set and `A₁, A₂ ⊆ S`
-nonempty.  Call `c ∈ S` contributing if `distTo A₁ c ≤ w₁`, `distTo A₂ c ≤ w₂` and
-`w₁ - distTo A₁ c = w₂ - distTo A₂ c`.  If the finite set `C ⊆ S` contains every
-contributing point, the number of vertices at distance `w₁` from `A₁` and `w₂` from `A₂`
-is the sum over the contributing `c ∈ C` of `sphere p k(c) (w₁ - distTo A₁ c)`, where
-`k(c)` is the number of neighbours of `c` in `S`. -/
-theorem ncard_setOf_distTo_eq_sum (hG : G.IsTree)
+/-- Statement (9): finiteness of the set counted and the counting formula, proved
+together from the decomposition into fibres of the gate map. -/
+private theorem setOf_distTo_aux (hG : G.IsTree)
     (hreg : ∀ v, (G.neighborSet v).ncard = p + 1)
     {S A₁ A₂ : Set V} (hS : G.IsConvex S) (h₁ : A₁ ⊆ S) (h₂ : A₂ ⊆ S)
     (hne₁ : A₁.Nonempty) (hne₂ : A₂.Nonempty) {w₁ w₂ : ℕ} (C : Finset V) (hCS : ↑C ⊆ S)
     (hC : ∀ c ∈ S, G.distTo A₁ c ≤ w₁ → G.distTo A₂ c ≤ w₂ →
       w₁ - G.distTo A₁ c = w₂ - G.distTo A₂ c → c ∈ C) :
-    {v | G.distTo A₁ v = w₁ ∧ G.distTo A₂ v = w₂}.ncard =
-      ∑ c ∈ C, if G.distTo A₁ c ≤ w₁ ∧ G.distTo A₂ c ≤ w₂ ∧
-          w₁ - G.distTo A₁ c = w₂ - G.distTo A₂ c
-        then sphere p (G.neighborSet c ∩ S).ncard (w₁ - G.distTo A₁ c) else 0 := by
+    {v | G.distTo A₁ v = w₁ ∧ G.distTo A₂ v = w₂}.Finite ∧
+      {v | G.distTo A₁ v = w₁ ∧ G.distTo A₂ v = w₂}.ncard =
+        ∑ c ∈ C, if G.distTo A₁ c ≤ w₁ ∧ G.distTo A₂ c ≤ w₂ ∧
+            w₁ - G.distTo A₁ c = w₂ - G.distTo A₂ c
+          then sphere p (G.neighborSet c ∩ S).ncard (w₁ - G.distTo A₁ c) else 0 := by
   -- `F c`: the fibre of the gate map over `c` at height `w₁ - distTo A₁ c` if `c` is
   -- contributing, and the empty set otherwise
   let F : V → Set V := fun c =>
@@ -130,12 +127,46 @@ theorem ncard_setOf_distTo_eq_sum (hG : G.IsTree)
     intro c hc c' hc' hne
     refine Set.disjoint_left.mpr fun v h' h'' => hne ?_
     exact hG.isConnected.eq_of_gate (hCS hc) (hCS hc') (hF c v h') (hF c' v h'')
-  -- count the union, then each fibre by statement (8)
-  rw [hEq, C.finite_toSet.ncard_biUnion hfin hdisj, finsum_mem_coe_finset]
+  -- a finite union of finite sets; count the union, then each fibre by statement (8)
+  rw [hEq]
+  refine ⟨C.finite_toSet.biUnion hfin, ?_⟩
+  rw [C.finite_toSet.ncard_biUnion hfin hdisj, finsum_mem_coe_finset]
   refine Finset.sum_congr rfl fun c hc => ?_
   simp only [F]
   split_ifs with hcond
   · exact ncard_gateFibre hG hreg hS (hCS hc) _
   · exact Set.ncard_empty V
+
+/-- **Statement (9) of `proofs/infra-tree.md`, finiteness.**  Under the hypotheses of the
+counting formula `ncard_setOf_distTo_eq_sum` — in particular, a finite set `C ⊆ S` that
+contains every contributing point — the set of vertices at distance `w₁` from `A₁` and
+`w₂` from `A₂` is finite.  (So a value `0` of the formula means that the set is empty.) -/
+theorem finite_setOf_distTo_eq (hG : G.IsTree)
+    (hreg : ∀ v, (G.neighborSet v).ncard = p + 1)
+    {S A₁ A₂ : Set V} (hS : G.IsConvex S) (h₁ : A₁ ⊆ S) (h₂ : A₂ ⊆ S)
+    (hne₁ : A₁.Nonempty) (hne₂ : A₂.Nonempty) {w₁ w₂ : ℕ} (C : Finset V) (hCS : ↑C ⊆ S)
+    (hC : ∀ c ∈ S, G.distTo A₁ c ≤ w₁ → G.distTo A₂ c ≤ w₂ →
+      w₁ - G.distTo A₁ c = w₂ - G.distTo A₂ c → c ∈ C) :
+    {v | G.distTo A₁ v = w₁ ∧ G.distTo A₂ v = w₂}.Finite :=
+  (setOf_distTo_aux hG hreg hS h₁ h₂ hne₁ hne₂ C hCS hC).1
+
+/-- **Statement (9) of `proofs/infra-tree.md` (the counting formula).**  Let `G` be a
+tree whose vertices all have `p + 1` neighbours, `S` a convex set and `A₁, A₂ ⊆ S`
+nonempty.  Call `c ∈ S` contributing if `distTo A₁ c ≤ w₁`, `distTo A₂ c ≤ w₂` and
+`w₁ - distTo A₁ c = w₂ - distTo A₂ c`.  If the finite set `C ⊆ S` contains every
+contributing point, the number of vertices at distance `w₁` from `A₁` and `w₂` from `A₂`
+is the sum over the contributing `c ∈ C` of `sphere p k(c) (w₁ - distTo A₁ c)`, where
+`k(c)` is the number of neighbours of `c` in `S`. -/
+theorem ncard_setOf_distTo_eq_sum (hG : G.IsTree)
+    (hreg : ∀ v, (G.neighborSet v).ncard = p + 1)
+    {S A₁ A₂ : Set V} (hS : G.IsConvex S) (h₁ : A₁ ⊆ S) (h₂ : A₂ ⊆ S)
+    (hne₁ : A₁.Nonempty) (hne₂ : A₂.Nonempty) {w₁ w₂ : ℕ} (C : Finset V) (hCS : ↑C ⊆ S)
+    (hC : ∀ c ∈ S, G.distTo A₁ c ≤ w₁ → G.distTo A₂ c ≤ w₂ →
+      w₁ - G.distTo A₁ c = w₂ - G.distTo A₂ c → c ∈ C) :
+    {v | G.distTo A₁ v = w₁ ∧ G.distTo A₂ v = w₂}.ncard =
+      ∑ c ∈ C, if G.distTo A₁ c ≤ w₁ ∧ G.distTo A₂ c ≤ w₂ ∧
+          w₁ - G.distTo A₁ c = w₂ - G.distTo A₂ c
+        then sphere p (G.neighborSet c ∩ S).ncard (w₁ - G.distTo A₁ c) else 0 :=
+  (setOf_distTo_aux hG hreg hS h₁ h₂ hne₁ hne₂ C hCS hC).2
 
 end QuadraticOrder

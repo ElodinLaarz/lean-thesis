@@ -304,6 +304,7 @@ assert_standard_axioms
   SimpleGraph.distTo_eq_zero_of_mem SimpleGraph.Connected.distTo_eq_zero_iff
   SimpleGraph.distTo_singleton SimpleGraph.distTo_eq_add_distTo
   SimpleGraph.distTo_eq_dist_add_distTo_of_gate SimpleGraph.distTo_eq_dist_of_gate
+  SimpleGraph.IsTree.mem_of_isConvex_of_adj
   SimpleGraph.IsTree.dist_eq_dist_add_one_of_isConvex
   SimpleGraph.IsTree.exists_gate SimpleGraph.Connected.eq_of_gate
   SimpleGraph.IsTree.existsUnique_gate
@@ -316,6 +317,8 @@ assert_standard_axioms
   SimpleGraph.Connected.segment_self SimpleGraph.IsTree.segment_eq_insert
   SimpleGraph.IsTree.isConvex_segment SimpleGraph.IsTree.finite_segment
   SimpleGraph.IsTree.ncard_segment SimpleGraph.IsTree.segment_subset_of_isConvex
+  SimpleGraph.IsTree.existsUnique_mem_segment_dist_eq
+  SimpleGraph.IsTree.dist_add_dist_eq_of_mem_segment
 
 assert_standard_axioms
   Set.Finite.ncard_biUnion_of_ncard_eq
@@ -323,6 +326,6 @@ assert_standard_axioms
   SimpleGraph.IsTree.finite_branch SimpleGraph.IsTree.ncard_branch
   SimpleGraph.Connected.gateFibre_zero SimpleGraph.IsTree.finite_gateFibre
   SimpleGraph.IsTree.ncard_gateFibre_succ
-  ncard_gateFibre ncard_setOf_distTo_eq_sum
+  ncard_gateFibre finite_setOf_distTo_eq ncard_setOf_distTo_eq_sum
 
 end QuadraticOrder

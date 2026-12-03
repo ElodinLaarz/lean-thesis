@@ -23,13 +23,17 @@ carries the count of Theorem B is their union with the segment joining them.
   segment of a tree is convex and finite, with `dist a b + 1` points
 * `IsTree.segment_subset_of_isConvex` — (4) restated: a convex set contains the segment
   between two of its points
+* `IsTree.existsUnique_mem_segment_dist_eq`, `IsTree.dist_add_dist_eq_of_mem_segment` —
+  a segment is a path: it has exactly one point at each distance `k ≤ dist a b` from
+  `a`, and of two of its points the one nearer to `a` lies between `a` and the other
 
 **Proof strategy.** As in the companion: induction on `dist a b`, peeling the end `a`.
 The decomposition `[a, b] = {a} ∪ [a', b]` uses betweenness
 (`Connected.dist_add_one_eq_of_dist_add_dist_eq`) and the uniqueness of the neighbour
 towards `b`; convexity of `{a, a'} ∪ [a', b]` is `IsTree.isConvex_union`.  The
 cardinality, which the companion does not state, falls out of the same induction
-because `a ∉ [a', b]`.
+because `a ∉ [a', b]`.  The last two statements are not in the companion either; they
+are there for the sums over the points of a segment in the count of Theorem B.
 
 **Status.** WP-N (N1) proved.  General graph theory.
 -/
@@ -148,5 +152,56 @@ contains the segment between any two of its points. -/
 theorem IsTree.segment_subset_of_isConvex (hG : G.IsTree) {S : Set V} (hS : G.IsConvex S)
     {a b : V} (ha : a ∈ S) (hb : b ∈ S) : G.segment a b ⊆ S :=
   fun _ hx => hG.mem_of_isConvex_of_dist_add_dist_eq hS ha hb hx
+
+/-- In a tree, the segment from `a` to `b` has exactly one point at each distance
+`k ≤ dist a b` from `a`. -/
+theorem IsTree.existsUnique_mem_segment_dist_eq (hG : G.IsTree) {a b : V} {k : ℕ}
+    (hk : k ≤ G.dist a b) : ∃! x, x ∈ G.segment a b ∧ G.dist a x = k := by
+  have hconn := hG.isConnected
+  -- induction on `k`, peeling the end `a`
+  induction k generalizing a with
+  | zero =>
+    refine ⟨a, ⟨G.left_mem_segment a b, dist_self⟩, fun y hy => ?_⟩
+    exact (hconn.dist_eq_zero_iff.mp hy.2).symm
+  | succ j ih =>
+    -- `[a, b] = {a} ∪ [a', b]`, and `dist a x = dist a' x + 1` on `[a', b]`
+    have hne : a ≠ b := by rintro rfl; simp at hk
+    obtain ⟨a', haa', ha'⟩ := hconn.exists_adj_dist_add_one_eq hne
+    have heq := hG.segment_eq_insert haa' ha'
+    have hshift : ∀ x ∈ G.segment a' b, G.dist a x = G.dist a' x + 1 := by
+      intro x hx
+      have hx' : x ∈ G.segment a b := by
+        rw [heq]
+        exact Set.mem_insert_of_mem a hx
+      rw [mem_segment] at hx hx'
+      omega
+    -- the point of `[a', b]` at distance `j` from `a'`
+    obtain ⟨x, ⟨hx, hxj⟩, huniq⟩ := ih (a := a') (by omega)
+    refine ⟨x, ⟨by rw [heq]; exact Set.mem_insert_of_mem a hx, by rw [hshift x hx, hxj]⟩, ?_⟩
+    rintro y ⟨hy, hyj⟩
+    rw [heq] at hy
+    rcases hy with rfl | hy
+    · simp at hyj
+    · exact huniq y ⟨hy, by have := hshift y hy; omega⟩
+
+/-- In a tree, of two points `x`, `y` of the segment from `a` to `b`, the one nearer to
+`a` lies between `a` and the other: if `dist a x ≤ dist a y` then
+`dist a x + dist x y = dist a y`.  So `dist x y` is the difference of the distances
+from `a`. -/
+theorem IsTree.dist_add_dist_eq_of_mem_segment (hG : G.IsTree) {a b x y : V}
+    (hx : x ∈ G.segment a b) (hy : y ∈ G.segment a b) (hxy : G.dist a x ≤ G.dist a y) :
+    G.dist a x + G.dist x y = G.dist a y := by
+  -- the point `x'` of `[a, y]` at distance `dist a x` from `a`
+  obtain ⟨x', ⟨hx', hx'd⟩, -⟩ := hG.existsUnique_mem_segment_dist_eq (a := a) (b := y) hxy
+  -- it lies in `[a, b]`, which is convex and contains `a` and `y`
+  have hx'ab : x' ∈ G.segment a b :=
+    hG.segment_subset_of_isConvex (hG.isConvex_segment a b) (G.left_mem_segment a b) hy hx'
+  -- so it is `x`, the only point of `[a, b]` at that distance from `a`
+  have hle : G.dist a x ≤ G.dist a b := by
+    rw [mem_segment] at hx
+    omega
+  obtain rfl : x' = x :=
+    (hG.existsUnique_mem_segment_dist_eq hle).unique ⟨hx'ab, hx'd⟩ ⟨hx, rfl⟩
+  exact hx'
 
 end SimpleGraph

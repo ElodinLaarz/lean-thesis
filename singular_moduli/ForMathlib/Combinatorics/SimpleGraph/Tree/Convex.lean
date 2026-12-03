@@ -23,6 +23,8 @@ the side lemma, statements (3), (4), (5) and the first two examples of (6).
 * `distTo_le`, `exists_mem_dist_eq_distTo`, `distTo_eq_zero_of_mem`,
   `Connected.distTo_eq_zero_iff`, `distTo_singleton`, `distTo_eq_add_distTo` — the
   distance to a set is attained, and is compatible with a shift of all distances
+* `IsTree.mem_of_isConvex_of_adj` — convexity in a tree, with the uniqueness built in:
+  every neighbour of `c ∈ S` one step nearer to some `t ∈ S` lies in `S`
 * `IsTree.dist_eq_dist_add_one_of_isConvex` — the side lemma: seen from a neighbour
   `u ∉ S` of `c ∈ S`, every point of the convex set `S` is behind `c`
 * `IsTree.exists_gate`, `Connected.eq_of_gate`, `IsTree.existsUnique_gate` — (3): every
@@ -129,6 +131,17 @@ theorem distTo_eq_dist_of_gate {S : Set V} {v c : V} (hc : c ∈ S)
     add_zero]
 
 /-! ### The side lemma and the gate (statement (3)) -/
+
+/-- In a tree, convexity of `S` says that *the* neighbour of `c ∈ S` towards `t ∈ S` lies
+in `S`: any neighbour `w` of `c` one step nearer to `t` is in `S`.  So the neighbours of
+`c` in `S` are its neighbours towards the points of `S`. -/
+theorem IsTree.mem_of_isConvex_of_adj (hG : G.IsTree) {S : Set V} (hS : G.IsConvex S)
+    {c t w : V} (hc : c ∈ S) (ht : t ∈ S) (hcw : G.Adj c w)
+    (h : G.dist w t + 1 = G.dist c t) : w ∈ S := by
+  have hne : c ≠ t := by rintro rfl; simp at h
+  -- convexity gives one such neighbour in `S`; by uniqueness it is `w`
+  obtain ⟨c', hc', hcc', h'⟩ := hS c hc t ht hne
+  exact hG.eq_of_adj_of_dist_add_one_eq hcw hcc' h h' ▸ hc'
 
 /-- **Side lemma of `proofs/infra-tree.md`.**  Let `S` be a convex set of a tree, `c ∈ S`
 and `u ∉ S` a neighbour of `c`.  Then every `s ∈ S` is on the side of `c` of the edge

@@ -102,6 +102,7 @@ two shortest paths and the edge would close a cycle of odd length.
 
 \begin{proposition}[Gates]\label{infra-tree-gate}
   \lean{SimpleGraph.IsTree.dist_eq_dist_add_one_of_isConvex,
+    SimpleGraph.IsTree.exists_gate, SimpleGraph.Connected.eq_of_gate,
     SimpleGraph.IsTree.existsUnique_gate,
     SimpleGraph.distTo_eq_dist_of_gate,
     SimpleGraph.distTo_eq_dist_add_distTo_of_gate}
@@ -197,8 +198,7 @@ $p \geq 0$.
 
 \begin{proposition}[Fibres of the gate map]\label{infra-tree-fibre}
   \lean{SimpleGraph.Connected.gateFibre_zero, SimpleGraph.IsTree.finite_gateFibre,
-    SimpleGraph.IsTree.ncard_gateFibre_succ}
-  % planned, with the function sphere: QuadraticOrder.ncard_gateFibre
+    SimpleGraph.IsTree.ncard_gateFibre_succ, QuadraticOrder.ncard_gateFibre}
   \leanok
   \uses{infra-tree-gate, infra-tree-branch, infra-tree-separation, q-3-0-1-closed-def}
   Let $S$ be convex, $c \in S$, and let $k$ be the number of neighbours of $c$ in $S$.
@@ -221,13 +221,14 @@ $p \geq 0$.
 \end{proof}
 
 \begin{theorem}[The counting formula]\label{infra-tree-count}
-  % planned: QuadraticOrder.ncard_setOf_distTo_eq_sum
+  \lean{QuadraticOrder.finite_setOf_distTo_eq, QuadraticOrder.ncard_setOf_distTo_eq_sum}
+  \leanok
   \uses{infra-tree-fibre, infra-tree-gate}
   Let $S$ be convex, $A_1, A_2 \subseteq S$ nonempty and $w_1, w_2 \geq 0$. For
   $c \in S$ let $a_i(c) = d(c, A_i)$, let $k(c)$ be the number of neighbours of $c$ in
   $S$, and call $c$ \emph{contributing} if $a_1(c) \leq w_1$, $a_2(c) \leq w_2$ and
   $w_1 - a_1(c) = w_2 - a_2(c)$. If $C \subseteq S$ is finite and contains every
-  contributing point, then
+  contributing point, then the set on the left below is finite and
   \[
     \#\{v : d(v, A_1) = w_1,\ d(v, A_2) = w_2\}
     = \sum_{c \in C \text{ contributing}} \sigma_{k(c)}\bigl(w_1 - a_1(c)\bigr).
@@ -235,10 +236,11 @@ $p \geq 0$.
 \end{theorem}
 
 \begin{proof}
+  \leanok
   \uses{infra-tree-fibre, infra-tree-gate}
   Let $c$ be the gate of $v$ in $S$. By Proposition~\ref{infra-tree-gate}(c),
   $d(v, A_i) = d(v, c) + a_i(c)$. So $v$ is counted on the left exactly when $c$ is
   contributing and $d(v, c) = w_1 - a_1(c)$. The left-hand set is therefore the disjoint
   union, over the contributing $c$, of the fibres of Proposition~\ref{infra-tree-fibre}
-  at height $w_1 - a_1(c)$.
+  at height $w_1 - a_1(c)$, which are finite.
 \end{proof}

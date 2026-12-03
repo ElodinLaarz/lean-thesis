@@ -52,7 +52,8 @@ Theorem B). Not a statement of the thesis. Pure graph theory: no number theory e
 > nonempty, and let $w_1, w_2 \ge 0$. For $c \in S$ write $a_i(c) := d(c, A_i)$ and let
 > $k(c)$ be the number of neighbours of $c$ in $S$. Call $c \in S$ *contributing* if
 > $a_1(c) \le w_1$, $a_2(c) \le w_2$ and $w_1 - a_1(c) = w_2 - a_2(c)$. If $C$ is a
-> finite subset of $S$ that contains every contributing point, then
+> finite subset of $S$ that contains every contributing point, then the set
+> $\{v : d(v, A_1) = w_1,\ d(v, A_2) = w_2\}$ is finite and
 > $$\#\{v : d(v, A_1) = w_1,\ d(v, A_2) = w_2\}
 >   = \sum_{c \in C,\ c \text{ contributing}} \sigma_{k(c)}\bigl(w_1 - a_1(c)\bigr).$$
 
@@ -206,7 +207,7 @@ $d(v, c) + a_1(c) = w_1$ and $d(v, c) + a_2(c) = w_2$, that is, if and only if i
 $c$ is contributing and $d(v, c) = w_1 - a_1(c)$. Hence the set on the left is the union,
 over the contributing $c$, of the fibre of the gate map over $c$ at height
 $w_1 - a_1(c)$. The union is disjoint because the gate is unique, every contributing $c$
-lies in $C$, and (8) counts each fibre.
+lies in $C$, and (8) says that each fibre is finite and counts it.
 
 ## Remarks
 
@@ -230,6 +231,16 @@ formula would be false.
 consequences of the gate equation in (3) and the examples "vertex" and "edge" of (6) hold
 in every connected graph, and are stated so.
 
+**Remark 5 (a segment is a path).** The Lean file on segments proves three facts that
+the statement above does not list, for later use. The segment $[a, b]$ has
+$d(a, b) + 1$ points. For every $k \le d(a, b)$ it has exactly one point $x$ with
+$d(a, x) = k$. If $x, y \in [a, b]$ and $d(a, x) \le d(a, y)$, then
+$d(a, x) + d(x, y) = d(a, y)$. All three follow from the decomposition
+$[a, b] = \{a\} \cup [a', b]$ in the proof of (6): the first because $a \notin [a', b]$;
+the second by induction on $k$, since $d(a, x) = d(a', x) + 1$ on $[a', b]$; the third
+because the point of $[a, y]$ at distance $d(a, x)$ from $a$ lies in $[a, b]$ by (4),
+hence is $x$.
+
 ## Lean correspondence
 
 Names of the files under `ForMathlib/` are in the namespace `SimpleGraph`; those of
@@ -240,21 +251,23 @@ Names of the files under `ForMathlib/` are in the namespace `SimpleGraph`; those
 |---|---|---|---|
 | (1) existence | `SimpleGraph.Connected.exists_adj_dist_add_one_eq` | `ForMathlib/Combinatorics/SimpleGraph/Tree/Metric.lean` | proved |
 | (1) uniqueness | `SimpleGraph.IsTree.eq_of_adj_of_dist_add_one_eq` | same | proved |
+| fact (M), moving vertex first | `SimpleGraph.IsTree.dist_eq_add_one_or_of_adj` | same | proved |
 | (4), first paragraph | `SimpleGraph.Connected.dist_add_one_eq_of_dist_add_dist_eq` | same | proved |
 | (2) separation | `SimpleGraph.IsTree.dist_eq_of_adj_of_sides` | same | proved |
 | convex set, $d(v, A)$ | `SimpleGraph.IsConvex`, `SimpleGraph.distTo` | `ForMathlib/Combinatorics/SimpleGraph/Tree/Convex.lean` | defined |
+| convexity with (1): every neighbour of $c \in S$ one step nearer to some $t \in S$ is in $S$ | `SimpleGraph.IsTree.mem_of_isConvex_of_adj` | same | proved |
 | side lemma | `SimpleGraph.IsTree.dist_eq_dist_add_one_of_isConvex` | same | proved |
-| (3) gate | `SimpleGraph.IsTree.existsUnique_gate` | same | proved |
+| (3) gate | `SimpleGraph.IsTree.existsUnique_gate`; separately `SimpleGraph.IsTree.exists_gate`, `SimpleGraph.Connected.eq_of_gate` | same | proved |
 | (3) consequences | `SimpleGraph.distTo_eq_dist_of_gate`, `SimpleGraph.distTo_eq_dist_add_distTo_of_gate` | same | proved |
 | (4) betweenness | `SimpleGraph.IsTree.mem_of_isConvex_of_dist_add_dist_eq` | same | proved |
 | (5) union | `SimpleGraph.IsTree.isConvex_union` | same | proved |
 | (6) vertex, edge | `SimpleGraph.isConvex_singleton`, `SimpleGraph.isConvex_pair` | same | proved |
-| (6) segment | `SimpleGraph.segment`, `SimpleGraph.IsTree.isConvex_segment`, `SimpleGraph.IsTree.finite_segment`, `SimpleGraph.left_mem_segment`, `SimpleGraph.right_mem_segment` | `ForMathlib/Combinatorics/SimpleGraph/Tree/Segment.lean` | proved |
+| (6) segment | `SimpleGraph.segment`, `SimpleGraph.IsTree.isConvex_segment`, `SimpleGraph.IsTree.finite_segment`, `SimpleGraph.left_mem_segment`, `SimpleGraph.right_mem_segment`; also `SimpleGraph.IsTree.segment_eq_insert`, `SimpleGraph.IsTree.ncard_segment` ($d(a, b) + 1$ points), `SimpleGraph.IsTree.segment_subset_of_isConvex`, `SimpleGraph.IsTree.existsUnique_mem_segment_dist_eq`, `SimpleGraph.IsTree.dist_add_dist_eq_of_mem_segment` (Remark 5) | `ForMathlib/Combinatorics/SimpleGraph/Tree/Segment.lean` | proved |
 | (7) count of neighbours | `SimpleGraph.IsTree.ncard_setOf_adj_dist_eq_add_one` | `ForMathlib/Combinatorics/SimpleGraph/Tree/Regular.lean` | proved |
 | (7) branches | `SimpleGraph.IsTree.finite_branch`, `SimpleGraph.IsTree.ncard_branch` | same | proved |
 | (8) fibres, $h = 0$ and $h \ge 1$ | `SimpleGraph.Connected.gateFibre_zero`, `SimpleGraph.IsTree.finite_gateFibre`, `SimpleGraph.IsTree.ncard_gateFibre_succ` | same | proved |
-| (8) fibres, with $\sigma_k(h)$ | — | `QuadraticOrder/Extensions/Tree/GateCount.lean` | not yet in Lean |
-| (9) counting formula | — | same | not yet in Lean |
+| (8) fibres, with $\sigma_k(h)$ | `QuadraticOrder.ncard_gateFibre` | `QuadraticOrder/Extensions/Tree/GateCount.lean` | proved |
+| (9) counting formula; finiteness of the set counted | `QuadraticOrder.ncard_setOf_distTo_eq_sum`, `QuadraticOrder.finite_setOf_distTo_eq` | same | proved |
 
 Mathlib supplies (M) as `SimpleGraph.IsTree.dist_eq_dist_add_one_of_adj`, the uniqueness
 of paths as `SimpleGraph.IsAcyclic.path_unique`, and "a walk of length the distance is a
