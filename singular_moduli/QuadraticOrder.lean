@@ -1,3 +1,4 @@
+import ForMathlib.Combinatorics.SimpleGraph.Tree.Metric
 import ForMathlib.RingTheory.Ideal.LocallyPrincipal
 import QuadraticOrder.Basic
 import QuadraticOrder.Norm
