@@ -723,8 +723,18 @@ N1–N4. `Set.ncard` is an acceptable way to state the counts. A hypothesis `0 <
   trees. The Fermat repository has all of it by file name (`tree_isTree`, distance by
   determinant, "maximal order = stabilizer of a lattice"), on Lean 4.33.1; its clone
   here has no file contents, so nothing can be read or reused offline.
-- [ ] **N5**, **N6** — design after the spike (provisional, to confirm when N4 lands):
-  the **rooted model**. Fix a lattice `L₀ = ℤ_p²` stable under both quadratic orders;
+- [ ] **N5**, **N6** — design after the spike. **Decision (2026-12-10, N4 has landed):
+  the rooted model is adopted**; the pin bump of decision O8 stays the fallback. Stages:
+  N5 the rooted tree `⊔_n ℙ¹(ℤ/p^n)` is a tree with all degrees `p + 1` (this also makes
+  Theorem B non-vacuous: a concrete tree exists); N6a one quadratic order — stable
+  vertices, the multiplier ring at a vertex, the locus, conductor exponent = distance;
+  N6b two orders — the position of the two loci from `v_p(m)` (Lemma 1); N6c the count of
+  vertices at which both orders are optimally embedded equals `localFactor … (v_p(m))`,
+  by Theorem B. Until it is proved, the target of N6c is recorded as a `Prop`-valued
+  definition, never as a `sorry`. What the rooted model does not give: that every
+  maximal order of `M₂(ℚ_p)` containing the two orders is the endomorphism ring of a
+  lattice in the model — "maximal order" is `End(L)` by definition there.
+  The rooted model: Fix a lattice `L₀ = ℤ_p²` stable under both quadratic orders;
   the vertices at distance `n` from it are the sublattices `L ⊆ L₀` with `L₀/L ≅ ℤ/p^n`,
   i.e. the points of `ℙ¹(ℤ/p^n)`, and the parent of `L` is its reduction modulo
   `p^{n−1}`. A graph given by a parent map on levels is a tree, and regularity is the
