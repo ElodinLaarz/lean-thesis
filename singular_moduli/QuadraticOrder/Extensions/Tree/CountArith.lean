@@ -49,7 +49,8 @@ theorem sphere_one (p w : ℕ) : sphere p 1 w = p ^ w := by
   unfold sphere
   split_ifs with h
   · simp [h]
-  · rw [Nat.add_sub_cancel, ← pow_succ']
+  · -- `(p + 1 - 1) * p ^ (w - 1) = p ^ w` for `w ≥ 1`
+    rw [Nat.add_sub_cancel, ← pow_succ']
     congr 1
     omega
 
@@ -57,6 +58,8 @@ theorem sphere_one (p w : ℕ) : sphere p 1 w = p ^ w := by
 is `t.profile (a - b) * sphere p t.deg w` if `b < a`, and `0` otherwise. -/
 theorem sideCount_eq (p : ℕ) (t : LocusType) (w a b : ℕ) :
     sideCount p t w a b = if b < a then t.profile (a - b) * sphere p t.deg w else 0 := by
+  -- a vertex has no side term; an edge has `p ^ w = σ₁(w)` when `a = b + 1`; a line has
+  -- `2 σ₂(w)` when `b < a`
   cases t
   · simp [sideCount, LocusType.profile]
   · simp only [sideCount, LocusType.profile, LocusType.deg, sphere_one]
@@ -74,6 +77,7 @@ theorem localFactor_of_lt {ξ : ℕ} (h : ξ < w₁ + w₂) :
         else 0) + sideCount p t₁ w₁ ξ (2 * w₁) + sideCount p t₂ w₂ ξ (2 * w₂) := by
   have h2 : 2 * ξ / 2 = ξ := by omega
   simp only [localFactor]
+  -- the first regime; `μ` is even; `ξ ≤ w₁ + w₂`; `ξ ≠ w₁ + w₂`
   rw [if_pos (by split_ifs <;> omega), if_neg (by omega), h2, if_neg (by omega),
     if_neg (by omega)]
 
@@ -82,25 +86,28 @@ theorem localFactor_of_lt {ξ : ℕ} (h : ξ < w₁ + w₂) :
 `localFactor`. -/
 theorem apartCount_eq_localFactor {μ : ℕ} (hμ : Even μ) (hlt : μ < 2 * (w₁ + w₂)) :
     apartCount p t₁ w₁ t₂ w₂ (w₁ + w₂ - μ / 2) = localFactor p t₁ w₁ t₂ w₂ μ := by
+  -- `μ = 2ξ` and `D = w₁ + w₂ - ξ`; unfold case (I) into `B + S₁ + S₂`
   obtain ⟨ξ, rfl⟩ := hμ
   rw [← two_mul, localFactor_of_lt (by omega), Nat.mul_div_cancel_left ξ (by norm_num),
     sideCount_eq, sideCount_eq]
   unfold apartCount
   by_cases h1 : w₁ + (w₁ + w₂ - ξ) ≤ w₂
-  · rw [if_pos h1, if_neg (by omega : ¬ 2 * w₂ < ξ), add_zero]
+  · -- `w₁ + D ≤ w₂`, that is, `2 w₁ ≤ ξ`: no side term of the second locus
+    rw [if_pos h1, if_neg (by omega : ¬ 2 * w₂ < ξ), add_zero]
     by_cases h2 : w₁ + (w₁ + w₂ - ξ) = w₂
-    · -- `ξ = 2 w₁`
+    · -- `ξ = 2 w₁`: the end `a₁` of the bridge, `B = σ_{1 + a₁}(w₁)`, `S₁ = 0`
       rw [if_pos h2, if_pos ⟨by omega, by omega⟩, if_neg (by omega), if_pos (by omega),
         if_neg (by omega), add_zero, add_comm 1]
       congr 1
       omega
-    · -- `ξ > 2 w₁`
+    · -- `ξ > 2 w₁`: `B = 0`, and `S₁` is the profile at `ξ - 2 w₁`
       rw [if_neg h2, if_neg (by omega), if_pos (by omega), zero_add]
       congr 2
       omega
   rw [if_neg h1]
   by_cases h3 : w₂ + (w₁ + w₂ - ξ) ≤ w₁
-  · rw [if_pos h3, if_neg (by omega : ¬ 2 * w₁ < ξ), add_zero]
+  · -- `w₂ + D ≤ w₁`, that is, `2 w₂ ≤ ξ`: the same with the indices exchanged
+    rw [if_pos h3, if_neg (by omega : ¬ 2 * w₁ < ξ), add_zero]
     by_cases h4 : w₂ + (w₁ + w₂ - ξ) = w₁
     · -- `ξ = 2 w₂`
       rw [if_pos h4, if_pos ⟨by omega, by omega⟩, if_neg (by omega), if_neg (by omega),
@@ -111,7 +118,8 @@ theorem apartCount_eq_localFactor {μ : ℕ} (hμ : Even μ) (hlt : μ < 2 * (w�
       rw [if_neg h4, if_neg (by omega), if_pos (by omega), zero_add]
       congr 2
       omega
-  · -- `ξ < 2 min w₁ w₂`
+  · -- `|w₁ - w₂| < D`, that is, `ξ < 2 min w₁ w₂`: no side term, and `B = σ₂(ξ / 2)`
+    -- exactly when `ξ` is even
     rw [if_neg h3, if_neg (by omega : ¬ 2 * w₁ < ξ), if_neg (by omega : ¬ 2 * w₂ < ξ),
       add_zero, add_zero]
     by_cases h5 : ξ % 2 = 0
@@ -128,6 +136,7 @@ theorem meetCount_zero (p : ℕ) (t₁ : LocusType) (w₁ : ℕ) (t₂ : LocusTy
         sideCount p t₂ w₂ w₁ w₂ := by
   rw [sideCount_eq, sideCount_eq]
   unfold meetCount sideProfile
+  -- in each of the cases `w₁ < w₂`, `w₁ = w₂`, `w₁ > w₂` one term survives on each side
   rcases lt_trichotomy w₁ w₂ with h | rfl | h
   · rw [if_neg (by omega), if_pos h, if_pos (Or.inl rfl), if_neg (by omega), if_pos h,
       if_neg (by omega), zero_add, add_zero]
@@ -142,6 +151,9 @@ theorem localFactor_two_mul_add (hp : ¬(t₁ = .line ∧ t₂ = .line ∧ p = 2
       (if w₁ = w₂ then sphere p (t₁.deg + t₂.deg) w₁ else 0) + sideCount p t₁ w₁ w₂ w₁ +
         sideCount p t₂ w₂ w₁ w₂ := by
   have h2 : 2 * (w₁ + w₂) / 2 = w₁ + w₂ := by omega
+  -- by cases on the order of `w₁`, `w₂` and on the two types; with an edge `localFactor`
+  -- is in its first regime (`ξ = w₁ + w₂`), without an edge in its second; for two lines
+  -- the hypothesis excludes `p = 2`
   rcases lt_trichotomy w₁ w₂ with h | rfl | h
   · cases t₁ <;> cases t₂
     case line.line =>
@@ -169,6 +181,7 @@ theorem meetCount_zero_eq_localFactor (hp : ¬(t₁ = .line ∧ t₂ = .line ∧
 /-- **Part 4 of `proofs/thm-tree-count.md`, `n > 0`, vertex/vertex.** -/
 theorem meetCount_vertex_vertex {μ : ℕ} (h : 2 * (w₁ + w₂) ≤ μ) :
     meetCount p .vertex w₁ .vertex w₂ 0 = localFactor p .vertex w₁ .vertex w₂ μ := by
+  -- the second regime of `localFactor`: `[w₁ = w₂] σ₀(w₁)`
   simp only [localFactor, reduceCtorEq, ↓reduceIte, add_zero]
   rw [if_neg (by omega), meetCount_zero]
   simp [sideCount, LocusType.deg]
@@ -177,6 +190,7 @@ theorem meetCount_vertex_vertex {μ : ℕ} (h : 2 * (w₁ + w₂) ≤ μ) :
 `m = 1`. -/
 theorem meetCount_edge_edge {μ : ℕ} (h : 2 * (w₁ + w₂) + 2 ≤ μ) :
     meetCount p .edge w₁ .edge w₂ 1 = localFactor p .edge w₁ .edge w₂ μ := by
+  -- the second regime of `localFactor`, since `μ ≥ 2 (w₁ + w₂) + 2`: `[w₁ = w₂] 2 p ^ w₁`
   simp only [localFactor, ↓reduceIte]
   rw [if_neg (by omega)]
   rcases lt_trichotomy w₁ w₂ with h | rfl | h
@@ -188,6 +202,7 @@ theorem meetCount_edge_edge {μ : ℕ} (h : 2 * (w₁ + w₂) + 2 ≤ μ) :
 `m = 1`. -/
 theorem meetCount_edge_line {μ : ℕ} (h : 2 * (w₁ + w₂) < μ) :
     meetCount p .edge w₁ .line w₂ 1 = localFactor p .edge w₁ .line w₂ μ := by
+  -- the second regime of `localFactor`: `onLineCount p 2 w₁ w₂`
   simp only [localFactor, reduceCtorEq, ↓reduceIte]
   rw [if_neg (by omega)]
   rcases lt_trichotomy w₁ w₂ with h | rfl | h
@@ -200,6 +215,7 @@ theorem meetCount_edge_line {μ : ℕ} (h : 2 * (w₁ + w₂) < μ) :
 `m = 1`. -/
 theorem meetCount_line_edge {μ : ℕ} (h : 2 * (w₁ + w₂) < μ) :
     meetCount p .line w₁ .edge w₂ 1 = localFactor p .line w₁ .edge w₂ μ := by
+  -- the second regime of `localFactor`: `onLineCount p 2 w₂ w₁`
   simp only [localFactor, reduceCtorEq, ↓reduceIte]
   rw [if_neg (by omega)]
   rcases lt_trichotomy w₁ w₂ with h | rfl | h
@@ -213,11 +229,13 @@ edges, `m = n`. -/
 theorem meetCount_line_line {μ : ℕ} (h : 2 * (w₁ + w₂) < μ) :
     meetCount p .line w₁ .line w₂ (μ - 2 * (w₁ + w₂)) =
       localFactor p .line w₁ .line w₂ μ := by
+  -- the second regime of `localFactor`, and `μ ≠ 2 (w₁ + w₂)`
   simp only [localFactor, reduceCtorEq, ↓reduceIte, add_zero]
   rw [if_neg (by omega), if_neg (by omega)]
   rcases lt_trichotomy w₁ w₂ with h' | rfl | h'
   · simp [meetCount, sideProfile, LocusType.profile, LocusType.deg, h', h'.ne, h'.le]
-  · rw [if_pos rfl, if_neg (by omega)]
+  · -- `w₁ = w₂`: `2 σ₃(w) + (n - 1) σ₂(w)` on both sides
+    rw [if_pos rfl, if_neg (by omega)]
     simp only [meetCount, LocusType.deg, ↓reduceIte]
     rw [if_neg (by omega)]
     exact add_comm _ _

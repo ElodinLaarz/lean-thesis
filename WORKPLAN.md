@@ -47,7 +47,7 @@ Mathlib `v4.28.0`, 2379 jobs, **no warnings** (there is no `sorry` left).
 | WP-D localization (Lem 3.2.2/7/8), invertible ⟺ locally principal | M1 | ✅ done (2026-12-02) | — | `Localization/{Basic,PrincipalMin,PrincipalEq}.lean`, `Index/Invertible.lean`, `ForMathlib/RingTheory/Ideal/LocallyPrincipal.lean` |
 | WP-L Question 3.0.1 | M4 | answered in prose + audited, for every prime and every pair of conductors (Theorem F, 2026-12-02); closed forms defined in Lean | — | `proofs/q-3-0-1.md`, `Extensions/{LocalFactor,EllFactor}.lean`, `scripts/audit_singular_moduli.py` |
 | WP-I, WP-J, WP-K | M3–M4 | not started | — | — |
-| **WP-N** the answer to Question 3.0.1 in Lean | M5 | ⏭ **current** (started 2026-12-03): N1–N4, the count in the tree | — | `ForMathlib/Combinatorics/SimpleGraph/Tree/`, `QuadraticOrder/Extensions/` |
+| **WP-N** the answer to Question 3.0.1 in Lean | M5 | ⏭ **current**: N1–N4 ✅ (Theorem B, the count in any `(p+1)`-regular tree, 2026-12-03); next N5–N6, the dictionary with maximal orders | — | `ForMathlib/Combinatorics/SimpleGraph/Tree/`, `QuadraticOrder/Extensions/` |
 | WP-M `𝔾_a`/`𝔾_m`/`ℙ¹` observation | M4 | counting statement proved (2026-12-02, item L3 of WP-L); the torsor structure is prose only | — | `InvertibleCount/Torus.lean` |
 
 Total: **0 `sorry`s.** The 25 frozen stubs of WP-0 are all proved; `check_frozen`-style
@@ -699,8 +699,20 @@ N1–N4. `Set.ncard` is an acceptable way to state the counts. A hypothesis `0 <
   `QuadraticOrder/Extensions/Tree/GateCount.lean` (`ncard_gateFibre`,
   `ncard_setOf_distTo_eq_sum`: the count as a finite sum over a convex skeleton). No
   hypothesis on `p` was needed. Prose: `proofs/infra-tree.md`.
-- [ ] **N3** Definition 1 in Lean
-- [ ] **N4** Theorem B
+- [x] **N3** Definition 1 in Lean — done 2026-12-03 (`Extensions/Tree/{Locus,LocusProfile}.lean`):
+  `IsLocus G t A`, `InPosition G t₁ A₁ w₁ t₂ A₂ w₂ μ`, and the facts about a locus (it is
+  convex, each point has `t.deg` neighbours in it, its profile of distances).
+- [x] **N4** **Theorem B** — done 2026-12-03 (`Extensions/Tree/TreeCount.lean`):
+  `ncard_setOf_distTo_eq_localFactor`. In every tree whose vertices all have `p + 1`
+  neighbours, for loci in the position prescribed by `μ`, the number of vertices at
+  distances `(w₁, w₂)` is `localFactor p t₁ w₁ t₂ w₂ μ`. **No hypothesis on `p`, and no
+  input in a defined position at which `localFactor` differs from the tree.** The proof
+  ended up with two configurations rather than four: loci apart (a bridge), and loci
+  meeting in a segment with `m ≥ 0` edges (the same vertex or edge twice, an edge on a
+  line, two lines sharing `n` edges are `m = 0, 1, 1, n`). Prose:
+  `proofs/thm-tree-count.md`. What this does **not** say yet: that the tree is the tree
+  of maximal orders of `M₂(ℚ_p)` and that the position is the one given by `v_p(m)` —
+  that is N5–N6.
 - [x] **N5–N6 spike** (2026-12-03, read-only). On the pin: `ℤ_[p]` is a DVR with
   uniformizer `p` and reduction maps `PadicInt.toZModPow`; `Submodule.IsLattice`
   (lattices over `R` in a `K`-space, closed under homothety, free) exists, and its

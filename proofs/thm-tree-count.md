@@ -270,7 +270,31 @@ in the namespace `SimpleGraph`, the others in `QuadraticOrder`.
 
 | Statement | Lean declaration | File | Status |
 |---|---|---|---|
-| (10)–(13) | `SimpleGraph.IsTree.isConvex_inter`, `SimpleGraph.IsTree.exists_gate_mem_inter`, `SimpleGraph.IsTree.distTo_eq_distTo_inter`, `SimpleGraph.IsTree.mem_of_adj_of_notMem`, `SimpleGraph.IsTree.neighborSet_inter_union_of_notMem`, `SimpleGraph.ncard_neighborSet_inter_union`, `SimpleGraph.IsTree.dist_eq_of_isConvex_of_forall_le` | `ForMathlib/Combinatorics/SimpleGraph/Tree/Glue.lean` | in progress |
+| (10) intersection | `SimpleGraph.IsTree.isConvex_inter` | `ForMathlib/Combinatorics/SimpleGraph/Tree/Glue.lean` | proved |
+| (11) gate in an intersection | `SimpleGraph.IsTree.exists_gate_mem_inter`, `SimpleGraph.IsTree.distTo_eq_distTo_inter` | same | proved |
+| (12) neighbours in a union | `SimpleGraph.IsTree.mem_of_adj_of_notMem`, `SimpleGraph.IsTree.neighborSet_inter_union_of_notMem`, `SimpleGraph.ncard_neighborSet_inter_union` | same | proved |
+| (13) the bridge | `SimpleGraph.IsTree.dist_eq_of_isConvex_of_forall_le` | same | proved |
+| (14) neighbours in a segment | `SimpleGraph.IsTree.adj_iff_of_mem_segment`, `SimpleGraph.IsTree.ncard_neighborSet_inter_segment`; also `SimpleGraph.IsTree.exists_setOf_mem_segment_dist_eq`, `SimpleGraph.IsTree.segment_eq_pair` | same | proved |
+| loci, profile, position | `QuadraticOrder.IsLocus`, `QuadraticOrder.LocusType.profile`, `QuadraticOrder.InPosition` | `QuadraticOrder/Extensions/Tree/Locus.lean` | defined |
+| (L1) a line is a geodesic | `QuadraticOrder.dist_line`, `QuadraticOrder.adj_line_iff` | same | proved |
+| (L2) nonempty, convex | `QuadraticOrder.IsLocus.nonempty`, `QuadraticOrder.IsLocus.isConvex`; for a line `QuadraticOrder.isConvex_range_line` | same | proved |
+| (L3) degrees | `QuadraticOrder.IsLocus.ncard_neighborSet_inter`; for a line `QuadraticOrder.neighborSet_inter_range_line` | same | proved |
+| (L4) finite convex subsets are segments | `QuadraticOrder.IsLocus.exists_segment_eq`; for a line `QuadraticOrder.exists_eq_image_Icc_of_subset_range_line`, `QuadraticOrder.segment_line` | `QuadraticOrder/Extensions/Tree/LocusProfile.lean` | proved |
+| (L5) side profile, profile | `QuadraticOrder.sideProfile` ($\pi^{(m)}_t$), `QuadraticOrder.IsLocus.setOf_distTo_eq`, `QuadraticOrder.IsLocus.setOf_dist_eq`; for a line `QuadraticOrder.distTo_image_Icc_line`, `QuadraticOrder.setOf_distTo_image_Icc_line` | same | proved |
+| (9) over the set of contributing points; contributing points of a union (Part 3) | `QuadraticOrder.ncard_setOf_distTo_eq_sum_toFinset`, `QuadraticOrder.ncard_setOf_distTo_eq_ncard_mul`, `QuadraticOrder.mem_union_and_contributing_iff` | `QuadraticOrder/Extensions/Tree/Skeleton.lean` | proved |
+| Part 2: equation (B), skeleton, distances, degrees | `QuadraticOrder.IsBridge` with `IsBridge.of_forall_le`, `IsBridge.symm`, `IsBridge.skeleton_comm`, `IsBridge.isConvex_left_union`, `IsBridge.isConvex_skeleton`, `IsBridge.dist_eq_of_mem_left`, `IsBridge.distTo_right_of_mem_left`, `IsBridge.distTo_left_of_mem_segment`, `IsBridge.eq_of_mem_left_of_mem_segment`, `IsBridge.notMem_right_of_mem_left`, `IsBridge.neighborSet_inter_skeleton_of_mem_left`, `IsBridge.ncard_neighborSet_inter_skeleton_left`, `IsBridge.ncard_neighborSet_inter_skeleton_of_mem_segment` | `QuadraticOrder/Extensions/Tree/Bridge.lean` | proved |
+| Theorem 1 (loci apart) | `QuadraticOrder.apartCount` (the right-hand side), `QuadraticOrder.ncard_setOf_distTo_of_forall_dist_le` | `QuadraticOrder/Extensions/Tree/Apart.lean` | proved |
+| Theorem 2 (loci meeting) | `QuadraticOrder.meetCount` (the right-hand side), `QuadraticOrder.ncard_setOf_distTo_of_inter_finite` | `QuadraticOrder/Extensions/Tree/Meet.lean` | proved |
+| Part 4, the arithmetic | `QuadraticOrder.sphere_one`, `QuadraticOrder.sideCount_eq`, `QuadraticOrder.localFactor_of_lt`, `QuadraticOrder.apartCount_eq_localFactor`, `QuadraticOrder.meetCount_zero`, `QuadraticOrder.localFactor_two_mul_add`, `QuadraticOrder.meetCount_zero_eq_localFactor`, `QuadraticOrder.meetCount_vertex_vertex`, `QuadraticOrder.meetCount_edge_edge`, `QuadraticOrder.meetCount_edge_line`, `QuadraticOrder.meetCount_line_edge`, `QuadraticOrder.meetCount_line_line` | `QuadraticOrder/Extensions/Tree/CountArith.lean` | proved |
+| Theorem 3, case by case | `QuadraticOrder.ncard_setOf_distTo_eq_localFactor_of_apart` ($n < 0$); `QuadraticOrder.ncard_setOf_distTo_eq_localFactor_of_inter_eq_singleton` ($n = 0$) with `QuadraticOrder.IsLocus.deg_add_deg_le` (Remark 2); `QuadraticOrder.ncard_setOf_distTo_eq_localFactor_of_eq_vertex`, `…_of_eq_edge`, `…_of_edge_subset_line`, `…_of_line_supset_edge`, `…_of_line_line` ($n > 0$) | `QuadraticOrder/Extensions/Tree/TreeCount.lean` | proved |
+| **Theorem 3** (Theorem B of `proofs/q-3-0-1.md`) | `QuadraticOrder.ncard_setOf_distTo_eq_localFactor` | same | proved |
+
+The closed form $N_p(t_1, w_1; t_2, w_2; \mu)$ is `QuadraticOrder.localFactor`, $\sigma_k(h)$
+is `QuadraticOrder.sphere p k h` and $a(t)$ is `QuadraticOrder.LocusType.deg`, all of
+`QuadraticOrder/Extensions/LocalFactor.lean`, which this development does not change. The
+hypothesis "every vertex has $p + 1$ neighbours" is
+`∀ v, (G.neighborSet v).ncard = p + 1`. All declarations are listed in
+`QuadraticOrder/Harness/AxiomAudit.lean`.
 
 ## References
 

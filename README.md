@@ -26,9 +26,14 @@ Formalization of *Singular Moduli and the Ideal Class Group*
   liftings, given by the Gross–Keating formula (Theorem F). Together they give
   `v_ℓ(J(d₁, d₂))` for **every** pair of discriminants and every prime, including `ℓ`
   dividing both conductors. Proved in prose given cited results, not refereed, and
-  audited against class-polynomial resultants.
-- **Next:** the Chapter 2 statement layer (needs the source papers in `papers/`), and
-  the open items of Question 3.0.1. See [WORKPLAN.md](WORKPLAN.md).
+  audited against class-polynomial resultants. **In Lean so far:** the count itself —
+  in every tree whose vertices all have `p + 1` neighbours, the number of vertices at
+  the prescribed distances from two loci is the closed form `localFactor`
+  (`ncard_setOf_distTo_eq_localFactor`). The identification of that tree with the
+  maximal orders of `M₂(ℚ_p)` is the next stage.
+- **Next:** the rest of the formalization of the answer to Question 3.0.1 (the tree of
+  lattices and its dictionary with orders); then a readable rewrite of the prose, with
+  the Lean correspondence in an appendix. See [WORKPLAN.md](WORKPLAN.md), WP-N.
 
 ## Orientation
 
