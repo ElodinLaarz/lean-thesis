@@ -1,0 +1,149 @@
+% infra-tree-potential — the potential lemma: a height function on a tree whose top
+% level is a locus. Infrastructure for the one-matrix theorem of thm-tree-dictionary.
+% Not in the thesis.
+% Prose twin: proofs/infra-tree-potential.md.
+%
+% Lean: ForMathlib/Combinatorics/SimpleGraph/Tree/Geodesic.lean (walks without
+% backtracking, namespace SimpleGraph) and
+% QuadraticOrder/Extensions/Tree/{LocusCriterion,Potential}.lean (namespace
+% QuadraticOrder).
+
+The loci of Definition~\ref{thm-tree-count-locus} will arise as the top level of a
+height function on the vertices of a tree, a function that is known only through its
+values at a vertex and at the neighbours of that vertex. This section passes from that
+local description to the global one. Notation is that of the two preceding sections:
+$T$ is a tree, and $a(t) = 0, 1, 2$ for $t = \mathsf{V}, \mathsf{E}, \mathsf{L}$.
+
+\begin{lemma}[Walks without backtracking]\label{infra-tree-potential-geodesic}
+  \lean{SimpleGraph.IsTree.dist_add_eq_of_adj_of_ne,
+    SimpleGraph.IsTree.dist_eq_natAbs_of_adj_of_ne,
+    SimpleGraph.IsTree.injective_of_adj_of_ne}
+  \leanok
+  \uses{infra-tree}
+  Let $(x_i)$ be a sequence of vertices of $T$, indexed by $\mathbb{N}$ or by
+  $\mathbb{Z}$, with $x_i \sim x_{i+1}$ and $x_{i+2} \neq x_i$ for all $i$. Then
+  $d(x_i, x_j) = |i - j|$ for all $i, j$. In particular the $x_i$ are pairwise distinct.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{infra-tree}
+  For a sequence indexed by $\mathbb{N}$ we show $d(x_m, x_{m+k}) = k$ for all $m$, by
+  induction on $k$, for $k$ and $k + 1$ together; the cases $k = 0, 1$ hold because
+  $x_m \sim x_{m+1}$. By \eqref{infra-tree-parity} for the edge
+  $x_{m+k+1} \sim x_{m+k+2}$, the distance $d(x_m, x_{m+k+2})$ is $k + 2$ or $k$. In the
+  second case $x_{m+k+2}$ and $x_{m+k}$ are both the neighbour of $x_{m+k+1}$ towards
+  $x_m$, hence equal by Lemma~\ref{infra-tree}, against the hypothesis. For a sequence
+  indexed by $\mathbb{Z}$ and $i \leq j$, apply this to the sequence $n \mapsto x_{i+n}$.
+\end{proof}
+
+\begin{lemma}[Filling a line]\label{infra-tree-potential-fill}
+  \lean{QuadraticOrder.range_eq_of_isConvex_of_ncard_eq_two,
+    QuadraticOrder.IsLocus.range_eq_of_line}
+  \leanok
+  \uses{infra-tree-convex, thm-tree-count-locus-facts}
+  Let $A$ be a convex set in which every point has exactly two neighbours in $A$, and
+  let $(z_i)_{i \in \mathbb{Z}}$ be points of $A$ with $z_i \sim z_{i+1}$ and
+  $z_{i+2} \neq z_i$ for all $i$. Then $A = \{z_i : i \in \mathbb{Z}\}$. In particular,
+  if a line $A$ contains all the values of an injective sequence
+  $(z_i)_{i \in \mathbb{Z}}$ with $z_i \sim z_{i+1}$ for all $i$, then every point of
+  $A$ is one of the $z_i$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{infra-tree-convex, thm-tree-count-locus-facts}
+  We show by induction on $n$ that a point $c \in A$ with $d(z_i, c) = n$ for some $i$
+  is a value of the sequence. For $n = 0$, $c = z_i$. For $n \geq 1$, the neighbour $c'$
+  of $z_i$ towards $c$ lies in $A$ by convexity. The points $z_{i-1}$ and $z_{i+1}$ are
+  two distinct neighbours of $z_i$ in $A$, and there are only two; so $c'$ is one of
+  them, at distance $n - 1$ from $c$. For the second assertion, a line is convex and its
+  points have two neighbours on it, by Lemma~\ref{thm-tree-count-locus-facts}(b).
+\end{proof}
+
+\begin{proposition}[Recognizing a locus]\label{infra-tree-potential-criterion}
+  \lean{QuadraticOrder.exists_int_seq_of_forall_exists_adj_ne,
+    QuadraticOrder.isLocus_of_isConvex_of_ncard_neighborSet_inter}
+  \leanok
+  \uses{thm-tree-count-locus, infra-tree-convex, infra-tree-potential-geodesic,
+    infra-tree-potential-fill}
+  Let $A$ be a nonempty convex set of $T$ and let $t$ be a type. If every point of $A$
+  has exactly $a(t)$ neighbours in $A$, then $A$ is a locus of type $t$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{infra-tree-convex, infra-tree-potential-geodesic, infra-tree-potential-fill}
+  \emph{Type $\mathsf{V}$.} Let $a \in A$. A second point $c$ of $A$ would put the
+  neighbour of $a$ towards $c$ in $A$; but $a$ has no neighbour in $A$. So $A = \{a\}$.
+
+  \emph{Type $\mathsf{E}$.} Let $a \in A$ and let $b$ be its neighbour in $A$; then $a$
+  is the neighbour of $b$ in $A$. For $c \in A$, if $c \neq a$ the neighbour of $a$
+  towards $c$ is $b$, so $d(b, c) + 1 = d(a, c)$; if $c \neq b$, likewise
+  $d(a, c) + 1 = d(b, c)$. Both cannot hold, so $A = \{a, b\}$.
+
+  \emph{Type $\mathsf{L}$.} Every point $c$ of $A$ has two neighbours in $A$, hence, for
+  every vertex $x$, a neighbour $\nu(c, x) \in A$ other than $x$. Let $a \in A$ and let
+  $b \neq b'$ be its neighbours in $A$. Put $r_0 = a$, $r_1 = b$ and
+  $r_{n+2} = \nu(r_{n+1}, r_n)$, and define $r'$ in the same way from $a$ and $b'$. Then
+  $r_n \in A$, $r_n \sim r_{n+1}$ and $r_{n+2} \neq r_n$ for all $n \geq 0$, and the
+  same holds for $r'$. Let $z_i = r_i$ for $i \geq 0$ and $z_i = r'_{-i}$ for
+  $i \leq 0$. Then $z_i \in A$ and $z_i \sim z_{i+1}$ for all $i \in \mathbb{Z}$, and
+  $z_{i+2} \neq z_i$: for $i = -1$ this says $b \neq b'$, and otherwise it is the
+  property of $r$ or of $r'$. By Lemma~\ref{infra-tree-potential-geodesic} the sequence
+  $z$ is injective, and by Lemma~\ref{infra-tree-potential-fill} its set of values is
+  $A$.
+\end{proof}
+
+\begin{theorem}[The potential lemma]\label{infra-tree-potential}
+  \lean{QuadraticOrder.le_add_dist_of_forall_adj_le,
+    QuadraticOrder.le_add_one_of_adj_of_ascent,
+    QuadraticOrder.exists_eq_and_dist_le_of_ascent,
+    QuadraticOrder.eq_sub_distTo_of_ascent,
+    QuadraticOrder.isConvex_setOf_eq_of_ascent,
+    QuadraticOrder.isLocus_setOf_eq_and_eq_sub_distTo}
+  \leanok
+  \uses{thm-tree-count-locus, infra-tree-convex, infra-tree-potential-criterion}
+  Let $h$ be a function from the vertices of $T$ to $\mathbb{Z}$, let
+  $w \in \mathbb{Z}$ and let $t$ be a type. Suppose that
+  \begin{enumerate}
+    \item[(a)] $h(v) \leq w$ for every vertex $v$;
+    \item[(b)] every vertex $v$ with $h(v) < w$ has a neighbour $u$ with
+      $h(u) = h(v) + 1$, and $h(u') = h(v) - 1$ for every other neighbour $u'$ of $v$;
+    \item[(c)] every vertex $v$ with $h(v) = w$ has exactly $a(t)$ neighbours $u$ with
+      $h(u) = w$, and $h(u') = w - 1$ for every other neighbour $u'$ of $v$.
+  \end{enumerate}
+  Then $A = \{v : h(v) = w\}$ is a locus of type $t$, and $h(v) = w - d(v, A)$ for every
+  vertex $v$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{infra-tree, infra-tree-convex, infra-tree-potential-criterion}
+  \emph{Step 1: $h(u) \leq h(v) + d(v, u)$.} For $u \sim v$ this holds because
+  $h(u) = h(v) \pm 1$ by (b) if $h(v) < w$, and $h(u) \leq w = h(v)$ by (a) otherwise.
+  The general case follows by induction on $d(v, u)$, along the neighbour of $v$ towards
+  $u$.
+
+  \emph{Step 2: $h(v) = w - d(v, A)$.} Every vertex $v$ has a point $a \in A$ with
+  $d(v, a) \leq w - h(v)$: by induction on $w - h(v) \geq 0$, stepping from $v$ to the
+  neighbour of height $h(v) + 1$ given by (b). So $A$ is nonempty and
+  $d(v, A) \leq w - h(v)$. Conversely, Step 1 at a point $a$ of $A$ nearest to $v$ gives
+  $w = h(a) \leq h(v) + d(v, A)$.
+
+  \emph{Step 3: $A$ is convex.} We first show: if $y \sim y^-$, $h(y^-) = h(y) + 1$ and
+  $d(y^-, b) = d(y, b) + 1$, then $h(b) \leq h(y) - d(y, b)$. This is by induction on
+  $d(y, b)$. If $y \neq b$, let $y'$ be the neighbour of $y$ towards $b$; it is not
+  $y^-$. As $h(y) < h(y^-) \leq w$, (b) applies at $y$: the neighbour $y^-$, of height
+  $h(y) + 1$, is the one higher neighbour, so $h(y') = h(y) - 1$. The induction
+  hypothesis for $y'$ and its neighbour $y$ gives
+  $h(b) \leq h(y') - d(y', b) = h(y) - d(y, b)$.
+
+  Now let $c \neq b$ in $A$ and let $c'$ be the neighbour of $c$ towards $b$. If
+  $h(c') < w$, then by (b) at $c'$ the neighbour $c$ has height $h(c') \pm 1$, hence
+  $h(c') + 1$ because $h(c) = w$; the statement just proved, for $y = c'$ and $y^- = c$,
+  gives $h(b) \leq h(c') < w$, against $b \in A$. So $c' \in A$.
+
+  \emph{Step 4.} By (c), every point of $A$ has exactly $a(t)$ neighbours in $A$. With
+  Steps 2 and 3, Proposition~\ref{infra-tree-potential-criterion} applies.
+\end{proof}

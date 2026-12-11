@@ -58,6 +58,8 @@ import QuadraticOrder.Extensions.Tree.Apart
 import QuadraticOrder.Extensions.Tree.Meet
 import QuadraticOrder.Extensions.Tree.CountArith
 import QuadraticOrder.Extensions.Tree.TreeCount
+import QuadraticOrder.Extensions.Tree.LocusCriterion
+import QuadraticOrder.Extensions.Tree.Potential
 import QuadraticOrder.Extensions.LatticeTree.Basic
 import QuadraticOrder.Extensions.LatticeTree.Lattice
 import QuadraticOrder.Extensions.LatticeTree.Sphere

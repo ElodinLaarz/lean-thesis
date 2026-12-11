@@ -189,10 +189,17 @@ Names of the file under `ForMathlib/` are in the namespace `SimpleGraph`; those 
 | (2), a bi-infinite path inside a line | `QuadraticOrder.IsLocus.range_eq_of_line` | same | proved |
 | (3), the walk of type $\mathsf{L}$ | `QuadraticOrder.exists_int_seq_of_forall_exists_adj_ne` | same | proved |
 | (3) | `QuadraticOrder.isLocus_of_isConvex_of_ncard_neighborSet_inter` | same | proved |
-| (4), Step 1 | `QuadraticOrder.le_add_dist_of_forall_adj_le` | `QuadraticOrder/Extensions/Tree/Potential.lean` | proved |
+| (4), Step 1 | `QuadraticOrder.le_add_one_of_adj_of_ascent` (adjacent vertices), `QuadraticOrder.le_add_dist_of_forall_adj_le` (induction along a shortest way) | `QuadraticOrder/Extensions/Tree/Potential.lean` | proved |
 | (4), Step 2 | `QuadraticOrder.exists_eq_and_dist_le_of_ascent`, `QuadraticOrder.eq_sub_distTo_of_ascent` | same | proved |
 | (4), Step 3 | `QuadraticOrder.isConvex_setOf_eq_of_ascent` | same | proved |
 | (4), Step 4 and the statement | `QuadraticOrder.isLocus_setOf_eq_and_eq_sub_distTo` | same | proved |
+
+The two half-walks $r$, $r'$ of (3) and the claim $(*)$ of Step 3 are private
+declarations of those files (`ray`, `ray_spec`; `add_dist_le_of_ascent`). The facts
+quoted from `proofs/infra-tree.md` are `SimpleGraph.Connected.exists_adj_dist_add_one_eq`,
+`SimpleGraph.IsTree.eq_of_adj_of_dist_add_one_eq` and
+`SimpleGraph.IsTree.dist_eq_add_one_or_of_adj`; (L2), (L3) are
+`QuadraticOrder.IsLocus.isConvex` and `QuadraticOrder.IsLocus.ncard_neighborSet_inter`.
 
 ## References
 
