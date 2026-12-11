@@ -57,6 +57,9 @@ import QuadraticOrder.Extensions.Tree.Apart
 import QuadraticOrder.Extensions.Tree.Meet
 import QuadraticOrder.Extensions.Tree.CountArith
 import QuadraticOrder.Extensions.Tree.TreeCount
+import QuadraticOrder.Extensions.LatticeTree.Basic
+import QuadraticOrder.Extensions.LatticeTree.Lattice
+import QuadraticOrder.Extensions.LatticeTree.Sphere
 import QuadraticOrder.Harness.Enumerate
 import QuadraticOrder.Harness.Regression
 import QuadraticOrder.Harness.AxiomAudit

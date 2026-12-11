@@ -19,6 +19,8 @@ import QuadraticOrder.Localization
 import ForMathlib.Combinatorics.SimpleGraph.Tree.Segment
 import QuadraticOrder.Extensions.Tree.GateCount
 import QuadraticOrder.Extensions.Tree.TreeCount
+import QuadraticOrder.Extensions.LatticeTree.Lattice
+import QuadraticOrder.Extensions.LatticeTree.Sphere
 
 /-!
 # Axiom audit (build-time gate)
@@ -48,7 +50,7 @@ headline names to a block below in the same pull request.  A name listed here
 that still depends on `sorry` breaks the build; that is the point.
 
 **Status.** Covers WP-0 foundations, WP-A, WP-A2, WP-B, WP-C, WP-D (D1–D4), WP-E,
-WP-F, WP-G and WP-H (H1, H2, H3), and WP-N (N1–N4).  With WP-D the last frozen
+WP-F, WP-G and WP-H (H1, H2, H3), and WP-N (N1–N5).  With WP-D the last frozen
 `sorry` stubs are proved: the library contains no `sorry`.
 -/
 
@@ -383,5 +385,54 @@ assert_standard_axioms
   ncard_setOf_distTo_eq_localFactor_of_line_supset_edge
   ncard_setOf_distTo_eq_localFactor_of_line_line
   ncard_setOf_distTo_eq_localFactor
+
+/-! ## WP-N: the lattice tree (N5), `proofs/infra-lattice-tree.md`
+
+A graph given by a parent map is a tree
+(`ForMathlib/Combinatorics/SimpleGraph/Tree/Rooted.lean`); the tree of the sublattices of
+`ℤ_p²` with cyclic quotient, in which every vertex has `p + 1` neighbours
+(`Extensions/LatticeTree/Basic.lean`); the lattice of a vertex
+(`Extensions/LatticeTree/Lattice.lean`); Theorem B in this tree
+(`Extensions/LatticeTree/Sphere.lean`). -/
+
+assert_standard_axioms
+  SimpleGraph.ofParent SimpleGraph.IsRooted SimpleGraph.isRooted_ofParent
+  SimpleGraph.IsRooted.adj_parent SimpleGraph.IsRooted.level_eq_or_of_adj
+  SimpleGraph.IsRooted.eq_parent_of_adj_of_level_le
+  SimpleGraph.IsRooted.exists_walk_length_eq_level SimpleGraph.IsRooted.connected
+  SimpleGraph.IsRooted.level_le_add_length SimpleGraph.IsRooted.dist_root
+  SimpleGraph.IsRooted.isAcyclic SimpleGraph.IsRooted.isTree
+  SimpleGraph.IsRooted.neighborSet_eq SimpleGraph.IsRooted.ncard_neighborSet
+
+assert_standard_axioms
+  LatticeVertex zmodPowReduce zmodPowReduce_apply zmodPowReduce_surjective
+  ncard_zmodPowReduce_fibre
+  LatticeVertex.level LatticeVertex.root LatticeVertex.parent LatticeVertex.level_parent
+  LatticeVertex.fin_zero_eq_root LatticeVertex.eq_root_of_level_eq_zero
+  LatticeVertex.fin_injective LatticeVertex.inf_injective
+  latticeTree isRooted_latticeTree latticeTree_adj_iff latticeTree_isTree
+  latticeTree_dist_root
+  LatticeVertex.children_root LatticeVertex.children_fin_succ LatticeVertex.children_inf
+  LatticeVertex.setOf_level_eq_zero LatticeVertex.setOf_level_eq_succ
+  LatticeVertex.disjoint_range_fin_range_inf LatticeVertex.ncard_setOf_level_eq
+  ncard_neighborSet_latticeTree
+
+assert_standard_axioms
+  natCast_mul_eq_zero_of_zmodPowReduce_eq_zero natCast_mul_eq_of_zmodPowReduce_eq
+  zmodPowReduce_cast natCast_mul_cast_zmodPowReduce zmodPowReduce_toZModPow
+  toZModPow_eq_zero_iff_dvd
+  LatticeVertex.lattice LatticeVertex.mem_lattice_fin LatticeVertex.mem_lattice_inf
+  LatticeVertex.mem_lattice_fin_iff_dvd LatticeVertex.mem_lattice_inf_iff_dvd
+  LatticeVertex.lattice_root LatticeVertex.lattice_le_lattice_parent
+  LatticeVertex.smul_mem_lattice_of_mem_lattice_parent
+  LatticeVertex.pow_level_smul_mem_lattice LatticeVertex.vec_mem_lattice_fin
+  LatticeVertex.vec_mem_lattice_inf
+
+assert_standard_axioms
+  localFactor_vertex_vertex_self sphere_zero_succ
+  ncard_setOf_dist_root_eq_localFactor ncard_setOf_dist_root
+  localFactor_vertex_vertex_eq_ncard_level
+  LatticeVertex.axis LatticeVertex.axis_injective LatticeVertex.adj_axis
+  isLocus_range_axis
 
 end QuadraticOrder

@@ -1,0 +1,184 @@
+% infra-lattice-tree — the tree of sublattices of Z_p^2 with cyclic quotient.
+% A concrete tree with all degrees p + 1, for Theorem thm-tree-count. Not in the thesis.
+% Prose twin: proofs/infra-lattice-tree.md.
+%
+% Lean: ForMathlib/Combinatorics/SimpleGraph/Tree/Rooted.lean (namespace SimpleGraph) and
+% QuadraticOrder/Extensions/LatticeTree/{Basic,Lattice,Sphere}.lean (namespace
+% QuadraticOrder).
+
+Theorem~\ref{thm-tree-count} is about every tree whose vertices all have $p + 1$
+neighbours. This section constructs one: the tree of the sublattices
+$L \subseteq \Z_p^2$ with $\Z_p^2 / L$ cyclic, which is the tree of
+$\mathrm{PGL}_2(\Q_p)$ seen from the vertex $\Z_p^2$.
+
+\begin{lemma}[A graph given by a parent map is a tree]\label{infra-lattice-tree-rooted}
+  \lean{SimpleGraph.ofParent, SimpleGraph.IsRooted, SimpleGraph.isRooted_ofParent,
+    SimpleGraph.IsRooted.adj_parent, SimpleGraph.IsRooted.level_eq_or_of_adj,
+    SimpleGraph.IsRooted.eq_parent_of_adj_of_level_le,
+    SimpleGraph.IsRooted.exists_walk_length_eq_level, SimpleGraph.IsRooted.connected,
+    SimpleGraph.IsRooted.level_le_add_length, SimpleGraph.IsRooted.dist_root,
+    SimpleGraph.IsRooted.isAcyclic, SimpleGraph.IsRooted.isTree,
+    SimpleGraph.IsRooted.neighborSet_eq, SimpleGraph.IsRooted.ncard_neighborSet}
+  \leanok
+  Let $V$ be a set with a \emph{level} $\ell : V \to \Z_{\geq 0}$ and a \emph{parent map}
+  $\pi : V \to V$ such that $\ell(\pi(v)) = \ell(v) - 1$ whenever $\ell(v) \geq 1$, and
+  suppose that exactly one vertex $r$ has level $0$. Let $T$ be the graph on $V$ in which
+  $v \sim w$ if and only if $\ell(v) \geq 1$ and $\pi(v) = w$, or $\ell(w) \geq 1$ and
+  $\pi(w) = v$. Call the $w$ with $\ell(w) \geq 1$ and $\pi(w) = v$ the \emph{children}
+  of $v$. Then:
+  \begin{enumerate}
+    \item[(a)] $T$ is a tree;
+    \item[(b)] $d(r, v) = \ell(v)$ for every $v$;
+    \item[(c)] the neighbours of $v$ are its children, together with $\pi(v)$ if
+      $\ell(v) \geq 1$, and $\pi(v)$ is not a child of $v$. A vertex with $k$ children
+      has $k$ neighbours if it is $r$ and $k + 1$ otherwise.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The levels of adjacent vertices differ by exactly one, and if $v \sim w$ with
+  $\ell(w) \leq \ell(v)$ then $w = \pi(v)$: the other alternative, $\pi(w) = v$, gives
+  $\ell(w) = \ell(v) + 1$. By induction on $\ell(v)$ the walk
+  $v, \pi(v), \pi^2(v), \dots$ reaches $r$ after $\ell(v)$ steps; so $T$ is connected and
+  $d(r, v) \leq \ell(v)$. Along a walk the level changes by one at each step, so
+  $d(r, v) \geq \ell(v)$. Let $x_0, \dots, x_k = x_0$ be a cycle, $k \geq 3$, and let
+  $x_i$ have the greatest level. Its two neighbours $x_{i-1}$, $x_{i+1}$ on the cycle
+  have level at most $\ell(x_i)$, so both equal $\pi(x_i)$; but they are distinct. This
+  proves (a) and (b). For (c), the neighbours are described by the definition; a child
+  has level $\ell(v) + 1$ and $\pi(v)$ has level $\ell(v) - 1$.
+\end{proof}
+
+\begin{definition}[The lattice tree]\label{infra-lattice-tree-def}
+  \lean{QuadraticOrder.LatticeVertex, QuadraticOrder.LatticeVertex.level,
+    QuadraticOrder.LatticeVertex.root, QuadraticOrder.zmodPowReduce,
+    QuadraticOrder.LatticeVertex.parent, QuadraticOrder.latticeTree,
+    QuadraticOrder.latticeTree_adj_iff, QuadraticOrder.LatticeVertex.lattice,
+    QuadraticOrder.LatticeVertex.mem_lattice_fin,
+    QuadraticOrder.LatticeVertex.mem_lattice_inf}
+  \leanok
+  \uses{infra-lattice-tree-rooted}
+  Let $p$ be a prime. For $n \geq 0$ let
+  \[
+    V_n = \{\mathrm{fin}_n(a) : a \in \Z/p^n\} \sqcup
+          \{\mathrm{inf}_n(b) : b \in \Z/p^{n-1}\},
+  \]
+  the second set being empty for $n = 0$: the points $[a : 1]$ and $[1 : pb]$ of the
+  projective line over $\Z/p^n$. Let $V = \bigsqcup_{n \geq 0} V_n$, with level $n$ on
+  $V_n$, root $r = \mathrm{fin}_0(0)$, and parent map
+  \[
+    \pi(\mathrm{fin}_{n+1}(a)) = \mathrm{fin}_n(a \bmod p^n), \qquad
+    \pi(\mathrm{inf}_{n+2}(b)) = \mathrm{inf}_{n+1}(b \bmod p^n), \qquad
+    \pi(\mathrm{inf}_1(b)) = r .
+  \]
+  The \emph{lattice tree} $T_p$ is the graph of Lemma~\ref{infra-lattice-tree-rooted}
+  for these data. The \emph{lattice} of a vertex is
+  \[
+    L(\mathrm{fin}_n(a)) = \{(x, y) \in \Z_p^2 : x \equiv a\,y \bmod p^n\}, \qquad
+    L(\mathrm{inf}_n(b)) = \{(x, y) \in \Z_p^2 : y \equiv p\,b\,x \bmod p^n\}.
+  \]
+\end{definition}
+
+\begin{proposition}[The lattice tree is a regular tree]\label{infra-lattice-tree}
+  \lean{QuadraticOrder.LatticeVertex.level_parent,
+    QuadraticOrder.LatticeVertex.fin_zero_eq_root,
+    QuadraticOrder.LatticeVertex.eq_root_of_level_eq_zero,
+    QuadraticOrder.isRooted_latticeTree, QuadraticOrder.latticeTree_isTree,
+    QuadraticOrder.latticeTree_dist_root, QuadraticOrder.zmodPowReduce_surjective,
+    QuadraticOrder.ncard_zmodPowReduce_fibre, QuadraticOrder.LatticeVertex.children_root,
+    QuadraticOrder.LatticeVertex.children_fin_succ,
+    QuadraticOrder.LatticeVertex.children_inf,
+    QuadraticOrder.ncard_neighborSet_latticeTree,
+    QuadraticOrder.LatticeVertex.setOf_level_eq_zero,
+    QuadraticOrder.LatticeVertex.setOf_level_eq_succ,
+    QuadraticOrder.LatticeVertex.ncard_setOf_level_eq}
+  \leanok
+  \uses{infra-lattice-tree-def, infra-lattice-tree-rooted}
+  $T_p$ is a tree, $d(r, v)$ is the level of $v$, every vertex of $T_p$ has exactly
+  $p + 1$ neighbours, and $\# V_n = p^n + p^{n-1}$ for $n \geq 1$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  \uses{infra-lattice-tree-rooted}
+  The level drops by one under $\pi$, and $V_0 = \{r\}$ because $\Z/p^0$ is the zero
+  ring; so Lemma~\ref{infra-lattice-tree-rooted} applies. The reduction
+  $\Z/p^{n+1} \to \Z/p^n$ is a surjective homomorphism of groups, so each fibre is a
+  coset of the kernel and has $p$ elements. Hence $\mathrm{fin}_n(a)$ and
+  $\mathrm{inf}_n(b)$, $n \geq 1$, have $p$ children each, namely the
+  $\mathrm{fin}_{n+1}(a')$ with $a' \equiv a \bmod p^n$ and the $\mathrm{inf}_{n+1}(b')$
+  with $b' \equiv b \bmod p^{n-1}$; the children of $r$ are the $p$ vertices
+  $\mathrm{fin}_1(a)$ and $\mathrm{inf}_1(0)$. By
+  Lemma~\ref{infra-lattice-tree-rooted}(c) every vertex has $p + 1$ neighbours. Finally
+  $\# V_n = \#(\Z/p^n) + \#(\Z/p^{n-1})$.
+\end{proof}
+
+\begin{proposition}[Lattices along an edge]\label{infra-lattice-tree-lattice}
+  \lean{QuadraticOrder.natCast_mul_eq_zero_of_zmodPowReduce_eq_zero,
+    QuadraticOrder.natCast_mul_eq_of_zmodPowReduce_eq, QuadraticOrder.zmodPowReduce_cast,
+    QuadraticOrder.natCast_mul_cast_zmodPowReduce, QuadraticOrder.zmodPowReduce_toZModPow,
+    QuadraticOrder.toZModPow_eq_zero_iff_dvd,
+    QuadraticOrder.LatticeVertex.mem_lattice_fin_iff_dvd,
+    QuadraticOrder.LatticeVertex.mem_lattice_inf_iff_dvd,
+    QuadraticOrder.LatticeVertex.lattice_root,
+    QuadraticOrder.LatticeVertex.lattice_le_lattice_parent,
+    QuadraticOrder.LatticeVertex.smul_mem_lattice_of_mem_lattice_parent,
+    QuadraticOrder.LatticeVertex.pow_level_smul_mem_lattice,
+    QuadraticOrder.LatticeVertex.vec_mem_lattice_fin,
+    QuadraticOrder.LatticeVertex.vec_mem_lattice_inf}
+  \leanok
+  \uses{infra-lattice-tree-def}
+  For every vertex $v$ of $T_p$, $L(v)$ is a $\Z_p$-submodule of $\Z_p^2$,
+  $L(r) = \Z_p^2$, and
+  \[
+    p\,L(\pi(v)) \subseteq L(v) \subseteq L(\pi(v)).
+  \]
+  Moreover $p^n\,\Z_p^2 \subseteq L(v)$ for $v$ of level $n$,
+  $(a, 1) \in L(\mathrm{fin}_n(a))$ and $(1, pb) \in L(\mathrm{inf}_n(b))$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  For $z, z' \in \Z/p^{n+1}$: if $z \equiv 0 \bmod p^n$ then $p\,z = 0$; hence
+  $z \equiv z' \bmod p^n$ implies $p\,z = p\,z'$. In particular $p\,b \in \Z/p^n$ is
+  well defined for $b \in \Z/p^{n-1}$. Each $L(v)$ is defined by a congruence that is
+  linear in $(x, y)$, and the congruence modulo $p^0$ is empty. For
+  $L(v) \subseteq L(\pi(v))$ reduce the congruence of $v$ modulo one power of $p$ less;
+  for $\mathrm{inf}$, $p\,b$ modulo $p^{n+1}$ depends only on $b$ modulo $p^n$. For
+  $p\,L(\pi(v)) \subseteq L(v)$ with $v = \mathrm{fin}_{n+1}(a)$: if
+  $x \equiv a\,y \bmod p^n$, then $x - a\,y \in \Z/p^{n+1}$ reduces to $0$ modulo $p^n$,
+  so $p\,x \equiv a\,(p\,y) \bmod p^{n+1}$. The case $v = \mathrm{inf}_{n+2}(b)$ is the
+  same with $y - p\,b\,x$, and for $v = \mathrm{inf}_1(b)$ both sides of the congruence
+  modulo $p$ are multiples of $p$. The last three statements are read off from the
+  congruences.
+\end{proof}
+
+\begin{corollary}[Spheres around the root; a line]\label{infra-lattice-tree-sphere}
+  \lean{QuadraticOrder.ncard_setOf_dist_root_eq_localFactor,
+    QuadraticOrder.ncard_setOf_dist_root, QuadraticOrder.localFactor_vertex_vertex_self,
+    QuadraticOrder.sphere_zero_succ,
+    QuadraticOrder.localFactor_vertex_vertex_eq_ncard_level,
+    QuadraticOrder.LatticeVertex.axis, QuadraticOrder.LatticeVertex.axis_injective,
+    QuadraticOrder.LatticeVertex.adj_axis, QuadraticOrder.isLocus_range_axis}
+  \leanok
+  \uses{infra-lattice-tree, thm-tree-count, thm-tree-count-locus, q-3-0-1-closed-def}
+  For every $w \geq 0$ the number of vertices of $T_p$ at distance $w$ from $r$ is
+  $N^{\mathrm{cl}}_p(\mathsf{V}, w; \mathsf{V}, w; 4w) = \sigma_0(w)$; for $w \geq 1$
+  this is $(p + 1)\,p^{w-1} = p^w + p^{w-1} = \# V_w$. The map
+  $\gamma(i) = \mathrm{fin}_i(0)$ for $i \geq 0$, $\gamma(-i) = \mathrm{inf}_i(0)$ for
+  $i \geq 1$, is a line of $T_p$.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  \uses{infra-lattice-tree, thm-tree-count}
+  The loci $A_1 = A_2 = \{r\}$ of type $\mathsf{V}$ have one common vertex, which is the
+  position prescribed by $\mu = 4w$ for $w_1 = w_2 = w$. By
+  Proposition~\ref{infra-lattice-tree}, Theorem~\ref{thm-tree-count} applies to $T_p$
+  and gives the first value; the closed form for two vertices is $\sigma_0(w)$. On the
+  other hand the vertices at distance $w$ from $r$ are those of $V_w$, and
+  $\# V_w = p^w + p^{w-1}$. The map $\gamma$ is injective because $\gamma(i)$ has level
+  $|i|$ and $\gamma(i)$, $\gamma(-i)$ are of different kinds; consecutive values are
+  adjacent because $\pi(\mathrm{fin}_{i+1}(0)) = \mathrm{fin}_i(0)$,
+  $\pi(\mathrm{inf}_{i+2}(0)) = \mathrm{inf}_{i+1}(0)$ and $\pi(\mathrm{inf}_1(0)) = r$.
+\end{proof}

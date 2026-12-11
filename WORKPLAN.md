@@ -47,7 +47,7 @@ Mathlib `v4.28.0`, 2379 jobs, **no warnings** (there is no `sorry` left).
 | WP-D localization (Lem 3.2.2/7/8), invertible ⟺ locally principal | M1 | ✅ done (2026-12-02) | — | `Localization/{Basic,PrincipalMin,PrincipalEq}.lean`, `Index/Invertible.lean`, `ForMathlib/RingTheory/Ideal/LocallyPrincipal.lean` |
 | WP-L Question 3.0.1 | M4 | answered in prose + audited, for every prime and every pair of conductors (Theorem F, 2026-12-02); closed forms defined in Lean | — | `proofs/q-3-0-1.md`, `Extensions/{LocalFactor,EllFactor}.lean`, `scripts/audit_singular_moduli.py` |
 | WP-I, WP-J, WP-K | M3–M4 | not started | — | — |
-| **WP-N** the answer to Question 3.0.1 in Lean | M5 | ⏭ **current**: N1–N4 ✅ (Theorem B, the count in any `(p+1)`-regular tree, 2026-12-03); next N5–N6, the dictionary with maximal orders | — | `ForMathlib/Combinatorics/SimpleGraph/Tree/`, `QuadraticOrder/Extensions/` |
+| **WP-N** the answer to Question 3.0.1 in Lean | M5 | ⏭ **current**: N1–N5 ✅ (Theorem B in any `(p+1)`-regular tree, 2026-12-03; the concrete lattice tree, 2026-12-10); next N6, the dictionary with quadratic orders | — | `ForMathlib/Combinatorics/SimpleGraph/Tree/`, `QuadraticOrder/Extensions/` |
 | WP-M `𝔾_a`/`𝔾_m`/`ℙ¹` observation | M4 | counting statement proved (2026-12-02, item L3 of WP-L); the torsor structure is prose only | — | `InvertibleCount/Torus.lean` |
 
 Total: **0 `sorry`s.** The 25 frozen stubs of WP-0 are all proved; `check_frozen`-style
@@ -723,7 +723,18 @@ N1–N4. `Set.ncard` is an acceptable way to state the counts. A hypothesis `0 <
   trees. The Fermat repository has all of it by file name (`tree_isTree`, distance by
   determinant, "maximal order = stabilizer of a lattice"), on Lean 4.33.1; its clone
   here has no file contents, so nothing can be read or reused offline.
-- [ ] **N5**, **N6** — design after the spike. **Decision (2026-12-10, N4 has landed):
+- [x] **N5** the rooted lattice tree — done 2026-12-10:
+  `ForMathlib/Combinatorics/SimpleGraph/Tree/Rooted.lean` (a graph given by a parent map
+  on levels is a tree: `IsRooted.isTree`, `IsRooted.dist_root`) and
+  `QuadraticOrder/Extensions/LatticeTree/{Basic,Lattice,Sphere}.lean`: `LatticeVertex p`
+  (`fin n a`, the lattice `x ≡ a·y (mod p^n)`, level `n`; `inf n b`, the lattice
+  `y ≡ p·b·x (mod p^{n+1})`, level `n + 1`), `latticeTree p`, `latticeTree_isTree`,
+  `ncard_neighborSet_latticeTree` (`p + 1` neighbours; needs only `p ≠ 0`),
+  `latticeTree_dist_root`, the level counts, the lattice of a vertex as a
+  `Submodule ℤ_[p] (Fin 2 → ℤ_[p])` with its relation to the parent's lattice, the line
+  `axis`, and Theorem B applied in it (`ncard_setOf_dist_root_eq_localFactor`), so the
+  hypotheses of Theorem B are satisfiable. Prose: `proofs/infra-lattice-tree.md`.
+- [ ] **N6** — design after the spike. **Decision (2026-12-10, N4 has landed):
   the rooted model is adopted**; the pin bump of decision O8 stays the fallback. Stages:
   N5 the rooted tree `⊔_n ℙ¹(ℤ/p^n)` is a tree with all degrees `p + 1` (this also makes
   Theorem B non-vacuous: a concrete tree exists); N6a one quadratic order — stable
