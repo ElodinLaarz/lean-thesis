@@ -70,3 +70,79 @@ Definition~\ref{infra-lattice-tree-def}, for matrices with entries in $\Z_p$.
   Theorem~\ref{thm-tree-dictionary-count}, with the loci and the position given by the
   dictionary.
 \end{proof}
+
+The rest of this section proves the statements about one matrix on which the dictionary
+rests: a height function on the vertices of $T_p$, its variation from a vertex to its
+neighbours, and the fact that optimal embedding is height zero. Divisibility is
+divisibility in $\Z_p$; $\operatorname{adj}(g)$ is the adjugate of a matrix $g$; a matrix
+over $\Z_p$ is \emph{unimodular} if its determinant is a unit; and $\tilde a$ is the
+representative in $\{0, \dots, p^n - 1\}$ of a class $a$ modulo $p^n$.
+
+\begin{definition}[Bases, directions, neighbours]\label{thm-tree-dictionary-basis-def}
+  \lean{QuadraticOrder.LatticeVertex.basis, QuadraticOrder.dirMatrix,
+    QuadraticOrder.LatticeVertex.child, QuadraticOrder.LatticeVertex.nbr}
+  \leanok
+  \uses{infra-lattice-tree-def}
+  To a vertex $v$ of level $n$ we attach the matrix
+  $g_v = \begin{pmatrix} \tilde a & p^n \\ 1 & 0 \end{pmatrix}$ for
+  $v = \mathrm{fin}_n(a)$ and
+  $g_v = \begin{pmatrix} 1 & 0 \\ p \tilde b & p^n \end{pmatrix}$ for
+  $v = \mathrm{inf}_n(b)$. A \emph{direction} is a point $P$ of
+  $\mathbb{P}^1(\mathbb{F}_p) = \mathbb{F}_p \cup \{\infty\}$; its matrix is
+  $E_\xi = \begin{pmatrix} 1 & 0 \\ \tilde\xi & p \end{pmatrix}$ for $\xi \in \mathbb{F}_p$
+  and $E_\infty = \begin{pmatrix} p & 0 \\ 0 & 1 \end{pmatrix}$. The \emph{neighbour of $v$
+  in the direction $P$} is the vertex $\nu_P(v)$ given by
+  $\nu_\xi(\mathrm{fin}_n(a)) = \mathrm{fin}_{n+1}(\tilde a + p^n \tilde\xi)$,
+  $\nu_\xi(\mathrm{inf}_n(b)) = \mathrm{inf}_{n+1}(\tilde b + p^{n-1} \tilde\xi)$,
+  $\nu_\infty(v) = \pi(v)$ for $v \neq r$, and $\nu_\infty(r) = \mathrm{inf}_1(0)$.
+\end{definition}
+
+\begin{lemma}[Bases and neighbours]\label{thm-tree-dictionary-basis}
+  \lean{QuadraticOrder.LatticeVertex.mem_lattice_iff,
+    QuadraticOrder.LatticeVertex.exists_det_basis,
+    QuadraticOrder.LatticeVertex.adj_nbr, QuadraticOrder.LatticeVertex.nbr_injective,
+    QuadraticOrder.LatticeVertex.range_nbr,
+    QuadraticOrder.LatticeVertex.basis_mul_dirMatrix,
+    QuadraticOrder.exists_dirMatrix_mul_eq,
+    QuadraticOrder.LatticeVertex.exists_nbr_basis_eq}
+  \leanok
+  \uses{thm-tree-dictionary-basis-def, infra-lattice-tree}
+  Let $v$ be a vertex of $T_p$.
+  \begin{enumerate}
+    \item $L(v) = g_v \Z_p^2$ and $\det g_v = \pm p^{\ell(v)}$.
+    \item $P \mapsto \nu_P(v)$ is a bijection from the set of directions onto the set of
+      neighbours of $v$.
+    \item For every direction $P$ there are $e \in \{0, 1\}$ and a unimodular matrix $U$
+      with $g_v E_P = p^e g_{\nu_P(v)} U$ and $\ell(\nu_P(v)) + 2e = \ell(v) + 1$.
+    \item For every unimodular matrix $k$ there are a direction $P$ and a unimodular
+      matrix $k'$ with $k E_\infty = E_P k'$. Hence, if $B = p^e g_v k$, then
+      $B E_\infty = p^{e'} g_u k''$ for a neighbour $u$ of $v$, a unimodular $k''$ and
+      $\ell(u) + 2e' = \ell(v) + 2e + 1$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  (1) $g_v(u_0, u_1)$ is $(\tilde a u_0 + p^n u_1, u_0)$, resp.
+  $(u_0, p \tilde b u_0 + p^n u_1)$, and $(x, y) \in L(v)$ means that $x - \tilde a y$,
+  resp. $y - p \tilde b x$, is a multiple of $p^n$.
+
+  (2) The vertex $\nu_\xi(v)$ is a child of $v$, and $\nu_\infty(v)$ is the parent of $v$,
+  or a child of $r$. The integers $\tilde a + p^n \tilde\xi < p^{n+1}$ are distinct, so the
+  children $\nu_\xi(v)$ are distinct; and $\nu_\infty(v)$ is none of them, by its level or,
+  for $v = r$, its kind. These are $p + 1$ distinct neighbours, and $v$ has exactly
+  $p + 1$ neighbours (Proposition~\ref{infra-lattice-tree}).
+
+  (3) For $P = \xi$ one computes $g_v E_\xi = g_{\nu_\xi(v)}$. For $P = \infty$ and
+  $v = r$, $g_r E_\infty = g_{\mathrm{inf}_1(0)}
+  \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$. For $P = \infty$ and $v \neq r$, let
+  $\xi$ be the last digit of the label of $v$, so that
+  $g_v = g_{\pi(v)} \begin{pmatrix} 1 & 0 \\ \xi & p \end{pmatrix}$; then
+  $g_v E_\infty = p\, g_{\pi(v)} \begin{pmatrix} 1 & 0 \\ \xi & 1 \end{pmatrix}$.
+
+  (4) Let $k = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$. If $p \mid b$ take
+  $P = \infty$ and $k' = \begin{pmatrix} a & b/p \\ pc & d \end{pmatrix}$. Otherwise take
+  $\xi \equiv d/b \pmod p$ and
+  $k' = \begin{pmatrix} pa & b \\ c - \tilde\xi a & (d - \tilde\xi b)/p \end{pmatrix}$.
+  The second statement follows with (3).
+\end{proof}

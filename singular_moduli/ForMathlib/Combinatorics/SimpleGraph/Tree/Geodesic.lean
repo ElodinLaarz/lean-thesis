@@ -24,6 +24,11 @@ distance to `x (m + k + 2)` is `k + 2` or `k`, and in the second case `x (m + k 
 (`IsTree.eq_of_adj_of_dist_add_one_eq`).  The case of `ℤ` is the case of `ℕ` for the
 shifted sequence `n ↦ x (i + n)`.
 
+**Divergence from thesis.** Not in the thesis.  For a sequence indexed by `ℕ` the
+statement is `dist (x m) (x (m + k)) = k`, which avoids a subtraction in `ℕ`.  Fact (L1)
+of `proofs/thm-tree-count.md` (`QuadraticOrder.dist_line`) is the case of an injective
+sequence indexed by `ℤ`.
+
 TODO(upstream): `SimpleGraph.IsTree.dist_eq_natAbs_of_adj_of_ne` — a non-backtracking
 sequence of vertices of a tree is a geodesic; Mathlib has no such statement on the pin.
 

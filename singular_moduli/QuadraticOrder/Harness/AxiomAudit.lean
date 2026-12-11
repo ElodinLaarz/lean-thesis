@@ -21,6 +21,8 @@ import QuadraticOrder.Extensions.Tree.GateCount
 import QuadraticOrder.Extensions.Tree.TreeCount
 import QuadraticOrder.Extensions.LatticeTree.Lattice
 import QuadraticOrder.Extensions.LatticeTree.Sphere
+import QuadraticOrder.Extensions.Tree.Potential
+import QuadraticOrder.Extensions.LatticeTree.Optimal
 
 /-!
 # Axiom audit (build-time gate)
@@ -50,8 +52,9 @@ headline names to a block below in the same pull request.  A name listed here
 that still depends on `sorry` breaks the build; that is the point.
 
 **Status.** Covers WP-0 foundations, WP-A, WP-A2, WP-B, WP-C, WP-D (D1–D4), WP-E,
-WP-F, WP-G and WP-H (H1, H2, H3), and WP-N (N1–N5).  With WP-D the last frozen
-`sorry` stubs are proved: the library contains no `sorry`.
+WP-F, WP-G and WP-H (H1, H2, H3), and WP-N (N1–N5, and the parts of N6 proved so
+far).  With WP-D the last frozen `sorry` stubs are proved: the library contains no
+`sorry`.
 -/
 
 open Lean Elab Command in
@@ -434,5 +437,25 @@ assert_standard_axioms
   localFactor_vertex_vertex_eq_ncard_level
   LatticeVertex.axis LatticeVertex.axis_injective LatticeVertex.adj_axis
   isLocus_range_axis
+
+/-! ## WP-N: the dictionary with matrices (N6), in progress
+
+`proofs/infra-tree-potential.md`: walks without backtracking in a tree are geodesics; a
+convex set whose points all have `deg t` neighbours in it is a locus of type `t`; the
+potential lemma.  `proofs/thm-tree-dictionary.md`: the count of simultaneous optimal
+embeddings, conditional on the dictionary (`TreeDictionary p` is a `Prop`, not a
+theorem). -/
+
+assert_standard_axioms
+  SimpleGraph.IsTree.dist_add_eq_of_adj_of_ne SimpleGraph.IsTree.dist_eq_natAbs_of_adj_of_ne
+  SimpleGraph.IsTree.injective_of_adj_of_ne
+  range_eq_of_isConvex_of_ncard_eq_two IsLocus.range_eq_of_line
+  exists_int_seq_of_forall_exists_adj_ne isLocus_of_isConvex_of_ncard_neighborSet_inter
+  le_add_dist_of_forall_adj_le le_add_one_of_adj_of_ascent exists_eq_and_dist_le_of_ascent
+  eq_sub_distTo_of_ascent isConvex_setOf_eq_of_ascent isLocus_setOf_eq_and_eq_sub_distTo
+
+assert_standard_axioms
+  ncard_setOf_isOptimalAt_eq_localFactor_of_inPosition
+  ncard_setOf_isOptimalAt_eq_localFactor_of_treeDictionary
 
 end QuadraticOrder

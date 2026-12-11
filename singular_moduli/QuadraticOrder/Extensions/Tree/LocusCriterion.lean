@@ -236,13 +236,14 @@ theorem isLocus_of_isConvex_of_ncard_neighborSet_inter (hG : G.IsTree) {t : Locu
   | edge =>
     -- type `E`: `b` is the neighbour of `a` in `A`, and `a` the neighbour of `b` in `A`
     obtain ⟨b, hb⟩ := Set.ncard_eq_one.mp (hdeg a ha)
-    obtain ⟨hab, hbA⟩ : b ∈ G.neighborSet a ∩ A := by
-      rw [hb]
-      exact rfl
+    obtain ⟨hab, hbA⟩ : G.Adj a b ∧ b ∈ A := by
+      have hmem : b ∈ G.neighborSet a ∩ A := by
+        rw [hb]
+        exact Set.mem_singleton b
+      exact hmem
     obtain ⟨a₁, ha₁⟩ := Set.ncard_eq_one.mp (hdeg b hbA)
-    have hab' : G.Adj a b := hab
     obtain rfl : a = a₁ := by
-      have hmem : a ∈ G.neighborSet b ∩ A := ⟨hab'.symm, ha⟩
+      have hmem : a ∈ G.neighborSet b ∩ A := ⟨hab.symm, ha⟩
       rw [ha₁] at hmem
       exact hmem
     have hAab : A = {a, b} := by
@@ -269,7 +270,7 @@ theorem isLocus_of_isConvex_of_ncard_neighborSet_inter (hG : G.IsTree) {t : Locu
         · exact ha
         · exact hbA
     rw [hAab]
-    exact IsLocus.edge hab'
+    exact IsLocus.edge hab
   | line =>
     -- type `L`: a point of `A` has two neighbours in `A`, hence one other than any `x`
     have hstep : ∀ c ∈ A, ∀ x, ∃ y ∈ A, G.Adj c y ∧ y ≠ x := by
