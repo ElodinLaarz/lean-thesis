@@ -146,3 +146,96 @@ representative in $\{0, \dots, p^n - 1\}$ of a class $a$ modulo $p^n$.
   $k' = \begin{pmatrix} pa & b \\ c - \tilde\xi a & (d - \tilde\xi b)/p \end{pmatrix}$.
   The second statement follows with (3).
 \end{proof}
+
+\begin{definition}[Forms, content, height]\label{thm-tree-dictionary-height-def}
+  \lean{QuadraticOrder.IsScalarMod, QuadraticOrder.content, QuadraticOrder.localMatrix,
+    QuadraticOrder.height, QuadraticOrder.HasForm, QuadraticOrder.dirVal,
+    QuadraticOrder.dirDer, QuadraticOrder.dirThd}
+  \leanok
+  \uses{thm-tree-dictionary-basis-def}
+  The \emph{form} of a matrix $N \in M_2(\Z_p)$ is
+  $q_N(x, y) = \det(z \mid Nz) = Ax^2 + Bxy + Cy^2$, where $z = (x, y)$ and
+  $(A, B, C) = (N_{10},\ N_{11} - N_{00},\ -N_{01})$. The matrix $N$ is \emph{scalar
+  modulo $p^k$} if $p^k$ divides $A$, $B$ and $C$, that is, if
+  $N \in \Z_p + p^k M_2(\Z_p)$. For a non-scalar $N$ the \emph{content}
+  $\operatorname{cont}(N)$ is the largest such $k$. For a non-scalar matrix $\tau$ and a
+  vertex $v$ put $N_v = \operatorname{adj}(g_v)\, \tau\, g_v$; the \emph{height} of $\tau$
+  at $v$ is the integer $h_\tau(v) = \operatorname{cont}(N_v) - \ell(v)$, and the
+  \emph{primitive form of $\tau$ at $v$} is the form $(A, B, C)$ with
+  $q_{N_v} = p^{\operatorname{cont}(N_v)} (A, B, C)$. For a form $(A, B, C)$, with
+  $f(x) = A + Bx + Cx^2$, and a direction $P$ put
+  $(\mathrm{val}_P, \mathrm{der}_P, \mathrm{thd}_P) = (f(\tilde\xi), f'(\tilde\xi), C)$
+  for $P = \xi$ and $(C, B, A)$ for $P = \infty$.
+\end{definition}
+
+\begin{lemma}[Change of basis]\label{thm-tree-dictionary-conj}
+  \lean{QuadraticOrder.conj_apply_one_zero, QuadraticOrder.conj_apply_diag,
+    QuadraticOrder.conj_apply_zero_one, QuadraticOrder.IsScalarMod.conj,
+    QuadraticOrder.isScalarMod_conj_iff, QuadraticOrder.isScalarMod_pow_smul,
+    QuadraticOrder.matrixDisc_conj, QuadraticOrder.exists_not_isScalarMod_localMatrix,
+    QuadraticOrder.height_eq_of_basis, QuadraticOrder.HasForm.disc_localMatrix,
+    QuadraticOrder.dirDer_sq_sub, QuadraticOrder.dvd_of_dvd_dir}
+  \leanok
+  \uses{thm-tree-dictionary-height-def, thm-tree-dictionary-basis}
+  \begin{enumerate}
+    \item For every matrix $g = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ the form of
+      $\operatorname{adj}(g) N g$ is $q_N \circ g$, with coefficients
+      $\bigl(q_N(a, c),\ 2abA + (ad + bc)B + 2cdC,\ q_N(b, d)\bigr)$. Hence, if $N$ is
+      scalar modulo $p^k$, so is $\operatorname{adj}(g) N g$, and conversely when $g$ is
+      unimodular; $p^j N$ is scalar modulo $p^{k+j}$ if and only if $N$ is scalar modulo
+      $p^k$; and
+      $\operatorname{disc}(\operatorname{adj}(g) N g) = (\det g)^2 \operatorname{disc} N$.
+    \item If $\tau$ is not scalar, no $N_v$ is. If $B = p^e g_v k$ with $k$ unimodular,
+      then $h_\tau(v) = \operatorname{cont}(\operatorname{adj}(B) \tau B) - (\ell(v) + 2e)$.
+    \item The primitive form $(A, B, C)$ of $\tau$ at $v$ has discriminant
+      $\Delta_v = B^2 - 4AC$ with
+      $p^{2 \operatorname{cont}(N_v)} \Delta_v = p^{2 \ell(v)} \operatorname{disc} \tau$.
+    \item For every direction $P$,
+      $\mathrm{der}_P^2 - 4\, \mathrm{val}_P\, \mathrm{thd}_P = B^2 - 4AC$, and if $p$
+      divides $\mathrm{val}_P$, $\mathrm{der}_P$ and $\mathrm{thd}_P$, it divides $A$, $B$
+      and $C$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  (1) The coefficients are computed directly. The converse for a unimodular $g$ is the
+  direct statement for $\operatorname{adj}(g)$, because
+  $g \bigl(\operatorname{adj}(g) N g\bigr) \operatorname{adj}(g) = (\det g)^2 N$. The
+  discriminant is $(\operatorname{tr})^2 - 4 \det$.
+
+  (2) $g_v N_v \operatorname{adj}(g_v) = p^{2 \ell(v)} \tau$; and
+  $\operatorname{adj}(B) \tau B = p^{2e} \operatorname{adj}(k) N_v k$ has content
+  $\operatorname{cont}(N_v) + 2e$ by (1).
+
+  (3) By (1), $\operatorname{disc} N_v = (\det g_v)^2 \operatorname{disc} \tau$.
+
+  (4) The identity is checked in the two cases. For the divisibility,
+  $B = f'(\tilde\xi) - 2C\tilde\xi$ and $A = f(\tilde\xi) - B\tilde\xi - C\tilde\xi^2$.
+\end{proof}
+
+\begin{proposition}[The step formula]\label{thm-tree-dictionary-step}
+  \lean{QuadraticOrder.HasForm.isScalarMod_conj_dirMatrix, QuadraticOrder.height_nbr_eq,
+    QuadraticOrder.height_nbr_of_not_dvd, QuadraticOrder.height_nbr_of_dvd,
+    QuadraticOrder.height_nbr_of_sq_dvd}
+  \leanok
+  \uses{thm-tree-dictionary-conj}
+  Let $\tau$ be a non-scalar matrix, $v$ a vertex, $(A, B, C)$ the primitive form of
+  $\tau$ at $v$, and $P$ a direction. Put $e_P = 0$ if $p \nmid \mathrm{val}_P$; $e_P = 2$
+  if $p^2 \mid \mathrm{val}_P$ and $p \mid \mathrm{der}_P$; and $e_P = 1$ otherwise. Then
+  \[ h_\tau(\nu_P(v)) = h_\tau(v) + e_P - 1. \]
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Let $k = \operatorname{cont}(N_v)$. By Lemma~\ref{thm-tree-dictionary-conj} the form of
+  $\operatorname{adj}(E_P) N_v E_P$ is $q_{N_v} \circ E_P$, whose coefficients are $p^k$
+  times $\mathrm{val}_P$, $p\, \mathrm{der}_P$ and $p^2\, \mathrm{thd}_P$. The largest
+  power of $p$ dividing these three numbers is $p^{e_P}$, since $p$ does not divide all of
+  $\mathrm{val}_P$, $\mathrm{der}_P$, $\mathrm{thd}_P$. So
+  $\operatorname{cont}(\operatorname{adj}(E_P) N_v E_P) = k + e_P$. On the other hand, with
+  $u = \nu_P(v)$ and $e$, $U$ as in Lemma~\ref{thm-tree-dictionary-basis},
+  $\operatorname{adj}(E_P) N_v E_P = p^{2e} \operatorname{adj}(U) N_u U$ has content
+  $\operatorname{cont}(N_u) + 2e$. Hence
+  $h_\tau(u) = k + e_P - 2e - \ell(u) = h_\tau(v) + e_P - 1$.
+\end{proof}

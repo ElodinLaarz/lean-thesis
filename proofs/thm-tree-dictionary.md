@@ -422,7 +422,14 @@ $p \in \{2, 3, 5, 7\}$, every pair of types and every position that occurs, no m
 | (1.2) | `QuadraticOrder.LatticeVertex.adj_nbr`, `QuadraticOrder.LatticeVertex.nbr_injective`, `QuadraticOrder.LatticeVertex.range_nbr`, `QuadraticOrder.LatticeVertex.adj_iff_exists_nbr` |
 | (1.3) | `QuadraticOrder.LatticeVertex.basis_child`, `QuadraticOrder.LatticeVertex.basis_mul_dirMatrix` |
 | (1.4) | `QuadraticOrder.exists_dirMatrix_mul_eq`, `QuadraticOrder.LatticeVertex.exists_nbr_basis_eq` |
+| scalar modulo $p^k$, content, $N_v$, height | `QuadraticOrder.IsScalarMod`, `QuadraticOrder.content`, `QuadraticOrder.content_eq_of`, `QuadraticOrder.isScalarMod_content`, `QuadraticOrder.localMatrix`, `QuadraticOrder.height` |
+| (2.1) | `QuadraticOrder.conj_apply_one_zero`, `QuadraticOrder.conj_apply_diag`, `QuadraticOrder.conj_apply_zero_one`, `QuadraticOrder.IsScalarMod.conj`, `QuadraticOrder.isScalarMod_conj_iff`, `QuadraticOrder.isScalarMod_pow_smul`, `QuadraticOrder.isScalarMod_smul_conj_iff`, `QuadraticOrder.matrixDisc_conj` |
+| non-scalar matrices; $N_v$ is not scalar | `QuadraticOrder.eq_zero_of_forall_pow_dvd`, `QuadraticOrder.exists_not_isScalarMod_of_ne_smul_one`, `QuadraticOrder.exists_not_isScalarMod_of_matrixDisc_ne_zero`, `QuadraticOrder.exists_not_isScalarMod_localMatrix` |
+| (2.2) | `QuadraticOrder.height_eq_of_basis` |
+| primitive form, (2.3) | `QuadraticOrder.HasForm`, `QuadraticOrder.exists_hasForm`, `QuadraticOrder.exists_hasForm_localMatrix`, `QuadraticOrder.HasForm.content_eq`, `QuadraticOrder.HasForm.height_eq`, `QuadraticOrder.matrixDisc_localMatrix`, `QuadraticOrder.HasForm.disc_localMatrix` |
+| $\mathrm{val}_P$, $\mathrm{der}_P$, $\mathrm{thd}_P$, (2.4) | `QuadraticOrder.dirVal`, `QuadraticOrder.dirDer`, `QuadraticOrder.dirThd`, `QuadraticOrder.dirDer_sq_sub`, `QuadraticOrder.dvd_of_dvd_dir` |
+| (2.5) | `QuadraticOrder.HasForm.isScalarMod_conj_dirMatrix`, `QuadraticOrder.conj_dirMatrix_localMatrix`, `QuadraticOrder.height_nbr_eq`, `QuadraticOrder.height_nbr_of_not_dvd`, `QuadraticOrder.height_nbr_of_dvd`, `QuadraticOrder.height_nbr_of_sq_dvd` |
 
 Files, under `singular_moduli/QuadraticOrder/Extensions/LatticeTree/`: `Optimal.lean` (the
-first six rows), `Basis.lean` (Step 1). All the declarations listed are proved, except
-`QuadraticOrder.TreeDictionary`, which is a statement.
+first six rows), `Basis.lean` (Step 1), `Height.lean` (Step 2). All the declarations
+listed are proved, except `QuadraticOrder.TreeDictionary`, which is a statement.
