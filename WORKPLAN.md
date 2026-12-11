@@ -760,6 +760,43 @@ N1–N4. `Set.ncard` is an acceptable way to state the counts. A hypothesis `0 <
   matrices or a formulation modulo `p^N`. Fallback if a base-point-free tree is wanted:
   decision O8 (pin bump and vendoring), which needs network access to the Fermat
   repository's contents.
+
+  **N6 design (2026-12-11).** The target, checked numerically before any Lean was
+  written (about 4000 random pairs of integer matrices, `p ∈ {2, 3, 5, 7}`, every pair
+  of types and every position, no mismatch): for `τ₁, τ₂ ∈ M₂(ℤ_p)` with
+  `disc τ_i = p^{2w_i} D_i`, `D_i` fundamental at `p` of type `t_i`, and
+  `det(τ₁τ₂ − τ₂τ₁) ≠ 0`,
+  `#{v | IsOptimal τ₁ v ∧ IsOptimal τ₂ v} = localFactor p t₁ w₁ t₂ w₂ (v_p det(τ₁τ₂ − τ₂τ₁))`.
+  Here `IsOptimal τ v` says that `τ` preserves the lattice of `v` and no `(τ − s)/p`
+  does; and `m = det(τ₁τ₂ − τ₂τ₁)` is the `m = (d₁d₂ − x²)/4` of the companion (for
+  `e_i = 2τ_i − tr τ_i`, `e₁e₂ + e₂e₁ = 2x`). Taking the `τ_i` integral loses nothing:
+  the order they generate has reduced discriminant `m`, lies in a maximal order, and a
+  change of basis makes that order `M₂(ℤ_p)`. The route is shorter than Parts 0–1 of
+  the companion and uses no order theory:
+  - *Height.* Each vertex `v` has an explicit basis matrix `g_v` (`det = ± p^{level}`);
+    put `h_τ(v) = cont(adj(g_v) τ g_v) − level(v)`, where `cont(N)` is the largest `k`
+    with `N ∈ ℤ_p + p^k M₂(ℤ_p)`, that is `min(v(N₀₁), v(N₁₀), v(N₀₀ − N₁₁))`. Then
+    `IsOptimal τ v ⟺ h_τ(v) = 0`.
+  - *Local step.* Writing `(A, B, C) = (N₁₀, N₁₁ − N₀₀, −N₀₁)/p^{cont}` for the
+    primitive binary form `z ↦ z ∧ Nz` at `v`, the `p + 1` neighbours are the
+    substitutions `(x, y) ↦ (x, ξx + py)`, `ξ ∈ {0..p−1}`, and `(x, y) ↦ (px, y)`
+    (children and parent, up to a unimodular change and a homothety), and the height
+    moves by `−1` at a non-root of the form mod `p`, by `0` or `+1` at a root; `+1`
+    exactly at a double root with value divisible by `p²`. Which case occurs is read
+    off `disc τ / p^{2h}`: this is root counting of a binary form, as in Chapter 3.
+  - *Potential lemma (pure graph theory).* In a tree, a function `h ≤ w` such that
+    every vertex below `w` has exactly one neighbour that is not lower, one step
+    higher, and every vertex at `w` has exactly `deg t` neighbours at `w` and the
+    others one lower, has `{h = w}` a locus of type `t` and `h = w − distTo {h = w}`.
+  - *Two matrices.* `det[N₁, N₂]` is multiplied by `det(g)⁴` under a change of basis,
+    so `v_p(m) = 2(h₁(v) + h₂(v)) + ε(v)` at every vertex, with `ε(v) ≥ 0` the
+    valuation of the commutator determinant of the two primitive parts; `ε(v) = 0`
+    iff the two forms have no common root mod `p`. This gives every case of
+    `InPosition` except line/line with `n > 0`, which is computed in a basis that
+    diagonalizes `τ₁` (Hensel): the common vertices are `g·diag(p^j, 1)` for
+    `−v(A) ≤ j ≤ v(C)`, and `ε = v(A) + v(C)`.
+  Stages: N6a = height, local step, potential lemma, one-matrix theorem; N6b = the
+  position; N6c = the count.
 - [ ] **N7**, **N8**
 
 ### WP-J, WP-K, WP-M

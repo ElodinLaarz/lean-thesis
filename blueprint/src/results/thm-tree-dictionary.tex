@@ -1,0 +1,72 @@
+% thm-tree-dictionary — optimal embeddings of two quadratic orders, counted in the
+% lattice tree. Research layer; not in the thesis.
+% Prose twin: proofs/thm-tree-dictionary.md.
+%
+% Lean: QuadraticOrder/Extensions/LatticeTree/Optimal.lean (namespace QuadraticOrder).
+
+The count of Theorem~\ref{thm-tree-count} becomes a count of maximal orders once
+``optimally embedded with conductor $p^w$'' is read as ``at distance $w$ from a locus''.
+This section states that reading in the lattice tree $T_p$ of
+Definition~\ref{infra-lattice-tree-def}, for matrices with entries in $\Z_p$.
+
+\begin{definition}[Optimal embedding; discriminant and type]\label{thm-tree-dictionary-def}
+  \lean{QuadraticOrder.IsOptimalAt, QuadraticOrder.matrixDisc,
+    QuadraticOrder.IsFundamentalAt, QuadraticOrder.HasLocus}
+  \leanok
+  \uses{infra-lattice-tree-def}
+  A matrix $\tau \in M_2(\Z_p)$ is \emph{optimally embedded at} a vertex $v$ of $T_p$ if
+  $\tau L(v) \subseteq L(v)$ and there is no $s \in \Z_p$ with
+  $(\tau - s) L(v) \subseteq p L(v)$; equivalently,
+  $\operatorname{End}(L(v)) \cap \Q_p[\tau] = \Z_p[\tau]$. Its \emph{discriminant} is
+  $(\operatorname{tr} \tau)^2 - 4 \det \tau$. An element $D \in \Z_p$ is
+  \emph{fundamental at $p$ of type} $\mathsf{V}$, $\mathsf{L}$, $\mathsf{E}$ if, for odd
+  $p$, it is a unit and not a square modulo $p$, a unit and a square modulo $p$, or of
+  valuation $1$; and, for $p = 2$, if $D \equiv 5 \pmod 8$, $D \equiv 1 \pmod 8$, or
+  $D \equiv 8, 12 \pmod{16}$. A matrix $\tau$ \emph{has the locus $A$, of type $t$, at
+  distance $w$} if $A$ is a locus of type $t$ of $T_p$ and $\tau$ is optimally embedded at
+  $v$ exactly when $d(v, A) = w$.
+\end{definition}
+
+\begin{theorem}[The count, given the dictionary]\label{thm-tree-dictionary-count}
+  \lean{QuadraticOrder.ncard_setOf_isOptimalAt_eq_localFactor_of_inPosition}
+  \leanok
+  \uses{thm-tree-dictionary-def, thm-tree-count, infra-lattice-tree}
+  Let $\tau_1, \tau_2 \in M_2(\Z_p)$ have loci $A_1, A_2$ of types $t_1, t_2$ at distances
+  $w_1, w_2$, and suppose that $A_1, A_2$ are in the position prescribed by $\mu$. Then the
+  number of vertices at which both $\tau_1$ and $\tau_2$ are optimally embedded is
+  $N_p(t_1, w_1;\, t_2, w_2;\, \mu)$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The set in question is $\{v : d(v, A_1) = w_1,\ d(v, A_2) = w_2\}$, and $T_p$ is a tree
+  whose vertices all have $p + 1$ neighbours. Apply Theorem~\ref{thm-tree-count}.
+\end{proof}
+
+\begin{definition}[The dictionary at $p$]\label{thm-tree-dictionary-target}
+  \lean{QuadraticOrder.TreeDictionary}
+  \leanok
+  \uses{thm-tree-dictionary-def}
+  The \emph{dictionary at $p$} is the following statement. Let
+  $\tau_1, \tau_2 \in M_2(\Z_p)$ have discriminants $p^{2 w_i} D_i$ with $D_i$ fundamental
+  at $p$ of type $t_i$, and suppose that
+  $m := \det(\tau_1 \tau_2 - \tau_2 \tau_1) \neq 0$. Then $\tau_1, \tau_2$ have loci
+  $A_1, A_2$ of types $t_1, t_2$ at distances $w_1, w_2$, in the position prescribed by
+  $v_p(m)$. It is not proved here; its proof is outlined in the prose twin of this
+  section.
+\end{definition}
+
+\begin{corollary}[The count of simultaneous optimal embeddings]\label{thm-tree-dictionary-cor}
+  \lean{QuadraticOrder.ncard_setOf_isOptimalAt_eq_localFactor_of_treeDictionary}
+  \leanok
+  \uses{thm-tree-dictionary-count, thm-tree-dictionary-target}
+  Assume the dictionary at $p$. For $\tau_1, \tau_2$ as in
+  Definition~\ref{thm-tree-dictionary-target}, the number of vertices of $T_p$ at which
+  both are optimally embedded is $N_p(t_1, w_1;\, t_2, w_2;\, v_p(m))$.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  Theorem~\ref{thm-tree-dictionary-count}, with the loci and the position given by the
+  dictionary.
+\end{proof}
