@@ -417,4 +417,12 @@ $p \in \{2, 3, 5, 7\}$, every pair of types and every position that occurs, no m
 | Theorems 2 and 3, as a statement | `QuadraticOrder.TreeDictionary` (a `Prop`; not proved) |
 | the count, given that statement | `QuadraticOrder.ncard_setOf_isOptimalAt_eq_localFactor_of_treeDictionary` |
 
-File: `singular_moduli/QuadraticOrder/Extensions/LatticeTree/Optimal.lean`.
+| (1.1) basis, determinant | `QuadraticOrder.LatticeVertex.basis`, `QuadraticOrder.LatticeVertex.mem_lattice_iff`, `QuadraticOrder.LatticeVertex.det_basis_fin`, `QuadraticOrder.LatticeVertex.det_basis_inf`, `QuadraticOrder.LatticeVertex.exists_det_basis`, `QuadraticOrder.LatticeVertex.det_basis_sq` |
+| directions, $E_P$, $\nu_P(v)$ | `Option (ZMod p)` (`none` is $\infty$), `QuadraticOrder.dirMatrix`, `QuadraticOrder.LatticeVertex.child`, `QuadraticOrder.LatticeVertex.nbr` |
+| (1.2) | `QuadraticOrder.LatticeVertex.adj_nbr`, `QuadraticOrder.LatticeVertex.nbr_injective`, `QuadraticOrder.LatticeVertex.range_nbr`, `QuadraticOrder.LatticeVertex.adj_iff_exists_nbr` |
+| (1.3) | `QuadraticOrder.LatticeVertex.basis_child`, `QuadraticOrder.LatticeVertex.basis_mul_dirMatrix` |
+| (1.4) | `QuadraticOrder.exists_dirMatrix_mul_eq`, `QuadraticOrder.LatticeVertex.exists_nbr_basis_eq` |
+
+Files, under `singular_moduli/QuadraticOrder/Extensions/LatticeTree/`: `Optimal.lean` (the
+first six rows), `Basis.lean` (Step 1). All the declarations listed are proved, except
+`QuadraticOrder.TreeDictionary`, which is a statement.
