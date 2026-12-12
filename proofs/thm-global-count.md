@@ -6,11 +6,13 @@ This document connects the count of `proofs/thm-tree-dictionary.md`, which is a 
 about two matrices over $\mathbb{Z}_p$, with the formula of Theorem F, which is a
 statement about two discriminants.
 
-**Status.** In progress (the document is written first): the Lean counterparts are being
-written and are not in the library yet; the table at the end will list them. Theorem 5
-is stated for an abstract system of data satisfying
-three statements quoted from the literature. Those three statements are hypotheses of
-Theorem 5; they are argued in `proofs/q-3-0-1.md`, Part 7, and they are not formalized.
+**Status.** Proved in Lean: Propositions 1, 3, 4 and Theorem 2 in
+`Extensions/GlobalCount.lean`, Theorem 5 in `Extensions/TheoremF.lean`; the table at the
+end lists the declarations. Theorem 5 is an implication: it is stated for an abstract
+system of data satisfying the statements (F1)–(F4) below, which are quoted from the
+literature. Those four statements are hypotheses of Theorem 5 (in Lean, fields of a
+structure); they are argued in `proofs/q-3-0-1.md`, Part 7, and they are not formalized.
+Theorem F itself — the statement about $J(d_1, d_2)$ — is therefore not proved in Lean.
 
 ## Statement
 
@@ -393,18 +395,30 @@ by convention). Theorem 2 does not assume $d_i \ne 0$ or $d_i < 0$: the hypothes
 $x^2 < d_1d_2$ gives $d_1d_2 > 0$. In Theorem 5 the negativity of $d_1, d_2$ is not used
 by the proof; it is the setting of Theorem F.
 
-**Lean formulation** (in progress, see **Status**)**.** The set $\tilde X$ is the list
-`admissibleX d̃₁ d̃₂`; the functions
-$n$ and $\iota$ are defined on all integers and constrained on that list. The product in
-(F3) is Mathlib's `finprod` over the primes $p \ne \ell$; its convention for a product
-with infinitely many factors $\ne 1$ is never invoked, by Theorem 2. The sum of Theorem 5
-is the function `intersectionSum`, which is defined to be $0$ when $\ell$ splits in one of
-the fields; this agrees with the sum over the supersingular indices because there is
-then no such index. Proposition 3 is proved in Lean by evaluating the function
-`localFactor`, which transcribes the closed form with one difference of presentation:
-its first branch is $\mu < 2(w_1 + w_2) + e_1 + e_2$, where $e_i = 1$ if
-$t_i = \mathsf{E}$, so that for $\mu = 0$ the case $w_1 = w_2 = 0$ with an edge is
-evaluated there and gives $\sigma_{a_1+a_2}(0) = 1$ as in case (II).
+**Lean formulation.** The set $\tilde X$ is the list `admissibleX d̃₁ d̃₂`; the functions
+$n$ and $\iota$ are defined on all integers and constrained on that list. The pair of
+matrices of (F3) at a prime $p$ is a term of the structure `LocalPair p d₁ d₂ x`, and the
+index $x = \ell^{s_1+s_2}\tilde x$ is written as in the function `intersectionTerm`. The
+product in (F3) is Mathlib's `finprod` over the primes $p \ne \ell$ (the type
+`Nat.Primes`); its convention for a product with infinitely many factors $\ne 1$ is never
+invoked, by Theorem 2. The sum of Theorem 5 is the function `intersectionSum`, which is
+defined to be $0$ when $\ell$ splits in one of the fields; this agrees with the sum over
+the supersingular indices because there is then no such index. The finite product over
+the primes dividing $\tilde m$ is a product over the list `primeDivisors m̃`, which is
+shown to have no repetition. Theorem 5 is stated for `IsDiscriminant d₁`,
+`IsDiscriminant d₂`; of these hypotheses only $d_i \equiv 0, 1 \pmod 4$ is used.
+Theorem 2 is stated without the hypotheses $d_i \ne 0$, which follow from
+$x^2 < d_1d_2$, and Proposition 4 (2) with only the hypotheses it needs (the argument
+that is multiplied by $c^2$, and $c$, are not zero). Proposition 3 is proved by
+evaluating the function `localFactor`, which transcribes the closed form with one
+difference of presentation: its first branch is $\mu < 2(w_1 + w_2) + e_1 + e_2$, where
+$e_i = 1$ if $t_i = \mathsf{E}$, so that for $\mu = 0$ the case $w_1 = w_2 = 0$ with an
+edge is evaluated there and gives $\sigma_{a_1+a_2}(0) = 1$ as in case (II).
+
+**What is not in Lean.** No system of inputs is constructed, for any $(d_1, d_2, \ell)$:
+the three objects $\nu$, $n$, $\iota$ of `proofs/q-3-0-1.md` are not defined in the
+library. That the three additional conditions of a supersingular index follow from the
+Hilbert condition is not proved either (see above).
 
 ## Evidence
 
@@ -415,22 +429,67 @@ resultants of class polynomials is described in `proofs/q-3-0-1.md`, section *Ev
 `Extensions/GlobalFormulaVectors.lean`).
 
 Two instances of Theorem 2, with the local data computed by the functions of
-Proposition 1, are to be proved in Lean as `example`s (in progress, see **Status**). For
-$p = 3$: $d_1 = -36$, $d_2 = -8$, $x = -22$, so $m = 49$; here
-$w_3(d_1) = 1$, $d_1^{(3)} = -4$ is of type $\mathsf{V}$, $d_2$ is of type $\mathsf{L}$,
-and the count for the matrices $\begin{pmatrix} 0 & -9 \\ 1 & 0 \end{pmatrix}$,
-$\begin{pmatrix} 0 & -2 \\ 1 & 0 \end{pmatrix}$ is $1$, as $3 \nmid m$. For $p = 2$:
-$d_1 = -4$, $d_2 = -7$, $x = -6$, so $m = 2$; the types are $\mathsf{E}$ and
-$\mathsf{L}$, and the count for $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$,
-$\begin{pmatrix} 1 & -2 \\ 1 & 0 \end{pmatrix}$ is $2$.
+Proposition 1, are proved in Lean as `example`s. They concern one pair of integer
+matrices,
+$$\tau_1 = \begin{pmatrix} 0 & -9 \\ -8 & 0 \end{pmatrix}, \qquad
+  \tau_2 = \begin{pmatrix} 0 & -1 \\ 0 & 1 \end{pmatrix}, \qquad
+  d_1 = 288, \quad d_2 = 1, \quad x = 16, \quad m = \frac{288 - 256}{4} = 8,$$
+read in $M_2(\mathbb{Z}_3)$ and in $M_2(\mathbb{Z}_2)$. For $p = 3$:
+$w_3(d_1) = 1$, $d_1^{(3)} = 32$ is of type $\mathsf{V}$, $d_2$ is of type $\mathsf{L}$,
+and the count is $1$, as $3 \nmid m$. For $p = 2$: $w_2(d_1) = 1$, $d_1^{(2)} = 72$ is of
+type $\mathsf{E}$, $d_2$ is of type $\mathsf{L}$, $v_2(m) = 3$, and the count is
+$N_2(\mathsf{E}, 1;\, \mathsf{L}, 0;\, 3) = 2$. (The discriminants are positive. Two real
+matrices with negative discriminants have $x^2 \ge d_1d_2$, by the reverse
+Cauchy–Schwarz inequality for the form $2\operatorname{tr}(ab)$ of signature $(2, 1)$ on
+the matrices of trace zero; so a pair with $d_1, d_2 < 0$ and $x^2 < d_1d_2$ has no model
+over $\mathbb{Z}$, and the instances are taken with $d_i > 0$.)
+
+An instance of Theorem 5, proved in Lean as `example`s: $d_1 = -27$, $d_2 = -4$,
+$\ell = 3$. Here $s_1 = 1$, $\tilde d_1 = -3$, $s_2 = 0$, and
+$\tilde X = \{-2, 0, 2\}$ with $\tilde m = 2, 3, 2$. The only supersingular index is
+$\tilde x = 0$, and the right-hand side of Theorem 5 is $1$; so every system of inputs
+has $\nu = 1$. This is the true value: $W_1W_2 = 8$, and
+$J(-27, -4) = -12288000 - 1728 = -2^6 \cdot 3 \cdot 11^2 \cdot 23^2$ has $3$-adic
+valuation $1$.
 
 ## Lean correspondence
 
 | Statement | Lean |
 |---|---|
 | $w_p(d)$, $d^{(p)}$, $t_p(d)$; $(a, b)_p$; $\tilde X$, $m_x$, $N_p(m_x)$ | `QuadraticOrder.conductorExp`, `QuadraticOrder.maximalDisc`, `QuadraticOrder.localType`; `QuadraticOrder.hilbertSym`; `QuadraticOrder.admissibleX`, `QuadraticOrder.mInvariant`, `QuadraticOrder.localFactorAt` (`Extensions/GlobalFormula.lean`) |
+| the recursion that computes $w_p(d)$: its value is the maximum | `QuadraticOrder.conductorExpAux_le`, `QuadraticOrder.conductorExpAux_spec`, `QuadraticOrder.not_of_conductorExpAux_lt`, `QuadraticOrder.two_mul_conductorExp_le` |
+| Proposition 1 (1) | `QuadraticOrder.pow_conductorExp_dvd`, `QuadraticOrder.eq_pow_mul_maximalDisc`, `QuadraticOrder.maximalDisc_ne_zero`, `QuadraticOrder.maximalDisc_emod_four` |
+| (1.1) maximality | `QuadraticOrder.not_emod_four_of_maximalDisc_eq` |
+| Proposition 1 (2) | `QuadraticOrder.sq_emod_eight_of_odd`, `QuadraticOrder.sq_emod_four_of_odd`, `QuadraticOrder.exists_isFundamentalAtInt_maximalDisc`, `QuadraticOrder.isFundamentalAtInt_maximalDisc` |
+| Proposition 1 (3) | `QuadraticOrder.mul_sq_emod_four`, `QuadraticOrder.conductorExp_eq_padicValNat` |
+| Theorem 2, the number $m$ | `QuadraticOrder.four_dvd_mul_sub_sq`, `QuadraticOrder.four_mul_mInvariant`, `QuadraticOrder.mInvariant_ne_zero`, `QuadraticOrder.ne_zero_of_mem_admissibleX` |
+| **Theorem 2**, the count | `QuadraticOrder.HasInvariants.ncard_setOf_isOptimalAt_of_mem_admissibleX` |
+| Theorem 2, the case $p \nmid m$ | `QuadraticOrder.localFactor_eq_one_of_not_dvd`, `QuadraticOrder.HasInvariants.ncard_setOf_isOptimalAt_eq_one` |
+| the count is $N_p(m_x)$ when $(d_1, -m_x)_p = 1$ | `QuadraticOrder.HasInvariants.ncard_setOf_isOptimalAt_eq_localFactorAt` |
+| Proposition 3 | `QuadraticOrder.sphere_zero`, `QuadraticOrder.sideCount_zero`, `QuadraticOrder.localFactor_zero` |
+| the decomposition $a = p^\alpha u$ in the formula for $(a, b)_p$ | `QuadraticOrder.exists_eq_pow_mul_of_ne_zero`, `QuadraticOrder.primeVal_natAbs_pow_mul`, `QuadraticOrder.pow_mul_ediv_pow` |
+| the Legendre symbol and $\omega(u)$ in Proposition 4 | `QuadraticOrder.legendreEuler_eq_one_or_neg_one`, `QuadraticOrder.legendreEuler_mul_sq`, `QuadraticOrder.sq_sub_one_ediv_eight_emod_two` |
+| Proposition 4 (1) | `QuadraticOrder.hilbertSym_eq_one_or_neg_one`, `QuadraticOrder.hilbertSym_comm` |
+| Proposition 4 (2) | `QuadraticOrder.hilbertSym_mul_sq_left`, `QuadraticOrder.hilbertSym_mul_sq_right` |
+| Proposition 4 (3) | `QuadraticOrder.hilbertSym_eq_one_of_not_dvd` |
+| the instances of Theorem 2 in *Evidence* | three `example`s at the end of `Extensions/GlobalCount.lean` |
+| a pair $(\tau_{1,p}, \tau_{2,p})$ with invariants $(d_1, d_2, x)$; the number $c_p$ | `QuadraticOrder.LocalPair`, `QuadraticOrder.LocalPair.optimalCount`; for $p$ in `Nat.Primes`: `QuadraticOrder.factPrimeOfPrimes` |
+| Theorem 2 for such a pair | `QuadraticOrder.LocalPair.optimalCount_eq_localFactor`, `QuadraticOrder.LocalPair.optimalCount_eq_one`, `QuadraticOrder.LocalPair.optimalCount_eq_localFactorAt` |
+| supersingular index | `QuadraticOrder.IsSupersingularIndex` (decidable) |
+| system of inputs for Theorem F: $\nu$, $n$, $\iota$ | `QuadraticOrder.TheoremFInputs` with the fields `valuation`, `orderCount`, `intersection` |
+| (F1), (F2), (F3), (F4) — **hypotheses**, not proved | the fields `valuation_eq`, `orderCount_eq_zero`, `orderCount_eq`, `intersection_eq` of `QuadraticOrder.TheoremFInputs` |
+| the term $H$; $I_\ell$; the summand and the sum of Theorem 5; its right-hand side | `QuadraticOrder.hTerm`; `QuadraticOrder.ellFactor`; `QuadraticOrder.intersectionTerm`, `QuadraticOrder.intersectionSum`; `QuadraticOrder.valuationFormulaRat`, `QuadraticOrder.valuationFormula` |
+| Theorem 5, Step 1 | `QuadraticOrder.mul_pow_mem_admissibleX`, `QuadraticOrder.mInvariant_mul_pow` |
+| Theorem 5, Steps 3 and 4 | `QuadraticOrder.hilbertSym_neg_mInvariant_mul_pow`, `QuadraticOrder.finprod_optimalCount`; the list of the primes dividing $\tilde m$ has no repetition: `QuadraticOrder.nodup_primeDivisorsAux`, `QuadraticOrder.nodup_primeDivisors` |
+| Theorem 5, Steps 2 and 5 | `QuadraticOrder.TheoremFInputs.intersection_mul_orderCount` |
+| **Theorem 5** | `QuadraticOrder.TheoremFInputs.valuation_eq_valuationFormulaRat` |
+| Theorem 5, the last assertion | `QuadraticOrder.TheoremFInputs.unitCount_mul_valuation` |
+| the instance of Theorem 5 in *Evidence* | four `example`s at the end of `Extensions/TheoremF.lean` |
 
-(to be completed)
+The declarations of the first row and of the row of $H$ are definitions of
+`Extensions/GlobalFormula.lean`, `Extensions/LocalFactor.lean` and
+`Extensions/EllFactor.lean`. The rows up to the instances of Theorem 2 are in
+`Extensions/GlobalCount.lean`, the others in `Extensions/TheoremF.lean`.
 
 ## References
 

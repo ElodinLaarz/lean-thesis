@@ -79,11 +79,13 @@ import QuadraticOrder.Extensions.LatticeTree.Dictionary
 import QuadraticOrder.Extensions.LatticeTree.Examples
 import QuadraticOrder.Extensions.LatticeTree.Invariants
 import QuadraticOrder.Extensions.GlobalCount
-import QuadraticOrder.Extensions.LatticeTree.LocalPair
+import QuadraticOrder.Extensions.TheoremF
 import QuadraticOrder.Extensions.HilbertSymbol.Zero
 import QuadraticOrder.Extensions.HilbertSymbol.Odd
 import QuadraticOrder.Extensions.HilbertSymbol.Two
 import QuadraticOrder.Extensions.HilbertSymbol
+import QuadraticOrder.Extensions.LatticeTree.PairDescent
+import QuadraticOrder.Extensions.LatticeTree.LocalPair
 import QuadraticOrder.Harness.Enumerate
 import QuadraticOrder.Harness.Regression
 import QuadraticOrder.Harness.AxiomAudit

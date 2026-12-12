@@ -22,8 +22,8 @@ Arithmetic*, Ch. III, Thm. 1]).
   `hasZero_neg_mul_iff`, `HasZero.of_isSquare_left`, `HasZero.of_isSquare_right` —
   (1.1)–(1.4)
 * `HasZero.exists_primitive` — (1.5): a zero can be taken primitive
-* `two_ne_zero_zmod`, `isSquare_of_isSquare_toZMod` — (2.1): for odd `p`, a unit that is
-  a square modulo `p` is a square
+* `isSquare_of_isSquare_toZMod` — (2.1): for odd `p`, a unit that is a square modulo `p`
+  is a square
 * `isSquare_of_eight_dvd_sub_one` — (2.2): an element of `ℤ_2` that is `≡ 1 (mod 8)` is a
   square
 * `primeVal_natAbs_eq_padicValInt`, `eq_pow_primeVal_mul`, `not_dvd_div_pow_primeVal`,
@@ -151,13 +151,6 @@ theorem HasZero.exists_primitive (h : HasZero a b) :
 
 /-! ### Squares in `ℤ_p`: (2.1), (2.2) -/
 
-/-- `2` is not zero modulo an odd prime. -/
-theorem two_ne_zero_zmod (hp : p ≠ 2) : (2 : ZMod p) ≠ 0 := by
-  intro h
-  have h2 : ((2 : ℕ) : ZMod p) = 0 := by exact_mod_cast h
-  rw [ZMod.natCast_eq_zero_iff] at h2
-  exact hp ((Nat.prime_dvd_prime_iff_eq Fact.out Nat.prime_two).mp h2)
-
 /-- **(2.1) of `proofs/thm-local-pair.md`.**  Let `p` be odd.  An element of `ℤ_p` whose
 class modulo `p` is a nonzero square is a square in `ℤ_p` (Hensel's lemma for
 `T² - u`). -/
@@ -175,7 +168,7 @@ theorem isSquare_of_isSquare_toZMod (hp : p ≠ 2) {u : ℤ_[p]} (h0 : PadicInt.
   have hder : ‖2 * t₀‖ = 1 := by
     rw [← PadicInt.isUnit_iff, isUnit_iff_not_dvd, ← toZMod_eq_zero_iff_dvd, map_mul,
       toZMod_val, map_ofNat]
-    exact mul_ne_zero (two_ne_zero_zmod hp) hs0
+    exact mul_ne_zero (two_ne_zero_of_ne_two hp) hs0
   -- `‖F(t₀)‖ < 1 = ‖F'(t₀)‖²`
   have hnorm : ‖Polynomial.aeval t₀ F‖ <
       ‖Polynomial.aeval t₀ (Polynomial.derivative F)‖ ^ 2 := by

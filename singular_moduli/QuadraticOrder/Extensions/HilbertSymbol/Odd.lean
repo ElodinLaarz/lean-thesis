@@ -13,6 +13,7 @@ Arithmetic*, Ch. III, Thm. 1]).
 
 **This file proves** (in the namespace `QuadraticOrder`):
 
+* `toZMod_ne_zero_of_isUnit` — a unit is not zero modulo `p`
 * `hasZero_of_isUnit` — (3.1): for units `u`, `v`, the pair `(u, v)` has a zero
 * `hasZero_p_mul_iff` — (3.2): `(p u, v)` has a zero if and only if `v` is a square
   modulo `p`

@@ -1,0 +1,403 @@
+% thm-local-pair — the Hilbert symbol as a criterion for a zero of z^2 = a x^2 + b y^2
+% over Z_p, and the existence of a pair of matrices over Z_p with given invariants.
+% Research layer; not in the thesis.
+% Prose twin: proofs/thm-local-pair.md.
+%
+% Lean: QuadraticOrder/Extensions/HilbertSymbol.lean,
+% QuadraticOrder/Extensions/HilbertSymbol/{Zero,Odd,Two}.lean,
+% QuadraticOrder/Extensions/LatticeTree/{PairDescent,LocalPair}.lean
+% (namespace QuadraticOrder).
+
+Corollary~\ref{thm-tree-dictionary-invariants} counts the vertices at which the two
+matrices of a pair with invariants $(d_1, d_2, x)$ are optimally embedded; it says nothing
+when there is no such pair. This section determines when there is one: exactly when the
+symbol $(d_1, -m)_p$ of Definition~\ref{q-3-0-1-formula-def} is $1$. The first half of the
+section proves the classical description of that symbol by the zeros of a ternary form
+(Serre, \emph{A Course in Arithmetic}, Ch.~III, Thm.~1), for the symbol defined by the
+explicit formulas; the second half constructs the pair. Throughout, $p$ is a prime, and a
+\emph{unit} is a unit of $\Z_p$, that is, an element not divisible by $p$.
+
+\begin{definition}[Zeros; pairs with invariants]\label{thm-local-pair-def}
+  \lean{QuadraticOrder.HasZero, QuadraticOrder.HasInvariants, QuadraticOrder.ExistsPair}
+  \leanok
+  \uses{thm-tree-dictionary-invariants}
+  For $a, b \in \Z_p$, the pair $(a, b)$ \emph{has a zero} if there are
+  $x, y, z \in \Z_p$, not all zero, with $z^2 = a x^2 + b y^2$. A pair of matrices
+  $\tau_1, \tau_2 \in M_2(\Z_p)$ \emph{has invariants} $(d_1, d_2, x)$ if
+  $\operatorname{disc} \tau_1 = d_1$, $\operatorname{disc} \tau_2 = d_2$ and
+  $x(\tau_1, \tau_2) = x$, in the notation of
+  Corollary~\ref{thm-tree-dictionary-invariants}.
+\end{definition}
+
+\begin{lemma}[Formal properties of zeros]\label{thm-local-pair-formal}
+  \lean{QuadraticOrder.hasZero_comm, QuadraticOrder.hasZero_mul_sq_left,
+    QuadraticOrder.hasZero_mul_sq_right, QuadraticOrder.HasZero.neg_mul,
+    QuadraticOrder.hasZero_neg_mul_iff, QuadraticOrder.HasZero.of_isSquare_left,
+    QuadraticOrder.HasZero.of_isSquare_right, QuadraticOrder.HasZero.exists_primitive}
+  \leanok
+  \uses{thm-local-pair-def}
+  Let $a, b, c \in \Z_p$.
+  \begin{enumerate}
+    \item $(a, b)$ has a zero if and only if $(b, a)$ has one.
+    \item If $c \neq 0$, then $(a c^2, b)$ has a zero if and only if $(a, b)$ has one.
+    \item If $a \neq 0$, then $(a, b)$ has a zero if and only if $(a, -ab)$ has one.
+    \item If $a$ is a square in $\Z_p$, then $(a, b)$ has a zero.
+    \item If $(a, b)$ has a zero, it has a \emph{primitive} zero: one in which $x, y, z$
+      are not all divisible by $p$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  (1) Exchange $x$ and $y$.
+
+  (2) If $z^2 = a c^2 x^2 + b y^2$, then $(cx, y, z)$ is a zero of $(a, b)$, not
+  $(0, 0, 0)$ because $c \neq 0$. If $z^2 = a x^2 + b y^2$, then
+  $(cz)^2 = a c^2 x^2 + b (cy)^2$, and $(x, cy, cz) \neq (0, 0, 0)$.
+
+  (3) If $z^2 = a x^2 + b y^2$, then $(ax)^2 = a (z^2 - b y^2) = a z^2 + (-ab) y^2$, so
+  $(z, y, ax)$ is a zero of $(a, -ab)$, not $(0, 0, 0)$ because $a \neq 0$. This holds
+  for every $b$. Applied to $-ab$ it turns a zero of $(a, -ab)$ into one of
+  $(a, a^2 b)$, hence into one of $(a, b)$ by (1) and (2).
+
+  (4) If $a = t^2$, take $(x, y, z) = (1, 0, t)$.
+
+  (5) One coordinate of a zero $(x, y, z)$ is not zero, so the exponents $n$ with
+  $p^n \mid x, y, z$ are bounded. Let $n$ be the largest. The equation is homogeneous,
+  so $(x / p^n, y / p^n, z / p^n)$ is a zero, and $p$ does not divide all three of its
+  coordinates.
+\end{proof}
+
+\begin{lemma}[Squares in $\Z_p$]\label{thm-local-pair-squares}
+  \lean{QuadraticOrder.isSquare_of_isSquare_toZMod,
+    QuadraticOrder.isSquare_of_eight_dvd_sub_one}
+  \leanok
+  \begin{enumerate}
+    \item Let $p$ be odd and $u \in \Z_p$. If the class of $u$ modulo $p$ is a nonzero
+      square, then $u$ is a square in $\Z_p$.
+    \item Let $u \in \Z_2$ with $u \equiv 1 \pmod 8$. Then $u$ is a square in $\Z_2$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Hensel's lemma: if $F \in \Z_p[T]$ and $t_0 \in \Z_p$ satisfy
+  $|F(t_0)|_p < |F'(t_0)|_p^2$, then $F$ has a root in $\Z_p$. Let $F = T^2 - u$. In (1)
+  choose $t_0$ with $t_0^2 \equiv u \pmod p$; it is a unit, so $|F(t_0)|_p < 1$ and
+  $F'(t_0) = 2 t_0$ is a unit because $p$ is odd. In (2) take $t_0 = 1$: then
+  $|F(1)|_2 = |1 - u|_2 \leq 1/8$ and $|F'(1)|_2^2 = |2|_2^2 = 1/4$.
+\end{proof}
+
+\begin{proposition}[Zeros for odd $p$]\label{thm-local-pair-odd}
+  \lean{QuadraticOrder.toZMod_ne_zero_of_isUnit, QuadraticOrder.hasZero_of_isUnit,
+    QuadraticOrder.hasZero_p_mul_iff, QuadraticOrder.hasZero_p_mul_p_mul_iff}
+  \leanok
+  \uses{thm-local-pair-formal, thm-local-pair-squares}
+  Let $p$ be odd and let $u, v$ be units.
+  \begin{enumerate}
+    \item $(u, v)$ has a zero.
+    \item $(pu, v)$ has a zero if and only if $v$ is a square modulo $p$.
+    \item $(pu, pv)$ has a zero if and only if $-uv$ is a square modulo $p$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  (1) The polynomials $\bar u T^2$ and $1 - \bar v T^2$ each take $(p + 1)/2$ values on
+  $\mathbb{F}_p$, so they have a common value: there are
+  $\bar x, \bar y \in \mathbb{F}_p$ with $\bar u \bar x^2 + \bar v \bar y^2 = 1$. Lift
+  them to $x, y \in \Z_p$. Then $u x^2 + v y^2 \equiv 1 \pmod p$, so
+  $u x^2 + v y^2 = z^2$ for some $z$ by Lemma~\ref{thm-local-pair-squares} (1), and
+  $z \neq 0$.
+
+  (2) If $v$ is a square modulo $p$, it is a square in $\Z_p$ by
+  Lemma~\ref{thm-local-pair-squares} (1), and $(v, pu)$ has a zero by
+  Lemma~\ref{thm-local-pair-formal} (4); exchange the two arguments. Conversely let
+  $z^2 = p u x^2 + v y^2$ be a primitive zero. Suppose $p \mid y$. Then $p \mid z^2$, so
+  $p \mid z$; then $p^2$ divides $z^2 - v y^2 = p u x^2$, so $p \mid x$, against
+  primitivity. Hence $y$ is a unit, and modulo $p$ the equation reads
+  $\bar z^2 = \bar v \bar y^2$: the class of $v$ is the square of $\bar z / \bar y$.
+
+  (3) By Lemma~\ref{thm-local-pair-formal} (3), $(pu, pv)$ has a zero if and only if
+  $(pu, -p^2 uv)$ has one; by (2) and (1) of that lemma, if and only if $(pu, -uv)$ has
+  one. The element $-uv$ is a unit, and (2) applies.
+\end{proof}
+
+\begin{proposition}[Zeros for $p = 2$]\label{thm-local-pair-two}
+  \lean{QuadraticOrder.HasZero.exists_primitive_two, QuadraticOrder.exists_sq_residue,
+    QuadraticOrder.four_dvd_add_one_of_isUnit, QuadraticOrder.HasZero.of_four_dvd_sub_one,
+    QuadraticOrder.hasZero_iff_of_isUnit, QuadraticOrder.hasZero_two_mul_iff,
+    QuadraticOrder.hasZero_two_mul_two_mul_iff}
+  \leanok
+  \uses{thm-local-pair-formal, thm-local-pair-squares}
+  Let $u, v$ be units of $\Z_2$.
+  \begin{enumerate}
+    \item $(u, v)$ has a zero if and only if $u \equiv 1$ or $v \equiv 1 \pmod 4$.
+    \item $(2u, v)$ has a zero if and only if $v \equiv 1$ or $v \equiv 1 - 2u \pmod 8$.
+    \item $(2u, 2v)$ has a zero if and only if $-uv \equiv 1$ or
+      $-uv \equiv 1 - 2u \pmod 8$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  An element of $\Z_2$ is even or differs from $1$ by an even element, and the square of
+  a unit is $\equiv 1 \pmod 8$: $(1 + 2t)^2 = 1 + 4 t (t + 1)$, and $t (t + 1)$ is even.
+  So a square is $\equiv 0, 1$ or $4 \pmod 8$.
+
+  (1) Suppose $u \equiv 1 \pmod 4$; the case of $v$ follows by exchanging the arguments.
+  If $u \equiv 1 \pmod 8$, then $u$ is a square by Lemma~\ref{thm-local-pair-squares}
+  (2), and Lemma~\ref{thm-local-pair-formal} (4) applies. If $u \equiv 5 \pmod 8$, then
+  $u + 4v \equiv 1 \pmod 8$ because $v$ is odd, so $u + 4v = z^2$, and $(1, 2, z)$ is a
+  zero. Conversely let $z^2 = u x^2 + v y^2$ be a primitive zero and suppose
+  $u \equiv v \equiv 3 \pmod 4$. Then $x^2 + y^2 + z^2 \equiv 0 \pmod 4$, with each term
+  $\equiv 0$ or $1$; so all three squares are $\equiv 0$ and $x, y, z$ are even, a
+  contradiction.
+
+  (2) If $v \equiv 1 \pmod 8$, then $v$ is a square and $(v, 2u)$ has a zero. If
+  $v \equiv 1 - 2u \pmod 8$, then $2u + v = z^2$, and $(1, 1, z)$ is a zero. Conversely
+  let $z^2 = 2 u x^2 + v y^2$ be a primitive zero. Suppose $y$ is even. Then $z$ is even;
+  then $4$ divides $z^2 - v y^2 = 2 u x^2$, so $x$ is even, against primitivity. Hence
+  $y$ is a unit, and so is $z$. Modulo $8$ we get $1 \equiv 2 u x^2 + v$, and
+  $2 u x^2 \equiv 0$ or $2u \pmod 8$.
+
+  (3) As in Proposition~\ref{thm-local-pair-odd} (3): $(2u, 2v)$ has a zero if and only
+  if $(2u, -uv)$ has one, and (2) applies to the unit $-uv$.
+\end{proof}
+
+\begin{theorem}[The symbol and the zeros]\label{thm-local-pair-criterion}
+  \lean{QuadraticOrder.hilbertSym_eq_one_iff, QuadraticOrder.hilbertSym_eq_one_iff_hasZero,
+    QuadraticOrder.hilbertSym_eq_one_iff_of_ne_two, QuadraticOrder.hilbertSym_two_eq_one_iff,
+    QuadraticOrder.hasZero_intCast_iff, QuadraticOrder.hilbertSym_of_ne_two,
+    QuadraticOrder.hilbertSym_two, QuadraticOrder.exponent_even_iff,
+    QuadraticOrder.eps_even_iff, QuadraticOrder.omega_even_iff}
+  \leanok
+  \uses{q-3-0-1-formula-def, thm-local-pair-odd, thm-local-pair-two}
+  Let $a, b$ be nonzero integers. Then $(a, b)_p = 1$ if and only if the equation
+  $z^2 = a x^2 + b y^2$ has a solution $(x, y, z) \neq (0, 0, 0)$ in $\Z_p$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Write $a = p^\alpha u$ and $b = p^\beta v$ with $u, v$ integers prime to $p$, and let
+  $i, j \in \{0, 1\}$ be the residues of $\alpha, \beta$ modulo $2$. Since
+  $p^\alpha = p^i (p^{(\alpha - i)/2})^2$, Lemma~\ref{thm-local-pair-formal} (1) and (2)
+  show that $(a, b)$ has a zero if and only if $(p^i u, p^j v)$ has one. The symbol
+  depends on $\alpha, \beta$ only through $i, j$ as well. There are four cases.
+
+  \emph{Odd $p$.} A Legendre symbol of a unit is $\pm 1$, and it is $1$ exactly when its
+  argument is a square modulo $p$. If $i = j = 0$ the symbol is $1$, and $(u, v)$ has a
+  zero by Proposition~\ref{thm-local-pair-odd} (1). If $i = 1$, $j = 0$ the symbol is
+  $\legendre{v}{p}$, and part (2) of the proposition applies; the case $i = 0$, $j = 1$
+  is symmetric. If $i = j = 1$ the symbol is
+  $(-1)^{(p-1)/2} \legendre{u}{p} \legendre{v}{p} = \legendre{-uv}{p}$, and part (3)
+  applies.
+
+  \emph{The prime $2$.} For an odd integer $u$, $\epsilon(u)$ is even exactly when
+  $u \equiv 1 \pmod 4$, and $\omega(u)$ is even exactly when $u \equiv \pm 1 \pmod 8$.
+  The symbol is $1$ exactly when
+  $\epsilon(u) \epsilon(v) + i\, \omega(v) + j\, \omega(u)$ is even. If $i = j = 0$ this
+  says that $u \equiv 1$ or $v \equiv 1 \pmod 4$, as in
+  Proposition~\ref{thm-local-pair-two} (1). If $i = 1$, $j = 0$: for $u \equiv 1 \pmod 4$
+  the exponent is even exactly when $v \equiv 1, 7 \pmod 8$, and $1 - 2u \equiv 7$; for
+  $u \equiv 3 \pmod 4$ it is even exactly when $v \equiv 1, 3 \pmod 8$, and
+  $1 - 2u \equiv 3$. This is part (2) of the proposition, and the case $i = 0$, $j = 1$ is
+  symmetric. If $i = j = 1$ the exponent is even exactly when $u + v \equiv 0$ or
+  $2 \pmod 8$, by inspection of the sixteen pairs of residues. The condition of part (3),
+  multiplied by the unit $u$, reads $-v \equiv u$ or $-v \equiv u - 2 \pmod 8$, because
+  $u^2 \equiv 1 \pmod 8$: the same condition.
+\end{proof}
+
+We turn to pairs of matrices. The invariants of a pair are polynomials in the entries,
+and only three combinations of the entries of each matrix occur.
+
+\begin{lemma}[The invariants in terms of the entries]\label{thm-local-pair-entries}
+  \lean{QuadraticOrder.pairInvariant_eq_entries, QuadraticOrder.matrixDisc_eq_entries,
+    QuadraticOrder.existsPair_iff, QuadraticOrder.ExistsPair.symm,
+    QuadraticOrder.ExistsPair.of_isUnit_mul, QuadraticOrder.sq_eq_of_entries}
+  \leanok
+  \uses{thm-local-pair-def}
+  Let $\tau_1 = \begin{pmatrix} A & B \\ C & D \end{pmatrix}$ and
+  $\tau_2 = \begin{pmatrix} a & b \\ c & e \end{pmatrix}$, and put $h = A - D$,
+  $h' = a - e$.
+  \begin{enumerate}
+    \item $\operatorname{disc} \tau_1 = h^2 + 4BC$ and
+      $x(\tau_1, \tau_2) = h h' + 2 (Bc + Cb)$. In particular a pair with invariants
+      $(d_1, d_2, x)$ exists if and only if there are $h, B, C, h', b, c \in \Z_p$ with
+      $h^2 + 4BC = d_1$, $h'^2 + 4bc = d_2$ and $h h' + 2(Bc + Cb) = x$. The invariants
+      are unchanged when both matrices are transposed; exchanging the matrices exchanges
+      $d_1$ and $d_2$; and if $s$ is a unit and a pair has invariants
+      $(s^2 d_1, d_2, s x)$, then dividing the triple $(h, B, C)$ by $s$ gives a pair with
+      invariants $(d_1, d_2, x)$.
+    \item If the pair has invariants $(d_1, d_2, x)$ and $4m = d_1 d_2 - x^2$, then
+      \[ (d_1 c - x C)^2 = d_1 (C h' - h c)^2 - m (2C)^2. \]
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  (1) is a direct computation; for the converse take
+  $\begin{pmatrix} h & B \\ C & 0 \end{pmatrix}$ and
+  $\begin{pmatrix} h' & b \\ c & 0 \end{pmatrix}$. (2) Expanding the two squares,
+  \[ d_1 (C h' - h c)^2 - (d_1 c - x C)^2
+    = d_1 \bigl( C^2 h'^2 + (h^2 - d_1) c^2 + 2 C c\, (x - h h') \bigr) - x^2 C^2. \]
+  By (1), $h^2 - d_1 = -4BC$ and $x - h h' = 2 (Bc + Cb)$, so the bracket is
+  $C^2 (h'^2 + 4bc) = C^2 d_2$, and the right-hand side is
+  $C^2 (d_1 d_2 - x^2) = 4 m C^2$.
+\end{proof}
+
+\begin{theorem}[A pair gives a zero]\label{thm-local-pair-necessary}
+  \lean{QuadraticOrder.HasInvariants.exists_zero,
+    QuadraticOrder.hilbertSym_eq_one_of_hasInvariants}
+  \leanok
+  \uses{thm-local-pair-entries, thm-local-pair-criterion}
+  Let $d_1, d_2, x, m$ be integers with $4m = d_1 d_2 - x^2$. If a pair of matrices
+  $\tau_1, \tau_2 \in M_2(\Z_p)$ has invariants $(d_1, d_2, x)$, then the equation
+  $Z^2 = d_1 X^2 - m Y^2$ has a solution $(X, Y, Z) \neq (0, 0, 0)$ in $\Z_p$. If moreover
+  $d_1 \neq 0$ and $m \neq 0$, then $(d_1, -m)_p = 1$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  In the notation of Lemma~\ref{thm-local-pair-entries}: if $C \neq 0$, the triple
+  $(C h' - h c,\ 2C,\ d_1 c - x C)$ is a solution by part (2) of the lemma, and
+  $2C \neq 0$. If $B \neq 0$, apply the same to the transposed matrices:
+  $(B h' - h b,\ 2B,\ d_1 b - x B)$ is a solution. If $B = C = 0$, then $d_1 = h^2$, and
+  $(1, 0, h)$ is a solution. The last statement follows by
+  Theorem~\ref{thm-local-pair-criterion}.
+\end{proof}
+
+For the converse we first write down a pair whose invariants are the wanted ones
+multiplied by squares, and then remove the squares, one factor $p^2$ at a time. The
+second step is where the congruences modulo $4$ enter.
+
+\begin{lemma}[A pair, up to squares]\label{thm-local-pair-start}
+  \lean{QuadraticOrder.exists_sq_sub_eq, QuadraticOrder.existsPair_of_zero}
+  \leanok
+  \uses{thm-local-pair-entries}
+  Let $d_1, d_2, x, m \in \Z_p$ with $4m = d_1 d_2 - x^2$ and $d_1 \neq 0$. If
+  $Z^2 = d_1 X^2 - m Y^2$ has a solution $(X, Y, Z) \neq (0, 0, 0)$, there are
+  $c_1, c_2 \neq 0$ in $\Z_p$ and a pair of matrices over $\Z_p$ with invariants
+  $(c_1^2 d_1,\ c_2^2 d_2,\ c_1 c_2 x)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  First we find $r, s, c \in \Z_p$ with $r^2 - d_1 s^2 = 4 m d_1 c^2$ and $c \neq 0$. If
+  $Y \neq 0$, take $(r, s, c) = (2 d_1 X, 2Z, Y)$:
+  $r^2 - d_1 s^2 = 4 d_1 (d_1 X^2 - Z^2) = 4 m d_1 Y^2$. If $Y = 0$, then $Z^2 = d_1 X^2$,
+  so $X \neq 0$ and $Z \neq 0$; take $(r, s, c) = (Z^2 (1 + m),\ XZ (m - 1),\ XZ)$:
+  $r^2 - d_1 s^2 = Z^4 (1 + m)^2 - Z^4 (m - 1)^2 = 4 m Z^4 = 4 m d_1 (XZ)^2$. Now put
+  \[ \tau_1 = \begin{pmatrix} 0 & d_1 \\ 1 & 0 \end{pmatrix}, \qquad
+    \tau_2 = \begin{pmatrix} r & d_1 (cx - s) \\ cx + s & -r \end{pmatrix}. \]
+  By Lemma~\ref{thm-local-pair-entries} (1), $\operatorname{disc} \tau_1 = 4 d_1$,
+  \[ \operatorname{disc} \tau_2 = 4 r^2 + 4 d_1 (c^2 x^2 - s^2)
+    = 4 d_1 c^2 (4m + x^2) = (2 c d_1)^2 d_2, \]
+  and $x(\tau_1, \tau_2) = 2 \bigl( d_1 (cx + s) + d_1 (cx - s) \bigr) = 4 c d_1 x$. So
+  the claim holds with $c_1 = 2$ and $c_2 = 2 c d_1$.
+\end{proof}
+
+\begin{proposition}[The descent step]\label{thm-local-pair-descent}
+  \lean{QuadraticOrder.two_dvd_of_ne_two, QuadraticOrder.four_dvd_of_ne_two,
+    QuadraticOrder.two_dvd_of_two_dvd_sq, QuadraticOrder.two_dvd_sq_add_self,
+    QuadraticOrder.exists_coords_of_isUnit, QuadraticOrder.ExistsPair.descent}
+  \leanok
+  \uses{thm-local-pair-entries}
+  Let $d, d_2, x \in \Z_p$ with
+  \[ d \equiv 0 \text{ or } 1 \pmod{4 \Z_p} \qquad\text{and}\qquad
+    x \equiv d\, d_2 \pmod{2 \Z_p}; \]
+  for odd $p$ these two conditions are empty. If there is a pair of matrices over $\Z_p$
+  with invariants $(p^2 d,\ d_2,\ p x)$, there is one with invariants $(d, d_2, x)$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  The idea: either $\tau_1$ is a scalar modulo $p$, and its non-scalar part is divided by
+  $p$; or it has a double eigenvalue modulo $p$ with a single eigenline, and conjugating
+  both matrices by a matrix of determinant $p$ adapted to that line makes $\tau_1$ a
+  scalar modulo $p$. We give the result by formulas and check the invariants with
+  Lemma~\ref{thm-local-pair-entries} (1). In the notation of that lemma the hypotheses
+  are
+  \[ h^2 + 4BC = p^2 d, \qquad h h' + 2 (Bc + Cb) = p x, \qquad h'^2 + 4bc = d_2.
+    \tag{$\ast$} \]
+
+  \emph{Case 1: $p \mid B$ and $p \mid C$.} Then $p^2 \mid h^2$, so $p \mid h$. The triples
+  $(h/p, B/p, C/p)$ and $(h', b, c)$ have the invariants $(d, d_2, x)$, after
+  cancelling $p^2$ and $p$ in $(\ast)$.
+
+  \emph{Case 2: $C$ is a unit.} Choose $\rho \in \{0, 1\}$ with $4 \mid \rho^2 - d$, and
+  then $\mu, k, w \in \Z_p$ with
+  \[ 2 C \mu = h + p \rho, \qquad 4 C k = \rho^2 - d, \qquad 2 w = x + \rho h'. \]
+  For odd $p$ nothing has to be checked. For $p = 2$: $h^2$ is even by $(\ast)$, so $h$
+  is even; and $d \equiv \rho$, $d_2 \equiv h'^2 \pmod 2$, so
+  $x + \rho h' \equiv \rho\, h' (h' + 1) \equiv 0 \pmod 2$. From the choices and the
+  first identity $(\ast)$,
+  \[ 4C \bigl( B + h \mu - C \mu^2 \bigr) = 4BC + h^2 - p^2 \rho^2 = -4 C p^2 k,
+    \qquad\text{so}\qquad B = C \mu^2 - h \mu - p^2 k. \]
+  Let $G = C^{-1} (w - c \rho \mu + c p k)$. The new triples are
+  \[ (-\rho,\ -k,\ C) \qquad\text{and}\qquad (h' - 2 \mu c,\ G,\ p c). \]
+  The first has $\rho^2 - 4Ck = d$. Next, $p G = b + h' \mu - c \mu^2$: by the second
+  identity $(\ast)$ and the formula for $B$,
+  \[ 2C \bigl( b + h' \mu - c \mu^2 \bigr) = p x + p \rho h' - 2 c \mu (2 C \mu - h)
+    + 2 c p^2 k = p \bigl( x + \rho h' - 2 c \rho \mu + 2 c p k \bigr) = 2C \cdot pG. \]
+  Hence $(h' - 2 \mu c)^2 + 4 G \cdot p c = h'^2 + 4bc = d_2$, and since
+  $2CG = x + \rho h' - 2 c \rho \mu + 2 c p k$,
+  \[ -\rho\, (h' - 2 \mu c) + 2 (-k p c + C G) = x. \]
+
+  \emph{Case 3: $B$ is a unit.} The hypotheses are unchanged when $B$ is exchanged with
+  $C$ and $b$ with $c$. Apply Case 2 and exchange back.
+
+  One of the three cases occurs, because an element of $\Z_p$ is a unit or divisible by
+  $p$.
+\end{proof}
+
+\begin{proposition}[Removing the squares]\label{thm-local-pair-reduce}
+  \lean{QuadraticOrder.two_dvd_natCast_mul, QuadraticOrder.four_dvd_natCast_sq_mul,
+    QuadraticOrder.ExistsPair.descent_pow, QuadraticOrder.ExistsPair.of_mul_sq}
+  \leanok
+  \uses{thm-local-pair-descent}
+  Let $d_1, d_2, x \in \Z_p$ with $d_1, d_2 \equiv 0$ or $1 \pmod{4 \Z_p}$ and
+  $x \equiv d_1 d_2 \pmod{2 \Z_p}$, and let $c_1, c_2 \neq 0$. If a pair of matrices over
+  $\Z_p$ has invariants $(c_1^2 d_1,\ c_2^2 d_2,\ c_1 c_2 x)$, then a pair with invariants
+  $(d_1, d_2, x)$ exists.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Write $c_i = p^{k_i} u_i$ with units $u_i$. Dividing the $i$-th matrix by $u_i$ we may
+  assume that the invariants are $(p^{2 k_1} d_1,\ p^{2 k_2} d_2,\ p^{k_1 + k_2} x)$. The
+  two conditions of Proposition~\ref{thm-local-pair-descent} for $(d, d_2, x)$ imply
+  those for $(p^2 d, d_2, p x)$ and for $(d, p^2 d_2, p x)$: for $p = 2$, $4d$ is
+  divisible by $4$, and $2x$ and $4 d d_2$ are even. So the descent step applies $k_1$
+  times in succession and gives a pair with invariants
+  $(d_1,\ p^{2 k_2} d_2,\ p^{k_2} x)$. Exchange the two matrices, apply the descent step
+  $k_2$ times, and exchange again.
+\end{proof}
+
+\begin{theorem}[Existence of a pair with given invariants]\label{thm-local-pair}
+  \lean{QuadraticOrder.exists_hasInvariants_iff, QuadraticOrder.existsPair_intCast_iff,
+    QuadraticOrder.exists_hasInvariants_of_exists_zero}
+  \leanok
+  \uses{thm-local-pair-necessary, thm-local-pair-start, thm-local-pair-reduce,
+    thm-local-pair-criterion}
+  Let $d_1, d_2, x, m$ be integers with $d_1, d_2 \equiv 0$ or $1 \pmod 4$,
+  $4m = d_1 d_2 - x^2$, $d_1 \neq 0$ and $m \neq 0$. Then a pair of matrices
+  $\tau_1, \tau_2 \in M_2(\Z_p)$ with invariants $(d_1, d_2, x)$ exists if and only if
+  $(d_1, -m)_p = 1$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  If a pair exists, the symbol is $1$ by Theorem~\ref{thm-local-pair-necessary}.
+  Conversely, if $(d_1, -m)_p = 1$, then $Z^2 = d_1 X^2 - m Y^2$ has a nonzero solution
+  by Theorem~\ref{thm-local-pair-criterion}, and Lemma~\ref{thm-local-pair-start} gives
+  a pair with invariants $(c_1^2 d_1,\ c_2^2 d_2,\ c_1 c_2 x)$. The integers $d_1, d_2$
+  are $\equiv 0, 1 \pmod 4$, and $x \equiv x^2 = d_1 d_2 - 4m \equiv d_1 d_2 \pmod 2$.
+  Proposition~\ref{thm-local-pair-reduce} gives a pair with invariants $(d_1, d_2, x)$.
+\end{proof}
+
+Together with Corollary~\ref{thm-tree-dictionary-invariants} this explains the two cases
+in the definition of $N_p(m_x)$ in Definition~\ref{q-3-0-1-formula-def}. When
+$(d_1, -m_x)_p = -1$ there is no pair of matrices over $\Z_p$ with invariants
+$(d_1, d_2, x)$. When $(d_1, -m_x)_p = 1$ there is one, and the corollary counts the
+vertices of $T_p$ at which its two matrices are optimally embedded.

@@ -4,7 +4,8 @@
 (`proofs/q-3-0-1.md`, Definition 1: the condition $(d_1, -m_x)_p = 1$ in the local factor
 $N_p(m_x)$). Not a statement of the thesis.
 
-**Status.** See the table at the end for what is proved in Lean.
+**Status.** Theorems 1, 2 and 3 are proved in Lean, for every prime including $2$; see
+the table at the end.
 
 ## Statement
 
