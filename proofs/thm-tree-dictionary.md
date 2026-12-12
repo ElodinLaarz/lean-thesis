@@ -376,28 +376,342 @@ $(\tau - s)L(v) \subseteq pL(v)$ for some $s$, then $p^{n+1}$ divides the entrie
 $N - s\varepsilon p^n$, in particular $N_{01}$, $N_{10}$, and the difference
 $N_{11} - N_{00}$ of its diagonal entries: a contradiction. $\square$
 
-### Theorem 2, conclusion, and Theorem 3: outline
+### Theorem 2, conclusion, and Theorem 3
 
 **Potential lemma.** In a tree, a function with the properties (a), (b), (c) of Step 3
 has $\{h = w\}$ a locus of type $t$, and $h(v) = w - d(v, \{h = w\})$
 (`proofs/infra-tree-potential.md`). With (4.3), Theorem 2 follows, with
 $A = \{h_\tau = w\}$.
 
-**Two matrices.** Under $N_i \mapsto \operatorname{adj}(g)N_ig$ the determinant of the
-commutator is multiplied by $\det(g)^4$. Hence at every vertex
+**Two matrices.** Theorem 3 is proved in Steps 5 and 6. The idea is that the determinant
+of the commutator is, up to sign, the resultant of the two forms, and that under
+$N_i \mapsto \operatorname{adj}(g)N_ig$ it is multiplied by $\det(g)^4$. Dividing out the
+contents of the two forms at a vertex $v$ gives
 $$v_p(m) = 2\bigl(h_1(v) + h_2(v)\bigr) + \varepsilon(v), \qquad \varepsilon(v) \ge 0,$$
-where $\varepsilon(v)$ is the valuation of the commutator determinant of the two
-primitive parts; and $\varepsilon(v) = 0$ if and only if the two primitive forms have no
-common root modulo $p$, because that determinant is, up to sign, their resultant. With
-$h_i = w_i - d(\cdot, A_i)$ this is
-$\varepsilon(v) = v_p(m) - 2(w_1 + w_2) + 2\bigl(d(v, A_1) + d(v, A_2)\bigr)$, and each case
-of the position is obtained by evaluating it at a suitable vertex: an end of the shortest
-path between disjoint loci, where $\varepsilon = 0$; a common vertex, where
-$\varepsilon = v_p(m) - 2(w_1 + w_2)$. The one case that needs more is two lines with
-$\varepsilon > 0$ at a common vertex: in a basis that diagonalizes $\tau_1$ there (Hensel)
-the line of $\tau_1$ consists of the lattices $g\operatorname{diag}(p^j, 1)$, the second
-form is $(A, B, C)$ with $B$ a unit, the common vertices are those with
-$-v_p(A) \le j \le v_p(C)$, and $\varepsilon = v_p(A) + v_p(C)$.
+where $\varepsilon(v)$ is the valuation of the resultant of the two primitive forms at
+$v$. With $h_i = w_i - d(\cdot, A_i)$ the left side and the heights are known, so
+$\varepsilon(v)$ is known at every vertex; on the other hand $\varepsilon(v)$ is read off
+from the common roots modulo $p$ of the two primitive forms, and the roots are the
+directions of the neighbours of $v$ in the loci. Each case of the position is obtained by
+comparing the two at a suitable vertex: an end of a shortest path between disjoint loci,
+or a common vertex.
+
+#### Step 5. The resultant of two forms
+
+For two binary forms $q_1 = (A_1, B_1, C_1)$ and $q_2 = (A_2, B_2, C_2)$ over a commutative
+ring put
+$$R(q_1, q_2) := (A_1C_2 - A_2C_1)^2 - (A_1B_2 - A_2B_1)(B_1C_2 - B_2C_1).$$
+This is the resultant of the two forms, but we use nothing about resultants: only the
+following identities, each of which is verified by expanding both sides. Note that
+$R(q_2, q_1) = R(q_1, q_2)$.
+
+**(5.1) Commutators.** For two matrices $N_1, N_2$,
+$$\det(N_1N_2 - N_2N_1) = -R(q_{N_1}, q_{N_2}).$$
+Moreover, for every matrix $g$, the matrices $N_i' = \operatorname{adj}(g)N_ig$ satisfy
+$$\det(N_1'N_2' - N_2'N_1') = (\det g)^4\,\det(N_1N_2 - N_2N_1).$$
+Indeed $N_1'N_2' = \operatorname{adj}(g)N_1\,(g\operatorname{adj}(g))\,N_2g
+= \det g \cdot \operatorname{adj}(g)N_1N_2g$, so that
+$N_1'N_2' - N_2'N_1' = \det g \cdot \operatorname{adj}(g)(N_1N_2 - N_2N_1)g$; the
+determinant of a $2 \times 2$ matrix is homogeneous of degree $2$, and
+$\det\operatorname{adj}(g) = \det g$.
+
+**(5.2) Scaling.** $R(\lambda q_1, \mu q_2) = \lambda^2\mu^2R(q_1, q_2)$ for scalars
+$\lambda$, $\mu$.
+
+**(5.3) Moving a direction to the origin.** For a form $q$ over $\mathbb{Z}_p$ and a
+direction $P$ let $q^P$ be the form with coefficients
+$(\mathrm{val}_P, \mathrm{der}_P, \mathrm{thd}_P)$, computed for $q$ as in Step 2. Then
+$$R(q_1^P, q_2^P) = R(q_1, q_2).$$
+For $P = \infty$ this says that $R$ does not change when $A_i$ and $C_i$ are exchanged
+in both forms. For $P = \xi$ it says that $R$ does not change under the substitution
+$(x, y) \mapsto (x, \tilde\xi x + y)$ in both forms. By (2.4), $q^P$ has the same
+discriminant as $q$, and $q^P$ is primitive when $q$ is.
+
+**(5.4) Congruences.** Write $q_1(x, y) = A_1x^2 + B_1xy + C_1y^2$. Then
+$$R(q_1, q_2) = A_1\,q_1(C_2, -B_2)
+  + A_2\bigl(A_2C_1^2 - 2A_1C_1C_2 + B_1^2C_2 - B_1B_2C_1\bigr),$$
+$$R(q_1, q_2) = (A_1C_2)^2 + A_2\bigl(A_2C_1^2 - 2A_1C_1C_2 + B_1^2C_2 - B_1B_2C_1\bigr)
+  + B_2\,A_1\bigl(B_2C_1 - B_1C_2\bigr).$$
+Consequently, for an element $d$ of the ring:
+
+- (i) if $d$ divides $A_1$ and $A_2$, then $d$ divides $R(q_1, q_2)$, because every term
+  of the definition contains $A_1$ or $A_2$;
+- (ii) if $d$ divides $A_2$, then $R(q_1, q_2) \equiv A_1\,q_1(C_2, -B_2) \pmod d$;
+- (iii) if $d$ divides $A_2$ and $B_2$, then $R(q_1, q_2) \equiv (A_1C_2)^2 \pmod d$;
+- (iv) if $d$ divides $A_1$, $A_2$, $B_1$ and $B_2$, then $d^2$ divides $R(q_1, q_2)$:
+  the first term of the definition is the square of a multiple of $d$, and in the second
+  $d^2$ divides $A_1B_2 - A_2B_1$.
+
+**(5.5) Roots.** Let $q_1, q_2$ be primitive forms over $\mathbb{Z}_p$ and $P$ a
+direction; roots and double roots are those of Step 3. By (5.3) we may compute
+$R(q_1, q_2)$ from $q_1^P$ and $q_2^P$, whose first coefficients are the values of $q_1$
+and $q_2$ at $P$ and whose second coefficients are the derivatives.
+
+- (i) *If $P$ is a root of $q_1$ and of $q_2$, then $p \mid R(q_1, q_2)$.* This is (5.4)
+  (i) with $d = p$.
+- (ii) *If $P$ is a double root of $q_2$ and $p \mid R(q_1, q_2)$, then $P$ is a root of
+  $q_1$.* By (5.4) (iii), $R(q_1, q_2) \equiv (\mathrm{val}_P(q_1)\,\mathrm{thd}_P(q_2))^2
+  \pmod p$, and $\mathrm{thd}_P(q_2)$ is a unit because $q_2$ is primitive and $p$ divides
+  $\mathrm{val}_P(q_2)$ and $\mathrm{der}_P(q_2)$.
+- (iii) *If $P$ is a double root of $q_1$ and of $q_2$, then $p^2 \mid R(q_1, q_2)$.*
+  This is (5.4) (iv) with $d = p$.
+- (iv) *If the discriminant of $q_1$ is fundamental at $p$ of type $\mathsf{V}$ and $q_2$
+  has a root, then $p \nmid R(q_1, q_2)$.*
+
+*Proof of (iv).* We first show that a form $q = (a, b, c)$ whose discriminant is
+fundamental of type $\mathsf{V}$ takes unit values at all pairs $(x, y)$ of elements of
+$\mathbb{Z}_p$ that are not both divisible by $p$. By the proof of (c) in Step 3, which
+uses only the discriminant, $q$ has no root: $c$ and all the numbers
+$a + b\tilde\xi + c\tilde\xi^2$ are units. If $p \mid x$, then $y$ is a unit and
+$q(x, y) \equiv cy^2 \pmod p$. If $x$ is a unit, let $\xi$ be the class of $y/x$ modulo
+$p$; then $q(x, y) \equiv x^2(a + b\tilde\xi + c\tilde\xi^2) \pmod p$. In both cases
+$q(x, y)$ is a unit.
+
+Now let $P$ be a root of $q_2$. By (5.4) (ii), applied to $q_1^P$ and $q_2^P$,
+$$R(q_1, q_2) \equiv \mathrm{val}_P(q_1) \cdot
+  q_1^P\bigl(\mathrm{thd}_P(q_2), -\mathrm{der}_P(q_2)\bigr) \pmod p.$$
+The first factor is a unit because $q_1$ has no root. The form $q_1^P$ has the
+discriminant of $q_1$, and $\mathrm{thd}_P(q_2)$, $\mathrm{der}_P(q_2)$ are not both
+divisible by $p$, because $q_2$ is primitive and $p \mid \mathrm{val}_P(q_2)$. So the
+second factor is a unit as well. $\square$
+
+**(5.6) The key identity.** *Let $\tau_1, \tau_2$ be non-scalar matrices and
+$m = \det(\tau_1\tau_2 - \tau_2\tau_1)$. At a vertex $v$ let $k_i$ be the content of
+$N_{i,v} = \operatorname{adj}(g_v)\tau_ig_v$ and $Q_i$ the primitive form of $\tau_i$ at
+$v$. Then*
+$$m \cdot p^{4\ell(v)} = -\,p^{2(k_1 + k_2)}\,R(Q_1, Q_2).$$
+*If $m \ne 0$, then $R(Q_1, Q_2) \ne 0$, and with
+$\varepsilon(v) := v_p\bigl(R(Q_1, Q_2)\bigr)$*
+$$v_p(m) = 2\bigl(h_{\tau_1}(v) + h_{\tau_2}(v)\bigr) + \varepsilon(v).$$
+*In particular, for every $j \ge 0$: $p^j \mid R(Q_1, Q_2)$ if and only if
+$2\bigl(h_{\tau_1}(v) + h_{\tau_2}(v)\bigr) + j \le v_p(m)$.*
+
+*Proof.* By (5.1) with $g = g_v$, and $(\det g_v)^2 = p^{2\ell(v)}$ from (1.1), the
+determinant of $N_{1,v}N_{2,v} - N_{2,v}N_{1,v}$ is $p^{4\ell(v)}m$. By (5.1) again it is
+$-R(p^{k_1}Q_1, p^{k_2}Q_2)$, which is $-p^{2k_1 + 2k_2}R(Q_1, Q_2)$ by (5.2). Taking
+valuations gives $v_p(m) + 4\ell(v) = 2(k_1 + k_2) + \varepsilon(v)$, and
+$h_{\tau_i}(v) = k_i - \ell(v)$. $\square$
+
+#### Step 6. The position of the two loci
+
+Let $\operatorname{disc}\tau_i = p^{2w_i}D_i$ with $D_i$ fundamental at $p$ of type $t_i$,
+for $i = 1, 2$, and $m = \det(\tau_1\tau_2 - \tau_2\tau_1) \ne 0$. Write
+$h_i = h_{\tau_i}$, $A_i = \{v : h_i(v) = w_i\}$, $\mu = v_p(m)$ and
+$n = \mu - 2(w_1 + w_2)$. By Theorem 2, $A_i$ is a locus of type $t_i$, so it is nonempty
+and convex (`proofs/thm-tree-count.md`, (L2)), and $h_i(v) = w_i - d(v, A_i)$ for every
+vertex $v$. With (5.6) this gives, at every vertex $v$,
+$$\varepsilon(v) = n + 2\,d(v, A_1) + 2\,d(v, A_2). \tag{6.1}$$
+The hypotheses are symmetric in the two matrices: $\det(\tau_2\tau_1 - \tau_1\tau_2) = m$.
+
+**(6.2) The neighbours of a vertex of the locus.** *Let $v \in A_i$ and let $Q_i$ be the
+primitive form of $\tau_i$ at $v$. Then the discriminant of $Q_i$ is $D_i$, and for every
+direction $P$ the neighbour $\nu_P(v)$ lies in $A_i$ if and only if $P$ is a root of
+$Q_i$.* This is contained in the proof of (c) in Step 3: there $\Delta = D_i$, and
+$e_P = 1$ at every root, while $e_P = 0$ at the other directions.
+
+**(6.3) Disjoint loci.** *If $A_1 \cap A_2 = \emptyset$, then $\mu$ is even,
+$\mu < 2(w_1 + w_2)$, and the least distance between a point of $A_1$ and a point of
+$A_2$ is $w_1 + w_2 - \mu/2$.*
+
+*Proof.* Choose $a_1 \in A_1$ and $a_2 \in A_2$ at the least possible distance
+$\beta = d(a_1, a_2)$; then $\beta \ge 1$. We evaluate (6.1) at $a_1$, and for this we
+look at the neighbour $u$ of $a_1$ towards $a_2$; let $u = \nu_P(a_1)$, and let $Q_1$,
+$Q_2$ be the primitive forms of $\tau_1$, $\tau_2$ at $a_1$.
+
+By the choice of the pair, $d(a_1, A_2) = \beta$. Moreover $d(u, A_2) = \beta - 1$: it is
+at most $d(u, a_2) = \beta - 1$, and $\beta \le d(a_1, b) \le 1 + d(u, b)$ for every
+$b \in A_2$. Hence $h_2(u) = h_2(a_1) + 1$, and by the step formula (2.5) this happens
+only if $e_P = 2$ for $\tau_2$: the direction $P$ is a double root of $Q_2$.
+
+The vertex $u$ is not in $A_1$, because $d(u, a_2) < \beta$. By (6.2), $P$ is not a root
+of $Q_1$. So $p \nmid R(Q_1, Q_2)$ by (5.5) (ii), that is, $\varepsilon(a_1) = 0$. Now
+(6.1) at $a_1$ reads $0 = n + 2\beta$, so $\mu = 2(w_1 + w_2) - 2\beta$. $\square$
+
+**(6.4) A common vertex.** *If $v \in A_1 \cap A_2$, then $\mu \ge 2(w_1 + w_2)$. If
+moreover $\mu = 2(w_1 + w_2)$, then $A_1 \cap A_2 = \{v\}$.*
+
+*Proof.* By (6.1), $n = \varepsilon(v) \ge 0$. Suppose there is a second common vertex
+$v' \ne v$, and let $u = \nu_P(v)$ be the neighbour of $v$ towards $v'$. It lies in $A_1$
+and in $A_2$, because both sets are convex. By (6.2), $P$ is a root of both primitive
+forms at $v$, and $p$ divides their resultant by (5.5) (i). So $n = \varepsilon(v) \ge 1$.
+$\square$
+
+**(6.5) The case $n > 0$.** Let $\mu > 2(w_1 + w_2)$. By (6.3) there is a common vertex
+$v$. Let $Q_1, Q_2$ be the primitive forms at $v$; their discriminants are $D_1$, $D_2$
+by (6.2), and $p \mid R(Q_1, Q_2)$ because $\varepsilon(v) = n \ge 1$.
+
+*A locus of type $\mathsf{V}$.* Let $t_1 = \mathsf{V}$. By (5.5) (iv), $Q_2$ has no root.
+By (c) of Step 3 the number of roots of $Q_2$ is $0$, $1$, $2$ for
+$t_2 = \mathsf{V}, \mathsf{E}, \mathsf{L}$; so $t_2 = \mathsf{V}$, and then
+$A_1 = \{v\} = A_2$. By symmetry the same holds when $t_2 = \mathsf{V}$. So the pairs of
+types $\mathsf{V}/\mathsf{E}$, $\mathsf{V}/\mathsf{L}$, $\mathsf{E}/\mathsf{V}$,
+$\mathsf{L}/\mathsf{V}$ do not occur with $n > 0$.
+
+*A locus of type $\mathsf{E}$ lies in the other locus.* Let $t_1 = \mathsf{E}$. Since
+$p \mid D_1$, the form $Q_1$ has a root $P_1$, and it is a double root, by (3.5) and
+(3.3). By (5.5) (ii), with the roles of the two forms exchanged, $P_1$ is a root of
+$Q_2$. By (6.2) the vertex $u = \nu_{P_1}(v)$ lies in $A_1$ and in $A_2$. Now $A_1$ is the
+set of the two ends of an edge and contains the two distinct vertices $v$, $u$; so
+$A_1 = \{v, u\} \subseteq A_2$.
+
+This is the claim for $\mathsf{E}/\mathsf{L}$, and by symmetry for
+$\mathsf{L}/\mathsf{E}$. For $\mathsf{E}/\mathsf{E}$ both inclusions hold, so $A_1 = A_2$.
+Moreover $P_1$ is then a root of $Q_2$, hence a double root because $p \mid D_2$; by
+(5.5) (iii), $p^2 \mid R(Q_1, Q_2)$, that is, $n = \varepsilon(v) \ge 2$.
+
+*Two lines.* For $t_1 = t_2 = \mathsf{L}$ the intersection $A_1 \cap A_2$ has exactly
+$n + 1$ points. This needs more than the roots at one vertex and is proved separately,
+in the section *Two lines* below.
+
+**Conclusion.** We check the position prescribed by $\mu$
+(`proofs/thm-tree-count.md`, *Position*). If $n < 0$, the loci are disjoint by (6.4), and
+(6.3) gives the rest. If $n = 0$, the loci have a common vertex by (6.3), and exactly one
+by (6.4). If $n > 0$, the claim is (6.5). This proves the first assertion of Theorem 3,
+and the count follows from Theorem 1, whose hypotheses are Theorem 2 and the position.
+$\square$
+
+### Two lines
+
+This section proves the case of Theorem 3 in which both loci are lines and meet.
+
+> **Proposition (two lines).** Let $\tau_1, \tau_2 \in M_2(\mathbb{Z}_p)$ have
+> discriminants $p^{2w_i}D_i$ with $D_i$ fundamental at $p$ of type $\mathsf{L}$, let
+> $m = \det(\tau_1\tau_2 - \tau_2\tau_1) \ne 0$, and let
+> $A_i = \{v : h_{\tau_i}(v) = w_i\}$ be the two lines of Theorem 2. If $A_1$ and $A_2$
+> have a common vertex, then $v_p(m) \ge 2(w_1 + w_2)$ and
+> $$\#(A_1 \cap A_2) = v_p(m) - 2(w_1 + w_2) + 1.$$
+
+The idea is to choose, at a common vertex, a basis $(b_1, b_2)$ in which $\tau_1$ is
+diagonal. The lattices spanned by $(p^jb_1, b_2)$ and by $(b_1, p^jb_2)$, $j \ge 0$, are
+then the vertices of the line $A_1$, in order, and the height of $\tau_2$ at each of them
+is read off from the form of $\tau_2$ in the basis $(b_1, b_2)$.
+
+Throughout, $S = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ and
+$\Delta_j = \begin{pmatrix} p^j & 0 \\ 0 & 1 \end{pmatrix}$ for $j \ge 0$, so that
+$\Delta_1 = E_\infty$ and $\Delta_{j+1} = \Delta_jE_\infty$.
+
+**Bases at a vertex.** A matrix $G$ is a *basis at* the vertex $u$, *of exponent* $n$, if
+$G = p^e g_u U$ with $e \ge 0$, $U$ unimodular and $n = \ell(u) + 2e$. Its columns are
+then a basis of the lattice $p^eL(u)$, and $n = v_p(\det G)$. The matrix $g_u$ is a basis
+at $u$ of exponent $\ell(u)$. Steps 1 and 2 give three facts.
+
+- **(5.1)** If $G$ is a basis at $u$ of exponent $n$ and $k$ is unimodular, then $Gk$ is
+  a basis at $u$ of exponent $n$.
+- **(5.2)** If $G$ is a basis at $u$ of exponent $n$, then $GE_\infty$ is a basis, of
+  exponent $n + 1$, at a neighbour of $u$. This is (1.4).
+- **(5.3)** If $G$ is a basis at $u$ of exponent $n$ and $\tau$ is not scalar, then
+  $h_\tau(u) = \operatorname{cont}(\operatorname{adj}(G)\tau G) - n$. This is (2.2).
+
+**(5.4) Rays.** Let $G$ be a basis at $u$ of exponent $n$. By (5.2) and induction there
+are vertices $r_0 = u, r_1, r_2, \dots$ such that $G\Delta_j$ is a basis at $r_j$ of
+exponent $n + j$ and $r_j$, $r_{j+1}$ are adjacent, for every $j \ge 0$. Let $\tau$ be a
+non-scalar matrix and let $p^c(A, B, C)$ be the form of $\operatorname{adj}(G)\tau G$,
+with $(A, B, C)$ primitive. By (2.1) the form of
+$\operatorname{adj}(G\Delta_j)\tau G\Delta_j =
+\operatorname{adj}(\Delta_j)\bigl(\operatorname{adj}(G)\tau G\bigr)\Delta_j$ is
+$$p^c\,(p^{2j}A,\ p^jB,\ C), \tag{5.5}$$
+so by (5.3) the height $h_\tau(r_j)$ is $c - n - j$ plus the largest $i$ such that $p^i$
+divides $p^{2j}A$, $p^jB$ and $C$. We use this in three cases.
+
+- *$p \nmid B^2 - 4AC$, and $i \le j$ is such that $p^i \mid C$ and either $i = j$ or
+  $p^{i+1} \nmid C$.* Then $h_\tau(r_j) = c - n - (j - i)$. Indeed $p^i$ divides the three
+  coefficients. If $p^{i+1}$ divided them, then $i = j$, so $p \mid B$, and $p \mid C$:
+  then $p \mid B^2 - 4AC$.
+- *$A = B = 0$.* Then $C$ is a unit and $h_\tau(r_j) = c - n - j$.
+- *$B = C = 0$.* Then $A$ is a unit and $h_\tau(r_j) = c - n + j$.
+
+**(5.6) Exchanging the basis vectors.** By (2.1) the form of
+$\operatorname{adj}(S)NS$ is $q_N(y, x)$: if the form of $N$ is $p^c(A, B, C)$, that of
+$\operatorname{adj}(S)NS$ is $p^c(C, B, A)$.
+
+**(5.7) Diagonalization.** *Let $N$ be a matrix with primitive form $(A, B, C)$ and
+content $c$, and suppose that $B^2 - 4AC$ is fundamental at $p$ of type $\mathsf{L}$.
+Then there is a unimodular matrix $\kappa$ such that the form of
+$\operatorname{adj}(\kappa)N\kappa$ is $p^c(0, \beta, 0)$, with $\beta$ a unit.*
+
+*Proof.* Let $Q(x, y) = Ax^2 + Bxy + Cy^2$. For a direction $P$ and $t \in \mathbb{Z}_p$
+let $z_P(t)$ be the vector $(1, \tilde\xi + t)$ if $P = \xi$, and $(t, 1)$ if
+$P = \infty$. In both cases
+$$Q(z_P(t)) = \mathrm{val}_P + \mathrm{der}_P\,t + \mathrm{thd}_P\,t^2.$$
+By the proof of (c) in Step 3 the form has exactly two roots $P_1 \ne P_2$ modulo $p$,
+and $p \nmid \mathrm{der}_{P_i}$ by (3.3). So the polynomial
+$\mathrm{val}_{P_i} + \mathrm{der}_{P_i}T + \mathrm{thd}_{P_i}T^2$ has a value divisible
+by $p$ and a unit derivative at $T = 0$. By Hensel's lemma it has a root
+$t_i \in p\mathbb{Z}_p$. Put $z_i = z_{P_i}(t_i)$, so that $Q(z_1) = Q(z_2) = 0$, and let
+$\kappa$ be the matrix with columns $z_1$, $z_2$. Modulo $p$ its determinant is
+$\xi_2 - \xi_1$ if $P_1 = \xi_1$ and $P_2 = \xi_2$, it is $1$ if $P_1 = \xi_1$ and
+$P_2 = \infty$, and $-1$ if $P_1 = \infty$ and $P_2 = \xi_2$. So $\kappa$ is unimodular.
+By (2.1) the form of $\operatorname{adj}(\kappa)N\kappa$ is
+$p^c\bigl(Q(z_1), \beta, Q(z_2)\bigr) = p^c(0, \beta, 0)$ for some $\beta$, and this
+matrix is scalar modulo $p^c$ and not modulo $p^{c+1}$, like $N$. Hence $p \nmid \beta$.
+$\square$
+
+**(5.8) The commutator.** For matrices $g$, $\tau_1$, $\tau_2$ put
+$M_i = \operatorname{adj}(g)\tau_ig$. Since $g\operatorname{adj}(g) = \det g$,
+$$M_1M_2 - M_2M_1 = \det g \cdot \operatorname{adj}(g)(\tau_1\tau_2 - \tau_2\tau_1)g,
+  \qquad \det(M_1M_2 - M_2M_1) = (\det g)^4\det(\tau_1\tau_2 - \tau_2\tau_1).$$
+If moreover $M_1$ is diagonal, with diagonal entries $a$ and $d$, then $M_1M_2 - M_2M_1$
+has diagonal $0$ and the entries $(a - d)(M_2)_{01}$ and $(d - a)(M_2)_{10}$ off the
+diagonal, so
+$$\det(M_1M_2 - M_2M_1) = (d - a)^2\,(M_2)_{01}\,(M_2)_{10}.$$
+
+**Proof of the proposition.** Let $v$ be a common vertex, of level $n$, and let
+$N_i = \operatorname{adj}(g_v)\tau_ig_v$. Its content is $c_i = n + w_i$, because
+$h_{\tau_i}(v) = w_i$, and its primitive form has discriminant $D_i$ by (2.3).
+
+*The basis.* Let $\kappa$ be the matrix of (5.7) for $N_1$, and put $G = g_v\kappa$, a
+basis at $v$ of exponent $n$ by (5.1). Let $M_i = \operatorname{adj}(G)\tau_iG =
+\operatorname{adj}(\kappa)N_i\kappa$. The form of $M_1$ is $p^{c_1}(0, \beta, 0)$ with
+$\beta$ a unit. By (2.1) the matrix $M_2$ has content $c_2$, like $N_2$; let
+$p^{c_2}(A, B, C)$ be its form, with $(A, B, C)$ primitive. By (2.1),
+$p^{2c_2}(B^2 - 4AC) = \operatorname{disc}M_2 = (\det\kappa)^2\operatorname{disc}N_2
+= (\det\kappa)^2p^{2c_2}D_2$, so $B^2 - 4AC = (\det\kappa)^2D_2$ is a unit.
+
+*The valuation of $m$.* By (5.8) with $g = G$, where $M_1$ is diagonal with
+$d - a = p^{c_1}\beta$, and $(M_2)_{10} = p^{c_2}A$, $(M_2)_{01} = -p^{c_2}C$:
+$$(\det G)^4\,m = -p^{2c_1 + 2c_2}\,\beta^2AC.$$
+Here $(\det G)^2 = p^{2n}(\det\kappa)^2$ and $c_i = n + w_i$, so
+$$(\det\kappa)^4\,m = -p^{2(w_1 + w_2)}\,\beta^2AC.$$
+Since $m \ne 0$, both $A$ and $C$ are non-zero, and since $\det\kappa$ and $\beta$ are
+units,
+$$v_p(m) = 2(w_1 + w_2) + v_p(A) + v_p(C). \tag{5.9}$$
+
+*The line.* The matrix $GS$ is a basis at $v$ of exponent $n$, by (5.1). Let $r_j$,
+$j \ge 0$, be a ray as in (5.4) for $G$, and $r'_j$ one for $GS$, and put $z_j = r_j$ and
+$z_{-j} = r'_j$ for $j \ge 0$; this is consistent because $r_0 = r'_0 = v$. Consecutive
+terms of the sequence $(z_j)_{j \in \mathbb{Z}}$ are adjacent.
+
+*The heights of $\tau_1$.* The form of $\operatorname{adj}(G)\tau_1G$ is
+$p^{c_1}(0, \beta, 0)$, and so is the form of $\operatorname{adj}(GS)\tau_1GS$, by (5.6).
+Its discriminant $\beta^2$ is a unit, so the first case of (5.4), with $i = j$, gives
+$h_{\tau_1}(z_j) = c_1 - n = w_1$ for every $j \in \mathbb{Z}$. Hence every $z_j$ lies
+on $A_1$.
+
+*The $z_j$ are distinct.* Let $\sigma = G\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}
+\operatorname{adj}(G)$. Then
+$\operatorname{adj}(G)\sigma G = (\det G)^2\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$
+has the form $p^{2n}(0, 0, -(\det\kappa)^2)$; in particular $\sigma$ is not scalar. By
+(5.6) the form of $\operatorname{adj}(GS)\sigma GS$ is $p^{2n}(-(\det\kappa)^2, 0, 0)$.
+The second and third cases of (5.4) give $h_\sigma(z_j) = n - j$ and
+$h_\sigma(z_{-j}) = n + j$ for $j \ge 0$. So $h_\sigma(z_j) = n - j$ for every
+$j \in \mathbb{Z}$, and the $z_j$ are pairwise distinct.
+
+*The line is $A_1$.* The sequence $(z_j)$ is injective, its consecutive terms are
+adjacent, and it lies on $A_1$, which is a line by Theorem 2. A bi-infinite path inside a
+line is the whole line (`proofs/infra-tree-potential.md`, (2)). So
+$A_1 = \{z_j : j \in \mathbb{Z}\}$.
+
+*The heights of $\tau_2$.* Let $j \ge 0$ and $i = \min(j, v_p(C))$. Then $p^i \mid C$,
+and $i = j$ or $p^{i+1} \nmid C$. By the first case of (5.4),
+$h_{\tau_2}(z_j) = c_2 - n - (j - i) = w_2 - (j - i)$. So $z_j \in A_2$ if and only if
+$j \le v_p(C)$. The form of $\operatorname{adj}(GS)\tau_2GS$ is $p^{c_2}(C, B, A)$ by
+(5.6), with the same discriminant, so in the same way $z_{-j} \in A_2$ if and only if
+$j \le v_p(A)$.
+
+*Conclusion.* $A_1 \cap A_2 = \{z_j : -v_p(A) \le j \le v_p(C)\}$. The $z_j$ are
+distinct, so this set has $v_p(A) + v_p(C) + 1$ elements, and by (5.9) this number is
+$v_p(m) - 2(w_1 + w_2) + 1$. The inequality $v_p(m) \ge 2(w_1 + w_2)$ is (5.9) as well.
+$\square$
 
 ## Evidence
 
