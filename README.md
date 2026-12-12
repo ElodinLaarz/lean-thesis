@@ -32,10 +32,16 @@ Formalization of *Singular Moduli and the Ideal Class Group*
   number of vertices of the tree of lattices at which both are optimally embedded is
   the closed form `localFactor`, evaluated at the `p`-adic valuation of
   `det(τ₁τ₂ − τ₂τ₁)` (`ncard_setOf_isOptimalAt_eq_localFactor`, every prime including
-  `2`). Not yet in Lean: the global statements (Theorems A and F), which rest on cited
-  geometry.
-- **Next:** Theorems A and F as Lean statements over their cited inputs; then a readable
-  rewrite of the prose, with the Lean correspondence in an appendix. See
+  `2`). The same count is stated for integer invariants `(d₁, d₂, x)`, with
+  `m = (d₁d₂ − x²)/4` in place of the determinant
+  (`ncard_setOf_isOptimalAt_eq_localFactor_of_pairInvariant`). The right-hand side of
+  Theorem F is a computable function `valuationFormula d₁ d₂ ℓ`, and 227 of its values
+  are proved by `decide` to equal `8 v_ℓ(J(d₁, d₂))` as computed by PARI from the
+  resultant of the class polynomials (`Extensions/GlobalFormulaVectors.lean`). Not in
+  Lean: Theorems A and F themselves, which rest on cited geometry.
+- **In progress:** Theorem F as a Lean statement over its cited inputs, and the proof
+  that the computable Hilbert symbol decides when a local pair of matrices exists. Then a
+  readable rewrite of the prose, with the Lean correspondence in an appendix. See
   [WORKPLAN.md](WORKPLAN.md), WP-N.
 
 ## Orientation

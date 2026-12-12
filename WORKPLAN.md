@@ -47,7 +47,7 @@ Mathlib `v4.28.0`, 2379 jobs, **no warnings** (there is no `sorry` left).
 | WP-D localization (Lem 3.2.2/7/8), invertible ⟺ locally principal | M1 | ✅ done (2026-12-02) | — | `Localization/{Basic,PrincipalMin,PrincipalEq}.lean`, `Index/Invertible.lean`, `ForMathlib/RingTheory/Ideal/LocallyPrincipal.lean` |
 | WP-L Question 3.0.1 | M4 | answered in prose + audited, for every prime and every pair of conductors (Theorem F, 2026-12-02); closed forms defined in Lean | — | `proofs/q-3-0-1.md`, `Extensions/{LocalFactor,EllFactor}.lean`, `scripts/audit_singular_moduli.py` |
 | WP-I, WP-J, WP-K | M3–M4 | not started | — | — |
-| **WP-N** the answer to Question 3.0.1 in Lean | M5 | ⏭ **current**: N1–N6 ✅ (Theorem B in any `(p+1)`-regular tree, 2026-12-03; the concrete lattice tree, 2026-12-10; the dictionary with matrices and the unconditional count `ncard_setOf_isOptimalAt_eq_localFactor`, 2026-12-12), N7a ✅ (the count for integer invariants `(d₁, d₂, x)`, 2026-12-12); in flight N7b–N7d (the global formula as a function; Theorem F over its cited inputs; the Hilbert symbol) | — | `ForMathlib/Combinatorics/SimpleGraph/Tree/`, `QuadraticOrder/Extensions/` |
+| **WP-N** the answer to Question 3.0.1 in Lean | M5 | ⏭ **current**: N1–N6 ✅ (Theorem B in any `(p+1)`-regular tree, 2026-12-03; the concrete lattice tree, 2026-12-10; the dictionary with matrices and the unconditional count `ncard_setOf_isOptimalAt_eq_localFactor`, 2026-12-12), N7a–N7b ✅ (the count for integer invariants `(d₁, d₂, x)`; the right-hand side of Theorem F as a function pinned to class-polynomial resultants, 2026-12-12); in flight N7c–N7d (Theorem F over its cited inputs; the Hilbert symbol) | — | `ForMathlib/Combinatorics/SimpleGraph/Tree/`, `QuadraticOrder/Extensions/` |
 | WP-M `𝔾_a`/`𝔾_m`/`ℙ¹` observation | M4 | counting statement proved (2026-12-02, item L3 of WP-L); the torsor structure is prose only | — | `InvertibleCount/Torus.lean` |
 
 Total: **0 `sorry`s.** The 25 frozen stubs of WP-0 are all proved; `check_frozen`-style
@@ -830,9 +830,9 @@ N1–N4. `Set.ncard` is an acceptable way to state the counts. A hypothesis `0 <
     any pair of matrices over `ℤ_p` with invariants `(d₁, d₂, x)` (`HasInvariants`),
     `4m = d₁d₂ − x²`, `m ≠ 0`, the number of common optimal vertices is
     `localFactor p t₁ w₁ t₂ w₂ (padicValInt p m)`.
-  - **N7b, the right-hand side of Theorems A and F as a function** (in flight;
+  - [x] **N7b, the right-hand side of Theorems A and F as a function** (2026-12-12;
     `Extensions/GlobalFormula.lean`, `GlobalFormulaVectors.lean`,
-    `scripts/gen_global_vectors.py`). `valuationFormula d₁ d₂ ℓ : ℕ` is `W₁W₂` times the
+    `scripts/gen_global_vectors.py`; 227 rows, no row disagrees with the oracle). `valuationFormula d₁ d₂ ℓ : ℕ` is `W₁W₂` times the
     right-hand side of Theorem F — Hilbert symbol on integers (`hilbertSym`), `N_p(m_x)`
     (`localFactorAt`), `ellFactor`, the term `H` — pinned by `decide` to a table of
     `8 v_ℓ(J(d₁, d₂))` computed by PARI from class-polynomial resultants. Done when the
