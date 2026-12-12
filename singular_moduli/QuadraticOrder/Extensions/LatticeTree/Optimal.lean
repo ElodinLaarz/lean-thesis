@@ -28,21 +28,23 @@ distances), stated in the rooted lattice tree of `LatticeTree/Basic.lean`.
   both are optimally embedded is `localFactor`.  This is Theorem B
   (`ncard_setOf_distTo_eq_localFactor`) read through the dictionary
 * `TreeDictionary p` — the statement that the dictionary and the position hold for
-  every pair of matrices with non-zero commutator determinant; a `Prop`, not a theorem
+  every pair of matrices with non-zero commutator determinant; a `Prop`, proved as
+  `treeDictionary` in `LatticeTree/Dictionary.lean`
 * `ncard_setOf_isOptimalAt_eq_localFactor_of_treeDictionary` — the count, given
   `TreeDictionary p`
 
 **Proof strategy.** Nothing deep: the two theorems are Theorem B after rewriting
 "optimally embedded" as "at distance `w` from the locus".  The content is in
-`TreeDictionary p`, whose proof is stage N6 of the work plan.
+`TreeDictionary p`, which is proved in `LatticeTree/Dictionary.lean` (`treeDictionary`);
+the count with no hypothesis is `ncard_setOf_isOptimalAt_eq_localFactor` there.
 
 **Divergence from thesis.** Not in the thesis.  The matrices are taken with entries in
 `ℤ_p`, that is, the root of the tree is a vertex whose order contains both `ℤ_p[τ₁]` and
 `ℤ_p[τ₂]`; the companion explains why this loses nothing.  The integer
 `m = (d₁d₂ − x²)/4` of the companion is `det (τ₁ τ₂ − τ₂ τ₁)`.
 
-**Status.** WP-N, N6: definitions and the conditional count.  `TreeDictionary p` is the
-open target.
+**Status.** WP-N, N6: definitions and the conditional count, proved.  `TreeDictionary p`
+is proved in `LatticeTree/Dictionary.lean`.
 -/
 
 namespace QuadraticOrder
@@ -114,7 +116,7 @@ of `proofs/q-3-0-1.md`), as a statement about the lattice tree at `p`: two matri
 type `t_i`, and with `m = det (τ₁ τ₂ − τ₂ τ₁) ≠ 0`, have loci of types `t₁`, `t₂` in the
 relative position prescribed by `v_p(m)`.
 
-This is a `Prop`, not a theorem: it is the target of stage N6 of the work plan. -/
+This is a `Prop`; its proof is `treeDictionary` in `LatticeTree/Dictionary.lean`. -/
 def TreeDictionary (p : ℕ) [Fact p.Prime] : Prop :=
   ∀ (τ₁ τ₂ : Matrix (Fin 2) (Fin 2) ℤ_[p]) (t₁ t₂ : LocusType) (w₁ w₂ : ℕ) (D₁ D₂ : ℤ_[p]),
     matrixDisc τ₁ = (p : ℤ_[p]) ^ (2 * w₁) * D₁ → IsFundamentalAt p D₁ t₁ →

@@ -820,7 +820,34 @@ N1–N4. `Set.ncard` is an acceptable way to state the counts. A hypothesis `0 <
   to integral matrices, and that such a pair exists exactly when the Hilbert symbol
   `(d₁, −m)_p` is `1`, are argued in prose only (`proofs/q-3-0-1.md`, Part 1) and belong
   to N7.
-- [ ] **N7**, **N8**
+- [ ] **N7** — **design (2026-12-12).** Three stages, in this order.
+  - **N7a, the count in terms of `(d₁, d₂, x)`** (provable now, short).
+    (1) The polynomial identity `4 det(τ₁τ₂ − τ₂τ₁) = disc τ₁ · disc τ₂ − x²` with
+    `x = 2 tr(τ₁τ₂) − tr τ₁ tr τ₂`, so that `m = (d₁d₂ − x²)/4` of the companion is the
+    commutator determinant. (2) `IsFundamentalAt p (D : ℤ_[p]) t` for an integer `D` in
+    terms of integer conditions (Legendre symbol for odd `p`; `D` modulo `8`, `16` for
+    `p = 2`). (3) The count restated for integers: for `d_i = p^(2w_i) D_i`, any pair of
+    matrices over `ℤ_p` with discriminants `d_i` and invariant `x`, `m ≠ 0`: the number
+    of common optimal vertices is `localFactor p t₁ w₁ t₂ w₂ (v_p(m))`.
+  - **N7b, the right-hand side of Theorems A and F as a function** (definitions and
+    data, no cited input needed). Port `predict_uniform` of
+    `scripts/audit_singular_moduli.py` to Lean — Hilbert symbol on integers, `N_p(m_x)`,
+    `ellFactor`, the term `H` — as a computable `ℕ`-valued function of `(d₁, d₂, ℓ)`, and
+    pin it by `decide` to a table of `v_ℓ(J(d₁, d₂))` computed from class-polynomial
+    resultants by the audit script. Done when the table covers every regime of the
+    theorem (ℓ prime to both conductors, dividing one, dividing both; ℓ = 2).
+  - **N7c, Theorems A and F as conditional statements.** Blocked on a decision of the
+    author: `J(d₁, d₂)` cannot be defined on the pin (no CM theory, no class
+    polynomials), so a statement "over cited inputs" needs a choice of what the inputs
+    are (the Lauter–Viray reduction to pairs of embeddings into maximal orders of
+    `B_{ℓ,∞}`, the local–global principle for those orders, Gross–Keating). Cheapest
+    assumption to relax: take `J` through an abstract structure carrying exactly these
+    three inputs as fields; the provable content is then the product formula over `p`.
+  - What stays in prose after N7a–b: that the vertices of the rooted tree are all the
+    maximal orders of `M₂(ℚ_p)` containing the two orders up to the choices made in
+    `proofs/q-3-0-1.md`, Part 1, and that a pair with invariants `(d₁, d₂, x)` exists
+    over `ℤ_p` exactly when `(d₁, −m)_p = 1`.
+- [ ] **N8**
 
 ### WP-J, WP-K, WP-M
 

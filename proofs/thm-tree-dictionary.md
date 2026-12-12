@@ -730,7 +730,6 @@ $p \in \{2, 3, 5, 7\}$, every pair of types and every position that occurs, no m
 | Theorem 1 | `QuadraticOrder.ncard_setOf_isOptimalAt_eq_localFactor_of_inPosition` |
 | Theorems 2 and 3, as a statement | `QuadraticOrder.TreeDictionary` (a `Prop`; its proof is `QuadraticOrder.treeDictionary`, row *Theorem 3*) |
 | the count, given that statement | `QuadraticOrder.ncard_setOf_isOptimalAt_eq_localFactor_of_treeDictionary` |
-
 | (1.1) basis, determinant | `QuadraticOrder.LatticeVertex.basis`, `QuadraticOrder.LatticeVertex.mem_lattice_iff`, `QuadraticOrder.LatticeVertex.det_basis_fin`, `QuadraticOrder.LatticeVertex.det_basis_inf`, `QuadraticOrder.LatticeVertex.exists_det_basis`, `QuadraticOrder.LatticeVertex.det_basis_sq` |
 | directions, $E_P$, $\nu_P(v)$ | `Option (ZMod p)` (`none` is $\infty$), `QuadraticOrder.dirMatrix`, `QuadraticOrder.LatticeVertex.child`, `QuadraticOrder.LatticeVertex.nbr` |
 | (1.2) | `QuadraticOrder.LatticeVertex.adj_nbr`, `QuadraticOrder.LatticeVertex.nbr_injective`, `QuadraticOrder.LatticeVertex.range_nbr`, `QuadraticOrder.LatticeVertex.adj_iff_exists_nbr` |

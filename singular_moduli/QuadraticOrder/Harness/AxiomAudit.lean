@@ -440,13 +440,13 @@ assert_standard_axioms
   LatticeVertex.axis LatticeVertex.axis_injective LatticeVertex.adj_axis
   isLocus_range_axis
 
-/-! ## WP-N: the dictionary with matrices (N6), in progress
+/-! ## WP-N: the dictionary with matrices (N6)
 
 `proofs/infra-tree-potential.md`: walks without backtracking in a tree are geodesics; a
 convex set whose points all have `deg t` neighbours in it is a locus of type `t`; the
 potential lemma.  `proofs/thm-tree-dictionary.md`: the count of simultaneous optimal
-embeddings, conditional on the dictionary (`TreeDictionary p` is a `Prop`, not a
-theorem); the step formula for the height of a matrix, its three local properties, and
+embeddings, conditional on the dictionary (`TreeDictionary p`, proved further down);
+the step formula for the height of a matrix, its three local properties, and
 the locus of a matrix (a vertex, an edge or a line, with height `w` minus the distance
 to it); optimal embedding is height zero, hence the dictionary for one matrix
 (`hasLocus_heightLocus`). -/
@@ -481,5 +481,7 @@ assert_standard_axioms
   position_of_disjoint inter_eq_singleton_of_valuation_eq false_of_vertex_of_ne_vertex
   heightLocus_subset_of_edge add_two_le_valuation_of_edge_edge inPosition_heightLocus
   inPosition_heightLocus_valuation treeDictionary ncard_setOf_isOptimalAt_eq_localFactor
+  two_mul_le_valuation_of_mem_inter HasForm.exists_conj_diagonal
+  ncard_heightLocus_inter_of_line_line
 
 end QuadraticOrder
