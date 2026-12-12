@@ -34,14 +34,28 @@ Formalization of *Singular Moduli and the Ideal Class Group*
   `det(τ₁τ₂ − τ₂τ₁)` (`ncard_setOf_isOptimalAt_eq_localFactor`, every prime including
   `2`). The same count is stated for integer invariants `(d₁, d₂, x)`, with
   `m = (d₁d₂ − x²)/4` in place of the determinant
-  (`ncard_setOf_isOptimalAt_eq_localFactor_of_pairInvariant`). The right-hand side of
-  Theorem F is a computable function `valuationFormula d₁ d₂ ℓ`, and 227 of its values
-  are proved by `decide` to equal `8 v_ℓ(J(d₁, d₂))` as computed by PARI from the
-  resultant of the class polynomials (`Extensions/GlobalFormulaVectors.lean`). Not in
-  Lean: Theorems A and F themselves, which rest on cited geometry.
-- **In progress:** Theorem F as a Lean statement over its cited inputs, and the proof
-  that the computable Hilbert symbol decides when a local pair of matrices exists. Then a
-  readable rewrite of the prose, with the Lean correspondence in an appendix. See
+  (`ncard_setOf_isOptimalAt_eq_localFactor_of_pairInvariant`), and for two discriminants
+  with their local data computed by functions. The condition on the Hilbert symbol in
+  the factor is proved to be the right one: the symbol given by the explicit formulas is
+  `1` exactly when `z² = ax² + by²` has a nonzero solution in `ℤ_p`
+  (`hilbertSym_eq_one_iff`, every prime), and a pair of matrices over `ℤ_p` with
+  invariants `(d₁, d₂, x)` exists exactly when `(d₁, −m)_p = 1`
+  (`exists_hasInvariants_iff`). Hence the factor `N_p(m_x)` of the formula, a function
+  computed from `d₁, d₂, x, p`, **is** the number of common optimal vertices of every
+  such pair, and `0` when there is none (`localCount_eq_localFactorAt`). The right-hand
+  side of Theorem F is a computable function `valuationFormula d₁ d₂ ℓ`, and 227 of its
+  values are proved by `decide` to equal `8 v_ℓ(J(d₁, d₂))` as computed by PARI from the
+  resultant of the class polynomials (`Extensions/GlobalFormulaVectors.lean`). Theorem F
+  is proved **over its cited inputs**: the three statements quoted from the literature
+  are the fields of a structure (`TheoremFInputs`; hypotheses, never axioms), and for
+  every such system the valuation is the function above
+  (`TheoremFInputs.valuation_eq_valuationFormulaRat`); the hypotheses are shown to be
+  consistent (`TheoremFInputs.nonempty`). Not in Lean: the cited inputs themselves
+  (the geometry of [LV15b], quasi-canonical liftings, the Gross–Keating formula) — so
+  Theorem F as a statement about `J(d₁, d₂)` is not a Lean theorem — and the derivation
+  of the factor at `ℓ` (Lemma G), whose closed form is a definition checked on a grid.
+- **Next:** Lemma G and Proposition D in Lean (WP-N, stage N8), and a readable rewrite
+  of the prose with the Lean correspondence in an appendix. See
   [WORKPLAN.md](WORKPLAN.md), WP-N.
 
 ## Orientation

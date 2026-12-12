@@ -47,7 +47,7 @@ Mathlib `v4.28.0`, 2379 jobs, **no warnings** (there is no `sorry` left).
 | WP-D localization (Lem 3.2.2/7/8), invertible ⟺ locally principal | M1 | ✅ done (2026-12-02) | — | `Localization/{Basic,PrincipalMin,PrincipalEq}.lean`, `Index/Invertible.lean`, `ForMathlib/RingTheory/Ideal/LocallyPrincipal.lean` |
 | WP-L Question 3.0.1 | M4 | answered in prose + audited, for every prime and every pair of conductors (Theorem F, 2026-12-02); closed forms defined in Lean | — | `proofs/q-3-0-1.md`, `Extensions/{LocalFactor,EllFactor}.lean`, `scripts/audit_singular_moduli.py` |
 | WP-I, WP-J, WP-K | M3–M4 | not started | — | — |
-| **WP-N** the answer to Question 3.0.1 in Lean | M5 | ⏭ **current**: N1–N6 ✅ (Theorem B in any `(p+1)`-regular tree, 2026-12-03; the concrete lattice tree, 2026-12-10; the dictionary with matrices and the unconditional count `ncard_setOf_isOptimalAt_eq_localFactor`, 2026-12-12), N7a–N7b ✅ (the count for integer invariants `(d₁, d₂, x)`; the right-hand side of Theorem F as a function pinned to class-polynomial resultants, 2026-12-12); in flight N7c–N7d (Theorem F over its cited inputs; the Hilbert symbol) | — | `ForMathlib/Combinatorics/SimpleGraph/Tree/`, `QuadraticOrder/Extensions/` |
+| **WP-N** the answer to Question 3.0.1 in Lean | M5 | ⏭ **current**: N1–N6 ✅ (Theorem B in any `(p+1)`-regular tree, 2026-12-03; the concrete lattice tree, 2026-12-10; the dictionary with matrices and the unconditional count `ncard_setOf_isOptimalAt_eq_localFactor`, 2026-12-12), N7 ✅ (2026-12-12: the count for integer invariants `(d₁, d₂, x)` and for two discriminants; the right-hand side of Theorem F as a function pinned to class-polynomial resultants; the Hilbert symbol criterion at every prime; a local pair exists iff the symbol is `1`; `localCount_eq_localFactorAt`: the factor `N_p(m_x)` is the number of common optimal vertices; Theorem F over its cited inputs, which are hypotheses and are shown consistent); next N8 (Lemma G, Proposition D) | — | `ForMathlib/Combinatorics/SimpleGraph/Tree/`, `QuadraticOrder/Extensions/` |
 | WP-M `𝔾_a`/`𝔾_m`/`ℙ¹` observation | M4 | counting statement proved (2026-12-02, item L3 of WP-L); the torsor structure is prose only | — | `InvertibleCount/Torus.lean` |
 
 Total: **0 `sorry`s.** The 25 frozen stubs of WP-0 are all proved; `check_frozen`-style
@@ -820,7 +820,7 @@ N1–N4. `Set.ncard` is an acceptable way to state the counts. A hypothesis `0 <
   to integral matrices, and that such a pair exists exactly when the Hilbert symbol
   `(d₁, −m)_p` is `1`, are argued in prose only (`proofs/q-3-0-1.md`, Part 1) and belong
   to N7.
-- [ ] **N7** — **design (2026-12-12).** Stages N7a–N7d.
+- [x] **N7** — done 2026-12-12. Stages N7a–N7e.
   - [x] **N7a, the count in terms of `(d₁, d₂, x)`** (2026-12-12;
     `LatticeTree/Invariants.lean`). `four_mul_det_comm`:
     `4 det(τ₁τ₂ − τ₂τ₁) = disc τ₁ · disc τ₂ − x²` with `x = 2 tr(τ₁τ₂) − tr τ₁ tr τ₂`
@@ -839,8 +839,8 @@ N1–N4. `Set.ncard` is an acceptable way to state the counts. A hypothesis `0 <
     table covers every regime of the theorem (ℓ prime to both conductors, dividing one,
     dividing both; ℓ = 2). A row that disagrees with the oracle is reported, never
     adjusted.
-  - **N7c, the count for two discriminants, and Theorem F over its cited inputs**
-    (`Extensions/GlobalCount.lean`, `Extensions/TheoremF.lean`;
+  - [x] **N7c, the count for two discriminants, and Theorem F over its cited inputs**
+    (2026-12-12; `Extensions/GlobalCount.lean`, `Extensions/TheoremF.lean`;
     `proofs/thm-global-count.md`). **Decision (2026-12-12, by the agent, the author was
     asked and had not answered; cheap to overturn):** `J(d₁, d₂)` cannot be defined on
     the pin, so Theorem F is stated for an abstract structure whose fields are exactly
@@ -856,7 +856,15 @@ N1–N4. `Set.ncard` is an acceptable way to state the counts. A hypothesis `0 <
     computable Hilbert symbol does not change when an argument is multiplied by the
     square of an integer prime to `p`. Theorem A is the case `ℓ ∤ f₁` of Theorem F and is
     not stated separately.
-  - **N7d, the Hilbert symbol** (`Extensions/HilbertSymbol.lean`,
+    Result: `TheoremFInputs.valuation_eq_valuationFormulaRat` and
+    `TheoremFInputs.unitCount_mul_valuation` — for every system of inputs the valuation
+    is the function of N7b. No claim of the design was false. One difference from the
+    statement in `proofs/q-3-0-1.md`: the index condition `IsSupersingularIndex` has,
+    besides the Hilbert condition, the three conditions that the function of N7b tests
+    (`ℓ ∣ m̃`, `ℓ` split in neither field). They follow from the Hilbert condition for an
+    actual pair of orders; that implication is not proved in Lean.
+  - [x] **N7d, the Hilbert symbol** (2026-12-12; `Extensions/HilbertSymbol.lean` and
+    `Extensions/HilbertSymbol/`, `LatticeTree/PairDescent.lean`,
     `LatticeTree/LocalPair.lean`; `proofs/thm-local-pair.md`). The hardest item left in
     the counting problem. (1) The classical criterion: for nonzero integers `a`, `b`,
     `hilbertSym p a b = 1` if and only if `z² = a x² + b y²` has a nonzero solution in
@@ -865,9 +873,37 @@ N1–N4. `Set.ncard` is an acceptable way to state the counts. A hypothesis `0 <
     and only if `hilbertSym p d₁ (−m) = 1`. With (2), `localFactorAt d₁ d₂ x p` — the
     `N_p(m_x)` of Definition 1, Hilbert condition included — is the number of common
     optimal vertices of every such pair, and it is `0` when there is none.
+    Result: `hilbertSym_eq_one_iff` (every prime, `p = 2` by explicit witnesses in
+    `ℤ_[2]`) and `exists_hasInvariants_iff`. The converse of (2) was not proved by the
+    route planned (an order in `M₂(ℚ_p)` conjugated into a maximal order) but by a descent
+    inside `ℤ_p`: a zero of `Z² = d₁X² − mY²` gives a pair with invariants
+    `(c₁²d₁, c₂²d₂, c₁c₂x)`, and one step removes a factor `p²` (`ExistsPair.descent`).
+    `scripts/audit_hilbert_symbol.py`: 1352 pairs, no disagreement with a search for
+    zeros.
+  - [x] **N7e, the local factor is the count** (2026-12-12; `Extensions/LocalCount.lean`;
+    Corollary 4 of `proofs/thm-local-pair.md`). `localCount p d₁ d₂ x` — the number of
+    common optimal vertices of a chosen pair with invariants `(d₁, d₂, x)`, and `0` if
+    there is none — equals `localFactorAt d₁ d₂ x p`, and every pair has that count
+    (`localCount_eq_localFactorAt`, `LocalPair.optimalCount_eq_localCount`).
+    Consequence: `TheoremFInputs.nonempty`, the hypotheses (F1)–(F4) of N7c are
+    consistent for all `d₁, d₂` and every `ℓ` (a check of the hypotheses against each
+    other, not a statement about `J`).
   - What stays in prose after N7: that the vertices of the rooted tree are all the
-    maximal orders of `M₂(ℚ_p)`; the three cited inputs of N7c themselves.
-- [ ] **N8**
+    maximal orders of `M₂(ℚ_p)`; the three cited inputs of N7c themselves (so Theorem F,
+    as a statement about `J(d₁, d₂)`, is not a Lean theorem); the factor `ellFactor` at
+    `ℓ` is a definition checked on a grid, its derivation (Lemma G) is N8.
+- [ ] **N8** — Lemma G (the Gross–Keating invariants of the lattice spanned by the two
+  orders, which give `ellFactor`) and Proposition D (the ideal-theoretic form of the
+  count). Not started. Known obstacle for Lemma G: it is a statement about the maximal
+  order of the quaternion division algebra over `ℚ_ℓ` and its valuation, and that algebra
+  is not on the pin. Two routes to try, in this order: (a) avoid the algebra — state
+  Lemma G for an anisotropic ternary quadratic form over `ℤ_ℓ` given by its Gram matrix,
+  where the invariants are defined by valuations of diagonalized entries; the hardest
+  step is the case `ℓ = 2`, where the form need not be diagonalizable; (b) build the
+  division algebra as a cyclic algebra over the unramified quadratic extension, which
+  needs `ℚ_{ℓ²}` and is a larger piece of infrastructure. Proposition D needs N8-free
+  inputs only (the count of WP-G and the local factor) but its statement at `p = 2` is
+  still open in prose (`proofs/q-3-0-1.md`).
 
 ### WP-J, WP-K, WP-M
 

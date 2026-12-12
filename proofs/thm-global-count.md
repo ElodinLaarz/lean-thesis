@@ -359,7 +359,9 @@ with $W'$ the unit count of the discriminant of larger absolute value. $\square$
 hypotheses (F1)–(F4) are statements about elliptic curves and quaternion algebras; they
 are argued in `proofs/q-3-0-1.md`, Part 7, from the cited results (QC), (GK), (D), (C)
 listed there, and nothing in this document or in its Lean counterpart proves them.
-Neither is it shown here that a system of inputs exists. What Theorem 5 adds to Part 7
+In particular the system of inputs of `proofs/q-3-0-1.md` — the actual valuation, numbers
+of orders and intersection numbers — is not constructed; that *some* system of inputs
+exists is shown in the next remark. What Theorem 5 adds to Part 7
 is a complete verification of the arithmetic between those statements and the explicit
 right-hand side: the local data, the finiteness of the product, the Hilbert symbols,
 and the passage from $(\tilde d_1, \tilde d_2, \tilde x)$ to $(d_1, d_2, x)$.
@@ -386,9 +388,10 @@ because $\tilde x$ is a supersingular index. (In Lean the condition is tested on
 primes dividing $2\tilde d_1\tilde m$, and Proposition 4 (3) gives the others.) By
 Theorem 3 of `proofs/thm-local-pair.md`, which applies because $d_1 \ne 0$, $m \ne 0$ and
 $4m = d_1d_2 - x^2$, a pair of matrices in $M_2(\mathbb{Z}_p)$ with invariants
-$(d_1, d_2, x)$ then exists. The two statements in italics are proved in Lean; their
-combination with Theorem 3 of `proofs/thm-local-pair.md`, which gives the existence of a
-system of inputs without any hypothesis on pairs, is not in the Lean library.
+$(d_1, d_2, x)$ then exists. So a system of inputs exists for all
+$d_1, d_2 \equiv 0, 1 \pmod 4$ and every prime $\ell$, without any hypothesis on pairs.
+The two statements in italics and this conclusion are proved in Lean; the conclusion is
+in `Extensions/LocalCount.lean`, with Corollary 4 of `proofs/thm-local-pair.md`.
 
 **The conditions defining a supersingular index.** In `proofs/q-3-0-1.md` the sum of
 Theorem F is over the $\tilde x$ for which $\ell$ is the only finite prime $p$ with
@@ -444,7 +447,7 @@ edge is evaluated there and gives $\sigma_{a_1+a_2}(0) = 1$ as in case (II).
 **What is not in Lean.** The system of inputs of `proofs/q-3-0-1.md` is not constructed,
 for any $(d_1, d_2, \ell)$: the three objects $\nu$, $n$, $\iota$ of that document are
 not defined in the library. (The system of the remark *The four properties are
-consistent* is constructed, under the hypothesis stated there.) That the three
+consistent* is constructed.) That the three
 additional conditions of a supersingular index follow from the Hilbert condition is not
 proved either (see above).
 
@@ -510,7 +513,7 @@ valuation $1$.
 | Theorem 5, Step 1 | `QuadraticOrder.mul_pow_mem_admissibleX`, `QuadraticOrder.mInvariant_mul_pow` |
 | Theorem 5, Steps 3 and 4 | `QuadraticOrder.hilbertSym_neg_mInvariant_mul_pow`, `QuadraticOrder.hilbertSym_eq_one_of_hilbertNegOnlyAt`, `QuadraticOrder.finprod_optimalCount`; the list of the primes dividing $\tilde m$ has no repetition: `QuadraticOrder.nodup_primeDivisorsAux`, `QuadraticOrder.nodup_primeDivisors` |
 | Theorem 5, Steps 2 and 5 | `QuadraticOrder.TheoremFInputs.intersection_mul_orderCount` |
-| Remark *The four properties are consistent*: the symbol at $p \ne \ell$; the system of inputs | `QuadraticOrder.hilbertSym_eq_one_of_hilbertNegOnlyAt`; `QuadraticOrder.TheoremFInputs.nonempty_of_localPair` |
+| Remark *The four properties are consistent*: the symbol at $p \ne \ell$; the system of inputs, given the pairs; the system of inputs, with no hypothesis | `QuadraticOrder.hilbertSym_eq_one_of_hilbertNegOnlyAt`; `QuadraticOrder.TheoremFInputs.nonempty_of_localPair`; `QuadraticOrder.TheoremFInputs.nonempty` (`Extensions/LocalCount.lean`) |
 | **Theorem 5** | `QuadraticOrder.TheoremFInputs.valuation_eq_valuationFormulaRat` |
 | Theorem 5, the last assertion | `QuadraticOrder.TheoremFInputs.unitCount_mul_valuation` |
 | the instance of Theorem 5 in *Evidence* | four `example`s at the end of `Extensions/TheoremF.lean` |
