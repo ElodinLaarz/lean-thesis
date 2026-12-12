@@ -74,6 +74,7 @@ import QuadraticOrder.Extensions.LatticeTree.LineLine
 import QuadraticOrder.Extensions.LatticeTree.Resultant
 import QuadraticOrder.Extensions.LatticeTree.Position
 import QuadraticOrder.Extensions.LatticeTree.Dictionary
+import QuadraticOrder.Extensions.LatticeTree.Examples
 import QuadraticOrder.Harness.Enumerate
 import QuadraticOrder.Harness.Regression
 import QuadraticOrder.Harness.AxiomAudit

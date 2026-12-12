@@ -25,6 +25,7 @@ import QuadraticOrder.Extensions.Tree.Potential
 import QuadraticOrder.Extensions.LatticeTree.Optimal
 import QuadraticOrder.Extensions.LatticeTree.HeightLocus
 import QuadraticOrder.Extensions.LatticeTree.Dictionary
+import QuadraticOrder.Extensions.LatticeTree.Examples
 
 /-!
 # Axiom audit (build-time gate)
@@ -483,5 +484,13 @@ assert_standard_axioms
   inPosition_heightLocus_valuation treeDictionary ncard_setOf_isOptimalAt_eq_localFactor
   two_mul_le_valuation_of_mem_inter HasForm.exists_conj_diagonal
   ncard_heightLocus_inter_of_line_line
+
+/-! Concrete instances of the count (`LatticeTree/Examples.lean`): the hypotheses of the
+theorem are satisfiable, for each type and for `p = 3` and `p = 2`. -/
+
+assert_standard_axioms
+  ncard_setOf_isOptimalAt_three_vertex_line ncard_setOf_isOptimalAt_three_vertex_one_line
+  ncard_setOf_isOptimalAt_three_line_line ncard_setOf_isOptimalAt_two_edge_edge
+  ncard_setOf_isOptimalAt_two_edge_line
 
 end QuadraticOrder

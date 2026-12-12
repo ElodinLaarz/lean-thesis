@@ -720,6 +720,22 @@ $\square$
 defined as above, for random pairs of integer matrices: 3987 pairs with
 $p \in \{2, 3, 5, 7\}$, every pair of types and every position that occurs, no mismatch.
 
+Five instances of Theorem 3 are proved in Lean (the theorems
+`QuadraticOrder.ncard_setOf_isOptimalAt_*` of
+`singular_moduli/QuadraticOrder/Extensions/LatticeTree/Examples.lean`); they show that its
+hypotheses are satisfiable for each of the three types, for $p$ odd and for $p = 2$. Write
+$J_c = \begin{pmatrix} 0 & -c \\ 1 & 0 \end{pmatrix}$, of discriminant $-4c$, and
+$w = (w_1, w_2)$. For $p = 3$: the pair $(J_1, J_2)$ ($\mathsf{V}/\mathsf{L}$,
+$w = (0, 0)$, $m = -1$) has count $1$; the pair $(J_9, J_2)$
+($\operatorname{disc}J_9 = 3^2 \cdot (-4)$, $\mathsf{V}/\mathsf{L}$, $w = (1, 0)$,
+$m = -49$) has count $1$; and the pair $\begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}$,
+$\begin{pmatrix} 0 & 3 \\ 3 & 1 \end{pmatrix}$ (discriminants $1$ and $37$,
+$\mathsf{L}/\mathsf{L}$, $w = (0, 0)$, $m = 9$) has count $3$. For $p = 2$: the pair
+$(J_1, J_2)$ ($\mathsf{E}/\mathsf{E}$, $w = (0, 0)$, $m = -1$) has count $1$; and the pair
+$J_1$, $\begin{pmatrix} 1 & -2 \\ 1 & 0 \end{pmatrix}$ (discriminants $-4$ and $-7$,
+$\mathsf{E}/\mathsf{L}$, $w = (0, 0)$, $m = -2$) has count $2$. The enumeration of the
+script, applied to these five pairs, returns the same five counts.
+
 ## Lean correspondence
 
 | Statement | Lean |
