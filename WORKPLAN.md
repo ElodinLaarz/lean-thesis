@@ -47,7 +47,7 @@ Mathlib `v4.28.0`, 2379 jobs, **no warnings** (there is no `sorry` left).
 | WP-D localization (Lem 3.2.2/7/8), invertible ⟺ locally principal | M1 | ✅ done (2026-12-02) | — | `Localization/{Basic,PrincipalMin,PrincipalEq}.lean`, `Index/Invertible.lean`, `ForMathlib/RingTheory/Ideal/LocallyPrincipal.lean` |
 | WP-L Question 3.0.1 | M4 | answered in prose + audited, for every prime and every pair of conductors (Theorem F, 2026-12-02); closed forms defined in Lean | — | `proofs/q-3-0-1.md`, `Extensions/{LocalFactor,EllFactor}.lean`, `scripts/audit_singular_moduli.py` |
 | WP-I, WP-J, WP-K | M3–M4 | not started | — | — |
-| **WP-N** the answer to Question 3.0.1 in Lean | M5 | ⏭ **current**: N1–N5 ✅ (Theorem B in any `(p+1)`-regular tree, 2026-12-03; the concrete lattice tree, 2026-12-10); next N6, the dictionary with quadratic orders | — | `ForMathlib/Combinatorics/SimpleGraph/Tree/`, `QuadraticOrder/Extensions/` |
+| **WP-N** the answer to Question 3.0.1 in Lean | M5 | ⏭ **current**: N1–N6 ✅ (Theorem B in any `(p+1)`-regular tree, 2026-12-03; the concrete lattice tree, 2026-12-10; the dictionary with matrices and the unconditional count `ncard_setOf_isOptimalAt_eq_localFactor`, 2026-12-12); next N7, the statement layer for Theorems A and F | — | `ForMathlib/Combinatorics/SimpleGraph/Tree/`, `QuadraticOrder/Extensions/` |
 | WP-M `𝔾_a`/`𝔾_m`/`ℙ¹` observation | M4 | counting statement proved (2026-12-02, item L3 of WP-L); the torsor structure is prose only | — | `InvertibleCount/Torus.lean` |
 
 Total: **0 `sorry`s.** The 25 frozen stubs of WP-0 are all proved; `check_frozen`-style
@@ -734,7 +734,7 @@ N1–N4. `Set.ncard` is an acceptable way to state the counts. A hypothesis `0 <
   `Submodule ℤ_[p] (Fin 2 → ℤ_[p])` with its relation to the parent's lattice, the line
   `axis`, and Theorem B applied in it (`ncard_setOf_dist_root_eq_localFactor`), so the
   hypotheses of Theorem B are satisfiable. Prose: `proofs/infra-lattice-tree.md`.
-- [ ] **N6** — design after the spike. **Decision (2026-12-10, N4 has landed):
+- [x] **N6** (2026-12-12) — design after the spike. **Decision (2026-12-10, N4 has landed):
   the rooted model is adopted**; the pin bump of decision O8 stays the fallback. Stages:
   N5 the rooted tree `⊔_n ℙ¹(ℤ/p^n)` is a tree with all degrees `p + 1` (this also makes
   Theorem B non-vacuous: a concrete tree exists); N6a one quadratic order — stable
@@ -798,17 +798,28 @@ N1–N4. `Set.ncard` is an acceptable way to state the counts. A hypothesis `0 <
   Stages: N6a = height, local step, potential lemma, one-matrix theorem; N6b = the
   position; N6c = the count.
 
-  **N6 progress (2026-12-12).** N6a, proved in Lean (no `sorry`, standard axioms): the
-  potential lemma (`Tree/Potential.lean`); bases and directions (`LatticeTree/Basis.lean`);
-  content, height and the step formula (`LatticeTree/Height.lean`); the three local
-  properties, odd `p` and `p = 2` (`LatticeTree/LocalStep.lean`); and the locus of a
-  matrix — `heightLocus τ w` is a vertex, an edge or a line and
-  `height τ v = w − d(v, heightLocus τ w)` (`LatticeTree/HeightLocus.lean`). Still to do
-  in N6a: `IsOptimalAt τ v ↔ height τ v = 0` (`LatticeTree/OptimalHeight.lean`, in
-  flight), which turns the locus theorem into `HasLocus`. N6b is split in two files in
-  flight: the resultant identity (K) and every case of the position except line/line
-  (`Resultant.lean`, `Position.lean`); line/line by a diagonal basis (`LineLine.lean`).
-  N6c is the assembly `TreeDictionary p` (`Dictionary.lean`).
+  **N6 done (2026-12-12).** Proved in Lean, no `sorry`, standard axioms, every prime
+  including `p = 2`:
+  `ncard_setOf_isOptimalAt_eq_localFactor` (`LatticeTree/Dictionary.lean`) — for
+  `τ₁, τ₂ ∈ M₂(ℤ_p)` with `matrixDisc τ_i = p^(2w_i) D_i`, `D_i` fundamental at `p` of type
+  `t_i`, and `det(τ₁τ₂ − τ₂τ₁) ≠ 0`, the number of vertices of the lattice tree at which
+  both are optimally embedded is `localFactor p t₁ w₁ t₂ w₂ (v_p det(τ₁τ₂ − τ₂τ₁))`.
+  `TreeDictionary p` is now a theorem (`treeDictionary`). Files, under
+  `Extensions/LatticeTree/` unless noted: N6a — `Tree/Potential.lean` (the potential
+  lemma), `Basis.lean`, `Height.lean` (content, height, step formula), `LocalStep.lean`
+  (the three local properties), `OptimalHeight.lean` (optimal embedding is height
+  zero), `HeightLocus.lean` (`hasLocus_heightLocus`); N6b — `Resultant.lean` (the
+  commutator determinant as a resultant; `v_p(m) = 2(h₁ + h₂) + v_p(Res)` at every
+  vertex), `Position.lean` (every case of the position except the count for two lines),
+  `Diagonal.lean` and `LineLine.lean` (two lines that meet share
+  `v_p(m) − 2(w₁+w₂) + 1` vertices: Hensel, a diagonal basis, a walk); N6c —
+  `Dictionary.lean`. Concrete instances: `Examples.lean` (in flight).
+  What this does NOT contain (unchanged from the decision above): the statement is about
+  integral matrices and the vertices of the rooted tree; that the vertices are all the
+  maximal orders of `M₂(ℚ_p)`, that a pair of embeddings into `M₂(ℚ_p)` can be conjugated
+  to integral matrices, and that such a pair exists exactly when the Hilbert symbol
+  `(d₁, −m)_p` is `1`, are argued in prose only (`proofs/q-3-0-1.md`, Part 1) and belong
+  to N7.
 - [ ] **N7**, **N8**
 
 ### WP-J, WP-K, WP-M

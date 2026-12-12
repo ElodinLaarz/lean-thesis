@@ -26,14 +26,17 @@ Formalization of *Singular Moduli and the Ideal Class Group*
   liftings, given by the Gross–Keating formula (Theorem F). Together they give
   `v_ℓ(J(d₁, d₂))` for **every** pair of discriminants and every prime, including `ℓ`
   dividing both conductors. Proved in prose given cited results, not refereed, and
-  audited against class-polynomial resultants. **In Lean so far:** the count itself —
-  in every tree whose vertices all have `p + 1` neighbours, the number of vertices at
-  the prescribed distances from two loci is the closed form `localFactor`
-  (`ncard_setOf_distTo_eq_localFactor`). The identification of that tree with the
-  maximal orders of `M₂(ℚ_p)` is the next stage.
-- **Next:** the rest of the formalization of the answer to Question 3.0.1 (the tree of
-  lattices and its dictionary with orders); then a readable rewrite of the prose, with
-  the Lean correspondence in an appendix. See [WORKPLAN.md](WORKPLAN.md), WP-N.
+  audited against class-polynomial resultants. **In Lean so far:** the local counting
+  problem, with no hypothesis left — for two matrices `τ₁, τ₂ ∈ M₂(ℤ_p)` of
+  discriminants `p^(2w_i) D_i` (`D_i` fundamental at `p`) that do not commute, the
+  number of vertices of the tree of lattices at which both are optimally embedded is
+  the closed form `localFactor`, evaluated at the `p`-adic valuation of
+  `det(τ₁τ₂ − τ₂τ₁)` (`ncard_setOf_isOptimalAt_eq_localFactor`, every prime including
+  `2`). Not yet in Lean: the global statements (Theorems A and F), which rest on cited
+  geometry.
+- **Next:** Theorems A and F as Lean statements over their cited inputs; then a readable
+  rewrite of the prose, with the Lean correspondence in an appendix. See
+  [WORKPLAN.md](WORKPLAN.md), WP-N.
 
 ## Orientation
 
