@@ -460,3 +460,123 @@ requires beyond the literature is the following.
   liftings and on the Gross--Keating formula, which are cited and not re-proved; it
   does not use [LV15b].
 \end{proof}
+
+The left-hand side of Theorem~\ref{q-3-0-1-ell} is not available in Lean: there are no
+singular moduli and no class polynomials in the library. The right-hand side is an
+explicit function of $(d_1, d_2, \ell)$. The formula therefore enters the formalization
+in the following form: the right-hand side is defined as a computable function, and it
+is compared with the left-hand side on a table of values computed independently.
+
+\begin{definition}[The right-hand side as a function]
+  \label{q-3-0-1-formula-def}
+  \lean{QuadraticOrder.hilbertSym, QuadraticOrder.conductorExp,
+        QuadraticOrder.maximalDisc, QuadraticOrder.localType,
+        QuadraticOrder.admissibleX, QuadraticOrder.mInvariant,
+        QuadraticOrder.localFactorAt, QuadraticOrder.HilbertNegOnlyAt,
+        QuadraticOrder.intersectionTerm, QuadraticOrder.intersectionSum,
+        QuadraticOrder.unitCount, QuadraticOrder.formClassNumber,
+        QuadraticOrder.HasHTerm, QuadraticOrder.hTerm, QuadraticOrder.hTermScaled,
+        QuadraticOrder.valuationFormulaRat, QuadraticOrder.valuationFormula}
+  \leanok
+  \uses{q-3-0-1-def, q-3-0-1-closed-def, q-3-0-1-ell-def, q-3-0-1-ell}
+  Let $d_1 \neq d_2$ be discriminants of imaginary quadratic orders and $\ell$ a prime.
+  \begin{enumerate}
+    \item \emph{Local data.} For a discriminant $d$ and a prime $p$, let $w(p)$ be the
+      largest $k$ such that $p^{2k} \mid d$ and $d\,p^{-2k} \equiv 0, 1 \pmod 4$; this is
+      $v_p$ of the conductor. Let $\tilde d = d\,p^{-2w(p)}$, and let the type $t(p)$ be
+      $\mathsf{L}$, $\mathsf{V}$ or $\mathsf{E}$ according as
+      $\chi_{\tilde d}(p) = 1, -1, 0$. For $d = d_i$ we write $w_i(p)$, $t_i(p)$.
+    \item \emph{Hilbert symbol.} For nonzero integers $a = p^{\alpha}u$, $b = p^{\beta}v$
+      with $u, v$ prime to $p$,
+      $(a, b)_p = (-1)^{\alpha\beta(p-1)/2}\bigl(\tfrac{u}{p}\bigr)^{\beta}
+      \bigl(\tfrac{v}{p}\bigr)^{\alpha}$ if $p$ is odd, and
+      $(a, b)_2 = (-1)^{\epsilon(u)\epsilon(v) + \alpha\omega(v) + \beta\omega(u)}$ with
+      $\epsilon(u) = (u-1)/2$ and $\omega(u) = (u^2-1)/8$.
+    \item \emph{Local factor of a triple.} For an integer $x$ with $x^2 < d_1d_2$ and
+      $x \equiv d_1d_2 \pmod 2$ put $m_x = (d_1d_2 - x^2)/4$, and for a prime $p$
+      \[
+        N_p(m_x) =
+        \begin{cases}
+          N^{\mathrm{cl}}_p\bigl(t_1(p), w_1(p);\, t_2(p), w_2(p);\, v_p(m_x)\bigr)
+            & \text{if } (d_1, -m_x)_p = 1,\\
+          0 & \text{otherwise,}
+        \end{cases}
+      \]
+      with $N^{\mathrm{cl}}_p$ the function of Definition~\ref{q-3-0-1-closed-def}.
+    \item \emph{The sum.} Let $s_i = w_i(\ell)$, let $\tilde d_i = d_i\ell^{-2s_i}$, and
+      let $\delta_i = 1$ if $t_i(\ell) = \mathsf{E}$ and $\delta_i = 0$ otherwise. If
+      $t_1(\ell) = \mathsf{L}$ or $t_2(\ell) = \mathsf{L}$ put $S = 0$. Otherwise
+      \[
+        S = \sum_{\tilde x} I_\ell\bigl(\delta_1, s_1; \delta_2, s_2; v_\ell(\tilde m)\bigr)
+          \prod_{p \mid \tilde m,\ p \neq \ell} N_p\bigl(m_{\ell^{s_1+s_2}\tilde x}\bigr),
+        \qquad \tilde m = (\tilde d_1\tilde d_2 - \tilde x^2)/4,
+      \]
+      the sum over the integers $\tilde x$ with $\tilde x^2 < \tilde d_1\tilde d_2$ and
+      $\tilde x \equiv \tilde d_1\tilde d_2 \pmod 2$ such that $\ell \mid \tilde m$ and
+      $\ell$ is the only prime $p$ with $(\tilde d_1, -\tilde m)_p = -1$. Here $I_\ell$
+      is the closed form of Definition~\ref{q-3-0-1-ell-def}.
+    \item \emph{The term $H$.} Let $W(d) = 6, 4, 2$ for $d = -3$, $d = -4$, $d < -4$, and
+      let $h(d)$ be the number of reduced primitive positive definite binary quadratic
+      forms of discriminant $d$ (the class number of $\mathcal{O}_d$). If
+      $d_1/d_2 = \ell^{2k}$ with $k \neq 0$, put $H = 4h(d)/W(d)$ for the one $d$ of
+      $d_1, d_2$ of smaller absolute value; otherwise $H = 0$.
+  \end{enumerate}
+  The right-hand side of Theorem~\ref{q-3-0-1-ell} is
+  $V_\ell(d_1, d_2) = H + S \in \tfrac13\mathbb{Z}$, and we put
+  $\widehat V_\ell(d_1, d_2) = W(d_1)W(d_2)\bigl(H + S\bigr)$, which is a natural number:
+  if $H \neq 0$ and $d$ is the discriminant of smaller absolute value, $d'$ the other,
+  then $W(d_1)W(d_2)H = 4\,W(d')\,h(d)$.
+\end{definition}
+
+\begin{proposition}[The function, and the formula on a table of resultants]
+  \label{q-3-0-1-formula-table}
+  \lean{QuadraticOrder.valuationFormula_cast, QuadraticOrder.primeVal_eq_padicValNat,
+        QuadraticOrder.kroneckerSym_eq_kroneckerAtPrime, QuadraticOrder.localType_eq,
+        QuadraticOrder.mem_admissibleX, QuadraticOrder.mem_primeDivisors}
+  \leanok
+  \uses{q-3-0-1-formula-def, q-3-0-1-ell}
+  With the notation of Definition~\ref{q-3-0-1-formula-def}:
+  \begin{enumerate}
+    \item $\widehat V_\ell(d_1, d_2) = W(d_1)W(d_2)\,V_\ell(d_1, d_2)$, so that
+      Theorem~\ref{q-3-0-1-ell} is the statement
+      $8\,v_\ell\bigl(J(d_1, d_2)\bigr) = \widehat V_\ell(d_1, d_2)$ for all $d_1 \neq d_2$
+      and every prime $\ell$.
+    \item The function $\widehat V_\ell(d_1, d_2)$ can be evaluated mechanically, by
+      arithmetic that is the one of the definition: the valuation computed by repeated
+      division is $v_p$; the symbol computed by Euler's criterion is $\chi_D(p)$ of
+      the notation chapter, so that the types are the splitting types; the integers
+      $x$ that are enumerated are those with $x^2 < d_1d_2$ and
+      $x \equiv d_1d_2 \pmod 2$; and the primes found by trial division are the primes
+      dividing $m$.
+    \item (\emph{Verified on a table.}) For each of the $227$ triples $(d_1, d_2, \ell)$
+      of the table described below,
+      $8\,v_\ell\bigl(J(d_1, d_2)\bigr) = \widehat V_\ell(d_1, d_2)$, where
+      $v_\ell(J(d_1, d_2))$ is the $\ell$-adic valuation of the resultant of the class
+      polynomials of $d_1$ and $d_2$.
+  \end{enumerate}
+  The table consists of $53$ triples from $17$ ordered pairs of discriminants of class
+  number one, each pair with every prime dividing $J$ --- among them
+  $\lvert J(-3, -4)\rvert = 2^6 3^3$, $\lvert J(-3, -12)\rvert = 2^4 3^3 5^3$ and the
+  example of Gross and Zagier,
+  $\lvert J(-67, -163)\rvert = 2^{15} 3^7 5^3 7^2 \cdot 13 \cdot 139 \cdot 331$ --- and of
+  one triple for each of $174$ classes, a class being given by: $\ell = 2$, $\ell = 3$
+  or $\ell \geq 5$; which of the two conductors $\ell$ divides; the types of $d_1$ and
+  $d_2$ at $\ell$; the exponents $s_1, s_2$ (capped at $2$); whether $H \neq 0$; and,
+  when $\ell$ divides neither conductor, which of the conductors are nontrivial. In $96$
+  triples $\ell$ divides neither conductor, in $78$ exactly one, in $53$ both; $82$
+  have $\ell = 2$, of which $18$ with $2$ ramified in both fields; $40$ have
+  $H \neq 0$.
+\end{proposition}
+
+\begin{proof}
+  (1) is a computation with the three values of $W$. (2) consists of four elementary
+  statements: on the valuation; Euler's criterion
+  $\bigl(\tfrac{a}{p}\bigr) \equiv a^{(p-1)/2} \pmod p$; the bound
+  $\lvert x\rvert < \max(\lvert d_1\rvert, \lvert d_2\rvert)$ for $x^2 < d_1d_2$; and
+  the correctness of trial division. All of them are proved in Lean. For (3), the
+  valuation $v$ of the resultant is computed for each triple by a computer algebra
+  system, from the class polynomials and independently of the formula, and the
+  equality $\widehat V_\ell(d_1, d_2) = 8v$ is then checked in Lean by evaluating the
+  function. The resultants themselves are not computed in Lean, and no triple had to
+  be left out of the table.
+\end{proof}

@@ -21,36 +21,43 @@ polynomials). This file defines the right-hand side as a computable function of
 `(d₁, d₂, ℓ)`; `Extensions/GlobalFormulaVectors.lean` pins it by `decide` to values of the
 left-hand side computed independently, from resultants of class polynomials.
 
-**This file defines:**
+**This file states/proves:**
 
 * `primeVal p n` — the `p`-adic valuation of a natural number, by repeated division;
   `primeVal_eq_padicValNat` identifies it with Mathlib's `padicValNat`
 * `powMod`, `legendreEuler`, `kroneckerSym` — the Legendre symbol by Euler's criterion and
-  the splitting symbol of a discriminant at a prime;
-  `kroneckerSym_eq_kroneckerAtPrime` identifies the latter with `kroneckerAtPrime`
+  the splitting symbol of a discriminant at a prime; `powMod_eq`,
+  `legendreEuler_eq_legendreSym` and `kroneckerSym_eq_kroneckerAtPrime` identify them
+  with `a ^ e % n`, with Mathlib's `legendreSym` and with `kroneckerAtPrime`
 * `hilbertSym p a b` — the Hilbert symbol `(a, b)_p` of two nonzero integers
 * `conductorExp d p`, `maximalDisc d p`, `localType d p` — the exponent `w(p) = v_p(f)`
   of the conductor, the discriminant `d̃ = d p^(-2w)` of the order maximal at `p`, and
-  the type `t(p)` (vertex, edge, line: `p` inert, ramified, split)
-* `admissibleX d₁ d₂`, `mInvariant d₁ d₂ x` — the integers `x` of the sum and
-  `m_x = (d₁d₂ − x²)/4`
+  the type `t(p)` (vertex, edge, line: `p` inert, ramified, split); `localType_eq`
+  expresses the type through `kroneckerAtPrime`
+* `admissibleX d₁ d₂`, `mInvariant d₁ d₂ x` — the integers `x` of the sum, characterized
+  by `mem_admissibleX`, and `m_x = (d₁d₂ − x²)/4`
 * `localFactorAt d₁ d₂ x p` — the factor `N_p(m_x)` of Definition 1
-* `primeDivisors n` — the primes dividing `n`, by trial division
+* `primeDivisors n` — the primes dividing `n`, by trial division (`mem_primeDivisors`)
 * `HilbertNegOnlyAt ℓ d m` — `ℓ` is the only prime `p` with `(d, −m)_p = −1`
-* `intersectionSum d₁ d₂ ℓ` — the sum over `x̃` in Theorem F
+* `intersectionTerm d₁ d₂ ℓ x̃`, `intersectionSum d₁ d₂ ℓ` — the summand and the sum over
+  `x̃` in Theorem F
 * `unitCount d`, `formClassNumber d`, `HasHTerm`, `hTerm`, `hTermScaled` — the term `H`
 * `valuationFormulaRat d₁ d₂ ℓ : ℚ` — the right-hand side `H + ∑` itself
 * `valuationFormula d₁ d₂ ℓ : ℕ` — `W₁W₂` times the right-hand side, i.e. the predicted
   value of `8 · v_ℓ(J(d₁, d₂))`; `valuationFormula_cast` relates the two
 
-**Proof strategy.** There is no mathematics to prove here: Theorem F needs the theory of
-complex multiplication and the deformation theory of formal groups. The definitions are
-a port of the function `predict_uniform` of `scripts/audit_singular_moduli.py`, with its
+**Proof strategy.** Theorem F is not proved here: it needs the theory of complex
+multiplication and the deformation theory of formal groups. The definitions are a port
+of the function `predict_uniform` of `scripts/audit_singular_moduli.py`, with its
 helpers `hilbert`, `kronecker`, `conductor`, `local_type`, `xs`, `N_p`, `unique_bad_prime`,
 `H_uniform`; each docstring names the formula of the companion that it implements. The
-three statements that are proved tie the computable arithmetic to the existing
-definitions: `primeVal` is `padicValNat`, `kroneckerSym` is `kroneckerAtPrime` (Euler's
-criterion, `legendreSym.eq_pow`), and `valuationFormula` is `W₁W₂ · valuationFormulaRat`.
+statements that are proved tie the computable arithmetic to the existing definitions:
+`primeVal` is `padicValNat` (induction on the fuel); `kroneckerSym` is `kroneckerAtPrime`
+(Euler's criterion, `legendreSym.eq_pow`, after `powMod_eq`, repeated squaring);
+`admissibleX` lists exactly the `x` with `x² < d₁d₂` of the right parity (such an `x`
+has `|x| < max(|d₁|, |d₂|)`); `primeDivisors` lists exactly the primes dividing `n`
+(trial division: the invariant is that `n` has no prime factor below the current
+divisor); and `valuationFormula` is `W₁W₂ · valuationFormulaRat`.
 
 **Divergence from thesis.** Not in the thesis. Two points of normalization:
 
@@ -64,8 +71,9 @@ criterion, `legendreSym.eq_pow`), and `valuationFormula` is `W₁W₂ · valuati
   `ZMod`, `Nat.Prime` or `padicValNat`. On inputs that are not as in the theorem (`ℓ` not
   prime, `d_i` not a negative discriminant, `d₁ = d₂`) the functions return junk values.
 
-**Status.** Research layer (WP-N, item N7b): definitions and the three bridges above.
-Theorems A and F themselves are not formalized.
+**Status.** Research layer (WP-N, item N7b): definitions, and the bridges above proved.
+Theorems A and F themselves are not formalized; the function is pinned to resultants of
+class polynomials in `Extensions/GlobalFormulaVectors.lean`.
 -/
 
 namespace QuadraticOrder

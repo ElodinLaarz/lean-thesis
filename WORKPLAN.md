@@ -47,7 +47,7 @@ Mathlib `v4.28.0`, 2379 jobs, **no warnings** (there is no `sorry` left).
 | WP-D localization (Lem 3.2.2/7/8), invertible ⟺ locally principal | M1 | ✅ done (2026-12-02) | — | `Localization/{Basic,PrincipalMin,PrincipalEq}.lean`, `Index/Invertible.lean`, `ForMathlib/RingTheory/Ideal/LocallyPrincipal.lean` |
 | WP-L Question 3.0.1 | M4 | answered in prose + audited, for every prime and every pair of conductors (Theorem F, 2026-12-02); closed forms defined in Lean | — | `proofs/q-3-0-1.md`, `Extensions/{LocalFactor,EllFactor}.lean`, `scripts/audit_singular_moduli.py` |
 | WP-I, WP-J, WP-K | M3–M4 | not started | — | — |
-| **WP-N** the answer to Question 3.0.1 in Lean | M5 | ⏭ **current**: N1–N6 ✅ (Theorem B in any `(p+1)`-regular tree, 2026-12-03; the concrete lattice tree, 2026-12-10; the dictionary with matrices and the unconditional count `ncard_setOf_isOptimalAt_eq_localFactor`, 2026-12-12); next N7, the statement layer for Theorems A and F | — | `ForMathlib/Combinatorics/SimpleGraph/Tree/`, `QuadraticOrder/Extensions/` |
+| **WP-N** the answer to Question 3.0.1 in Lean | M5 | ⏭ **current**: N1–N6 ✅ (Theorem B in any `(p+1)`-regular tree, 2026-12-03; the concrete lattice tree, 2026-12-10; the dictionary with matrices and the unconditional count `ncard_setOf_isOptimalAt_eq_localFactor`, 2026-12-12), N7a ✅ (the count for integer invariants `(d₁, d₂, x)`, 2026-12-12); in flight N7b–N7d (the global formula as a function; Theorem F over its cited inputs; the Hilbert symbol) | — | `ForMathlib/Combinatorics/SimpleGraph/Tree/`, `QuadraticOrder/Extensions/` |
 | WP-M `𝔾_a`/`𝔾_m`/`ℙ¹` observation | M4 | counting statement proved (2026-12-02, item L3 of WP-L); the torsor structure is prose only | — | `InvertibleCount/Torus.lean` |
 
 Total: **0 `sorry`s.** The 25 frozen stubs of WP-0 are all proved; `check_frozen`-style
@@ -820,33 +820,53 @@ N1–N4. `Set.ncard` is an acceptable way to state the counts. A hypothesis `0 <
   to integral matrices, and that such a pair exists exactly when the Hilbert symbol
   `(d₁, −m)_p` is `1`, are argued in prose only (`proofs/q-3-0-1.md`, Part 1) and belong
   to N7.
-- [ ] **N7** — **design (2026-12-12).** Three stages, in this order.
-  - **N7a, the count in terms of `(d₁, d₂, x)`** (provable now, short).
-    (1) The polynomial identity `4 det(τ₁τ₂ − τ₂τ₁) = disc τ₁ · disc τ₂ − x²` with
-    `x = 2 tr(τ₁τ₂) − tr τ₁ tr τ₂`, so that `m = (d₁d₂ − x²)/4` of the companion is the
-    commutator determinant. (2) `IsFundamentalAt p (D : ℤ_[p]) t` for an integer `D` in
-    terms of integer conditions (Legendre symbol for odd `p`; `D` modulo `8`, `16` for
-    `p = 2`). (3) The count restated for integers: for `d_i = p^(2w_i) D_i`, any pair of
-    matrices over `ℤ_p` with discriminants `d_i` and invariant `x`, `m ≠ 0`: the number
-    of common optimal vertices is `localFactor p t₁ w₁ t₂ w₂ (v_p(m))`.
-  - **N7b, the right-hand side of Theorems A and F as a function** (definitions and
-    data, no cited input needed). Port `predict_uniform` of
-    `scripts/audit_singular_moduli.py` to Lean — Hilbert symbol on integers, `N_p(m_x)`,
-    `ellFactor`, the term `H` — as a computable `ℕ`-valued function of `(d₁, d₂, ℓ)`, and
-    pin it by `decide` to a table of `v_ℓ(J(d₁, d₂))` computed from class-polynomial
-    resultants by the audit script. Done when the table covers every regime of the
-    theorem (ℓ prime to both conductors, dividing one, dividing both; ℓ = 2).
-  - **N7c, Theorems A and F as conditional statements.** Blocked on a decision of the
-    author: `J(d₁, d₂)` cannot be defined on the pin (no CM theory, no class
-    polynomials), so a statement "over cited inputs" needs a choice of what the inputs
-    are (the Lauter–Viray reduction to pairs of embeddings into maximal orders of
-    `B_{ℓ,∞}`, the local–global principle for those orders, Gross–Keating). Cheapest
-    assumption to relax: take `J` through an abstract structure carrying exactly these
-    three inputs as fields; the provable content is then the product formula over `p`.
-  - What stays in prose after N7a–b: that the vertices of the rooted tree are all the
-    maximal orders of `M₂(ℚ_p)` containing the two orders up to the choices made in
-    `proofs/q-3-0-1.md`, Part 1, and that a pair with invariants `(d₁, d₂, x)` exists
-    over `ℤ_p` exactly when `(d₁, −m)_p = 1`.
+- [ ] **N7** — **design (2026-12-12).** Stages N7a–N7d.
+  - [x] **N7a, the count in terms of `(d₁, d₂, x)`** (2026-12-12;
+    `LatticeTree/Invariants.lean`). `four_mul_det_comm`:
+    `4 det(τ₁τ₂ − τ₂τ₁) = disc τ₁ · disc τ₂ − x²` with `x = 2 tr(τ₁τ₂) − tr τ₁ tr τ₂`
+    (`pairInvariant`); `isFundamentalAt_intCast_iff`: the type of an integer at `p` by
+    integer conditions (`IsFundamentalAtInt`, decidable); and
+    `ncard_setOf_isOptimalAt_eq_localFactor_of_pairInvariant`: for `d_i = p^(2w_i) D_i`,
+    any pair of matrices over `ℤ_p` with invariants `(d₁, d₂, x)` (`HasInvariants`),
+    `4m = d₁d₂ − x²`, `m ≠ 0`, the number of common optimal vertices is
+    `localFactor p t₁ w₁ t₂ w₂ (padicValInt p m)`.
+  - **N7b, the right-hand side of Theorems A and F as a function** (in flight;
+    `Extensions/GlobalFormula.lean`, `GlobalFormulaVectors.lean`,
+    `scripts/gen_global_vectors.py`). `valuationFormula d₁ d₂ ℓ : ℕ` is `W₁W₂` times the
+    right-hand side of Theorem F — Hilbert symbol on integers (`hilbertSym`), `N_p(m_x)`
+    (`localFactorAt`), `ellFactor`, the term `H` — pinned by `decide` to a table of
+    `8 v_ℓ(J(d₁, d₂))` computed by PARI from class-polynomial resultants. Done when the
+    table covers every regime of the theorem (ℓ prime to both conductors, dividing one,
+    dividing both; ℓ = 2). A row that disagrees with the oracle is reported, never
+    adjusted.
+  - **N7c, the count for two discriminants, and Theorem F over its cited inputs**
+    (`Extensions/GlobalCount.lean`, `Extensions/TheoremF.lean`;
+    `proofs/thm-global-count.md`). **Decision (2026-12-12, by the agent, the author was
+    asked and had not answered; cheap to overturn):** `J(d₁, d₂)` cannot be defined on
+    the pin, so Theorem F is stated for an abstract structure whose fields are exactly
+    the statements quoted from the literature — the reduction of `v_ℓ(J)` to a sum over
+    `x̃` of (intersection number) × (number of maximal orders), the local–global
+    description of that number as a product over `p ≠ ℓ` of counts of vertices, and the
+    Gross–Keating value of the intersection number. They are hypotheses, never `axiom`s.
+    The Lean proof then supplies what is ours: (1) for a discriminant `d` and a prime
+    `p`, `d = p^(2w) d̃` with `w = conductorExp d p` and `d̃ = maximalDisc d p` of the type
+    `localType d p`; (2) hence the count of N7a is
+    `localFactor p (localType d₁ p) (conductorExp d₁ p) … (v_p(m_x))`; (3) the factor is
+    `1` at the primes not dividing `m_x`, so the product over `p ≠ ℓ` is finite; (4) the
+    computable Hilbert symbol does not change when an argument is multiplied by the
+    square of an integer prime to `p`. Theorem A is the case `ℓ ∤ f₁` of Theorem F and is
+    not stated separately.
+  - **N7d, the Hilbert symbol** (`Extensions/HilbertSymbol.lean`,
+    `LatticeTree/LocalPair.lean`; `proofs/thm-local-pair.md`). The hardest item left in
+    the counting problem. (1) The classical criterion: for nonzero integers `a`, `b`,
+    `hilbertSym p a b = 1` if and only if `z² = a x² + b y²` has a nonzero solution in
+    `ℤ_p` (odd `p`, then `p = 2`). (2) For `d_i ≡ 0, 1 (mod 4)`, `4m = d₁d₂ − x²`,
+    `d₁ m ≠ 0`: a pair of matrices over `ℤ_p` with invariants `(d₁, d₂, x)` exists if
+    and only if `hilbertSym p d₁ (−m) = 1`. With (2), `localFactorAt d₁ d₂ x p` — the
+    `N_p(m_x)` of Definition 1, Hilbert condition included — is the number of common
+    optimal vertices of every such pair, and it is `0` when there is none.
+  - What stays in prose after N7: that the vertices of the rooted tree are all the
+    maximal orders of `M₂(ℚ_p)`; the three cited inputs of N7c themselves.
 - [ ] **N8**
 
 ### WP-J, WP-K, WP-M

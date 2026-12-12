@@ -23,6 +23,8 @@ integer `m`.
   matrices over a commutative ring
 * `IsFundamentalAtInt p D t` — the integer `D` is of type `t` at `p`: a condition on the
   Legendre symbol for odd `p`, and on `D` modulo `8` or `16` for `p = 2`; it is decidable
+* `HasInvariants τ₁ τ₂ d₁ d₂ x` — the pair `(τ₁, τ₂)` of matrices over `ℤ_p` has
+  discriminants `d₁`, `d₂` and invariant `x`
 
 **and proves:**
 
@@ -44,6 +46,8 @@ integer `m`.
 * `det_comm_eq_intCast` — `det (τ₁ τ₂ - τ₂ τ₁) = m` when `4 m = d₁ d₂ - x²`
 * `ncard_setOf_isOptimalAt_eq_localFactor_of_pairInvariant` — the count for integer
   invariants, with the `p`-adic valuation `padicValInt p m` of the integer `m`
+* `HasInvariants.symm`, `HasInvariants.ncard_setOf_isOptimalAt` — the same count for a
+  pair that has invariants `(d₁, d₂, x)`
 * two instances of the count, as `example`s: `p = 3` with a conductor, and `p = 2`
 
 **Proof strategy.** As in the companion.  The identities (8.1) and (8.2) hold over every
@@ -358,6 +362,32 @@ theorem ncard_setOf_isOptimalAt_eq_localFactor_of_pairInvariant
   -- Theorem 3, with (8.4) for the types and (8.3) for the valuation of `m`
   rw [ncard_setOf_isOptimalAt_eq_localFactor h₁ ((isFundamentalAt_intCast_iff D₁ t₁).mpr hD₁)
     h₂ ((isFundamentalAt_intCast_iff D₂ t₂).mpr hD₂) hne, hdet, valuation_intCast]
+
+/-- The pair `(τ₁, τ₂)` of matrices over `ℤ_p` **has invariants `(d₁, d₂, x)`**
+(`proofs/thm-tree-dictionary.md`, *In terms of `(d₁, d₂, x)`*): the discriminants of
+`τ₁` and `τ₂` are the integers `d₁` and `d₂`, and `2 tr(τ₁ τ₂) - tr τ₁ tr τ₂` is the
+integer `x`.  These are the three numbers by which `proofs/q-3-0-1.md` indexes a pair of
+embeddings. -/
+def HasInvariants (τ₁ τ₂ : Matrix (Fin 2) (Fin 2) ℤ_[p]) (d₁ d₂ x : ℤ) : Prop :=
+  matrixDisc τ₁ = (d₁ : ℤ_[p]) ∧ matrixDisc τ₂ = (d₂ : ℤ_[p]) ∧
+    pairInvariant τ₁ τ₂ = (x : ℤ_[p])
+
+/-- Exchanging the two matrices exchanges `d₁` and `d₂` and keeps `x`. -/
+theorem HasInvariants.symm (h : HasInvariants τ₁ τ₂ d₁ d₂ x) :
+    HasInvariants τ₂ τ₁ d₂ d₁ x :=
+  ⟨h.2.1, h.1, by rw [pairInvariant_comm]; exact h.2.2⟩
+
+/-- **The count for a pair with invariants `(d₁, d₂, x)`**: the statement of
+`ncard_setOf_isOptimalAt_eq_localFactor_of_pairInvariant` with the three hypotheses on
+the matrices gathered in `HasInvariants`. -/
+theorem HasInvariants.ncard_setOf_isOptimalAt (h : HasInvariants τ₁ τ₂ d₁ d₂ x)
+    (hd₁ : d₁ = (p : ℤ) ^ (2 * w₁) * D₁) (hD₁ : IsFundamentalAtInt p D₁ t₁)
+    (hd₂ : d₂ = (p : ℤ) ^ (2 * w₂) * D₂) (hD₂ : IsFundamentalAtInt p D₂ t₂)
+    (hm : 4 * m = d₁ * d₂ - x ^ 2) (hm0 : m ≠ 0) :
+    {v | IsOptimalAt τ₁ v ∧ IsOptimalAt τ₂ v}.ncard =
+      localFactor p t₁ w₁ t₂ w₂ (padicValInt p m) :=
+  ncard_setOf_isOptimalAt_eq_localFactor_of_pairInvariant hd₁ hD₁ hd₂ hD₂ hm hm0 h.1 h.2.1
+    h.2.2
 
 /-! ### Two instances -/
 

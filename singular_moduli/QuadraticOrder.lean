@@ -50,6 +50,7 @@ import QuadraticOrder.Extensions.LocalFactor
 import QuadraticOrder.Extensions.LocalFactorVectors
 import QuadraticOrder.Extensions.EllFactor
 import QuadraticOrder.Extensions.GlobalFormula
+import QuadraticOrder.Extensions.GlobalFormulaVectors
 import QuadraticOrder.Extensions.Tree.GateCount
 import QuadraticOrder.Extensions.Tree.Locus
 import QuadraticOrder.Extensions.Tree.LocusProfile
