@@ -393,7 +393,8 @@ by convention). Theorem 2 does not assume $d_i \ne 0$ or $d_i < 0$: the hypothes
 $x^2 < d_1d_2$ gives $d_1d_2 > 0$. In Theorem 5 the negativity of $d_1, d_2$ is not used
 by the proof; it is the setting of Theorem F.
 
-**Lean formulation.** The set $\tilde X$ is the list `admissibleX d̃₁ d̃₂`; the functions
+**Lean formulation** (in progress, see **Status**)**.** The set $\tilde X$ is the list
+`admissibleX d̃₁ d̃₂`; the functions
 $n$ and $\iota$ are defined on all integers and constrained on that list. The product in
 (F3) is Mathlib's `finprod` over the primes $p \ne \ell$; its convention for a product
 with infinitely many factors $\ne 1$ is never invoked, by Theorem 2. The sum of Theorem 5
@@ -413,9 +414,9 @@ resultants of class polynomials is described in `proofs/q-3-0-1.md`, section *Ev
 (Part U of `scripts/audit_singular_moduli.py`, and the table of
 `Extensions/GlobalFormulaVectors.lean`).
 
-Two instances of Theorem 2 are proved in Lean as `example`s
-(`Extensions/GlobalCount.lean`), with the local data computed by the functions of
-Proposition 1. For $p = 3$: $d_1 = -36$, $d_2 = -8$, $x = -22$, so $m = 49$; here
+Two instances of Theorem 2, with the local data computed by the functions of
+Proposition 1, are to be proved in Lean as `example`s (in progress, see **Status**). For
+$p = 3$: $d_1 = -36$, $d_2 = -8$, $x = -22$, so $m = 49$; here
 $w_3(d_1) = 1$, $d_1^{(3)} = -4$ is of type $\mathsf{V}$, $d_2$ is of type $\mathsf{L}$,
 and the count for the matrices $\begin{pmatrix} 0 & -9 \\ 1 & 0 \end{pmatrix}$,
 $\begin{pmatrix} 0 & -2 \\ 1 & 0 \end{pmatrix}$ is $1$, as $3 \nmid m$. For $p = 2$:
