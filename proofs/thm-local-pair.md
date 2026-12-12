@@ -409,9 +409,57 @@ $z^2 \equiv ax^2 + by^2$ modulo $p^N$ ($N = v_p(a) + v_p(b) + 3$, and $+5$ for $
 
 ## Lean correspondence
 
-| Statement | Lean |
-|---|---|
-| (in preparation) | |
+All declarations are in the namespace `QuadraticOrder`; file names are relative to
+`singular_moduli/QuadraticOrder/Extensions/`. The symbol of the Definition is the
+function `hilbertSym` of `GlobalFormula.lean`, which is not changed here.
+
+| Statement | Lean | File |
+|---|---|---|
+| "$(a, b)$ has a zero" | `HasZero` | `HilbertSymbol/Zero.lean` |
+| (1.1) | `hasZero_comm` | `HilbertSymbol/Zero.lean` |
+| (1.2) | `hasZero_mul_sq_left`, `hasZero_mul_sq_right` | `HilbertSymbol/Zero.lean` |
+| (1.3) | `HasZero.neg_mul`, `hasZero_neg_mul_iff` | `HilbertSymbol/Zero.lean` |
+| (1.4) | `HasZero.of_isSquare_left`, `HasZero.of_isSquare_right` | `HilbertSymbol/Zero.lean` |
+| (1.5) | `HasZero.exists_primitive`; for $p = 2$: `HasZero.exists_primitive_two` | `HilbertSymbol/Zero.lean`, `HilbertSymbol/Two.lean` |
+| (2.1) | `isSquare_of_isSquare_toZMod` | `HilbertSymbol/Zero.lean` |
+| (2.2) | `isSquare_of_eight_dvd_sub_one` | `HilbertSymbol/Zero.lean` |
+| (3.1) | `hasZero_of_isUnit` | `HilbertSymbol/Odd.lean` |
+| (3.2) | `hasZero_p_mul_iff` | `HilbertSymbol/Odd.lean` |
+| (3.3) | `hasZero_p_mul_p_mul_iff` | `HilbertSymbol/Odd.lean` |
+| Section 4, squares modulo $8$ | `exists_sq_residue`, `four_dvd_add_one_of_isUnit` | `HilbertSymbol/Two.lean` |
+| (4.1) | `HasZero.of_four_dvd_sub_one`, `hasZero_iff_of_isUnit` | `HilbertSymbol/Two.lean` |
+| (4.2) | `hasZero_two_mul_iff` | `HilbertSymbol/Two.lean` |
+| (4.3) | `hasZero_two_mul_two_mul_iff` | `HilbertSymbol/Two.lean` |
+| Section 5, reduction to $(p^iu, p^jv)$ | `eq_pow_primeVal_mul`, `not_dvd_div_pow_primeVal`, `hasZero_intCast_iff` | `HilbertSymbol/Zero.lean` |
+| Section 5, the value of the symbol | `hilbertSym_of_ne_two`; `eps_even_iff`, `omega_even_iff`, `exponent_even_iff`, `hilbertSym_two` | `HilbertSymbol/Odd.lean`; `HilbertSymbol/Two.lean` |
+| Theorem 1, odd $p$ | `hilbertSym_eq_one_iff_of_ne_two` | `HilbertSymbol/Odd.lean` |
+| Theorem 1, $p = 2$ | `hilbertSym_two_eq_one_iff` | `HilbertSymbol/Two.lean` |
+| **Theorem 1** | `hilbertSym_eq_one_iff` (with `HasZero`: `hilbertSym_eq_one_iff_hasZero`) | `HilbertSymbol.lean` |
+| (6.1) | `matrixDisc_eq_entries`, `pairInvariant_eq_entries` | `LatticeTree/PairDescent.lean` |
+| (6.3), (6.4) | `sq_eq_of_entries` | `LatticeTree/LocalPair.lean` |
+| **Theorem 2** | `HasInvariants.exists_zero`; with Theorem 1: `hilbertSym_eq_one_of_hasInvariants` | `LatticeTree/LocalPair.lean` |
+| "a pair with invariants $(d_1, d_2, x)$ exists", for $d_1, d_2, x \in \mathbb{Z}_p$ | `ExistsPair`, `existsPair_iff`; for integers: `existsPair_intCast_iff` | `LatticeTree/PairDescent.lean`; `LatticeTree/LocalPair.lean` |
+| Section 7, the symmetries | `ExistsPair.symm`, `ExistsPair.of_isUnit_mul` | `LatticeTree/PairDescent.lean` |
+| (7.1.1) | `exists_sq_sub_eq` | `LatticeTree/PairDescent.lean` |
+| (7.1) | `existsPair_of_zero` | `LatticeTree/PairDescent.lean` |
+| (7.2) | `two_dvd_of_ne_two`, `four_dvd_of_ne_two`, `two_dvd_natCast_mul`, `four_dvd_natCast_sq_mul` | `LatticeTree/PairDescent.lean` |
+| (7.3), Case 2 | `two_dvd_of_two_dvd_sq`, `two_dvd_sq_add_self`, `exists_coords_of_isUnit` | `LatticeTree/PairDescent.lean` |
+| (7.3) | `ExistsPair.descent` | `LatticeTree/PairDescent.lean` |
+| (7.4) | `ExistsPair.descent_pow`, `ExistsPair.of_mul_sq` | `LatticeTree/PairDescent.lean` |
+| Theorem 3, "if" | `exists_hasInvariants_of_exists_zero` | `LatticeTree/LocalPair.lean` |
+| **Theorem 3** | `exists_hasInvariants_iff` | `LatticeTree/LocalPair.lean` |
+
+Notes on the correspondence.
+
+- The condition $C(d, D, x)$ of (7.2) is not a definition in Lean; its two parts appear
+  as the hypotheses `4 ∣ d ∨ 4 ∣ d - 1` and `2 ∣ x - d * D` in `ℤ_[p]`.
+- In (7.3) the Lean proof works with the triples $(h, B, C)$ of (6.1) rather than with
+  matrices (`existsPair_iff`); Case 3 is Case 2 with $B, C$ and $b, c$ exchanged.
+- For $p = 2$ the congruences modulo $4$ and $8$ of Sections 4 and 5 are divisibilities
+  in `ℤ_[2]`, and for integers they are compared with residues by
+  `four_dvd_intCast_iff`, `eight_dvd_intCast_iff`.
+- The statement of `hilbertSym_eq_one_iff` is Theorem 1 with the definition of a zero
+  written out, so that it can be read without `HasZero`.
 
 ## References
 

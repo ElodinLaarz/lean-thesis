@@ -332,16 +332,17 @@ second step is where the congruences modulo $4$ enter.
   is even; and $d \equiv \rho$, $d_2 \equiv h'^2 \pmod 2$, so
   $x + \rho h' \equiv \rho\, h' (h' + 1) \equiv 0 \pmod 2$. From the choices and the
   first identity $(\ast)$,
-  \[ 4C \bigl( B + h \mu - C \mu^2 \bigr) = 4BC + h^2 - p^2 \rho^2 = -4 C p^2 k,
-    \qquad\text{so}\qquad B = C \mu^2 - h \mu - p^2 k. \]
-  Let $G = C^{-1} (w - c \rho \mu + c p k)$. The new triples are
+  \[ 4C \bigl( B + h \mu - C \mu^2 \bigr) = 4BC + h^2 - p^2 \rho^2 = -4 C p^2 k, \]
+  so $B = C \mu^2 - h \mu - p^2 k$. Let $G = C^{-1} (w - c \rho \mu + c p k)$, so that
+  $2CG = x + \rho h' - 2 c \rho \mu + 2 c p k$. The new triples are
   \[ (-\rho,\ -k,\ C) \qquad\text{and}\qquad (h' - 2 \mu c,\ G,\ p c). \]
   The first has $\rho^2 - 4Ck = d$. Next, $p G = b + h' \mu - c \mu^2$: by the second
   identity $(\ast)$ and the formula for $B$,
   \[ 2C \bigl( b + h' \mu - c \mu^2 \bigr) = p x + p \rho h' - 2 c \mu (2 C \mu - h)
-    + 2 c p^2 k = p \bigl( x + \rho h' - 2 c \rho \mu + 2 c p k \bigr) = 2C \cdot pG. \]
-  Hence $(h' - 2 \mu c)^2 + 4 G \cdot p c = h'^2 + 4bc = d_2$, and since
-  $2CG = x + \rho h' - 2 c \rho \mu + 2 c p k$,
+    + 2 c p^2 k, \]
+  and since $2 C \mu - h = p \rho$ this is
+  $p \bigl( x + \rho h' - 2 c \rho \mu + 2 c p k \bigr) = 2C \cdot pG$. Hence
+  $(h' - 2 \mu c)^2 + 4 G \cdot p c = h'^2 + 4bc = d_2$, and
   \[ -\rho\, (h' - 2 \mu c) + 2 (-k p c + C G) = x. \]
 
   \emph{Case 3: $B$ is a unit.} The hypotheses are unchanged when $B$ is exchanged with
@@ -357,9 +358,10 @@ second step is where the congruences modulo $4$ enter.
   \leanok
   \uses{thm-local-pair-descent}
   Let $d_1, d_2, x \in \Z_p$ with $d_1, d_2 \equiv 0$ or $1 \pmod{4 \Z_p}$ and
-  $x \equiv d_1 d_2 \pmod{2 \Z_p}$, and let $c_1, c_2 \neq 0$. If a pair of matrices over
-  $\Z_p$ has invariants $(c_1^2 d_1,\ c_2^2 d_2,\ c_1 c_2 x)$, then a pair with invariants
-  $(d_1, d_2, x)$ exists.
+  $x \equiv d_1 d_2 \pmod{2 \Z_p}$, and let $c_1, c_2 \neq 0$. If a pair of matrices
+  over $\Z_p$ has invariants
+  \[ (c_1^2 d_1,\ c_2^2 d_2,\ c_1 c_2 x), \]
+  then a pair with invariants $(d_1, d_2, x)$ exists.
 \end{proposition}
 
 \begin{proof}
