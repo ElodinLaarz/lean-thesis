@@ -35,7 +35,9 @@ modulo `p` of these forms.
 * `det_comm_localMatrix`, `det_comm_mul_pow_level`, `formRes_ne_zero`,
   `valuation_det_comm_add`, `valuation_det_comm`, `pow_dvd_formRes_iff` — (5.6): the key
   identity at a vertex
-* `pow_dvd_iff_le_valuation`, `valuation_neg` — two facts about the valuation of `ℤ_p`
+
+Two facts about the valuation of `ℤ_p` (`p^n ∣ x ↔ n ≤ v_p(x)` for `x ≠ 0`, and
+`v_p(-x) = v_p(x)`) are private to this file.
 
 **Proof strategy.** As in the companion.  The identities are polynomial identities and
 are proved by `ring` after unfolding `formRes`; the statements about roots are stated for
@@ -192,15 +194,18 @@ end CommRing
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-! ### Two facts about the valuation of `ℤ_p` -/
+/-! ### Two facts about the valuation of `ℤ_p`
+
+They are private: the first is also `pow_dvd_iff_le_valuation` of
+`LatticeTree/Diagonal.lean`, which this file does not import. -/
 
 /-- `p^n` divides a non-zero `x ∈ ℤ_p` if and only if `n ≤ v_p(x)`. -/
-theorem pow_dvd_iff_le_valuation {x : ℤ_[p]} (hx : x ≠ 0) (n : ℕ) :
+private theorem pow_dvd_iff_le_valuation {x : ℤ_[p]} (hx : x ≠ 0) (n : ℕ) :
     (p : ℤ_[p]) ^ n ∣ x ↔ n ≤ x.valuation := by
   rw [← PadicInt.mem_span_pow_iff_le_valuation x hx, Ideal.mem_span_singleton]
 
 /-- `v_p(-x) = v_p(x)`. -/
-theorem valuation_neg (x : ℤ_[p]) : (-x).valuation = x.valuation := by
+private theorem valuation_neg (x : ℤ_[p]) : (-x).valuation = x.valuation := by
   by_cases hx : x = 0
   · rw [hx, neg_zero]
   · have hx' : -x ≠ 0 := neg_ne_zero.mpr hx
