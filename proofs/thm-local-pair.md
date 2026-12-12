@@ -28,7 +28,7 @@ $x(\tau_1, \tau_2) = x$.
 > $(x, y, z) \ne (0, 0, 0)$ in $\mathbb{Z}_p$.
 >
 > **Theorem 2 (a pair gives a zero).** Let $d_1, d_2, x, m$ be integers with
-> $4m = d_1d_2 - x^2$ and $d_1 \ne 0$. If a pair of matrices
+> $4m = d_1d_2 - x^2$. If a pair of matrices
 > $\tau_1, \tau_2 \in M_2(\mathbb{Z}_p)$ has invariants $(d_1, d_2, x)$, then the equation
 > $Z^2 = d_1X^2 - mY^2$ has a solution $(X, Y, Z) \ne (0, 0, 0)$ in $\mathbb{Z}_p$.
 >
@@ -207,29 +207,40 @@ $$\operatorname{disc}\tau = (\alpha - \delta)^2 + 4\beta\gamma, \qquad
   x(\tau, \tau') = (\alpha - \delta)(\alpha' - \delta') + 2(\beta\gamma' + \gamma\beta').
   \tag{6.1}$$
 
-Let $(\tau_1, \tau_2)$ have invariants $(d_1, d_2, x)$. Put
-$e = 2\tau_1 - \operatorname{tr}\tau_1 = \begin{pmatrix} a & b \\ c & -a \end{pmatrix}$ and
-$J = d_1(2\tau_2 - \operatorname{tr}\tau_2) - xe = \begin{pmatrix} u & v \\ w & -u \end{pmatrix}$.
-By (8.1) of `proofs/thm-tree-dictionary.md`, $e^2 = d_1$, the square of
-$e_2 = 2\tau_2 - \operatorname{tr}\tau_2$ is $d_2$, and $ee_2 + e_2e = 2x$. Therefore
-$eJ + Je = 2xd_1 - 2xd_1 = 0$ and
-$J^2 = d_1^2d_2 - 2d_1x^2 + x^2d_1 = d_1(d_1d_2 - x^2) = 4md_1$. In coordinates,
+Let $(\tau_1, \tau_2)$ have invariants $(d_1, d_2, x)$, and write
+$\tau_1 = \begin{pmatrix} A & B \\ C & D \end{pmatrix}$,
+$\tau_2 = \begin{pmatrix} a & b \\ c & e \end{pmatrix}$, $h = A - D$, $h' = a - e$. By
+(6.1),
 
-$$a^2 + bc = d_1, \qquad 2au + bw + cv = 0, \qquad u^2 + vw = 4md_1. \tag{6.2}$$
+$$d_1 = h^2 + 4BC, \qquad d_2 = h'^2 + 4bc, \qquad x = hh' + 2(Bc + Cb). \tag{6.2}$$
 
-From (6.2),
+We claim that
 
-$$(cu - aw)^2 - d_1w^2 = c\,(cu^2 - 2auw - bw^2) = c\,(cu^2 + cvw) = 4md_1c^2,$$
+$$(d_1c - xC)^2 = d_1\,(Ch' - hc)^2 - m\,(2C)^2. \tag{6.3}$$
 
-and in the same way $(bu - av)^2 - d_1v^2 = 4md_1b^2$. Multiply the first identity by
-$d_1$:
+Indeed, expanding the two squares,
 
-$$(d_1w)^2 = d_1(cu - aw)^2 - m\,(2d_1c)^2 .$$
+$$d_1(Ch' - hc)^2 - (d_1c - xC)^2
+  = d_1\bigl(C^2h'^2 + (h^2 - d_1)c^2 + 2Cc\,(x - hh')\bigr) - x^2C^2 .$$
 
-So $(X, Y, Z) = (cu - aw,\ 2d_1c,\ d_1w)$ satisfies $Z^2 = d_1X^2 - mY^2$, and it is not
-zero if $c \ne 0$, because $d_1 \ne 0$. If $c = 0$ and $b \ne 0$, the second identity
-gives the zero $(bu - av,\ 2d_1b,\ d_1v)$ in the same way. If $b = c = 0$, then
-$d_1 = a^2$ and $(X, Y, Z) = (1, 0, a)$ is a zero. $\square$
+By (6.2), $h^2 - d_1 = -4BC$ and $x - hh' = 2(Bc + Cb)$, so the bracket is
+$C^2h'^2 - 4BCc^2 + 4Cc(Bc + Cb) = C^2(h'^2 + 4bc) = C^2d_2$, and the right-hand side is
+$C^2(d_1d_2 - x^2) = 4mC^2$. This proves (6.3). The relations (6.2) are unchanged when
+$B$ is exchanged with $C$ and $b$ with $c$, so (6.3) also holds after this exchange:
+
+$$(d_1b - xB)^2 = d_1\,(Bh' - hb)^2 - m\,(2B)^2. \tag{6.4}$$
+
+Now there are three cases. If $C \ne 0$, then by (6.3) the triple
+$(X, Y, Z) = (Ch' - hc,\ 2C,\ d_1c - xC)$ satisfies $Z^2 = d_1X^2 - mY^2$, and $Y \ne 0$.
+If $B \ne 0$, then $(Bh' - hb,\ 2B,\ d_1b - xB)$ is such a triple by (6.4). If
+$B = C = 0$, then $d_1 = h^2$ by (6.2), and $(X, Y, Z) = (1, 0, h)$ is a zero.
+$\square$
+
+Where (6.3) comes from: $E = 2\tau_1 - \operatorname{tr}\tau_1$ has square $d_1$, and
+$J = d_1(2\tau_2 - \operatorname{tr}\tau_2) - xE$ anticommutes with $E$ and has square
+$4md_1$, by (8.1) of `proofs/thm-tree-dictionary.md`. The identity (6.3) is the relation
+between the lower left entries of $E$ and $J$ that these two facts imply, divided by
+$4d_1^2$.
 
 ### 7. Proof of Theorem 3
 
@@ -377,8 +388,9 @@ $\square$
 
 ## Remarks
 
-- The hypothesis $m \ne 0$ is not used in Theorem 2. In Theorem 3 it is used through
-  Theorem 1, which is stated for nonzero arguments.
+- Theorem 2 needs neither $d_1 \ne 0$ nor $m \ne 0$. In Theorem 3 both are used through
+  Theorem 1, which is stated for nonzero arguments, and $d_1 \ne 0$ is used again in
+  (7.1).
 - The proof of Theorem 3 never leaves $\mathbb{Z}_p$. The usual argument embeds the
   quaternion order $\mathbb{Z}_p\langle\tau_1, \tau_2\rangle$ in $M_2(\mathbb{Q}_p)$ and
   conjugates it into a maximal order; the descent step (7.3) is one edge of that
