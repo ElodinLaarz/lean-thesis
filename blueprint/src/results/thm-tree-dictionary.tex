@@ -811,3 +811,95 @@ commutator, which is the resultant of the two forms.
   Proposition~\ref{thm-tree-dictionary-lines}. The count is then
   Corollary~\ref{thm-tree-dictionary-cor}.
 \end{proof}
+
+Theorem~\ref{thm-tree-dictionary-final} reads the count off the determinant of the
+commutator. A pair of embeddings is usually described by three numbers instead: the two
+discriminants $d_1$, $d_2$ and an integer $x$, from which $m = (d_1 d_2 - x^2)/4$ is
+formed. The count is restated in these terms, for integers.
+
+\begin{corollary}[The count in terms of $(d_1, d_2, x)$]\label{thm-tree-dictionary-invariants}
+  \lean{QuadraticOrder.pairInvariant, QuadraticOrder.pairInvariant_comm,
+    QuadraticOrder.two_smul_sub_trace_sq, QuadraticOrder.two_smul_sub_trace_mul_add,
+    QuadraticOrder.pairInvariant_eq, QuadraticOrder.trace_sq_sub_four_mul_det,
+    QuadraticOrder.neg_four_mul_formRes, QuadraticOrder.four_mul_det_comm,
+    QuadraticOrder.four_mul_det_comm_matrixDisc, QuadraticOrder.natCast_dvd_intCast_iff,
+    QuadraticOrder.two_pow_dvd_intCast_sub_iff, QuadraticOrder.valuation_intCast,
+    QuadraticOrder.IsFundamentalAtInt, QuadraticOrder.isFundamentalAt_intCast_iff,
+    QuadraticOrder.isFundamentalAtInt_vertex_iff, QuadraticOrder.isFundamentalAtInt_line_iff,
+    QuadraticOrder.IsFundamentalAtInt.kroneckerAtPrime_eq_zero,
+    QuadraticOrder.isFundamentalAtInt_edge_iff,
+    QuadraticOrder.IsFundamentalDiscriminant.exists_isFundamentalAtInt,
+    QuadraticOrder.det_comm_eq_intCast,
+    QuadraticOrder.ncard_setOf_isOptimalAt_eq_localFactor_of_pairInvariant}
+  \leanok
+  \uses{thm-tree-dictionary-final, thm-tree-dictionary-res, thm-tree-dictionary-def,
+    notation}
+  For two $2 \times 2$ matrices $\tau_1, \tau_2$ over a commutative ring put
+  $x(\tau_1, \tau_2) = 2 \operatorname{tr}(\tau_1 \tau_2)
+  - \operatorname{tr} \tau_1 \operatorname{tr} \tau_2$, and write
+  $\operatorname{disc} \tau = (\operatorname{tr} \tau)^2 - 4 \det \tau$.
+  \begin{enumerate}
+    \item With $e_i = 2 \tau_i - \operatorname{tr} \tau_i$ one has
+      $e_i^2 = \operatorname{disc} \tau_i$ and
+      $e_1 e_2 + e_2 e_1 = 2 x(\tau_1, \tau_2)$. Moreover
+      \[ 4 \det(\tau_1 \tau_2 - \tau_2 \tau_1)
+        = \operatorname{disc} \tau_1 \operatorname{disc} \tau_2 - x(\tau_1, \tau_2)^2. \]
+    \item Say that an integer $D$ is \emph{of type} $\mathsf{V}$, $\mathsf{L}$,
+      $\mathsf{E}$ \emph{at $p$} if, for odd $p$, respectively $\legendre{D}{p} = -1$,
+      $\legendre{D}{p} = 1$, or $p \mid D$ and $p^2 \nmid D$; and, for $p = 2$, if
+      $D \equiv 5 \pmod 8$, $D \equiv 1 \pmod 8$, or $D \equiv 8, 12 \pmod{16}$. Then an
+      integer $D$ is fundamental at $p$ of type $t$, as an element of $\Z_p$
+      (Definition~\ref{thm-tree-dictionary-def}), if and only if it is of type $t$ at
+      $p$. With $\chi_p(D)$ as in Definition~\ref{notation}, for an arbitrary integer $D$
+      and with the value $0$ when $p = 2$ and $D \not\equiv 1, 5 \pmod 8$: the type
+      $\mathsf{V}$ is $\chi_p(D) = -1$, the type $\mathsf{L}$ is $\chi_p(D) = 1$, and an
+      integer that has a type at $p$ is of type $\mathsf{E}$ if and only if
+      $\chi_p(D) = 0$. A fundamental discriminant has a type at every prime.
+    \item Let $d_1, d_2, x, m$ be integers with $4m = d_1 d_2 - x^2$ and $m \neq 0$, and
+      let $d_i = p^{2 w_i} D_i$ with $D_i$ an integer of type $t_i$ at $p$. Let
+      $\tau_1, \tau_2 \in M_2(\Z_p)$ be any two matrices with
+      $\operatorname{disc} \tau_i = d_i$ and $x(\tau_1, \tau_2) = x$. Then
+      $\det(\tau_1 \tau_2 - \tau_2 \tau_1) = m$, and the number of vertices of $T_p$ at
+      which both $\tau_1$ and $\tau_2$ are optimally embedded is
+      \[ N_p(t_1, w_1;\, t_2, w_2;\, v_p(m)), \]
+      where $v_p(m)$ is the exponent of $p$ in the integer $m$.
+  \end{enumerate}
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  (1) Let $s_i = \operatorname{tr} \tau_i$. By the Cayley--Hamilton theorem
+  $\tau_i^2 = s_i \tau_i - \det \tau_i$, so $e_i^2 = s_i^2 - 4 \det \tau_i$. Two matrices
+  $a$, $b$ of trace zero satisfy $ab + ba = \operatorname{tr}(ab)$, by a direct
+  computation; hence $e_1 e_2 + e_2 e_1 = \operatorname{tr}(e_1 e_2)
+  = 4 \operatorname{tr}(\tau_1 \tau_2) - 2 s_1 s_2$. For the last identity let
+  $q_i = (A_i, B_i, C_i)$ be the form of $\tau_i$
+  (Definition~\ref{thm-tree-dictionary-height-def}). Then
+  $\operatorname{disc} \tau_i = B_i^2 - 4 A_i C_i$ and
+  $x(\tau_1, \tau_2) = B_1 B_2 - 2 A_1 C_2 - 2 A_2 C_1$, and the left side is
+  $-4 R(q_1, q_2)$ by Lemma~\ref{thm-tree-dictionary-res} (1). The identity
+  \[ -4 R(q_1, q_2) = (B_1^2 - 4 A_1 C_1)(B_2^2 - 4 A_2 C_2)
+    - (B_1 B_2 - 2 A_1 C_2 - 2 A_2 C_1)^2 \]
+  is verified by expanding both sides.
+
+  (2) For an integer $a$ and $n \geq 0$, $p^n$ divides $a$ in $\Z_p$ if and only if it
+  does in $\Z$. This translates the conditions for $p = 2$, which are divisibilities of
+  $D - 5$, $D - 1$ by $2^3$ and of $D - 8$, $D - 12$ by $2^4$, and the condition for the
+  type $\mathsf{E}$ for odd $p$. For odd $p$ and the other two types, the reduction of
+  $D$ in $\mathbb{F}_p$ is its class $\bar D$ modulo $p$, and $D$ is a unit of $\Z_p$
+  exactly when $\bar D \neq 0$; and $\legendre{D}{p} = 1$ means that $\bar D$ is a
+  non-zero square, $\legendre{D}{p} = -1$ that $\bar D$ is not a square. The statements
+  about $\chi_p$ follow: if $D$ is of type $\mathsf{E}$ then $\chi_p(D) = 0$, because
+  $p \mid D$ for odd $p$ and $D$ is even for $p = 2$. Finally let $D$ be a fundamental
+  discriminant. For odd $p$, either $p \nmid D$ and the Legendre symbol is $\pm 1$, or
+  $p \mid D$ and $p^2 \nmid D$, because $D$ or $D / 4$ is squarefree. For $p = 2$, either
+  $D \equiv 1 \pmod 4$, or $D = 4k$ with $k \equiv 2, 3 \pmod 4$, so that
+  $D \equiv 8, 12 \pmod{16}$.
+
+  (3) By (1), $4 \det(\tau_1 \tau_2 - \tau_2 \tau_1) = d_1 d_2 - x^2 = 4m$ in $\Z_p$, an
+  integral domain of characteristic zero; so the factor $4$ can be cancelled, also when
+  $p = 2$. The determinant $m$ is not zero, and its valuation in $\Z_p$ is the exponent of
+  $p$ in the integer $m$. The discriminant of $\tau_i$ is $p^{2 w_i} D_i$, and $D_i$ is
+  fundamental at $p$ of type $t_i$ by (2). Apply
+  Theorem~\ref{thm-tree-dictionary-final}.
+\end{proof}

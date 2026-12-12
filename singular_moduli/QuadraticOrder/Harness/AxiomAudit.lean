@@ -26,6 +26,7 @@ import QuadraticOrder.Extensions.LatticeTree.Optimal
 import QuadraticOrder.Extensions.LatticeTree.HeightLocus
 import QuadraticOrder.Extensions.LatticeTree.Dictionary
 import QuadraticOrder.Extensions.LatticeTree.Examples
+import QuadraticOrder.Extensions.LatticeTree.Invariants
 
 /-!
 # Axiom audit (build-time gate)
@@ -492,5 +493,15 @@ assert_standard_axioms
   ncard_setOf_isOptimalAt_three_vertex_line ncard_setOf_isOptimalAt_three_vertex_one_line
   ncard_setOf_isOptimalAt_three_line_line ncard_setOf_isOptimalAt_two_edge_edge
   ncard_setOf_isOptimalAt_two_edge_line
+
+/-! The count for integer invariants `(d₁, d₂, x)` (`LatticeTree/Invariants.lean`): the
+determinant of the commutator is `m = (d₁ d₂ - x²)/4`; the type of an integer at `p`; the
+count with `v_p(m)` the exponent of `p` in the integer `m`. -/
+
+assert_standard_axioms
+  four_mul_det_comm four_mul_det_comm_matrixDisc valuation_intCast
+  isFundamentalAt_intCast_iff isFundamentalAtInt_vertex_iff isFundamentalAtInt_line_iff
+  isFundamentalAtInt_edge_iff IsFundamentalDiscriminant.exists_isFundamentalAtInt
+  det_comm_eq_intCast ncard_setOf_isOptimalAt_eq_localFactor_of_pairInvariant
 
 end QuadraticOrder
