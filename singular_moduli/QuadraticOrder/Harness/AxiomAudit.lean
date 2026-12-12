@@ -27,6 +27,7 @@ import QuadraticOrder.Extensions.LatticeTree.HeightLocus
 import QuadraticOrder.Extensions.LatticeTree.Dictionary
 import QuadraticOrder.Extensions.LatticeTree.Examples
 import QuadraticOrder.Extensions.LatticeTree.Invariants
+import QuadraticOrder.Extensions.GlobalFormula
 
 /-!
 # Axiom audit (build-time gate)
@@ -503,5 +504,18 @@ assert_standard_axioms
   isFundamentalAt_intCast_iff isFundamentalAtInt_vertex_iff isFundamentalAtInt_line_iff
   isFundamentalAtInt_edge_iff IsFundamentalDiscriminant.exists_isFundamentalAtInt
   det_comm_eq_intCast ncard_setOf_isOptimalAt_eq_localFactor_of_pairInvariant
+  HasInvariants.symm HasInvariants.ncard_setOf_isOptimalAt
+
+/-! The right-hand side of Theorem F as a function (`Extensions/GlobalFormula.lean`): the
+computable pieces are the library notions (`p`-adic valuation, the symbol `χ_D(p)`, the
+type at `p`), and `valuationFormula` clears the denominators of `valuationFormulaRat`.
+The table `Extensions/GlobalFormulaVectors.lean` pins `valuationFormula` to values of
+`8 v_ℓ(J(d₁, d₂))` computed from class-polynomial resultants; its rows are `example`s
+proved by `decide`. -/
+
+assert_standard_axioms
+  primeVal_eq_padicValNat powMod_eq legendreEuler_eq_legendreSym
+  kroneckerSym_eq_kroneckerAtPrime localType_eq mem_admissibleX mem_primeDivisors
+  valuationFormula_cast
 
 end QuadraticOrder
