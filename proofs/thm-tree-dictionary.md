@@ -429,7 +429,17 @@ $p \in \{2, 3, 5, 7\}$, every pair of types and every position that occurs, no m
 | primitive form, (2.3) | `QuadraticOrder.HasForm`, `QuadraticOrder.exists_hasForm`, `QuadraticOrder.exists_hasForm_localMatrix`, `QuadraticOrder.HasForm.content_eq`, `QuadraticOrder.HasForm.height_eq`, `QuadraticOrder.matrixDisc_localMatrix`, `QuadraticOrder.HasForm.disc_localMatrix` |
 | $\mathrm{val}_P$, $\mathrm{der}_P$, $\mathrm{thd}_P$, (2.4) | `QuadraticOrder.dirVal`, `QuadraticOrder.dirDer`, `QuadraticOrder.dirThd`, `QuadraticOrder.dirDer_sq_sub`, `QuadraticOrder.dvd_of_dvd_dir` |
 | (2.5) | `QuadraticOrder.HasForm.isScalarMod_conj_dirMatrix`, `QuadraticOrder.conj_dirMatrix_localMatrix`, `QuadraticOrder.height_nbr_eq`, `QuadraticOrder.height_nbr_of_not_dvd`, `QuadraticOrder.height_nbr_of_dvd`, `QuadraticOrder.height_nbr_of_sq_dvd` |
+| roots modulo $p$, in $\mathbb{F}_p$ | `QuadraticOrder.resVal`, `QuadraticOrder.resDer`, `QuadraticOrder.toZMod_dirVal`, `QuadraticOrder.toZMod_dirDer`, `QuadraticOrder.dvd_dirVal_iff`, `QuadraticOrder.dvd_dirDer_iff` |
+| discriminant at $p$, (3.1), (3.2) | `QuadraticOrder.IsDiscAt`, `QuadraticOrder.isDiscAt_disc`, `QuadraticOrder.IsDiscAt.pow_mul`, `QuadraticOrder.IsFundamentalAt.isDiscAt`, `QuadraticOrder.IsFundamentalAt.ne_sq_mul`, `QuadraticOrder.IsFundamentalAt.ne_zero` |
+| (3.3) | `QuadraticOrder.dvd_dirDer_of_dvd_disc`, `QuadraticOrder.not_dvd_dirDer_of_not_dvd_disc` |
+| (3.4) | `QuadraticOrder.resVal_unique`, `QuadraticOrder.eq_of_dvd_dirVal` |
+| (3.5) | `QuadraticOrder.exists_resVal_eq_zero`, `QuadraticOrder.exists_resVal_eq_zero_two`, `QuadraticOrder.exists_dvd_dirVal` |
+| (3.6) | `QuadraticOrder.exists_disc_eq_of_sq_dvd`, `QuadraticOrder.sq_dvd_dirVal` |
+| squares in $\mathbb{Z}_2$ modulo $4$ and $8$ | `QuadraticOrder.two_dvd_or_two_dvd_sub_one`, `QuadraticOrder.four_dvd_sq_or`, `QuadraticOrder.eight_dvd_sq_sub_one` |
+| (c), the number of roots | `QuadraticOrder.not_dvd_dirVal_of_vertex`, `QuadraticOrder.exists_pair_resVal_of_ne_two`, `QuadraticOrder.exists_pair_resVal_two`, `QuadraticOrder.ncard_setOf_dvd_dirVal` |
+| (a), (b), (c) | `QuadraticOrder.height_le`, `QuadraticOrder.exists_adj_height_eq_add_one`, `QuadraticOrder.exists_setOf_adj_height_eq` |
 
 Files, under `singular_moduli/QuadraticOrder/Extensions/LatticeTree/`: `Optimal.lean` (the
-first six rows), `Basis.lean` (Step 1), `Height.lean` (Step 2). All the declarations
-listed are proved, except `QuadraticOrder.TreeDictionary`, which is a statement.
+first six rows), `Basis.lean` (Step 1), `Height.lean` (Step 2), `LocalStep.lean` (Step 3).
+All the declarations listed are proved, except `QuadraticOrder.TreeDictionary`, which is a
+statement.

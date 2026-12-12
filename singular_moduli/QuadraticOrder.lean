@@ -66,6 +66,7 @@ import QuadraticOrder.Extensions.LatticeTree.Sphere
 import QuadraticOrder.Extensions.LatticeTree.Optimal
 import QuadraticOrder.Extensions.LatticeTree.Basis
 import QuadraticOrder.Extensions.LatticeTree.Height
+import QuadraticOrder.Extensions.LatticeTree.LocalStep
 import QuadraticOrder.Harness.Enumerate
 import QuadraticOrder.Harness.Regression
 import QuadraticOrder.Harness.AxiomAudit

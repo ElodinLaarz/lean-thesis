@@ -239,3 +239,123 @@ representative in $\{0, \dots, p^n - 1\}$ of a class $a$ modulo $p^n$.
   $\operatorname{cont}(N_u) + 2e$. Hence
   $h_\tau(u) = k + e_P - 2e - \ell(u) = h_\tau(v) + e_P - 1$.
 \end{proof}
+
+\begin{definition}[Roots; discriminants at $p$]\label{thm-tree-dictionary-root-def}
+  \lean{QuadraticOrder.resVal, QuadraticOrder.resDer, QuadraticOrder.IsDiscAt}
+  \leanok
+  \uses{thm-tree-dictionary-height-def}
+  Let $(A, B, C)$ be a form over $\Z_p$. A direction $P$ is a \emph{root} of the form
+  modulo $p$ if $p \mid \mathrm{val}_P$, and a \emph{double root} if moreover
+  $p \mid \mathrm{der}_P$; both conditions depend only on the form modulo $p$. An element
+  $x \in \Z_p$ is a \emph{discriminant at $p$} if $p$ is odd, or $p = 2$ and
+  $x \equiv 0, 1 \pmod 4$.
+\end{definition}
+
+\begin{lemma}[Roots of a primitive form]\label{thm-tree-dictionary-roots}
+  \lean{QuadraticOrder.isDiscAt_disc, QuadraticOrder.IsDiscAt.pow_mul,
+    QuadraticOrder.IsFundamentalAt.isDiscAt, QuadraticOrder.IsFundamentalAt.ne_sq_mul,
+    QuadraticOrder.dvd_dirDer_of_dvd_disc, QuadraticOrder.not_dvd_dirDer_of_not_dvd_disc,
+    QuadraticOrder.resVal_unique, QuadraticOrder.eq_of_dvd_dirVal,
+    QuadraticOrder.exists_resVal_eq_zero, QuadraticOrder.exists_dvd_dirVal,
+    QuadraticOrder.exists_disc_eq_of_sq_dvd, QuadraticOrder.sq_dvd_dirVal,
+    QuadraticOrder.not_dvd_dirVal_of_vertex, QuadraticOrder.exists_pair_resVal_of_ne_two,
+    QuadraticOrder.exists_pair_resVal_two, QuadraticOrder.ncard_setOf_dvd_dirVal}
+  \leanok
+  \uses{thm-tree-dictionary-root-def, thm-tree-dictionary-conj, thm-tree-dictionary-def}
+  Let $(A, B, C)$ be a primitive form over $\Z_p$ of discriminant $\Delta = B^2 - 4AC$.
+  \begin{enumerate}
+    \item $\Delta$ is a discriminant at $p$, and so is $p^{2i} x$ for a discriminant $x$
+      at $p$. A fundamental $D$ is a discriminant at $p$, and $D \neq p^2 x$ for every
+      discriminant $x$ at $p$.
+    \item If $p \mid \Delta$, every root is a double root; if $p \nmid \Delta$, no root
+      is.
+    \item A double root is the only root.
+    \item If $p \mid \Delta$, there is a root.
+    \item If $p^2 \mid \mathrm{val}_P$ and $p \mid \mathrm{der}_P$, then $\Delta = p^2 x$
+      for a discriminant $x$ at $p$. Conversely, if $\Delta = p^2 x$ for a discriminant
+      $x$ at $p$, then $p^2 \mid \mathrm{val}_P$ at every root $P$.
+    \item If $\Delta$ is fundamental at $p$ of type $\mathsf{V}$, $\mathsf{E}$,
+      $\mathsf{L}$, the form has exactly $0$, $1$, $2$ roots.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  (1) A square in $\Z_2$ is $\equiv 0, 1 \pmod 4$. For odd $p$ the last statement is
+  $p^2 \nmid D$; for $p = 2$, $D$ is odd in the types $\mathsf{V}$, $\mathsf{L}$, and
+  $D = 4x$ with $x \equiv 2, 3 \pmod 4$ in the type $\mathsf{E}$.
+
+  (2) By Lemma~\ref{thm-tree-dictionary-conj},
+  $\mathrm{der}_P^2 = \Delta + 4\, \mathrm{val}_P\, \mathrm{thd}_P \equiv \Delta \pmod p$
+  at a root.
+
+  (3) Let $\bar A, \bar B, \bar C$ be the classes modulo $p$, not all zero, and
+  $\bar f(x) = \bar A + \bar B x + \bar C x^2$. If $\infty$ and $\xi$ are roots and one of
+  them is double, then $\bar C = 0$, $\bar B = 0$ and $\bar A = \bar f(\xi) = 0$. If
+  $\xi \neq \xi'$ are roots and $\xi$ is double, then
+  $0 = \bar f(\xi') - \bar f(\xi) - (\xi' - \xi) \bar f'(\xi) = \bar C (\xi' - \xi)^2$,
+  so $\bar C = 0$, then $\bar B = \bar f'(\xi) = 0$ and $\bar A = \bar f(\xi) = 0$.
+
+  (4) If $p \mid C$, then $\infty$ is a root. Otherwise, for odd $p$,
+  $\xi = -\bar B / (2 \bar C)$ is a root, because
+  $4 \bar C \bar f(\xi) = \bar f'(\xi)^2 - \bar\Delta$; for $p = 2$, $B$ is even, and $0$
+  or $1$ is a root according to the parity of $A$.
+
+  (5) Write $\mathrm{der}_P = p \beta$. If $\mathrm{val}_P = p^2 c$, then
+  $\Delta = p^2 (\beta^2 - 4 c\, \mathrm{thd}_P)$, and the second factor is the
+  discriminant of a form. Conversely let $\Delta = p^2 x$ and let $P$ be a root; it is a
+  double root by (2), so $\mathrm{thd}_P$ is a unit. For odd $p$,
+  $p^2 \mid \mathrm{der}_P^2 - \Delta = 4\, \mathrm{val}_P\, \mathrm{thd}_P$. For $p = 2$,
+  $\mathrm{val}_P\, \mathrm{thd}_P = \beta^2 - x$ is $\equiv 0, 1, 3 \pmod 4$ and even,
+  hence divisible by $4$.
+
+  (6) \emph{Type $\mathsf{V}$.} Let $P$ be a root. For odd $p$, (2) makes $\Delta$ a
+  square modulo $p$. For $p = 2$, $\mathrm{der}_P$ is odd, so
+  $\Delta = \mathrm{der}_P^2 - 4\, \mathrm{val}_P\, \mathrm{thd}_P \equiv 1 \pmod 8$.
+  \emph{Type $\mathsf{E}$.} Here $p \mid \Delta$; use (4), (2), (3). \emph{Type
+  $\mathsf{L}$, $p$ odd.} Let $\bar\Delta = s^2 \neq 0$. If $\bar C \neq 0$, then $\xi$ is
+  a root if and only if $(2 \bar C \xi + \bar B)^2 = s^2$, that is,
+  $\xi = (-\bar B \pm s) / (2 \bar C)$, and $\infty$ is not a root. If $\bar C = 0$, then
+  $\bar B \neq 0$, and the roots are $\infty$ and $-\bar A / \bar B$. \emph{Type
+  $\mathsf{L}$, $p = 2$.} $B$ is odd and $4AC = B^2 - \Delta \equiv 0 \pmod 8$, so $A$ or
+  $C$ is even; the directions $\infty$, $0$, $1$ are roots when $C$, $A$, $A + B + C$ are
+  even, and exactly two of these numbers are.
+\end{proof}
+
+\begin{theorem}[The three local properties of the height]\label{thm-tree-dictionary-local}
+  \lean{QuadraticOrder.height_le, QuadraticOrder.exists_adj_height_eq_add_one,
+    QuadraticOrder.exists_setOf_adj_height_eq}
+  \leanok
+  \uses{thm-tree-dictionary-step, thm-tree-dictionary-roots, thm-tree-dictionary-basis}
+  Let $\tau \in M_2(\Z_p)$ have discriminant $p^{2w} D$ with $D$ fundamental at $p$ of
+  type $t$. Then:
+  \begin{enumerate}
+    \item $h_\tau(v) \leq w$ for every vertex $v$;
+    \item if $h_\tau(v) < w$, exactly one neighbour of $v$ has height $h_\tau(v) + 1$, and
+      all the others have height $h_\tau(v) - 1$;
+    \item if $h_\tau(v) = w$, exactly $0$, $1$, $2$ neighbours of $v$ have height $w$,
+      for $t = \mathsf{V}$, $\mathsf{E}$, $\mathsf{L}$, and all the others have height
+      $w - 1$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Let $(A, B, C)$ be the primitive form of $\tau$ at $v$, $\Delta$ its discriminant and
+  $h = h_\tau(v)$, so that $p^{2h} \Delta = p^{2w} D$
+  (Lemma~\ref{thm-tree-dictionary-conj}). By Proposition~\ref{thm-tree-dictionary-step}
+  and Lemma~\ref{thm-tree-dictionary-basis}, the neighbours of $v$ are the $\nu_P(v)$, of
+  height $h - 1$ if $P$ is not a root, $h + 1$ if $P$ is a double root with
+  $p^2 \mid \mathrm{val}_P$, and $h$ otherwise. We use
+  Lemma~\ref{thm-tree-dictionary-roots}.
+
+  (1) If $h > w$, then $D = p^2 \cdot p^{2(h - w - 1)} \Delta$, against (1) of the lemma.
+
+  (2) If $h < w$, then $\Delta = p^2 x$ with $x = p^{2(w - h - 1)} D$ a discriminant at
+  $p$. There is a root $P_0$; it is double, it is the only root, and
+  $p^2 \mid \mathrm{val}_{P_0}$.
+
+  (3) If $h = w$, then $\Delta = D$. By (5) and (1) of the lemma there is no root $P$ with
+  $p^2 \mid \mathrm{val}_P$ and $p \mid \mathrm{der}_P$, so the neighbours of height $w$
+  are the $\nu_P(v)$ for the roots $P$, and their number is given by (6).
+\end{proof}
