@@ -24,6 +24,7 @@ import QuadraticOrder.Extensions.LatticeTree.Sphere
 import QuadraticOrder.Extensions.Tree.Potential
 import QuadraticOrder.Extensions.LatticeTree.Optimal
 import QuadraticOrder.Extensions.LatticeTree.HeightLocus
+import QuadraticOrder.Extensions.LatticeTree.Dictionary
 
 /-!
 # Axiom audit (build-time gate)
@@ -469,5 +470,16 @@ assert_standard_axioms
   ncard_setOf_dvd_dirVal height_le exists_adj_height_eq_add_one exists_setOf_adj_height_eq
   isLocus_heightLocus height_eq_sub_distTo height_eq_zero_iff_distTo_eq
   isOptimalAt_iff_height_eq_zero hasLocus_heightLocus
+
+/-! `proofs/thm-tree-dictionary.md`, Theorem 3: the resultant of two forms and the key
+identity (Step 5); the position of the loci of two matrices (Step 6); the dictionary
+`TreeDictionary p` (`treeDictionary`) and the count of simultaneous optimal embeddings,
+with no hypothesis left. -/
+
+assert_standard_axioms
+  det_comm_mul_pow_level valuation_det_comm pow_dvd_formRes_iff not_dvd_formRes_of_vertex
+  position_of_disjoint inter_eq_singleton_of_valuation_eq false_of_vertex_of_ne_vertex
+  heightLocus_subset_of_edge add_two_le_valuation_of_edge_edge inPosition_heightLocus
+  inPosition_heightLocus_valuation treeDictionary ncard_setOf_isOptimalAt_eq_localFactor
 
 end QuadraticOrder

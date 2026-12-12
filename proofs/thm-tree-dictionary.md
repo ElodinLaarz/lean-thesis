@@ -5,9 +5,9 @@
 of the thesis. This document gives the route by which those facts are formalized; it is
 shorter than the route of `proofs/q-3-0-1.md` and uses no theory of orders.
 
-**Status.** The definitions, the conditional count (Theorem 1 below) and Steps 1–4 of the
-proof of Theorems 2 and 3 are in Lean. The rest of that proof is written here in outline
-and will be completed, part by part, before the corresponding Lean.
+**Status.** Proved in Lean: the definitions, Theorem 1, Theorem 2 and Theorem 3
+(`QuadraticOrder.treeDictionary`, `QuadraticOrder.ncard_setOf_isOptimalAt_eq_localFactor`).
+The Lean counterparts of the steps of the proof are listed in the table at the end.
 
 ## Statement
 
@@ -74,7 +74,8 @@ The proof rests on one function on the vertices, the *height* $h_\tau$ of Step 2
 1–4 below are complete proofs: they compute how the height changes from a vertex to its
 neighbours, and show that $\tau$ is optimally embedded exactly at the vertices of height
 $0$. The passage from this local information to Theorem 2 is the potential lemma of
-`proofs/infra-tree-potential.md`, and Theorem 3 is outlined after it.
+`proofs/infra-tree-potential.md`, and Theorem 3 is proved after it, in Steps 5 and 6 and in
+the section *Two lines*.
 
 Throughout, divisibility is divisibility in $\mathbb{Z}_p$. For a $2 \times 2$ matrix
 $g$ we write $\operatorname{adj}(g)$ for its adjugate, so that
@@ -595,22 +596,22 @@ $G = p^e g_u U$ with $e \ge 0$, $U$ unimodular and $n = \ell(u) + 2e$. Its colum
 then a basis of the lattice $p^eL(u)$, and $n = v_p(\det G)$. The matrix $g_u$ is a basis
 at $u$ of exponent $\ell(u)$. Steps 1 and 2 give three facts.
 
-- **(5.1)** If $G$ is a basis at $u$ of exponent $n$ and $k$ is unimodular, then $Gk$ is
+- **(7.1)** If $G$ is a basis at $u$ of exponent $n$ and $k$ is unimodular, then $Gk$ is
   a basis at $u$ of exponent $n$.
-- **(5.2)** If $G$ is a basis at $u$ of exponent $n$, then $GE_\infty$ is a basis, of
+- **(7.2)** If $G$ is a basis at $u$ of exponent $n$, then $GE_\infty$ is a basis, of
   exponent $n + 1$, at a neighbour of $u$. This is (1.4).
-- **(5.3)** If $G$ is a basis at $u$ of exponent $n$ and $\tau$ is not scalar, then
+- **(7.3)** If $G$ is a basis at $u$ of exponent $n$ and $\tau$ is not scalar, then
   $h_\tau(u) = \operatorname{cont}(\operatorname{adj}(G)\tau G) - n$. This is (2.2).
 
-**(5.4) Rays.** Let $G$ be a basis at $u$ of exponent $n$. By (5.2) and induction there
+**(7.4) Rays.** Let $G$ be a basis at $u$ of exponent $n$. By (7.2) and induction there
 are vertices $r_0 = u, r_1, r_2, \dots$ such that $G\Delta_j$ is a basis at $r_j$ of
 exponent $n + j$ and $r_j$, $r_{j+1}$ are adjacent, for every $j \ge 0$. Let $\tau$ be a
 non-scalar matrix and let $p^c(A, B, C)$ be the form of $\operatorname{adj}(G)\tau G$,
 with $(A, B, C)$ primitive. By (2.1) the form of
 $\operatorname{adj}(G\Delta_j)\tau G\Delta_j =
 \operatorname{adj}(\Delta_j)\bigl(\operatorname{adj}(G)\tau G\bigr)\Delta_j$ is
-$$p^c\,(p^{2j}A,\ p^jB,\ C), \tag{5.5}$$
-so by (5.3) the height $h_\tau(r_j)$ is $c - n - j$ plus the largest $i$ such that $p^i$
+$$p^c\,(p^{2j}A,\ p^jB,\ C), \tag{7.5}$$
+so by (7.3) the height $h_\tau(r_j)$ is $c - n - j$ plus the largest $i$ such that $p^i$
 divides $p^{2j}A$, $p^jB$ and $C$. We use this in three cases.
 
 - *$p \nmid B^2 - 4AC$, and $i \le j$ is such that $p^i \mid C$ and either $i = j$ or
@@ -620,11 +621,11 @@ divides $p^{2j}A$, $p^jB$ and $C$. We use this in three cases.
 - *$A = B = 0$.* Then $C$ is a unit and $h_\tau(r_j) = c - n - j$.
 - *$B = C = 0$.* Then $A$ is a unit and $h_\tau(r_j) = c - n + j$.
 
-**(5.6) Exchanging the basis vectors.** By (2.1) the form of
+**(7.6) Exchanging the basis vectors.** By (2.1) the form of
 $\operatorname{adj}(S)NS$ is $q_N(y, x)$: if the form of $N$ is $p^c(A, B, C)$, that of
 $\operatorname{adj}(S)NS$ is $p^c(C, B, A)$.
 
-**(5.7) Diagonalization.** *Let $N$ be a matrix with primitive form $(A, B, C)$ and
+**(7.7) Diagonalization.** *Let $N$ be a matrix with primitive form $(A, B, C)$ and
 content $c$, and suppose that $B^2 - 4AC$ is fundamental at $p$ of type $\mathsf{L}$.
 Then there is a unimodular matrix $\kappa$ such that the form of
 $\operatorname{adj}(\kappa)N\kappa$ is $p^c(0, \beta, 0)$, with $\beta$ a unit.*
@@ -646,8 +647,8 @@ $p^c\bigl(Q(z_1), \beta, Q(z_2)\bigr) = p^c(0, \beta, 0)$ for some $\beta$, and 
 matrix is scalar modulo $p^c$ and not modulo $p^{c+1}$, like $N$. Hence $p \nmid \beta$.
 $\square$
 
-**(5.8) The commutator.** For matrices $g$, $\tau_1$, $\tau_2$ put
-$M_i = \operatorname{adj}(g)\tau_ig$. Since $g\operatorname{adj}(g) = \det g$,
+**(7.8) The commutator.** For matrices $g$, $\tau_1$, $\tau_2$ put
+$M_i = \operatorname{adj}(g)\tau_ig$. Since $g\operatorname{adj}(g) = \det g$, as in (5.1),
 $$M_1M_2 - M_2M_1 = \det g \cdot \operatorname{adj}(g)(\tau_1\tau_2 - \tau_2\tau_1)g,
   \qquad \det(M_1M_2 - M_2M_1) = (\det g)^4\det(\tau_1\tau_2 - \tau_2\tau_1).$$
 If moreover $M_1$ is diagonal, with diagonal entries $a$ and $d$, then $M_1M_2 - M_2M_1$
@@ -659,31 +660,31 @@ $$\det(M_1M_2 - M_2M_1) = (d - a)^2\,(M_2)_{01}\,(M_2)_{10}.$$
 $N_i = \operatorname{adj}(g_v)\tau_ig_v$. Its content is $c_i = n + w_i$, because
 $h_{\tau_i}(v) = w_i$, and its primitive form has discriminant $D_i$ by (2.3).
 
-*The basis.* Let $\kappa$ be the matrix of (5.7) for $N_1$, and put $G = g_v\kappa$, a
-basis at $v$ of exponent $n$ by (5.1). Let $M_i = \operatorname{adj}(G)\tau_iG =
+*The basis.* Let $\kappa$ be the matrix of (7.7) for $N_1$, and put $G = g_v\kappa$, a
+basis at $v$ of exponent $n$ by (7.1). Let $M_i = \operatorname{adj}(G)\tau_iG =
 \operatorname{adj}(\kappa)N_i\kappa$. The form of $M_1$ is $p^{c_1}(0, \beta, 0)$ with
 $\beta$ a unit. By (2.1) the matrix $M_2$ has content $c_2$, like $N_2$; let
 $p^{c_2}(A, B, C)$ be its form, with $(A, B, C)$ primitive. By (2.1),
 $p^{2c_2}(B^2 - 4AC) = \operatorname{disc}M_2 = (\det\kappa)^2\operatorname{disc}N_2
 = (\det\kappa)^2p^{2c_2}D_2$, so $B^2 - 4AC = (\det\kappa)^2D_2$ is a unit.
 
-*The valuation of $m$.* By (5.8) with $g = G$, where $M_1$ is diagonal with
+*The valuation of $m$.* By (7.8) with $g = G$, where $M_1$ is diagonal with
 $d - a = p^{c_1}\beta$, and $(M_2)_{10} = p^{c_2}A$, $(M_2)_{01} = -p^{c_2}C$:
 $$(\det G)^4\,m = -p^{2c_1 + 2c_2}\,\beta^2AC.$$
 Here $(\det G)^2 = p^{2n}(\det\kappa)^2$ and $c_i = n + w_i$, so
 $$(\det\kappa)^4\,m = -p^{2(w_1 + w_2)}\,\beta^2AC.$$
 Since $m \ne 0$, both $A$ and $C$ are non-zero, and since $\det\kappa$ and $\beta$ are
 units,
-$$v_p(m) = 2(w_1 + w_2) + v_p(A) + v_p(C). \tag{5.9}$$
+$$v_p(m) = 2(w_1 + w_2) + v_p(A) + v_p(C). \tag{7.9}$$
 
-*The line.* The matrix $GS$ is a basis at $v$ of exponent $n$, by (5.1). Let $r_j$,
-$j \ge 0$, be a ray as in (5.4) for $G$, and $r'_j$ one for $GS$, and put $z_j = r_j$ and
+*The line.* The matrix $GS$ is a basis at $v$ of exponent $n$, by (7.1). Let $r_j$,
+$j \ge 0$, be a ray as in (7.4) for $G$, and $r'_j$ one for $GS$, and put $z_j = r_j$ and
 $z_{-j} = r'_j$ for $j \ge 0$; this is consistent because $r_0 = r'_0 = v$. Consecutive
 terms of the sequence $(z_j)_{j \in \mathbb{Z}}$ are adjacent.
 
 *The heights of $\tau_1$.* The form of $\operatorname{adj}(G)\tau_1G$ is
-$p^{c_1}(0, \beta, 0)$, and so is the form of $\operatorname{adj}(GS)\tau_1GS$, by (5.6).
-Its discriminant $\beta^2$ is a unit, so the first case of (5.4), with $i = j$, gives
+$p^{c_1}(0, \beta, 0)$, and so is the form of $\operatorname{adj}(GS)\tau_1GS$, by (7.6).
+Its discriminant $\beta^2$ is a unit, so the first case of (7.4), with $i = j$, gives
 $h_{\tau_1}(z_j) = c_1 - n = w_1$ for every $j \in \mathbb{Z}$. Hence every $z_j$ lies
 on $A_1$.
 
@@ -691,8 +692,8 @@ on $A_1$.
 \operatorname{adj}(G)$. Then
 $\operatorname{adj}(G)\sigma G = (\det G)^2\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$
 has the form $p^{2n}(0, 0, -(\det\kappa)^2)$; in particular $\sigma$ is not scalar. By
-(5.6) the form of $\operatorname{adj}(GS)\sigma GS$ is $p^{2n}(-(\det\kappa)^2, 0, 0)$.
-The second and third cases of (5.4) give $h_\sigma(z_j) = n - j$ and
+(7.6) the form of $\operatorname{adj}(GS)\sigma GS$ is $p^{2n}(-(\det\kappa)^2, 0, 0)$.
+The second and third cases of (7.4) give $h_\sigma(z_j) = n - j$ and
 $h_\sigma(z_{-j}) = n + j$ for $j \ge 0$. So $h_\sigma(z_j) = n - j$ for every
 $j \in \mathbb{Z}$, and the $z_j$ are pairwise distinct.
 
@@ -702,15 +703,15 @@ line is the whole line (`proofs/infra-tree-potential.md`, (2)). So
 $A_1 = \{z_j : j \in \mathbb{Z}\}$.
 
 *The heights of $\tau_2$.* Let $j \ge 0$ and $i = \min(j, v_p(C))$. Then $p^i \mid C$,
-and $i = j$ or $p^{i+1} \nmid C$. By the first case of (5.4),
+and $i = j$ or $p^{i+1} \nmid C$. By the first case of (7.4),
 $h_{\tau_2}(z_j) = c_2 - n - (j - i) = w_2 - (j - i)$. So $z_j \in A_2$ if and only if
 $j \le v_p(C)$. The form of $\operatorname{adj}(GS)\tau_2GS$ is $p^{c_2}(C, B, A)$ by
-(5.6), with the same discriminant, so in the same way $z_{-j} \in A_2$ if and only if
+(7.6), with the same discriminant, so in the same way $z_{-j} \in A_2$ if and only if
 $j \le v_p(A)$.
 
 *Conclusion.* $A_1 \cap A_2 = \{z_j : -v_p(A) \le j \le v_p(C)\}$. The $z_j$ are
-distinct, so this set has $v_p(A) + v_p(C) + 1$ elements, and by (5.9) this number is
-$v_p(m) - 2(w_1 + w_2) + 1$. The inequality $v_p(m) \ge 2(w_1 + w_2)$ is (5.9) as well.
+distinct, so this set has $v_p(A) + v_p(C) + 1$ elements, and by (7.9) this number is
+$v_p(m) - 2(w_1 + w_2) + 1$. The inequality $v_p(m) \ge 2(w_1 + w_2)$ is (7.9) as well.
 $\square$
 
 ## Evidence
@@ -727,7 +728,7 @@ $p \in \{2, 3, 5, 7\}$, every pair of types and every position that occurs, no m
 | discriminant, type | `QuadraticOrder.matrixDisc`, `QuadraticOrder.IsFundamentalAt` |
 | hypothesis of Theorem 1 for one matrix | `QuadraticOrder.HasLocus` |
 | Theorem 1 | `QuadraticOrder.ncard_setOf_isOptimalAt_eq_localFactor_of_inPosition` |
-| Theorems 2 and 3, as a statement | `QuadraticOrder.TreeDictionary` (a `Prop`; not proved) |
+| Theorems 2 and 3, as a statement | `QuadraticOrder.TreeDictionary` (a `Prop`; its proof is `QuadraticOrder.treeDictionary`, row *Theorem 3*) |
 | the count, given that statement | `QuadraticOrder.ncard_setOf_isOptimalAt_eq_localFactor_of_treeDictionary` |
 
 | (1.1) basis, determinant | `QuadraticOrder.LatticeVertex.basis`, `QuadraticOrder.LatticeVertex.mem_lattice_iff`, `QuadraticOrder.LatticeVertex.det_basis_fin`, `QuadraticOrder.LatticeVertex.det_basis_inf`, `QuadraticOrder.LatticeVertex.exists_det_basis`, `QuadraticOrder.LatticeVertex.det_basis_sq` |
@@ -755,9 +756,36 @@ $p \in \{2, 3, 5, 7\}$, every pair of types and every position that occurs, no m
 | (4.2) | `QuadraticOrder.pow_level_dvd_localMatrix_zero` |
 | (4.3) | `QuadraticOrder.isOptimalAt_iff_height_eq_zero` (hypothesis: $\tau$ is not scalar modulo some power of $p$), `QuadraticOrder.not_isOptimalAt_smul_one` |
 | Theorem 2 | `QuadraticOrder.heightLocus`, `QuadraticOrder.isLocus_heightLocus`, `QuadraticOrder.height_eq_sub_distTo`, `QuadraticOrder.height_eq_zero_iff_distTo_eq`, `QuadraticOrder.hasLocus_heightLocus` |
+| the resultant $R(q_1, q_2)$ | `QuadraticOrder.formRes` |
+| (5.1) | `QuadraticOrder.det_comm_eq_neg_formRes`, `QuadraticOrder.det_comm_swap`, `QuadraticOrder.conj_mul_conj`, `QuadraticOrder.det_comm_conj` |
+| symmetry of $R$, (5.2) | `QuadraticOrder.formRes_comm`, `QuadraticOrder.formRes_mul` |
+| (5.3) | `QuadraticOrder.formRes_swap`, `QuadraticOrder.formRes_translate`, `QuadraticOrder.formRes_dir` |
+| (5.4) | `QuadraticOrder.formRes_eq_add`, `QuadraticOrder.formRes_eq_sq_add`, `QuadraticOrder.dvd_formRes` (i), `QuadraticOrder.dvd_formRes_sub_mul` (ii), `QuadraticOrder.dvd_formRes_sub_sq` (iii), `QuadraticOrder.sq_dvd_formRes` (iv); also `QuadraticOrder.formRes_zero_left` |
+| (5.5) | `QuadraticOrder.dvd_formRes_of_dvd_dirVal` (i), `QuadraticOrder.dvd_dirVal_of_dvd_formRes` (ii), `QuadraticOrder.sq_dvd_formRes_of_dvd_dir` (iii), `QuadraticOrder.not_dvd_eval_of_vertex`, `QuadraticOrder.not_dvd_formRes_of_vertex` (iv) |
+| (5.6) | `QuadraticOrder.det_comm_localMatrix`, `QuadraticOrder.det_comm_mul_pow_level`, `QuadraticOrder.formRes_ne_zero`, `QuadraticOrder.valuation_det_comm_add`, `QuadraticOrder.valuation_det_comm`, `QuadraticOrder.pow_dvd_formRes_iff` |
+| (6.1), (6.2) | `QuadraticOrder.HasForm.disc_eq_of_mem_heightLocus`, `QuadraticOrder.HasForm.nbr_mem_heightLocus_iff`, `QuadraticOrder.exists_forms_of_mem_inter` |
+| (6.3) | `QuadraticOrder.HasForm.dvd_dir_of_height_nbr` (the step formula backwards), `QuadraticOrder.position_of_disjoint` |
+| (6.4) | `QuadraticOrder.two_mul_le_valuation_of_mem_inter`, `QuadraticOrder.inter_eq_singleton_of_valuation_eq` |
+| (6.5) | `QuadraticOrder.IsLocus.eq_singleton_of_mem`, `QuadraticOrder.IsLocus.eq_pair_of_mem`, `QuadraticOrder.IsFundamentalAt.dvd_of_edge`, `QuadraticOrder.exists_dvd_dirVal_of_ne_vertex`, `QuadraticOrder.exists_dvd_dir_of_edge`, `QuadraticOrder.false_of_vertex_of_ne_vertex`, `QuadraticOrder.heightLocus_subset_of_edge`, `QuadraticOrder.add_two_le_valuation_of_edge_edge` |
+| Theorem 3, the position (given the count for two lines) | `QuadraticOrder.inPosition_heightLocus` |
+| *Two lines*: a basis at a vertex, (7.1), (7.2), (7.3) | `QuadraticOrder.IsBasisAt`, `QuadraticOrder.isBasisAt_basis_mul`, `QuadraticOrder.IsBasisAt.mul_right`, `QuadraticOrder.IsBasisAt.exists_nbr`, `QuadraticOrder.IsBasisAt.height_eq` |
+| the matrices $\Delta_j$ and $S$ | `QuadraticOrder.rayMatrix`, `QuadraticOrder.swapMatrix`, `QuadraticOrder.rayMatrix_zero`, `QuadraticOrder.rayMatrix_succ`, `QuadraticOrder.isUnit_det_swapMatrix`, `QuadraticOrder.conj_mul_eq_conj_conj` |
+| (7.4), the ray | `QuadraticOrder.IsBasisAt.exists_ray` |
+| (7.5) | `QuadraticOrder.HasForm.isScalarMod_conj_rayMatrix` |
+| (7.4), the three cases | `QuadraticOrder.HasForm.content_conj_rayMatrix`, `QuadraticOrder.HasForm.content_conj_rayMatrix_of_right`, `QuadraticOrder.HasForm.content_conj_rayMatrix_of_left`, `QuadraticOrder.IsBasisAt.height_eq_of_ray`, `QuadraticOrder.IsBasisAt.height_eq_of_ray_of_right`, `QuadraticOrder.IsBasisAt.height_eq_of_ray_of_left`, `QuadraticOrder.IsBasisAt.height_eq_iff_of_ray` |
+| (7.6) | `QuadraticOrder.HasForm.conj_swapMatrix` |
+| units and valuations in $\mathbb{Z}_p$ | `QuadraticOrder.isUnit_iff_not_dvd`, `QuadraticOrder.pow_dvd_iff_le_valuation`, `QuadraticOrder.valuation_eq_zero_of_not_dvd`, `QuadraticOrder.IsFundamentalAt.not_dvd_of_line` |
+| (7.7) | `QuadraticOrder.dirVecX`, `QuadraticOrder.dirVecY`, `QuadraticOrder.form_dirVec`, `QuadraticOrder.exists_dirVal_add_eq_zero` (Hensel's lemma), `QuadraticOrder.isUnit_det_dirVec`, `QuadraticOrder.HasForm.exists_conj_diagonal` |
+| (7.8) | `QuadraticOrder.det_conj_mul_conj_sub`, `QuadraticOrder.det_mul_sub_mul_of_diagonal` |
+| the forms at a common vertex, a unimodular change of basis | `QuadraticOrder.exists_hasForm_localMatrix_of_height_eq`, `QuadraticOrder.HasForm.exists_conj_of_isUnit_det` |
+| the sequence $(z_j)_{j \in \mathbb{Z}}$ from two rays | `QuadraticOrder.exists_int_seq_of_rays` |
+| Proposition (two lines), with (7.9) | `QuadraticOrder.ncard_heightLocus_inter_of_line_line` |
+| Theorem 3: the position, the dictionary, the count | `QuadraticOrder.inPosition_heightLocus_valuation`, `QuadraticOrder.treeDictionary`, `QuadraticOrder.ncard_setOf_isOptimalAt_eq_localFactor` |
 
 Files, under `singular_moduli/QuadraticOrder/Extensions/LatticeTree/`: `Optimal.lean` (the
 first six rows), `Basis.lean` (Step 1), `Height.lean` (Step 2), `LocalStep.lean` (Step 3),
-`OptimalHeight.lean` (Step 4), `HeightLocus.lean` (Theorem 2).
-All the declarations listed are proved, except `QuadraticOrder.TreeDictionary`, which is a
-statement.
+`OptimalHeight.lean` (Step 4), `HeightLocus.lean` (Theorem 2), `Resultant.lean` (Step 5),
+`Position.lean` (Step 6), `Diagonal.lean` and `LineLine.lean` (the section *Two lines*),
+`Dictionary.lean` (Theorem 3).
+All the declarations listed are proved; `QuadraticOrder.TreeDictionary` is a statement, and
+`QuadraticOrder.treeDictionary` is its proof.

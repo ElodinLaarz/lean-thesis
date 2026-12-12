@@ -12,7 +12,7 @@ determinant of the commutator of two matrices, one of them diagonal, is the prod
 three coefficients of their forms.
 
 **Human-readable companion.** `proofs/thm-tree-dictionary.md`, section "Two lines":
-(5.7) and (5.8).
+(7.7) and (7.8).
 
 **This file defines** (in the namespace `QuadraticOrder`):
 
@@ -21,7 +21,7 @@ three coefficients of their forms.
 
 **and proves:**
 
-* `det_conj_mul_conj_sub`, `det_mul_sub_mul_of_diagonal` — (5.8): the determinant of the
+* `det_conj_mul_conj_sub`, `det_mul_sub_mul_of_diagonal` — (7.8): the determinant of the
   commutator in another basis, and when the first matrix is diagonal
 * `isUnit_iff_not_dvd`, `pow_dvd_iff_le_valuation`, `valuation_eq_zero_of_not_dvd` —
   units and valuations in `ℤ_p`
@@ -29,7 +29,7 @@ three coefficients of their forms.
 * `form_dirVec`, `exists_dirVal_add_eq_zero`, `isUnit_det_dirVec` — the form at the
   vector `z_P(t)`; Hensel's lemma at a simple root; the matrix of two such vectors at
   distinct directions is unimodular
-* `HasForm.exists_conj_diagonal` — (5.7): the diagonalization
+* `HasForm.exists_conj_diagonal` — (7.7): the diagonalization
 
 **Proof strategy.** As in the companion.  Hensel's lemma is Mathlib's `hensels_lemma`,
 applied to the polynomial `val_P + der_P T + thd_P T²` at `T = 0`.  That the form of
@@ -47,13 +47,13 @@ namespace QuadraticOrder
 
 open Matrix LatticeVertex
 
-/-! ### (5.8): the commutator -/
+/-! ### (7.8): the commutator -/
 
 section Commutator
 
 variable {R : Type*} [CommRing R]
 
-/-- **(5.8) of `proofs/thm-tree-dictionary.md`, first half.**  With
+/-- **(7.8) of `proofs/thm-tree-dictionary.md`, first half.**  With
 `M_i = adj(g) τ_i g`, the commutator `M₁ M₂ - M₂ M₁` is
 `det g · adj(g) (τ₁ τ₂ - τ₂ τ₁) g`, because `g adj(g) = det g`; so its determinant is
 `(det g)⁴ det (τ₁ τ₂ - τ₂ τ₁)`. -/
@@ -75,7 +75,7 @@ theorem det_conj_mul_conj_sub (g τ₁ τ₂ : Matrix (Fin 2) (Fin 2) R) :
   simp only [Fintype.card_fin]
   ring
 
-/-- **(5.8) of `proofs/thm-tree-dictionary.md`, second half.**  If `M₁` is diagonal, with
+/-- **(7.8) of `proofs/thm-tree-dictionary.md`, second half.**  If `M₁` is diagonal, with
 diagonal entries `a` and `d`, the commutator `M₁ M₂ - M₂ M₁` has diagonal `0` and the
 entries `(a - d) (M₂)₀₁`, `(d - a) (M₂)₁₀` off the diagonal; so its determinant is
 `(d - a)² (M₂)₀₁ (M₂)₁₀`. -/
@@ -121,30 +121,30 @@ theorem IsFundamentalAt.not_dvd_of_line {D : ℤ_[p]} (hD : IsFundamentalAt p D 
   · simp only [IsFundamentalAt, if_neg hp] at hD
     exact hD.1
 
-/-! ### (5.7): root vectors, by Hensel's lemma -/
+/-! ### (7.7): root vectors, by Hensel's lemma -/
 
 variable {A B C : ℤ_[p]}
 
 /-- The first coordinate of the vector `z_P(t)` of `proofs/thm-tree-dictionary.md`,
-(5.7): `1` for a direction `P = ξ`, and `t` for `P = ∞`. -/
+(7.7): `1` for a direction `P = ξ`, and `t` for `P = ∞`. -/
 noncomputable def dirVecX : Option (ZMod p) → ℤ_[p] → ℤ_[p]
   | some _, _ => 1
   | none, t => t
 
 /-- The second coordinate of the vector `z_P(t)` of `proofs/thm-tree-dictionary.md`,
-(5.7): `ξ̃ + t` for a direction `P = ξ`, and `1` for `P = ∞`. -/
+(7.7): `ξ̃ + t` for a direction `P = ξ`, and `1` for `P = ∞`. -/
 noncomputable def dirVecY : Option (ZMod p) → ℤ_[p] → ℤ_[p]
   | some ξ, t => ((ξ.val : ℕ) : ℤ_[p]) + t
   | none, _ => 1
 
-/-- **(5.7), the Taylor expansion.**  The value of the form `A x² + B x y + C y²` at the
+/-- **(7.7), the Taylor expansion.**  The value of the form `A x² + B x y + C y²` at the
 vector `z_P(t)` is `val_P + der_P t + thd_P t²`. -/
 theorem form_dirVec (A B C : ℤ_[p]) (P : Option (ZMod p)) (t : ℤ_[p]) :
     A * dirVecX P t ^ 2 + B * dirVecX P t * dirVecY P t + C * dirVecY P t ^ 2 =
       dirVal A B C P + dirDer A B C P * t + dirThd A B C P * t ^ 2 := by
   rcases P with _ | ξ <;> simp only [dirVecX, dirVecY, dirVal, dirDer, dirThd] <;> ring
 
-/-- **(5.7), Hensel's lemma.**  At a simple root `P` modulo `p` of the form `(A, B, C)`
+/-- **(7.7), Hensel's lemma.**  At a simple root `P` modulo `p` of the form `(A, B, C)`
 (`p ∣ val_P` and `p ∤ der_P`) the polynomial `val_P + der_P T + thd_P T²` has a root
 `t ∈ p ℤ_p`. -/
 theorem exists_dirVal_add_eq_zero {P : Option (ZMod p)}
@@ -172,7 +172,7 @@ theorem exists_dirVal_add_eq_zero {P : Option (ZMod p)}
     exact (PadicInt.norm_lt_one_iff_dvd t).mp ht'
   · simpa [F] using ht
 
-/-- **(5.7), the matrix of two root vectors.**  For two distinct directions `P₁ ≠ P₂` and
+/-- **(7.7), the matrix of two root vectors.**  For two distinct directions `P₁ ≠ P₂` and
 `t₁, t₂ ∈ p ℤ_p`, the matrix with columns `z_{P₁}(t₁)`, `z_{P₂}(t₂)` is unimodular: its
 determinant is `ξ₂ - ξ₁`, `1` or `-1` modulo `p`. -/
 theorem isUnit_det_dirVec {P₁ P₂ : Option (ZMod p)} (hne : P₁ ≠ P₂) {t₁ t₂ : ℤ_[p]}
@@ -202,11 +202,11 @@ theorem isUnit_det_dirVec {P₁ P₂ : Option (ZMod p)} (hne : P₁ ≠ P₂) {t
     rw [← toZMod_eq_zero_iff_dvd, map_sub, toZMod_val, toZMod_val, sub_eq_zero] at h
     exact hne (by rw [h])
 
-/-! ### (5.7): the diagonalization -/
+/-! ### (7.7): the diagonalization -/
 
 variable {N : Matrix (Fin 2) (Fin 2) ℤ_[p]} {c : ℕ}
 
-/-- **(5.7) of `proofs/thm-tree-dictionary.md`: diagonalization.**  Let `N` have the
+/-- **(7.7) of `proofs/thm-tree-dictionary.md`: diagonalization.**  Let `N` have the
 primitive form `(A, B, C)` and content `c`, with `B² - 4 A C` fundamental at `p` of type
 `L`.  Then there is a unimodular matrix `κ` such that the form of `adj(κ) N κ` is
 `p^c (0, β, 0)` with `β` a unit: in the basis given by the columns of `κ`, the matrix `N`
