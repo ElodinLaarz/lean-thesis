@@ -797,6 +797,18 @@ N1–N4. `Set.ncard` is an acceptable way to state the counts. A hypothesis `0 <
     `−v(A) ≤ j ≤ v(C)`, and `ε = v(A) + v(C)`.
   Stages: N6a = height, local step, potential lemma, one-matrix theorem; N6b = the
   position; N6c = the count.
+
+  **N6 progress (2026-12-12).** N6a, proved in Lean (no `sorry`, standard axioms): the
+  potential lemma (`Tree/Potential.lean`); bases and directions (`LatticeTree/Basis.lean`);
+  content, height and the step formula (`LatticeTree/Height.lean`); the three local
+  properties, odd `p` and `p = 2` (`LatticeTree/LocalStep.lean`); and the locus of a
+  matrix — `heightLocus τ w` is a vertex, an edge or a line and
+  `height τ v = w − d(v, heightLocus τ w)` (`LatticeTree/HeightLocus.lean`). Still to do
+  in N6a: `IsOptimalAt τ v ↔ height τ v = 0` (`LatticeTree/OptimalHeight.lean`, in
+  flight), which turns the locus theorem into `HasLocus`. N6b is split in two files in
+  flight: the resultant identity (K) and every case of the position except line/line
+  (`Resultant.lean`, `Position.lean`); line/line by a diagonal basis (`LineLine.lean`).
+  N6c is the assembly `TreeDictionary p` (`Dictionary.lean`).
 - [ ] **N7**, **N8**
 
 ### WP-J, WP-K, WP-M

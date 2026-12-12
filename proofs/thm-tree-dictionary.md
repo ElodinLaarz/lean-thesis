@@ -5,9 +5,9 @@
 of the thesis. This document gives the route by which those facts are formalized; it is
 shorter than the route of `proofs/q-3-0-1.md` and uses no theory of orders.
 
-**Status.** The definitions and the conditional count (Theorem 1 below) are in Lean. The
-dictionary itself (Theorems 2 and 3) is being formalized; its proof is written here in
-outline and will be completed, part by part, before the corresponding Lean.
+**Status.** The definitions, the conditional count (Theorem 1 below) and Steps 1–4 of the
+proof of Theorems 2 and 3 are in Lean. The rest of that proof is written here in outline
+and will be completed, part by part, before the corresponding Lean.
 
 ## Statement
 
@@ -345,14 +345,16 @@ $\operatorname{adj}(g)\sigma g = cd\,M$. Conversely, if
 $\operatorname{adj}(g)\sigma g = cd\,M$, multiplying on the left by $g$ gives
 $d\,\sigma g = cd\,gM$, and $d$ can be cancelled. $\square$
 
-**(4.2)** Let $x, t, q \in \mathbb{Z}_p$ and $n \ge 0$ with
-$x^2 + p^n t\,x + p^{2n}q = 0$. Then $p^n \mid x$.
+**(4.2)** For every vertex $v$ of level $n$ and every matrix $\tau$, $p^n$ divides the
+two entries of the first row of $N_v$.
 
-*Proof.* By induction on $n$. For $n \ge 1$ the equation shows $p \mid x^2$, so $x = py$,
-and dividing by $p^2$ gives $y^2 + p^{n-1}t\,y + p^{2(n-1)}q = 0$. $\square$
+*Proof.* The first row of $\operatorname{adj}(g_v)$ is $(0, -p^n)$ for
+$v = \mathrm{fin}_n(a)$ and $(p^n, 0)$ for $v = \mathrm{inf}_n(b)$, and
+$N_v = \operatorname{adj}(g_v) \cdot (\tau g_v)$. $\square$
 
 **(4.3)** *For a non-scalar $\tau$: $\tau$ is optimally embedded at $v$ if and only if
-$h_\tau(v) = 0$.*
+$h_\tau(v) = 0$.* (A scalar matrix is optimally embedded at no vertex, and has no
+height.)
 
 *Proof.* Let $n = \ell(v)$, $g = g_v$, $N = N_v$, so that $L(v) = g\mathbb{Z}_p^2$ and
 $\det g = \varepsilon p^n$ with $\varepsilon = \pm 1$, by (1.1). By (4.1) with $c = 1$,
@@ -367,15 +369,12 @@ scalar modulo $p^n$. If it were scalar modulo $p^{n+1}$, then with $N_{00} = p^n
 $s = \varepsilon c_0$ the matrix $N - s\varepsilon p^n = N - N_{00}$ would have all its
 entries $N_{01}$, $N_{10}$, $N_{11} - N_{00}$ divisible by $p^{n+1}$: a contradiction.
 
-Conversely let $N$ be scalar modulo $p^n$ and not modulo $p^{n+1}$. Put $x = N_{00}$, so
-that $N - x = p^nN'$ for a matrix $N'$. Taking determinants,
-$$x^2 - \operatorname{tr}(N)\,x + \det N = p^{2n}\det N', \qquad
-  \operatorname{tr}N = \varepsilon p^n\operatorname{tr}\tau, \quad
-  \det N = p^{2n}\det\tau$$
-by (2.1), so $p^n \mid x$ by (4.2). Hence $p^n$ divides every entry of $N$, and
-$\tau L(v) \subseteq L(v)$. If $(\tau - s)L(v) \subseteq pL(v)$ for some $s$, then
-$p^{n+1}$ divides the entries of $N - s\varepsilon p^n$, in particular $N_{01}$, $N_{10}$
-and $N_{11} - N_{00}$: a contradiction. $\square$
+Conversely let $N$ be scalar modulo $p^n$ and not modulo $p^{n+1}$. Then $p^n$ divides
+$N_{00}$ and $N_{01}$ by (4.2), and $N_{10}$ and $N_{11} - N_{00}$ because $N$ is scalar
+modulo $p^n$. Hence $p^n$ divides every entry of $N$, and $\tau L(v) \subseteq L(v)$. If
+$(\tau - s)L(v) \subseteq pL(v)$ for some $s$, then $p^{n+1}$ divides the entries of
+$N - s\varepsilon p^n$, in particular $N_{01}$, $N_{10}$, and the difference
+$N_{11} - N_{00}$ of its diagonal entries: a contradiction. $\square$
 
 ### Theorem 2, conclusion, and Theorem 3: outline
 
@@ -438,8 +437,13 @@ $p \in \{2, 3, 5, 7\}$, every pair of types and every position that occurs, no m
 | squares in $\mathbb{Z}_2$ modulo $4$ and $8$ | `QuadraticOrder.two_dvd_or_two_dvd_sub_one`, `QuadraticOrder.four_dvd_sq_or`, `QuadraticOrder.eight_dvd_sq_sub_one` |
 | (c), the number of roots | `QuadraticOrder.not_dvd_dirVal_of_vertex`, `QuadraticOrder.exists_pair_resVal_of_ne_two`, `QuadraticOrder.exists_pair_resVal_two`, `QuadraticOrder.ncard_setOf_dvd_dirVal` |
 | (a), (b), (c) | `QuadraticOrder.height_le`, `QuadraticOrder.exists_adj_height_eq_add_one`, `QuadraticOrder.exists_setOf_adj_height_eq` |
+| (4.1) | `QuadraticOrder.forall_exists_mulVec_eq_iff`, `QuadraticOrder.LatticeVertex.forall_mem_lattice_iff` |
+| (4.2) | `QuadraticOrder.pow_level_dvd_localMatrix_zero` |
+| (4.3) | `QuadraticOrder.isOptimalAt_iff_height_eq_zero` (hypothesis: $\tau$ is not scalar modulo some power of $p$), `QuadraticOrder.not_isOptimalAt_smul_one` |
+| Theorem 2 | `QuadraticOrder.heightLocus`, `QuadraticOrder.isLocus_heightLocus`, `QuadraticOrder.height_eq_sub_distTo`, `QuadraticOrder.height_eq_zero_iff_distTo_eq`, `QuadraticOrder.hasLocus_heightLocus` |
 
 Files, under `singular_moduli/QuadraticOrder/Extensions/LatticeTree/`: `Optimal.lean` (the
-first six rows), `Basis.lean` (Step 1), `Height.lean` (Step 2), `LocalStep.lean` (Step 3).
+first six rows), `Basis.lean` (Step 1), `Height.lean` (Step 2), `LocalStep.lean` (Step 3),
+`OptimalHeight.lean` (Step 4), `HeightLocus.lean` (Theorem 2).
 All the declarations listed are proved, except `QuadraticOrder.TreeDictionary`, which is a
 statement.

@@ -359,3 +359,76 @@ representative in $\{0, \dots, p^n - 1\}$ of a class $a$ modulo $p^n$.
   $p^2 \mid \mathrm{val}_P$ and $p \mid \mathrm{der}_P$, so the neighbours of height $w$
   are the $\nu_P(v)$ for the roots $P$, and their number is given by (6).
 \end{proof}
+
+\begin{proposition}[Optimal embedding is height zero]\label{thm-tree-dictionary-optimal}
+  \lean{QuadraticOrder.forall_exists_mulVec_eq_iff,
+    QuadraticOrder.LatticeVertex.forall_mem_lattice_iff,
+    QuadraticOrder.pow_level_dvd_localMatrix_zero,
+    QuadraticOrder.isOptimalAt_iff_height_eq_zero,
+    QuadraticOrder.not_isOptimalAt_smul_one}
+  \leanok
+  \uses{thm-tree-dictionary-height-def, thm-tree-dictionary-basis, thm-tree-dictionary-def}
+  \begin{enumerate}
+    \item Let $g$ be a matrix with $\det g = d \neq 0$, let $\sigma$ be a matrix and
+      $c \in \Z_p$. Then $\sigma\, g \Z_p^2 \subseteq c\, g \Z_p^2$ if and only if $cd$
+      divides every entry of $\operatorname{adj}(g) \sigma g$.
+    \item For every vertex $v$ and every matrix $\tau$, $p^{\ell(v)}$ divides the two
+      entries of the first row of $\operatorname{adj}(g_v)\, \tau\, g_v$.
+    \item A non-scalar matrix $\tau$ is optimally embedded at a vertex $v$ if and only if
+      $h_\tau(v) = 0$. A scalar matrix is optimally embedded at no vertex.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  (1) The inclusion says $\sigma g = c\, g M$ for a matrix $M$ over $\Z_p$. Multiplying on
+  the left by $\operatorname{adj}(g)$ gives $\operatorname{adj}(g) \sigma g = cd\, M$.
+  Conversely, multiplying $\operatorname{adj}(g) \sigma g = cd\, M$ on the left by $g$
+  gives $d\, \sigma g = cd\, g M$, and $d$ can be cancelled.
+
+  (2) The first row of $\operatorname{adj}(g_v)$ is $(0, -p^n)$ for $v = \mathrm{fin}_n(a)$
+  and $(p^n, 0)$ for $v = \mathrm{inf}_n(b)$.
+
+  (3) Let $n = \ell(v)$, $N = N_v$ and $\det g_v = \varepsilon p^n$, $\varepsilon = \pm 1$
+  (Lemma~\ref{thm-tree-dictionary-basis}). By (1), $\tau L(v) \subseteq L(v)$ if and only
+  if $p^n$ divides every entry of $N$, and $(\tau - s) L(v) \subseteq p L(v)$ if and only
+  if $p^{n+1}$ divides every entry of $N - s \varepsilon p^n$; and $h_\tau(v) = 0$ means
+  that $N$ is scalar modulo $p^n$ and not modulo $p^{n+1}$.
+
+  Let $\tau$ be optimally embedded at $v$. Then $N$ is scalar modulo $p^n$. If it were
+  scalar modulo $p^{n+1}$, then with $N_{00} = p^n c_0$ and $s = \varepsilon c_0$ all the
+  entries $N_{01}$, $N_{10}$, $N_{11} - N_{00}$ of $N - s \varepsilon p^n = N - N_{00}$
+  would be divisible by $p^{n+1}$.
+
+  Conversely let $N$ be scalar modulo $p^n$ and not modulo $p^{n+1}$. Then $p^n$ divides
+  $N_{00}$ and $N_{01}$ by (2), and $N_{10}$ and $N_{11} - N_{00}$ by hypothesis, so
+  $\tau L(v) \subseteq L(v)$. If $(\tau - s) L(v) \subseteq p L(v)$, then $p^{n+1}$ divides
+  $N_{01}$, $N_{10}$ and the difference $N_{11} - N_{00}$ of the diagonal entries of
+  $N - s \varepsilon p^n$: a contradiction.
+
+  For a scalar matrix $\tau = c$, take $s = c$.
+\end{proof}
+
+\begin{theorem}[The locus of a matrix]\label{thm-tree-dictionary-locus}
+  \lean{QuadraticOrder.heightLocus, QuadraticOrder.isLocus_heightLocus,
+    QuadraticOrder.height_eq_sub_distTo, QuadraticOrder.height_eq_zero_iff_distTo_eq,
+    QuadraticOrder.hasLocus_heightLocus}
+  \leanok
+  \uses{thm-tree-dictionary-local, thm-tree-dictionary-optimal, infra-tree-potential,
+    infra-lattice-tree}
+  Let $\tau \in M_2(\Z_p)$ have discriminant $p^{2w} D$ with $D$ fundamental at $p$ of
+  type $t$, and let $A_\tau = \{v : h_\tau(v) = w\}$. Then $A_\tau$ is a locus of type
+  $t$ of the tree --- a vertex, the two ends of an edge, or a line --- and
+  $$h_\tau(v) = w - d(v, A_\tau) \qquad \text{for every vertex } v.$$
+  In particular $\tau$ is optimally embedded at $v$ if and only if $d(v, A_\tau) = w$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The three properties of Theorem~\ref{thm-tree-dictionary-local} are the hypotheses of
+  the potential lemma (Theorem~\ref{infra-tree-potential}), applied to the function
+  $h_\tau$ on the tree of lattices, which is a tree by Proposition~\ref{infra-lattice-tree}.
+  The last assertion follows from Proposition~\ref{thm-tree-dictionary-optimal}: a
+  matrix of nonzero discriminant is not scalar, and it is optimally embedded at $v$ if
+  and only if $h_\tau(v) = 0$.
+\end{proof}

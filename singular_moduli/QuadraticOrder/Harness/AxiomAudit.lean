@@ -23,6 +23,7 @@ import QuadraticOrder.Extensions.LatticeTree.Lattice
 import QuadraticOrder.Extensions.LatticeTree.Sphere
 import QuadraticOrder.Extensions.Tree.Potential
 import QuadraticOrder.Extensions.LatticeTree.Optimal
+import QuadraticOrder.Extensions.LatticeTree.HeightLocus
 
 /-!
 # Axiom audit (build-time gate)
@@ -444,7 +445,10 @@ assert_standard_axioms
 convex set whose points all have `deg t` neighbours in it is a locus of type `t`; the
 potential lemma.  `proofs/thm-tree-dictionary.md`: the count of simultaneous optimal
 embeddings, conditional on the dictionary (`TreeDictionary p` is a `Prop`, not a
-theorem). -/
+theorem); the step formula for the height of a matrix, its three local properties, and
+the locus of a matrix (a vertex, an edge or a line, with height `w` minus the distance
+to it); optimal embedding is height zero, hence the dictionary for one matrix
+(`hasLocus_heightLocus`). -/
 
 assert_standard_axioms
   SimpleGraph.IsTree.dist_add_eq_of_adj_of_ne SimpleGraph.IsTree.dist_eq_natAbs_of_adj_of_ne
@@ -457,5 +461,13 @@ assert_standard_axioms
 assert_standard_axioms
   ncard_setOf_isOptimalAt_eq_localFactor_of_inPosition
   ncard_setOf_isOptimalAt_eq_localFactor_of_treeDictionary
+
+assert_standard_axioms
+  LatticeVertex.adj_iff_exists_nbr LatticeVertex.nbr_injective
+  LatticeVertex.basis_mul_dirMatrix height_eq_of_basis
+  height_nbr_of_not_dvd height_nbr_of_dvd height_nbr_of_sq_dvd
+  ncard_setOf_dvd_dirVal height_le exists_adj_height_eq_add_one exists_setOf_adj_height_eq
+  isLocus_heightLocus height_eq_sub_distTo height_eq_zero_iff_distTo_eq
+  isOptimalAt_iff_height_eq_zero hasLocus_heightLocus
 
 end QuadraticOrder
