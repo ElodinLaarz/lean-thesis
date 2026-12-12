@@ -6,7 +6,9 @@ of the thesis. This document gives the route by which those facts are formalized
 shorter than the route of `proofs/q-3-0-1.md` and uses no theory of orders.
 
 **Status.** Proved in Lean: the definitions, Theorem 1, Theorem 2 and Theorem 3
-(`QuadraticOrder.treeDictionary`, `QuadraticOrder.ncard_setOf_isOptimalAt_eq_localFactor`).
+(`QuadraticOrder.treeDictionary`, `QuadraticOrder.ncard_setOf_isOptimalAt_eq_localFactor`),
+and the corollary for integer invariants $(d_1, d_2, x)$
+(`QuadraticOrder.ncard_setOf_isOptimalAt_eq_localFactor_of_pairInvariant`).
 The Lean counterparts of the steps of the proof are listed in the table at the end.
 
 ## Statement
@@ -799,8 +801,9 @@ Legendre symbol for odd $p$, and for $p = 2$ the number $1$, $-1$, $0$ according
 $D \equiv 1 \pmod 8$, $D \equiv 5 \pmod 8$, or neither. By (8.4) an integer $D$ is of
 type $\mathsf{V}$ at $p$ if and only if $\chi_p(D) = -1$, and of type $\mathsf{L}$ if and
 only if $\chi_p(D) = 1$. If $D$ is of type $\mathsf{E}$, then $\chi_p(D) = 0$: for odd
-$p$ because $p \mid D$, and for $p = 2$ because $D$ is even. So an integer that has a type
-at $p$ has exactly one, and it is $\mathsf{E}$ if and only if $\chi_p(D) = 0$.
+$p$ because $p \mid D$, and for $p = 2$ because $D$ is even. So an integer $D$ that has a
+type at $p$ is of type $\mathsf{E}$ if and only if $\chi_p(D) = 0$: its type is read off
+the symbol.
 
 A fundamental discriminant $D$ has a type at every prime $p$. For odd $p$: if $p \nmid D$
 the Legendre symbol is $\pm 1$, and if $p \mid D$ then $p^2 \nmid D$, because $D$ or
@@ -898,11 +901,20 @@ script, applied to these five pairs, returns the same five counts.
 | the sequence $(z_j)_{j \in \mathbb{Z}}$ from two rays | `QuadraticOrder.exists_int_seq_of_rays` |
 | Proposition (two lines), with (7.9) | `QuadraticOrder.ncard_heightLocus_inter_of_line_line` |
 | Theorem 3: the position, the dictionary, the count | `QuadraticOrder.inPosition_heightLocus_valuation`, `QuadraticOrder.treeDictionary`, `QuadraticOrder.ncard_setOf_isOptimalAt_eq_localFactor` |
+| the invariant $x(\tau_1, \tau_2)$, over any commutative ring | `QuadraticOrder.pairInvariant`, `QuadraticOrder.pairInvariant_comm` |
+| (8.1) | `QuadraticOrder.two_smul_sub_trace_sq`, `QuadraticOrder.two_smul_sub_trace_mul_add` |
+| (8.2) | `QuadraticOrder.pairInvariant_eq`, `QuadraticOrder.trace_sq_sub_four_mul_det`, `QuadraticOrder.neg_four_mul_formRes`, `QuadraticOrder.four_mul_det_comm` (any commutative ring), `QuadraticOrder.four_mul_det_comm_matrixDisc` (over $\mathbb{Z}_p$, with `QuadraticOrder.matrixDisc`) |
+| (8.3) | Mathlib's `PadicInt.pow_p_dvd_int_iff` and `Padic.valuation_intCast`; `QuadraticOrder.natCast_dvd_intCast_iff`, `QuadraticOrder.two_pow_dvd_intCast_sub_iff`, `QuadraticOrder.valuation_intCast` |
+| an integer of type $t$ at $p$ | `QuadraticOrder.IsFundamentalAtInt` (decidable) |
+| (8.4) | `QuadraticOrder.isFundamentalAt_intCast_iff` |
+| (8.5) | `QuadraticOrder.isFundamentalAtInt_vertex_iff`, `QuadraticOrder.isFundamentalAtInt_line_iff`, `QuadraticOrder.IsFundamentalAtInt.kroneckerAtPrime_eq_zero`, `QuadraticOrder.isFundamentalAtInt_edge_iff`, `QuadraticOrder.IsFundamentalDiscriminant.exists_isFundamentalAtInt` |
+| Corollary (integer invariants) | `QuadraticOrder.det_comm_eq_intCast` (the determinant of the commutator is $m$), `QuadraticOrder.ncard_setOf_isOptimalAt_eq_localFactor_of_pairInvariant` (the valuation of $m$ is `padicValInt p m`); two instances as `example`s, for $p = 3$ with $w_1 = 1$ and for $p = 2$ |
 
 Files, under `singular_moduli/QuadraticOrder/Extensions/LatticeTree/`: `Optimal.lean` (the
 first six rows), `Basis.lean` (Step 1), `Height.lean` (Step 2), `LocalStep.lean` (Step 3),
 `OptimalHeight.lean` (Step 4), `HeightLocus.lean` (Theorem 2), `Resultant.lean` (Step 5),
 `Position.lean` (Step 6), `Diagonal.lean` and `LineLine.lean` (the section *Two lines*),
-`Dictionary.lean` (Theorem 3).
+`Dictionary.lean` (Theorem 3), `Invariants.lean` (the section *In terms of
+$(d_1, d_2, x)$*).
 All the declarations listed are proved; `QuadraticOrder.TreeDictionary` is a statement, and
 `QuadraticOrder.treeDictionary` is its proof.

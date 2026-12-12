@@ -49,6 +49,7 @@ import QuadraticOrder.Glue
 import QuadraticOrder.Extensions.LocalFactor
 import QuadraticOrder.Extensions.LocalFactorVectors
 import QuadraticOrder.Extensions.EllFactor
+import QuadraticOrder.Extensions.GlobalFormula
 import QuadraticOrder.Extensions.Tree.GateCount
 import QuadraticOrder.Extensions.Tree.Locus
 import QuadraticOrder.Extensions.Tree.LocusProfile
@@ -75,6 +76,7 @@ import QuadraticOrder.Extensions.LatticeTree.Resultant
 import QuadraticOrder.Extensions.LatticeTree.Position
 import QuadraticOrder.Extensions.LatticeTree.Dictionary
 import QuadraticOrder.Extensions.LatticeTree.Examples
+import QuadraticOrder.Extensions.LatticeTree.Invariants
 import QuadraticOrder.Harness.Enumerate
 import QuadraticOrder.Harness.Regression
 import QuadraticOrder.Harness.AxiomAudit
