@@ -714,6 +714,108 @@ distinct, so this set has $v_p(A) + v_p(C) + 1$ elements, and by (7.9) this numb
 $v_p(m) - 2(w_1 + w_2) + 1$. The inequality $v_p(m) \ge 2(w_1 + w_2)$ is (7.9) as well.
 $\square$
 
+### In terms of $(d_1, d_2, x)$
+
+Theorem 3 reads the count off the determinant of the commutator. In
+`proofs/q-3-0-1.md` a pair of embeddings is described by three numbers instead: the two
+discriminants $d_1$, $d_2$ and an integer $x$, from which $m = (d_1d_2 - x^2)/4$ is
+formed. This section defines $x$ for a pair of matrices, shows that $m$ is then the
+determinant of the commutator, and restates the count for integers.
+
+> **Corollary (integer invariants).** Let $d_1, d_2, x, m$ be integers with
+> $4m = d_1d_2 - x^2$ and $m \ne 0$. For $i = 1, 2$ let $d_i = p^{2w_i}D_i$ with
+> $w_i \ge 0$ and $D_i$ an integer of type $t_i$ at $p$, in the following sense. For odd
+> $p$: $\bigl(\frac{D_i}{p}\bigr) = -1$ for $t_i = \mathsf{V}$;
+> $\bigl(\frac{D_i}{p}\bigr) = 1$ for $t_i = \mathsf{L}$; $p \mid D_i$ and
+> $p^2 \nmid D_i$ for $t_i = \mathsf{E}$. For $p = 2$: $D_i \equiv 5 \pmod 8$;
+> $D_i \equiv 1 \pmod 8$; $D_i \equiv 8$ or $12 \pmod{16}$. Let
+> $\tau_1, \tau_2 \in M_2(\mathbb{Z}_p)$ be any two matrices with
+> $\operatorname{disc}\tau_i = d_i$ and
+> $2\operatorname{tr}(\tau_1\tau_2) - \operatorname{tr}\tau_1\operatorname{tr}\tau_2 = x$.
+> Then
+> $$\#\{v : \tau_1 \text{ and } \tau_2 \text{ are optimally embedded at } v\}
+>   = N_p(t_1, w_1;\, t_2, w_2;\, v_p(m)),$$
+> where $v_p(m)$ is the exponent of $p$ in the integer $m$.
+
+**The invariant.** For two $2 \times 2$ matrices $\tau_1, \tau_2$ over a commutative ring
+put
+$$x(\tau_1, \tau_2) := 2\operatorname{tr}(\tau_1\tau_2)
+  - \operatorname{tr}\tau_1\operatorname{tr}\tau_2.$$
+It is symmetric in the two matrices, because
+$\operatorname{tr}(\tau_1\tau_2) = \operatorname{tr}(\tau_2\tau_1)$.
+
+**(8.1)** *Let $e_i = 2\tau_i - \operatorname{tr}\tau_i$. Then
+$e_i^2 = \operatorname{disc}\tau_i$ and $e_1e_2 + e_2e_1 = 2x(\tau_1, \tau_2)$.* So
+$x(\tau_1, \tau_2)$ is the number $x$ attached to a pair of embeddings in
+`proofs/q-3-0-1.md`.
+
+*Proof.* Let $s_i = \operatorname{tr}\tau_i$. By the Cayley–Hamilton theorem
+$\tau_i^2 = s_i\tau_i - \det\tau_i$, so
+$e_i^2 = 4\tau_i^2 - 4s_i\tau_i + s_i^2 = s_i^2 - 4\det\tau_i$. For the second identity,
+two matrices of trace zero $a = \begin{pmatrix} u & v \\ w & -u \end{pmatrix}$ and
+$b = \begin{pmatrix} u' & v' \\ w' & -u' \end{pmatrix}$ satisfy
+$ab + ba = 2uu' + vw' + wv' = \operatorname{tr}(ab)$, by a direct computation. The
+matrices $e_1$ and $e_2$ have trace zero, and
+$e_1e_2 = 4\tau_1\tau_2 - 2s_2\tau_1 - 2s_1\tau_2 + s_1s_2$. Hence
+$$e_1e_2 + e_2e_1 = \operatorname{tr}(e_1e_2)
+  = 4\operatorname{tr}(\tau_1\tau_2) - 2s_1s_2 = 2x(\tau_1, \tau_2). \qquad \square$$
+
+**(8.2) The commutator.** *For two $2 \times 2$ matrices over a commutative ring,*
+$$4\det(\tau_1\tau_2 - \tau_2\tau_1)
+  = \operatorname{disc}\tau_1\,\operatorname{disc}\tau_2 - x(\tau_1, \tau_2)^2.$$
+
+*Proof.* Let $q_i = (A_i, B_i, C_i)$ be the form of $\tau_i$ (Step 2). Its discriminant
+$B_i^2 - 4A_iC_i$ is $\operatorname{disc}\tau_i$, and writing out the traces gives
+$$x(\tau_1, \tau_2) = B_1B_2 - 2A_1C_2 - 2A_2C_1.$$
+By (5.1) the left side of the claim is $-4R(q_1, q_2)$. So the claim is the identity
+$$-4R(q_1, q_2) = (B_1^2 - 4A_1C_1)(B_2^2 - 4A_2C_2) - (B_1B_2 - 2A_1C_2 - 2A_2C_1)^2,$$
+which is verified by expanding both sides. $\square$
+
+**(8.3) Integers in $\mathbb{Z}_p$.** *Let $a$ be an integer and $n \ge 0$. Then $p^n$
+divides $a$ in $\mathbb{Z}_p$ if and only if $p^n$ divides $a$ in $\mathbb{Z}$. If
+$a \ne 0$, the valuation of $a$ in $\mathbb{Z}_p$ is the exponent of $p$ in $a$.*
+
+Indeed, if $a \ne 0$ and $p^k$ is the exact power of $p$ dividing $a$, then
+$|a|_p = p^{-k}$; and $p^n$ divides an element $z$ of $\mathbb{Z}_p$ exactly when
+$|z|_p \le p^{-n}$.
+
+**(8.4) Types of integers.** *Let $D$ be an integer. Then $D$ is fundamental at $p$ of
+type $\mathsf{V}$, $\mathsf{L}$, $\mathsf{E}$, as an element of $\mathbb{Z}_p$, if and
+only if it is of that type at $p$ in the sense of the corollary.*
+
+*Proof.* For $p = 2$ the definition asks that $2^3$ divide $D - 5$, resp. $D - 1$, or
+that $2^4$ divide $D - 8$ or $D - 12$, in $\mathbb{Z}_2$. By (8.3) these are the same
+divisibilities in $\mathbb{Z}$. Let $p$ be odd. The type $\mathsf{E}$ is $p \mid D$ and
+$p^2 \nmid D$ in $\mathbb{Z}_p$, which is the same in $\mathbb{Z}$ by (8.3). For the other
+two types, the reduction $\mathbb{Z}_p \to \mathbb{F}_p$ maps $D$ to its class $\bar D$
+modulo $p$, and $D$ is a unit of $\mathbb{Z}_p$ exactly when $\bar D \ne 0$. By the
+definition of the Legendre symbol, $\bigl(\frac{D}{p}\bigr) = 1$ means that $\bar D$ is a
+non-zero square, and $\bigl(\frac{D}{p}\bigr) = -1$ that $\bar D$ is not a square; in the
+second case $\bar D \ne 0$, because $0$ is a square. These are the conditions that define
+the types $\mathsf{L}$ and $\mathsf{V}$. $\square$
+
+**(8.5) The symbol.** Let $\chi_p(D)$ be the symbol of `proofs/notation.md`, (N11): the
+Legendre symbol for odd $p$, and for $p = 2$ the number $1$, $-1$, $0$ according as
+$D \equiv 1 \pmod 8$, $D \equiv 5 \pmod 8$, or neither. By (8.4) an integer $D$ is of
+type $\mathsf{V}$ at $p$ if and only if $\chi_p(D) = -1$, and of type $\mathsf{L}$ if and
+only if $\chi_p(D) = 1$. If $D$ is of type $\mathsf{E}$, then $\chi_p(D) = 0$: for odd
+$p$ because $p \mid D$, and for $p = 2$ because $D$ is even. So an integer that has a type
+at $p$ has exactly one, and it is $\mathsf{E}$ if and only if $\chi_p(D) = 0$.
+
+A fundamental discriminant $D$ has a type at every prime $p$. For odd $p$: if $p \nmid D$
+the Legendre symbol is $\pm 1$, and if $p \mid D$ then $p^2 \nmid D$, because $D$ or
+$D/4$ is squarefree. For $p = 2$: either $D \equiv 1 \pmod 4$, so that $D \equiv 1$ or
+$5 \pmod 8$; or $D = 4k$ with $k \equiv 2, 3 \pmod 4$, so that $D \equiv 8$ or
+$12 \pmod{16}$.
+
+*Proof of the corollary.* By (8.2), in $\mathbb{Z}_p$,
+$$4\det(\tau_1\tau_2 - \tau_2\tau_1) = d_1d_2 - x^2 = 4m.$$
+The ring $\mathbb{Z}_p$ is an integral domain of characteristic zero, so the factor $4$
+can be cancelled, also when $p = 2$: $\det(\tau_1\tau_2 - \tau_2\tau_1) = m$. This is
+not zero, because $m \ne 0$, and its valuation is the exponent of $p$ in $m$ by (8.3).
+The discriminant of $\tau_i$ is $p^{2w_i}D_i$, and $D_i$ is fundamental at $p$ of type
+$t_i$ by (8.4). The count is now Theorem 3. $\square$
+
 ## Evidence
 
 `scripts/audit_tree_dictionary.py` checks the conclusion of Theorem 3, with the height
