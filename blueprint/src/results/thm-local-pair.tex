@@ -398,8 +398,70 @@ second step is where the congruences modulo $4$ enter.
   Proposition~\ref{thm-local-pair-reduce} gives a pair with invariants $(d_1, d_2, x)$.
 \end{proof}
 
-Together with Corollary~\ref{thm-tree-dictionary-invariants} this explains the two cases
-in the definition of $N_p(m_x)$ in Definition~\ref{q-3-0-1-formula-def}. When
+Together with Theorem~\ref{thm-global-count-count} this explains the two cases in the
+definition of $N_p(m_x)$ in Definition~\ref{q-3-0-1-formula-def}. When
 $(d_1, -m_x)_p = -1$ there is no pair of matrices over $\Z_p$ with invariants
-$(d_1, d_2, x)$. When $(d_1, -m_x)_p = 1$ there is one, and the corollary counts the
-vertices of $T_p$ at which its two matrices are optimally embedded.
+$(d_1, d_2, x)$. When $(d_1, -m_x)_p = 1$ there is one, and the theorem counts the
+vertices of $T_p$ at which its two matrices are optimally embedded. The next corollary
+is this statement.
+
+\begin{corollary}[The local factor is the count]\label{thm-local-pair-count}
+  \lean{QuadraticOrder.localCount, QuadraticOrder.localCount_eq_localFactorAt,
+    QuadraticOrder.LocalPair.optimalCount_eq_localCount,
+    QuadraticOrder.nonempty_localPair_iff,
+    QuadraticOrder.exists_hasInvariants_iff_of_mem_admissibleX,
+    QuadraticOrder.HasInvariants.hilbertSym_eq_one,
+    QuadraticOrder.HasInvariants.ncard_setOf_isOptimalAt_eq_localFactorAt_of_mem_admissibleX,
+    QuadraticOrder.LocalPair.optimalCount_eq_localFactorAt_of_mem_admissibleX,
+    QuadraticOrder.localFactorAt_eq_zero_of_isEmpty}
+  \leanok
+  \uses{thm-local-pair, thm-global-count-count, q-3-0-1-formula-def}
+  Let $d_1, d_2$ be integers with $d_1, d_2 \equiv 0$ or $1 \pmod 4$, let $x$ be an
+  integer with $x^2 < d_1 d_2$ and $x \equiv d_1 d_2 \pmod 2$, and put
+  $m = (d_1 d_2 - x^2)/4$. Let $N_p(m)$ be the factor of the triple $(d_1, d_2, x)$ in
+  Definition~\ref{q-3-0-1-formula-def}. Let $c_p(d_1, d_2, x)$ be the number of vertices
+  of $T_p$ at which both matrices of a pair with invariants $(d_1, d_2, x)$ are optimally
+  embedded, and $0$ if there is no such pair. Then:
+  \begin{enumerate}
+    \item the number of common optimal vertices is the same for every pair with
+      invariants $(d_1, d_2, x)$;
+    \item a pair with invariants $(d_1, d_2, x)$ exists if and only if
+      $(d_1, -m)_p = 1$;
+    \item $c_p(d_1, d_2, x) = N_p(m)$.
+  \end{enumerate}
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  By Theorem~\ref{thm-global-count-count}, $m$ is a positive integer with
+  $4m = d_1 d_2 - x^2$, and $d_1 \neq 0$. So (2) is Theorem~\ref{thm-local-pair}. Let
+  $(\tau_1, \tau_2)$ be a pair with invariants $(d_1, d_2, x)$. Then $(d_1, -m)_p = 1$
+  by (2), and by Theorem~\ref{thm-global-count-count} the number of vertices at which
+  both matrices are optimally embedded is $N_p(m)$. This number does not depend on the
+  pair, which is (1), and it is $c_p(d_1, d_2, x)$. If there is no pair,
+  $c_p(d_1, d_2, x) = 0$ by definition, and $(d_1, -m)_p \neq 1$ by (2), so $N_p(m) = 0$
+  by definition.
+\end{proof}
+
+\begin{corollary}[The inputs of the formula at $\ell$ are consistent]
+  \label{thm-local-pair-consistent}
+  \lean{QuadraticOrder.TheoremFInputs.nonempty}
+  \leanok
+  \uses{thm-local-pair-count, thm-global-count-consistent}
+  For all integers $d_1, d_2 \equiv 0, 1 \pmod 4$ and every prime $\ell$, a system of
+  inputs for $(d_1, d_2, \ell)$ in the sense of
+  Definition~\ref{thm-global-count-inputs} exists.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  By Proposition~\ref{thm-global-count-consistent} it is enough to find, for every
+  supersingular index $\tilde x$ and every prime $p \neq \ell$, a pair of matrices in
+  $M_2(\Z_p)$ with invariants $(d_1, d_2, x)$. At such an index $(d_1, -m)_p = 1$ for
+  every $p \neq \ell$, as in the proof of Theorem~\ref{thm-global-count-main}, and the
+  pair exists by Corollary~\ref{thm-local-pair-count} (2).
+\end{proof}
+
+As for Proposition~\ref{thm-global-count-consistent}, this shows that the properties
+assumed of the inputs do not contradict each other. It says nothing about
+$J(d_1, d_2)$.

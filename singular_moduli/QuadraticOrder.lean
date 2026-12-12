@@ -86,6 +86,7 @@ import QuadraticOrder.Extensions.HilbertSymbol.Two
 import QuadraticOrder.Extensions.HilbertSymbol
 import QuadraticOrder.Extensions.LatticeTree.PairDescent
 import QuadraticOrder.Extensions.LatticeTree.LocalPair
+import QuadraticOrder.Extensions.LocalCount
 import QuadraticOrder.Harness.Enumerate
 import QuadraticOrder.Harness.Regression
 import QuadraticOrder.Harness.AxiomAudit

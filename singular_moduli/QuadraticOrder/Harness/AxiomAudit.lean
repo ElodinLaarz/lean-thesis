@@ -28,6 +28,7 @@ import QuadraticOrder.Extensions.LatticeTree.Dictionary
 import QuadraticOrder.Extensions.LatticeTree.Examples
 import QuadraticOrder.Extensions.LatticeTree.Invariants
 import QuadraticOrder.Extensions.GlobalFormula
+import QuadraticOrder.Extensions.LocalCount
 
 /-!
 # Axiom audit (build-time gate)
@@ -517,5 +518,63 @@ assert_standard_axioms
   primeVal_eq_padicValNat powMod_eq legendreEuler_eq_legendreSym
   kroneckerSym_eq_kroneckerAtPrime localType_eq mem_admissibleX mem_primeDivisors
   valuationFormula_cast
+
+/-! The count for two discriminants (`Extensions/GlobalCount.lean`): the conductor
+exponent, the fundamental part and the type of a discriminant at `p`, computed by
+functions, are the local data of the count; the factor is `1` at a prime not dividing
+`m`; formal properties of the Hilbert symbol from its formula. -/
+
+assert_standard_axioms
+  eq_pow_mul_maximalDisc isFundamentalAtInt_maximalDisc conductorExp_eq_padicValNat
+  four_mul_mInvariant mInvariant_ne_zero
+  HasInvariants.ncard_setOf_isOptimalAt_of_mem_admissibleX
+  HasInvariants.ncard_setOf_isOptimalAt_eq_localFactorAt localFactor_zero
+  localFactor_eq_one_of_not_dvd HasInvariants.ncard_setOf_isOptimalAt_eq_one
+  hilbertSym_comm hilbertSym_eq_one_or_neg_one hilbertSym_mul_sq_left
+  hilbertSym_mul_sq_right hilbertSym_eq_one_of_not_dvd
+
+/-! The Hilbert symbol criterion (`Extensions/HilbertSymbol.lean` and the files under
+`Extensions/HilbertSymbol/`): the symbol computed by `hilbertSym` is `1` if and only if
+`z² = a x² + b y²` has a nonzero solution in `ℤ_p`, at odd `p` and at `p = 2`. -/
+
+assert_standard_axioms
+  hilbertSym_eq_one_iff_of_ne_two hilbertSym_two_eq_one_iff hilbertSym_eq_one_iff_hasZero
+  hilbertSym_eq_one_iff
+
+/-! Existence of a pair of matrices over `ℤ_p` with invariants `(d₁, d₂, x)`
+(`LatticeTree/PairDescent.lean`, `LatticeTree/LocalPair.lean`): a pair gives a zero of
+`Z² = d₁ X² - m Y²`; a zero gives a pair up to squares; the descent removes the squares;
+a pair exists if and only if the symbol `(d₁, -m)_p` is `1`. -/
+
+assert_standard_axioms
+  HasInvariants.exists_zero hilbertSym_eq_one_of_hasInvariants existsPair_of_zero
+  ExistsPair.descent ExistsPair.of_mul_sq exists_hasInvariants_of_exists_zero
+  exists_hasInvariants_iff
+
+/-! The local factor is the count (`Extensions/LocalCount.lean`): the function
+`localFactorAt`, the factor `N_p(m_x)` of Definition 1 with the condition on the symbol,
+is the number of common optimal vertices of every pair with invariants `(d₁, d₂, x)`, and
+`0` if there is none. -/
+
+assert_standard_axioms
+  HasInvariants.hilbertSym_eq_one exists_hasInvariants_iff_of_mem_admissibleX
+  nonempty_localPair_iff
+  HasInvariants.ncard_setOf_isOptimalAt_eq_localFactorAt_of_mem_admissibleX
+  LocalPair.optimalCount_eq_localFactorAt_of_mem_admissibleX
+  localFactorAt_eq_zero_of_isEmpty localCount_eq_localFactorAt
+  LocalPair.optimalCount_eq_localCount
+
+/-! Theorem F over its cited inputs (`Extensions/TheoremF.lean`): for every system of
+inputs `TheoremFInputs d₁ d₂ ℓ` — the properties (F1)–(F4), which are hypotheses and not
+axioms — the valuation is `valuationFormulaRat d₁ d₂ ℓ`; and such systems exist. -/
+
+assert_standard_axioms
+  nodup_primeDivisors LocalPair.optimalCount_eq_localFactor
+  LocalPair.optimalCount_eq_one LocalPair.optimalCount_eq_localFactorAt
+  mul_pow_mem_admissibleX mInvariant_mul_pow hilbertSym_neg_mInvariant_mul_pow
+  hilbertSym_eq_one_of_hilbertNegOnlyAt finprod_optimalCount
+  TheoremFInputs.intersection_mul_orderCount
+  TheoremFInputs.valuation_eq_valuationFormulaRat TheoremFInputs.unitCount_mul_valuation
+  TheoremFInputs.nonempty_of_localPair TheoremFInputs.nonempty
 
 end QuadraticOrder

@@ -364,6 +364,32 @@ is a complete verification of the arithmetic between those statements and the ex
 right-hand side: the local data, the finiteness of the product, the Hilbert symbols,
 and the passage from $(\tilde d_1, \tilde d_2, \tilde x)$ to $(d_1, d_2, x)$.
 
+**The four properties are consistent.** The properties (F1)–(F4) can be satisfied as
+soon as the matrices that (F3) asks for exist. Precisely: *let
+$d_1, d_2 \equiv 0, 1 \pmod 4$ and let $\ell$ be a prime, and suppose that for every
+supersingular index $\tilde x$ and every prime $p \ne \ell$ there is a pair of matrices
+in $M_2(\mathbb{Z}_p)$ with invariants $(d_1, d_2, x)$. Then a system of inputs for
+$(d_1, d_2, \ell)$ exists.* Indeed, put
+$\iota(\tilde x) = I_\ell\bigl(\delta_1, s_1;\, \delta_2, s_2;\, v_\ell(\tilde m)\bigr)$;
+let $n(\tilde x) = \prod_{p \mid \tilde m,\ p \ne \ell} N_p(m)$ if $\tilde x$ is a
+supersingular index and $n(\tilde x) = 0$ otherwise; and let
+$\nu = H + \sum_{\tilde x} \iota(\tilde x)\,n(\tilde x)$. Then (F1), (F2) and (F4) hold
+by construction, and (F3) holds for every choice of the pairs, by Steps 3 and 4 of the
+proof of Theorem 5: the product of the numbers $c_p$ is the number $n(\tilde x)$ just
+defined. This system is not the one of `proofs/q-3-0-1.md`. It shows that the four
+properties do not contradict each other, and it says nothing about $J(d_1, d_2)$.
+
+The matrices exist. *At a supersingular index, $(d_1, -m)_p = 1$ for every prime
+$p \ne \ell$:* by Step 4, which is valid at every prime, this symbol is
+$(\tilde d_1, -\tilde m)_p$; it is $\pm 1$ by Proposition 4 (1), and it is not $-1$
+because $\tilde x$ is a supersingular index. (In Lean the condition is tested only at the
+primes dividing $2\tilde d_1\tilde m$, and Proposition 4 (3) gives the others.) By
+Theorem 3 of `proofs/thm-local-pair.md`, which applies because $d_1 \ne 0$, $m \ne 0$ and
+$4m = d_1d_2 - x^2$, a pair of matrices in $M_2(\mathbb{Z}_p)$ with invariants
+$(d_1, d_2, x)$ then exists. The two statements in italics are proved in Lean; their
+combination with Theorem 3 of `proofs/thm-local-pair.md`, which gives the existence of a
+system of inputs without any hypothesis on pairs, is not in the Lean library.
+
 **The conditions defining a supersingular index.** In `proofs/q-3-0-1.md` the sum of
 Theorem F is over the $\tilde x$ for which $\ell$ is the only finite prime $p$ with
 $(d_1, -\tilde m)_p = -1$; by Proposition 4 (2) this is the same as the condition on
@@ -415,10 +441,12 @@ difference of presentation: its first branch is $\mu < 2(w_1 + w_2) + e_1 + e_2$
 $e_i = 1$ if $t_i = \mathsf{E}$, so that for $\mu = 0$ the case $w_1 = w_2 = 0$ with an
 edge is evaluated there and gives $\sigma_{a_1+a_2}(0) = 1$ as in case (II).
 
-**What is not in Lean.** No system of inputs is constructed, for any $(d_1, d_2, \ell)$:
-the three objects $\nu$, $n$, $\iota$ of `proofs/q-3-0-1.md` are not defined in the
-library. That the three additional conditions of a supersingular index follow from the
-Hilbert condition is not proved either (see above).
+**What is not in Lean.** The system of inputs of `proofs/q-3-0-1.md` is not constructed,
+for any $(d_1, d_2, \ell)$: the three objects $\nu$, $n$, $\iota$ of that document are
+not defined in the library. (The system of the remark *The four properties are
+consistent* is constructed, under the hypothesis stated there.) That the three
+additional conditions of a supersingular index follow from the Hilbert condition is not
+proved either (see above).
 
 ## Evidence
 
@@ -480,8 +508,9 @@ valuation $1$.
 | (F1), (F2), (F3), (F4) — **hypotheses**, not proved | the fields `valuation_eq`, `orderCount_eq_zero`, `orderCount_eq`, `intersection_eq` of `QuadraticOrder.TheoremFInputs` |
 | the term $H$; $I_\ell$; the summand and the sum of Theorem 5; its right-hand side | `QuadraticOrder.hTerm`; `QuadraticOrder.ellFactor`; `QuadraticOrder.intersectionTerm`, `QuadraticOrder.intersectionSum`; `QuadraticOrder.valuationFormulaRat`, `QuadraticOrder.valuationFormula` |
 | Theorem 5, Step 1 | `QuadraticOrder.mul_pow_mem_admissibleX`, `QuadraticOrder.mInvariant_mul_pow` |
-| Theorem 5, Steps 3 and 4 | `QuadraticOrder.hilbertSym_neg_mInvariant_mul_pow`, `QuadraticOrder.finprod_optimalCount`; the list of the primes dividing $\tilde m$ has no repetition: `QuadraticOrder.nodup_primeDivisorsAux`, `QuadraticOrder.nodup_primeDivisors` |
+| Theorem 5, Steps 3 and 4 | `QuadraticOrder.hilbertSym_neg_mInvariant_mul_pow`, `QuadraticOrder.hilbertSym_eq_one_of_hilbertNegOnlyAt`, `QuadraticOrder.finprod_optimalCount`; the list of the primes dividing $\tilde m$ has no repetition: `QuadraticOrder.nodup_primeDivisorsAux`, `QuadraticOrder.nodup_primeDivisors` |
 | Theorem 5, Steps 2 and 5 | `QuadraticOrder.TheoremFInputs.intersection_mul_orderCount` |
+| Remark *The four properties are consistent*: the symbol at $p \ne \ell$; the system of inputs | `QuadraticOrder.hilbertSym_eq_one_of_hilbertNegOnlyAt`; `QuadraticOrder.TheoremFInputs.nonempty_of_localPair` |
 | **Theorem 5** | `QuadraticOrder.TheoremFInputs.valuation_eq_valuationFormulaRat` |
 | Theorem 5, the last assertion | `QuadraticOrder.TheoremFInputs.unitCount_mul_valuation` |
 | the instance of Theorem 5 in *Evidence* | four `example`s at the end of `Extensions/TheoremF.lean` |

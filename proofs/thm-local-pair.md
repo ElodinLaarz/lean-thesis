@@ -4,8 +4,8 @@
 (`proofs/q-3-0-1.md`, Definition 1: the condition $(d_1, -m_x)_p = 1$ in the local factor
 $N_p(m_x)$). Not a statement of the thesis.
 
-**Status.** Theorems 1, 2 and 3 are proved in Lean, for every prime including $2$; see
-the table at the end.
+**Status.** Theorems 1, 2 and 3 and Corollary 4 are proved in Lean, for every prime
+including $2$; see the table at the end.
 
 ## Statement
 
@@ -37,6 +37,20 @@ $x(\tau_1, \tau_2) = x$.
 > $d_1, d_2 \equiv 0$ or $1 \pmod 4$, $4m = d_1d_2 - x^2$, $d_1 \ne 0$ and $m \ne 0$. Then
 > a pair of matrices $\tau_1, \tau_2 \in M_2(\mathbb{Z}_p)$ with invariants
 > $(d_1, d_2, x)$ exists if and only if $(d_1, -m)_p = 1$.
+>
+> **Corollary 4 (the local factor is the count).** Let $d_1, d_2$ be integers with
+> $d_1, d_2 \equiv 0$ or $1 \pmod 4$, let $x$ be an integer with $x^2 < d_1d_2$ and
+> $x \equiv d_1d_2 \pmod 2$, and put $m = (d_1d_2 - x^2)/4$. Let $N_p(m)$ be the factor of
+> Definition 1 of `proofs/q-3-0-1.md`: it is $0$ if $(d_1, -m)_p = -1$, and otherwise it
+> is $N_p(t_1, w_1;\, t_2, w_2;\, v_p(m))$ for the local data $(t_i, w_i)$ of $d_i$ at
+> $p$. Let $c_p(d_1, d_2, x)$ be the number of vertices of the tree of $\mathbb{Z}_p$ at
+> which both matrices of a pair with invariants $(d_1, d_2, x)$ are optimally embedded,
+> and $0$ if there is no such pair. Then:
+>
+> 1. the number of common optimal vertices is the same for every pair with invariants
+>    $(d_1, d_2, x)$, so $c_p(d_1, d_2, x)$ does not depend on the pair;
+> 2. a pair with invariants $(d_1, d_2, x)$ exists if and only if $(d_1, -m)_p = 1$;
+> 3. $c_p(d_1, d_2, x) = N_p(m)$.
 
 ## Role in the development
 
@@ -48,7 +62,8 @@ $(d_1, d_2, x)$ are optimally embedded. Theorem 3 supplies the other half: such 
 exists exactly when the symbol is $1$. So the number $N_p(m_x)$ of Definition 1, the
 condition on the symbol included, is the number of common optimal vertices of every pair
 with invariants $(d_1, d_2, x)$, and it is $0$ exactly when there is no pair or the count
-of the tree is $0$.
+of the tree is $0$. This is Corollary 4. It turns the factor $N_p(m_x)$, which is defined
+by a formula and computed by a program, into a number defined without any formula.
 
 Theorem 1 is the classical description of the Hilbert symbol ([Se], Ch. III, Thm. 1); it
 is proved here for the symbol defined by the explicit formulas, because those are the
@@ -387,6 +402,36 @@ $x \equiv x^2 = d_1d_2 - 4m \equiv d_1d_2 \pmod 2$; so $C(d_1, d_2, x)$ and
 $C(d_2, d_1, x)$ hold, and (7.4) gives a pair with invariants $(d_1, d_2, x)$.
 $\square$
 
+### 8. Proof of Corollary 4
+
+Since $x^2 < d_1d_2$, the integer $d_1$ is not zero and $d_1d_2 - x^2 > 0$. The number
+$d_1d_2 - x^2$ is divisible by $4$: if $d_1d_2$ is odd, then $x$ is odd and both $d_1d_2$
+and $x^2$ are $\equiv 1 \pmod 4$; if $d_1d_2$ is even, then one of $d_1, d_2$ is divisible
+by $4$, and $x$ is even. So $m$ is a positive integer with $4m = d_1d_2 - x^2$, and
+Theorems 2 and 3 apply to $(d_1, d_2, x, m)$.
+
+(2) is Theorem 3.
+
+(1) and (3), when a pair exists. Let $(\tau_1, \tau_2)$ be any pair with invariants
+$(d_1, d_2, x)$. By (2), $(d_1, -m)_p = 1$, so $N_p(m) = N_p(t_1, w_1;\, t_2, w_2;\, v_p(m))$
+by definition. By Theorem 2 of `proofs/thm-global-count.md`, the number of vertices at
+which $\mathbb{Z}_p[\tau_1]$ and $\mathbb{Z}_p[\tau_2]$ are both optimally embedded is
+this number. It does not depend on the pair, and it is $c_p(d_1, d_2, x)$.
+
+(3), when no pair exists. Then $c_p(d_1, d_2, x) = 0$ by definition, and
+$(d_1, -m)_p \ne 1$ by (2), so $N_p(m) = 0$ by definition. $\square$
+
+**A consequence for the inputs of Theorem 5 of `proofs/thm-global-count.md`.** Among the
+properties (F1)–(F4) assumed there, only (F3) asks for the existence of something: at a
+supersingular index $\tilde x$ and at every prime $p \ne \ell$, a pair of matrices over
+$\mathbb{Z}_p$ with invariants $(d_1, d_2, x)$. At such an index $(d_1, -m)_p = 1$ for
+every $p \ne \ell$ (Step 4 of the proof of that theorem), so the pair exists by
+Corollary 4 (2). Hence for all $d_1, d_2 \equiv 0, 1 \pmod 4$ and every prime $\ell$ there
+is a system of numbers satisfying (F1)–(F4): the four properties do not contradict each
+other. This says nothing about $J(d_1, d_2)$; that the actual valuation, the actual
+numbers of orders and the actual intersection numbers satisfy (F1)–(F4) is the content of
+the cited results.
+
 ## Remarks
 
 - Theorem 2 needs neither $d_1 \ne 0$ nor $m \ne 0$. In Theorem 3 both are used through
@@ -448,6 +493,12 @@ function `hilbertSym` of `GlobalFormula.lean`, which is not changed here.
 | (7.4) | `ExistsPair.descent_pow`, `ExistsPair.of_mul_sq` | `LatticeTree/PairDescent.lean` |
 | Theorem 3, "if" | `exists_hasInvariants_of_exists_zero` | `LatticeTree/LocalPair.lean` |
 | **Theorem 3** | `exists_hasInvariants_iff` | `LatticeTree/LocalPair.lean` |
+| Corollary 4 (2) | `HasInvariants.hilbertSym_eq_one`, `exists_hasInvariants_iff_of_mem_admissibleX`, `nonempty_localPair_iff` | `LocalCount.lean` |
+| Corollary 4 (1), (3), for a given pair | `HasInvariants.ncard_setOf_isOptimalAt_eq_localFactorAt_of_mem_admissibleX`, `LocalPair.optimalCount_eq_localFactorAt_of_mem_admissibleX` | `LocalCount.lean` |
+| Corollary 4 (3), when no pair exists | `localFactorAt_eq_zero_of_isEmpty` | `LocalCount.lean` |
+| the number $c_p(d_1, d_2, x)$ | `localCount` | `LocalCount.lean` |
+| **Corollary 4** (1) and (3) | `LocalPair.optimalCount_eq_localCount`, `localCount_eq_localFactorAt` | `LocalCount.lean` |
+| (F1)–(F4) are consistent | `TheoremFInputs.nonempty` | `LocalCount.lean` |
 
 Notes on the correspondence.
 
@@ -460,6 +511,12 @@ Notes on the correspondence.
   `four_dvd_intCast_iff`, `eight_dvd_intCast_iff`.
 - The statement of `hilbertSym_eq_one_iff` is Theorem 1 with the definition of a zero
   written out, so that it can be read without `HasZero`.
+- In Corollary 4 the hypotheses "$x^2 < d_1d_2$ and $x \equiv d_1d_2 \pmod 2$" are the
+  membership `x ∈ admissibleX d₁ d₂`, the number $m$ is `mInvariant d₁ d₂ x`, the factor
+  $N_p(m)$ is `localFactorAt d₁ d₂ x p`, and a pair is a term of the structure
+  `LocalPair p d₁ d₂ x` (all three from `GlobalFormula.lean` and `TheoremF.lean`).
+  `localCount` chooses a pair when one exists; `LocalPair.optimalCount_eq_localCount`
+  says that the choice does not matter.
 
 ## References
 

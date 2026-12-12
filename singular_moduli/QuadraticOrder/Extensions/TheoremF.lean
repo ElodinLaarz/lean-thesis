@@ -28,10 +28,13 @@ inputs, (F1)–(F4), and Theorem 5.
   `intersection` with the four properties `valuation_eq` (F1), `orderCount_eq_zero` (F2),
   `orderCount_eq` (F3), `intersection_eq` (F4).  **These four fields are hypotheses.**
   They are quoted from the literature as argued in `proofs/q-3-0-1.md`, Part 7; nothing
-  in this file proves them, and no system of inputs is constructed
+  in this file proves them, and the system of inputs of `proofs/q-3-0-1.md` is not
+  constructed
 * `mul_pow_mem_admissibleX`, `mInvariant_mul_pow` — Step 1 of Theorem 5:
   `x = ℓ^(s₁+s₂) x̃` is an index for `(d₁, d₂)`, and `m = ℓ^(2(s₁+s₂)) m̃`
-* `hilbertSym_neg_mInvariant_mul_pow` — Step 4: `(d₁, -m)_p = (d̃₁, -m̃)_p`
+* `hilbertSym_neg_mInvariant_mul_pow`, `hilbertSym_eq_one_of_hilbertNegOnlyAt` — Step 4:
+  `(d₁, -m)_p = (d̃₁, -m̃)_p`, and this symbol is `1` at every prime `p ≠ ℓ` when `ℓ` is the
+  only prime at which `(d̃₁, -m̃)` has symbol `-1`
 * `finprod_optimalCount` — Steps 3 and 4: the product of (F3) over all primes `p ≠ ℓ` is
   the finite product of the factors `localFactorAt d₁ d₂ x p` over the primes `p ≠ ℓ`
   dividing `m̃`
@@ -41,6 +44,8 @@ inputs, (F1)–(F4), and Theorem 5.
   `I.valuation = valuationFormulaRat d₁ d₂ ℓ`
 * `TheoremFInputs.unitCount_mul_valuation` — the same with the denominators cleared:
   `W₁ W₂ · I.valuation = valuationFormula d₁ d₂ ℓ`
+* `TheoremFInputs.nonempty_of_localPair` — the properties (F1)–(F4) are consistent: a
+  system of inputs exists as soon as the pairs of matrices that (F3) asks for exist
 * `example`s: the supersingular indices for `(d₁, d₂, ℓ) = (-27, -4, 3)`, and the value
   `1` that Theorem 5 gives there
 
@@ -341,6 +346,37 @@ theorem hilbertSym_neg_mInvariant_mul_pow (p : ℕ) [Fact p.Prime]
     hilbertSym_mul_sq_right _ (neg_ne_zero.mpr hm) (pow_ne_zero _ hℓ),
     ← hilbertSym_mul_sq_left hD (pow_ne_zero (conductorExp d₁ ℓ) hℓ), e₁]
 
+/-- Step 4 of Theorem 5, at every prime `p ≠ ℓ`: if `ℓ` is the only prime at which
+`(d̃₁, -m̃)` has symbol `-1`, then `(d₁, -m)_p = 1`.  The condition `HilbertNegOnlyAt` is
+tested at the primes dividing `2 d̃₁ m̃`; at the other primes the symbol is `1` by
+`hilbertSym_eq_one_of_not_dvd`. -/
+theorem hilbertSym_eq_one_of_hilbertNegOnlyAt
+    (hd₁ : d₁ % 4 = 0 ∨ d₁ % 4 = 1) (hd₂ : d₂ % 4 = 0 ∨ d₂ % 4 = 1)
+    (hx : x ∈ admissibleX (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ))
+    (hH : HilbertNegOnlyAt ℓ (maximalDisc d₁ ℓ)
+      (mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x))
+    (p : ℕ) [Fact p.Prime] (hp : p ≠ ℓ) :
+    hilbertSym p d₁ (-(mInvariant d₁ d₂
+        (x * ((ℓ ^ (conductorExp d₁ ℓ + conductorExp d₂ ℓ) : ℕ) : ℤ)) : ℤ)) = 1 := by
+  have hD : maximalDisc d₁ ℓ ≠ 0 := (ne_zero_of_mem_admissibleX hx).1
+  have hm0 : mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x ≠ 0 :=
+    mInvariant_ne_zero (maximalDisc_emod_four hd₁) (maximalDisc_emod_four hd₂) hx
+  rw [hilbertSym_neg_mInvariant_mul_pow p hd₁ hd₂ hx]
+  by_cases hmem : p ∈ primeDivisors (mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x) ++
+      primeDivisors (maximalDisc d₁ ℓ).natAbs ++ [2]
+  · -- a prime dividing `2 d̃₁ m̃`: the symbol is `±1` and not `-1`
+    exact (hilbertSym_eq_one_or_neg_one hD
+      (neg_ne_zero.mpr (by exact_mod_cast hm0))).resolve_right (hH.2 p hmem hp)
+  · -- an odd prime dividing neither `d̃₁` nor `m̃`
+    simp only [List.mem_append, List.mem_singleton, not_or] at hmem
+    obtain ⟨⟨h1, h2⟩, h3⟩ := hmem
+    have hpp : p.Prime := Fact.out
+    refine hilbertSym_eq_one_of_not_dvd h3 (fun hdiv => ?_) (fun hdiv => ?_)
+    · exact h2 ((mem_primeDivisors (Int.natAbs_ne_zero.mpr hD)).mpr
+        ⟨hpp, Int.natCast_dvd.mp hdiv⟩)
+    · exact h1 ((mem_primeDivisors hm0).mpr
+        ⟨hpp, Int.natCast_dvd_natCast.mp ((dvd_neg).mp hdiv)⟩)
+
 end Triple
 
 /-! ### Steps 3 and 4: the number of maximal orders -/
@@ -368,7 +404,10 @@ theorem finprod_optimalCount (hd₁ : d₁ % 4 = 0 ∨ d₁ % 4 = 1) (hd₂ : d�
   have hM := mInvariant_mul_pow hd₁ hd₂ hx
   have hm0 : mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x ≠ 0 :=
     mInvariant_ne_zero (maximalDisc_emod_four hd₁) (maximalDisc_emod_four hd₂) hx
-  have hD : maximalDisc d₁ ℓ ≠ 0 := (ne_zero_of_mem_admissibleX hx).1
+  -- Step 4: the symbol `(d₁, -m)_p` is `1` at the primes `p ≠ ℓ`
+  have hs : ∀ p : Nat.Primes, (p : ℕ) ≠ ℓ → hilbertSym p d₁ (-(mInvariant d₁ d₂
+      (x * ((ℓ ^ (conductorExp d₁ ℓ + conductorExp d₂ ℓ) : ℕ) : ℤ)) : ℤ)) = 1 :=
+    fun p h => hilbertSym_eq_one_of_hilbertNegOnlyAt hd₁ hd₂ hx hH (p : ℕ) h
   generalize hXdef : x * ((ℓ ^ (conductorExp d₁ ℓ + conductorExp d₂ ℓ) : ℕ) : ℤ) = X at *
   generalize hmdef : mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x = m at *
   -- membership in the list of the primes `p ≠ ℓ` dividing `m̃`
@@ -381,16 +420,6 @@ theorem finprod_optimalCount (hd₁ : d₁ % 4 = 0 ∨ d₁ % 4 = 1) (hd₂ : d�
       rw [hM]
       exact Nat.Coprime.dvd_mul_left
         (((Nat.coprime_primes p.2 (Fact.out : ℓ.Prime)).mpr h).pow_right _)
-  -- Step 4: the symbol `(d₁, -m)_p` is `1` at the primes `p ≠ ℓ` dividing `m̃`
-  have hs : ∀ p : Nat.Primes, (p : ℕ) ≠ ℓ → (p : ℕ) ∣ m →
-      hilbertSym p d₁ (-(mInvariant d₁ d₂ X : ℤ)) = 1 := fun p h hpm => by
-    have h1 := hilbertSym_neg_mInvariant_mul_pow (p : ℕ) hd₁ hd₂ hx
-    rw [hXdef, hmdef] at h1
-    rw [h1]
-    have hne : hilbertSym p (maximalDisc d₁ ℓ) (-(m : ℤ)) ≠ -1 :=
-      hH.2 p (by simp [mem_primeDivisors hm0, p.2, hpm]) h
-    exact (hilbertSym_eq_one_or_neg_one hD
-      (neg_ne_zero.mpr (by exact_mod_cast hm0))).resolve_right hne
   -- Step 3: the factor at `p ≠ ℓ` is `N_p(m)` if `p ∣ m̃`, and `1` otherwise
   have key : ∀ p : Nat.Primes, (if h : (p : ℕ) ≠ ℓ then (P p h).optimalCount else 1) =
       if (p : ℕ) ∈ (primeDivisors m).filter (fun p => p ≠ ℓ)
@@ -399,7 +428,7 @@ theorem finprod_optimalCount (hd₁ : d₁ % 4 = 0 ∨ d₁ % 4 = 1) (hd₂ : d�
     · rw [dif_pos h]
       by_cases hpm : (p : ℕ) ∣ m
       · rw [if_pos ((hmem p).mpr ⟨⟨p.2, hpm⟩, h⟩)]
-        exact (P p h).optimalCount_eq_localFactorAt hd₁ hd₂ hX (hs p h hpm)
+        exact (P p h).optimalCount_eq_localFactorAt hd₁ hd₂ hX (hs p h)
       · rw [if_neg fun hc => hpm ((hmem p).mp hc).1.2]
         exact (P p h).optimalCount_eq_one hd₁ hd₂ hX fun hc => hpm ((hdvd p h).mp hc)
     · rw [dif_neg h, if_neg fun hc => h ((hmem p).mp hc).2]
@@ -483,6 +512,47 @@ theorem unitCount_mul_valuation (I : TheoremFInputs d₁ d₂ ℓ)
     (hd₁ : IsDiscriminant d₁) (hd₂ : IsDiscriminant d₂) :
     (unitCount d₁ * unitCount d₂ : ℚ) * I.valuation = valuationFormula d₁ d₂ ℓ := by
   rw [I.valuation_eq_valuationFormulaRat hd₁ hd₂, valuationFormula_cast]
+
+/-- **The properties (F1)–(F4) are consistent, given the pairs of (F3)**
+(`proofs/thm-global-count.md`, Remarks): if at every supersingular index `x̃` and every
+prime `p ≠ ℓ` there is a pair of matrices over `ℤ_p` with invariants `(d₁, d₂, x)`, then a
+system of inputs exists.  It is the system in which `orderCount` and `intersection` are
+defined by the formulas that Theorem 5 derives and `valuation` by (F1).  This is a check
+of the hypotheses of Theorem 5 against each other; it says nothing about `J(d₁, d₂)`. -/
+theorem nonempty_of_localPair (hd₁ : d₁ % 4 = 0 ∨ d₁ % 4 = 1) (hd₂ : d₂ % 4 = 0 ∨ d₂ % 4 = 1)
+    (hP : ∀ x ∈ admissibleX (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ),
+      IsSupersingularIndex d₁ d₂ ℓ x → ∀ p : Nat.Primes, (p : ℕ) ≠ ℓ →
+        Nonempty (LocalPair p d₁ d₂
+          (x * ((ℓ ^ (conductorExp d₁ ℓ + conductorExp d₂ ℓ) : ℕ) : ℤ)))) :
+    Nonempty (TheoremFInputs d₁ d₂ ℓ) :=
+  ⟨{  valuation := hTerm d₁ d₂ ℓ +
+        ((admissibleX (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ)).map fun x =>
+          ((ellFactor ℓ (decide (localType d₁ ℓ = .edge)) (conductorExp d₁ ℓ)
+              (decide (localType d₂ ℓ = .edge)) (conductorExp d₂ ℓ)
+              (primeVal ℓ (mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x)) : ℕ) *
+            ((if IsSupersingularIndex d₁ d₂ ℓ x then
+              (((primeDivisors (mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x)).filter
+                  fun p => p ≠ ℓ).map fun p =>
+                localFactorAt d₁ d₂
+                  (x * ((ℓ ^ (conductorExp d₁ ℓ + conductorExp d₂ ℓ) : ℕ) : ℤ)) p).prod
+              else 0 : ℕ) : ℚ))).sum
+      orderCount := fun x =>
+        if IsSupersingularIndex d₁ d₂ ℓ x then
+          (((primeDivisors (mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x)).filter
+              fun p => p ≠ ℓ).map fun p =>
+            localFactorAt d₁ d₂
+              (x * ((ℓ ^ (conductorExp d₁ ℓ + conductorExp d₂ ℓ) : ℕ) : ℤ)) p).prod
+        else 0
+      intersection := fun x =>
+        ellFactor ℓ (decide (localType d₁ ℓ = .edge)) (conductorExp d₁ ℓ)
+          (decide (localType d₂ ℓ = .edge)) (conductorExp d₂ ℓ)
+          (primeVal ℓ (mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x))
+      valuation_eq := rfl
+      orderCount_eq_zero := fun _ _ h => if_neg h
+      orderCount_eq := fun x hx hss =>
+        ⟨fun p h => (hP x hx hss p h).some,
+          (if_pos hss).trans (finprod_optimalCount hd₁ hd₂ hx hss.2.1 _).symm⟩
+      intersection_eq := fun _ _ _ => rfl }⟩
 
 end TheoremFInputs
 

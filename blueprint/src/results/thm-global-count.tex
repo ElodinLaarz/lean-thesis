@@ -199,7 +199,9 @@ literature, as properties of a rational number and of two functions on $\tilde X
     QuadraticOrder.LocalPair.optimalCount_eq_one,
     QuadraticOrder.LocalPair.optimalCount_eq_localFactorAt,
     QuadraticOrder.mul_pow_mem_admissibleX, QuadraticOrder.mInvariant_mul_pow,
-    QuadraticOrder.hilbertSym_neg_mInvariant_mul_pow, QuadraticOrder.finprod_optimalCount,
+    QuadraticOrder.hilbertSym_neg_mInvariant_mul_pow,
+    QuadraticOrder.hilbertSym_eq_one_of_hilbertNegOnlyAt,
+    QuadraticOrder.finprod_optimalCount,
     QuadraticOrder.TheoremFInputs.intersection_mul_orderCount,
     QuadraticOrder.TheoremFInputs.valuation_eq_valuationFormulaRat,
     QuadraticOrder.TheoremFInputs.unitCount_mul_valuation}
@@ -235,3 +237,30 @@ literature, as properties of a rational number and of two functions on $\tilde X
   $\tilde x$ is a supersingular index; so it is $1$, and $c_p = N_p(m)$. With (F4),
   $\iota(\tilde x)\, n(\tilde x) = I_\ell \prod_{p \mid \tilde m,\ p \neq \ell} N_p(m)$.
 \end{proof}
+
+\begin{proposition}[The four properties are consistent]\label{thm-global-count-consistent}
+  \lean{QuadraticOrder.TheoremFInputs.nonempty_of_localPair}
+  \leanok
+  \uses{thm-global-count-inputs, thm-global-count-main}
+  Let $d_1, d_2 \equiv 0, 1 \pmod 4$ and let $\ell$ be a prime. Suppose that for every
+  supersingular index $\tilde x$ and every prime $p \neq \ell$ there is a pair of
+  matrices in $M_2(\Z_p)$ with invariants $(d_1, d_2, x)$. Then a system of inputs for
+  $(d_1, d_2, \ell)$ exists.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Put $\iota(\tilde x) = I_\ell\bigl(\delta_1, s_1;\, \delta_2, s_2;\, v_\ell(\tilde m)\bigr)$,
+  let $n(\tilde x) = \prod_{p \mid \tilde m,\ p \neq \ell} N_p(m)$ if $\tilde x$ is a
+  supersingular index and $n(\tilde x) = 0$ otherwise, and let
+  $\nu = H + \sum_{\tilde x} \iota(\tilde x)\, n(\tilde x)$. Then (F1), (F2), (F4) hold by
+  construction, and (F3) holds for every choice of the pairs, by the proof of
+  Theorem~\ref{thm-global-count-main}.
+\end{proof}
+
+This system is not the one of Theorem~\ref{q-3-0-1-ell}: the proposition shows that the
+four properties do not contradict each other, and it says nothing about $J(d_1, d_2)$.
+Its hypothesis holds: at a supersingular index $(d_1, -m)_p = 1$ for every prime
+$p \neq \ell$, as in the proof of Theorem~\ref{thm-global-count-main}, and a pair of
+matrices with invariants $(d_1, d_2, x)$ exists in $M_2(\Z_p)$ exactly when this symbol
+is $1$.
