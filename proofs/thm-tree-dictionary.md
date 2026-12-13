@@ -58,22 +58,23 @@ $e_i = 2\tau_i - \operatorname{tr}\tau_i$ one has $e_1e_2 - e_2e_1 = 4(\tau_1\ta
 and $(e_1e_2 - x)^2 = x^2 - d_1d_2$, so that
 $$16\det(\tau_1\tau_2 - \tau_2\tau_1) = \det(e_1e_2 - e_2e_1) = 4(d_1d_2 - x^2):$$
 the number $m$ is the determinant of the commutator. Taking $\tau_1, \tau_2$ with entries
-in $\mathbb{Z}_p$ loses nothing, under three hypotheses on a pair
+in $\mathbb{Z}_p$ loses nothing, under two hypotheses on a pair
 $\tau_1, \tau_2 \in M_2(\mathbb{Q}_p)$: each $\tau_i$ is integral over $\mathbb{Z}_p$,
-that is $\operatorname{tr}\tau_i, \det\tau_i \in \mathbb{Z}_p$; the product is integral,
-$s := \operatorname{tr}(\tau_1\tau_2) \in \mathbb{Z}_p$; and $m \ne 0$. Then
+that is $t_i := \operatorname{tr}\tau_i$ and $\det\tau_i$ lie in $\mathbb{Z}_p$; and $m$
+is a nonzero element of $\mathbb{Z}_p$. (Integrality of the $\tau_i$ cannot be dropped:
+replacing $\tau_1$ by $\tau_1 + p^{-1}$ changes neither $d_1$ nor $m$.) First,
+$s := \operatorname{tr}(\tau_1\tau_2)$ lies in $\mathbb{Z}_p$. Indeed $x = 2s - t_1t_2$,
+and $x^2 = d_1d_2 - 4m \in \mathbb{Z}_p$ gives $x \in \mathbb{Z}_p$; for odd $p$ this
+is enough, and for $p = 2$ we have $d_i \equiv t_i^2 \pmod 4$, so
+$x^2 \equiv (t_1t_2)^2 \pmod 4$ and therefore $x \equiv t_1t_2 \pmod 2$. Then
 $R := \mathbb{Z}_p + \mathbb{Z}_p\tau_1 + \mathbb{Z}_p\tau_2 + \mathbb{Z}_p\tau_1\tau_2$
 is closed under multiplication, because
-$\tau_2\tau_1 = (s - t_1t_2) + t_2\tau_1 + t_1\tau_2 - \tau_1\tau_2$ with
-$t_i = \operatorname{tr}\tau_i$, and it has rank $4$ because $m \ne 0$ makes
+$\tau_2\tau_1 = (s - t_1t_2) + t_2\tau_1 + t_1\tau_2 - \tau_1\tau_2$ and
+$\tau_i^2 = t_i\tau_i - \det\tau_i$, and it has rank $4$ because $m \ne 0$ makes
 $1, \tau_1, \tau_2, \tau_1\tau_2$ linearly independent. So $R$ is an order of
 $M_2(\mathbb{Q}_p)$; it lies in a maximal order $\operatorname{End}(L)$, and in a basis
-of $L$ both matrices have entries in $\mathbb{Z}_p$. The hypothesis on $s$ is needed
-separately only for $p = 2$: since $x = 2s - t_1t_2$, for odd $p$ it follows from
-$x \in \mathbb{Z}_p$, while for $p = 2$ the integrality of $m$ and of $x$ does not give
-it (the condition is $x \equiv t_1t_2 \pmod 2$). In the application the $\tau_i$ are
-elements of an order of a quaternion algebra and all three hypotheses hold. That
-reduction is not formalized; the Lean statements start from integral matrices.
+of $L$ both matrices have entries in $\mathbb{Z}_p$. That reduction is not formalized;
+the Lean statements start from integral matrices.
 
 ## Proof
 
