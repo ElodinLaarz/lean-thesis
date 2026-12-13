@@ -201,9 +201,10 @@ and of two functions on $\tilde X$.
   function of Definition~\ref{q-3-0-1-formula-def} tests them.
 \end{remark}
 
-In the next three statements $d_1$ and $d_2$ are any integers $\equiv 0, 1 \pmod 4$; they
-need not be negative. If $\tilde X$ is not empty, then $\tilde d_1 \tilde d_2 > 0$, so
-$d_1, d_2 \neq 0$ and the types $t_\ell(d_i)$ are defined.
+In the next three statements $d_1$ and $d_2$ are any nonzero integers
+$\equiv 0, 1 \pmod 4$; they need not be negative. The condition $d_i \neq 0$ is the one
+under which $s_i$, $\tilde d_i$ and the types $t_\ell(d_i)$ are defined
+(Proposition~\ref{thm-global-count-local}).
 
 \begin{proposition}[The index condition]\label{thm-global-count-index}
   \lean{QuadraticOrder.sq_emod_eight, QuadraticOrder.exists_eq_two_mul_of_four_mul,
@@ -224,8 +225,8 @@ $d_1, d_2 \neq 0$ and the types $t_\ell(d_i)$ are defined.
   \uses{thm-global-count-inputs, thm-global-count-local, thm-global-count-count,
     thm-global-count-hilbert, thm-local-pair-def, thm-local-pair-criterion,
     thm-local-pair-formal, thm-local-pair-squares, thm-local-pair-two}
-  Let $d_1, d_2$ be integers with $d_i \equiv 0, 1 \pmod 4$, let $\ell$ be a prime, and
-  let $\tilde x \in \tilde X$, with $\tilde d_i = d_i \ell^{-2 s_i}$ and
+  Let $d_1, d_2$ be nonzero integers with $d_i \equiv 0, 1 \pmod 4$, let $\ell$ be a
+  prime, and let $\tilde x \in \tilde X$, with $\tilde d_i = d_i \ell^{-2 s_i}$ and
   $\tilde m = (\tilde d_1 \tilde d_2 - \tilde x^2)/4$.
   \begin{enumerate}
     \item If $t_\ell(d_1) = \mathsf{L}$ or $t_\ell(d_2) = \mathsf{L}$, then
@@ -238,9 +239,10 @@ $d_1, d_2 \neq 0$ and the types $t_\ell(d_i)$ are defined.
 
 \begin{proof}
   \leanok
-  By Proposition~\ref{thm-global-count-local} and Theorem~\ref{thm-global-count-count},
-  $\tilde d_i \equiv 0, 1 \pmod 4$ is a nonzero integer of type $t_\ell(d_i)$ at $\ell$,
-  and $\tilde m$ is a positive integer with
+  Since $d_i \neq 0$, Proposition~\ref{thm-global-count-local} says that
+  $\tilde d_i \equiv 0, 1 \pmod 4$ is a nonzero integer of type $t_\ell(d_i)$ at $\ell$.
+  By Theorem~\ref{thm-global-count-count}, applied to
+  $(\tilde d_1, \tilde d_2, \tilde x)$, $\tilde m$ is a positive integer with
   $4 \tilde m = \tilde d_1 \tilde d_2 - \tilde x^2$. By
   Theorem~\ref{thm-local-pair-criterion} it is enough, in (1) and (2), to find a zero of
   $(\tilde d_1, -\tilde m)$ in $\Z_\ell$, in the sense of
@@ -265,14 +267,14 @@ $d_1, d_2 \neq 0$ and the types $t_\ell(d_i)$ are defined.
   Otherwise $\tilde d_1 = 4e$ with $e \equiv 2, 3 \pmod 4$. Then $\tilde x^2$ is even, so
   $\tilde x = 2y$ and $\tilde m = e \tilde d_2 - y^2$, and by
   Lemma~\ref{thm-local-pair-formal} (2) it is enough to find a zero of $(e, -\tilde m)$.
-  Let $e \equiv 3 \pmod 4$. If $\tilde d_2 \equiv 0 \pmod 4$, then
-  $\tilde m \equiv -y^2 \pmod 4$ is odd, so $y$ is odd; if $\tilde d_2 \equiv 1 \pmod 4$,
-  then $\tilde m \equiv 3 - y^2 \pmod 4$ is odd, so $y$ is even. In both cases
+  Let $e \equiv 3 \pmod 4$. Since $\tilde d_2 \equiv 0, 1$ and $y^2 \equiv 0, 1 \pmod 4$,
+  both $e \tilde d_2$ and $-y^2$ are $\equiv 0$ or $3 \pmod 4$. Their sum $\tilde m$ is
+  odd, so one of them is $\equiv 0$ and the other $\equiv 3$. Hence
   $-\tilde m \equiv 1 \pmod 4$, and Proposition~\ref{thm-local-pair-two} (1) applies. Let
   $e = 2u$ with $u$ odd. Then $\tilde m = 2 u \tilde d_2 - y^2$ is odd, so $y$ is odd,
-  $y^2 \equiv 1 \pmod 8$, and $-\tilde m \equiv 1 - 2 u \tilde d_2 \pmod 8$. This is $1$
-  if $\tilde d_2 \equiv 0 \pmod 4$ and $1 - 2u$ if $\tilde d_2 \equiv 1 \pmod 4$, and
-  Proposition~\ref{thm-local-pair-two} (2) applies.
+  $y^2 \equiv 1 \pmod 8$, and $-\tilde m \equiv 1 - 2 u \tilde d_2 \pmod 8$. This is
+  $\equiv 1 \pmod 8$ if $\tilde d_2 \equiv 0 \pmod 4$ and $\equiv 1 - 2u \pmod 8$ if
+  $\tilde d_2 \equiv 1 \pmod 4$, and Proposition~\ref{thm-local-pair-two} (2) applies.
 
   (3) If $\ell$ is the only prime $p$ with $(\tilde d_1, -\tilde m)_p = -1$, then
   $(\tilde d_1, -\tilde m)_\ell \neq 1$. By (1) neither type is $\mathsf{L}$, and by (2)
@@ -323,9 +325,9 @@ $d_1, d_2 \neq 0$ and the types $t_\ell(d_i)$ are defined.
       $\mu = 1$;
     \item if $t_\ell(d_1) = t_\ell(d_2) = \mathsf{E}$, then $\mu \geq 2$.
   \end{enumerate}
-  So one of the following holds: both types are $\mathsf{V}$ and $\mu$ is odd; one type
-  is $\mathsf{V}$, the other $\mathsf{E}$, and $\mu = 1$; both types are $\mathsf{E}$ and
-  $\mu \geq 2$.
+  So exactly one of the following holds: both types are $\mathsf{V}$ and $\mu$ is odd;
+  one type is $\mathsf{V}$, the other $\mathsf{E}$, and $\mu = 1$; both types are
+  $\mathsf{E}$ and $\mu \geq 2$.
 \end{corollary}
 
 \begin{proof}
@@ -361,14 +363,29 @@ $d_1, d_2 \neq 0$ and the types $t_\ell(d_i)$ are defined.
   $\tilde x = 2y$ and $\tilde m = 4 e_1 e_2 - y^2$. As $\tilde m$ is even, $y$ is even,
   and $4 \mid \tilde m$.
 
-  Neither type is $\mathsf{L}$, so (1), (2), (3) cover all pairs of types.
+  Neither type is $\mathsf{L}$, so (1), (2), (3) cover all pairs of types. The three
+  cases exclude each other because the unordered pair
+  $\{t_\ell(d_1), t_\ell(d_2)\}$ takes three distinct values in them.
 \end{proof}
+
+\begin{remark}\label{thm-global-count-valuation-remark}
+  \uses{thm-global-count-index, thm-global-count-valuation}
+  In the formal statements, Proposition~\ref{thm-global-count-index} and
+  Corollary~\ref{thm-global-count-valuation} do not assume $d_i \neq 0$: the functions
+  computing $s_i$ and $\tilde d_i$ are defined for every integer, with value $0$ at
+  $d = 0$, and $\tilde x \in \tilde X$ gives $\tilde d_1 \tilde d_2 > \tilde x^2 \geq 0$,
+  hence $d_i \neq 0$. The last sentence of Corollary~\ref{thm-global-count-valuation} is
+  formalized as the disjunction of the three cases; that they exclude each other is not
+  part of the formal statement.
+\end{remark}
 
 Since $\delta_i = 1$ exactly when $t_\ell(d_i) = \mathsf{E}$,
 Corollary~\ref{thm-global-count-valuation} says that at a supersingular index the factor
 $I_\ell(\delta_1, s_1;\, \delta_2, s_2;\, \mu)$ of Definition~\ref{q-3-0-1-ell-def} is
 evaluated in (F4) with $\mu$ odd if $\delta_1 = \delta_2 = 0$, with $\mu = 1$ if
-$\delta_1 \neq \delta_2$, and with $\mu \geq 2$ if $\delta_1 = \delta_2 = 1$.
+$\delta_1 \neq \delta_2$, and with $\mu \geq 2$ if $\delta_1 = \delta_2 = 1$. In the
+second case the numbers $N_i = 2 s_i + \delta_i$ of that definition have opposite parity,
+so $N_1 \neq N_2$ and the closed form of $I_\ell$ does not depend on $\mu$.
 
 \begin{theorem}[The formula at $\ell$ from its inputs]\label{thm-global-count-main}
   \lean{QuadraticOrder.nodup_primeDivisorsAux, QuadraticOrder.nodup_primeDivisors,

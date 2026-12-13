@@ -179,16 +179,19 @@ supersingular point. The four properties are quoted from Part 7 of that document
 > $W_i = \#\mathcal{O}_{d_i}^\times$, the number $W_1W_2\,\nu$ is the natural number
 > $W_1W_2\bigl(H + \sum_{\tilde x} I_\ell \prod_p N_p(m)\bigr)$.
 
-**The index condition.** A supersingular index is defined by four conditions, and the
-sum of Theorem F in `proofs/q-3-0-1.md` is over the $\tilde x$ that satisfy the first of
-them alone. The next proposition shows that the other three follow from the first. Its
-two corollaries are the symmetry of the symbol in $d_1$ and $d_2$, and the values that
-$v_\ell(\tilde m)$ takes at a supersingular index. In these three statements the notation
-is that of the paragraph *Theorem F and its inputs*, but $d_1$ and $d_2$ are any integers
-$\equiv 0, 1 \pmod 4$: they need not be negative. (If $\tilde X$ is not empty, then
-$\tilde d_1\tilde d_2 > 0$, so $d_1, d_2 \ne 0$ and the types $t_\ell(d_i)$ are defined.)
+**The index condition.** A supersingular index is defined by four conditions, whereas
+the sum of Theorem F in `proofs/q-3-0-1.md` is over the $\tilde x$ that satisfy the first
+of them alone. Proposition 6 shows that the other three follow from the first. We then
+record the symmetry of the symbol in $d_1$ and $d_2$ (Corollary 7; it does not depend on
+Proposition 6, it is a consequence of Theorem 3 of `proofs/thm-local-pair.md`), and use
+both in Corollary 8 to find the values that $v_\ell(\tilde m)$ takes at a supersingular
+index. In these three statements the notation is that of the paragraph *Theorem F and
+its inputs*, except that $d_1$ and $d_2$ may be any nonzero integers
+$\equiv 0, 1 \pmod 4$: they need not be negative. (Nothing is lost by assuming
+$d_1, d_2 \ne 0$, which is needed for $w_\ell(d_i)$ and $d_i^{(\ell)}$ to be defined: a
+set $\tilde X$ formed with a zero discriminant would be empty.)
 
-> **Proposition 6 (the index condition).** Let $d_1, d_2$ be integers with
+> **Proposition 6 (the index condition).** Let $d_1, d_2$ be nonzero integers with
 > $d_i \equiv 0, 1 \pmod 4$, let $\ell$ be a prime, and let $\tilde x \in \tilde X$, with
 > $\tilde d_i = d_i^{(\ell)}$ and $\tilde m = (\tilde d_1\tilde d_2 - \tilde x^2)/4$.
 >
@@ -198,7 +201,8 @@ $\tilde d_1\tilde d_2 > 0$, so $d_1, d_2 \ne 0$ and the types $t_\ell(d_i)$ are 
 > 3. Consequently $\tilde x$ is a supersingular index if and only if $\ell$ is the only
 >    prime $p$ with $(\tilde d_1, -\tilde m)_p = -1$.
 
-> **Corollary 7 (symmetry of the symbol).** Let $d_1, d_2$ be integers with
+> **Corollary 7 (symmetry of the symbol; a corollary of Theorem 3 of
+> `proofs/thm-local-pair.md`).** Let $d_1, d_2$ be integers with
 > $d_i \equiv 0, 1 \pmod 4$, let $x$ be an integer with $x^2 < d_1d_2$ and
 > $x \equiv d_1d_2 \pmod 2$, and put $m = (d_1d_2 - x^2)/4$. Then
 > $(d_1, -m)_p = (d_2, -m)_p$ for every prime $p$.
@@ -410,112 +414,110 @@ with $W'$ the unit count of the discriminant of larger absolute value. $\square$
 
 ### Proposition 6
 
-In this proof and the next two, $p$ is a prime and a *unit* is a unit of $\mathbb{Z}_p$.
-For $a, b \in \mathbb{Z}_p$ we say that *$(a, b)$ has a zero* if there are
-$X, Y, Z \in \mathbb{Z}_p$, not all zero, with $Z^2 = aX^2 + bY^2$. We use the following
-statements of `proofs/thm-local-pair.md`, under their numbers there.
+In this proof and the next two, $p$ is a prime, a *unit* is a unit of $\mathbb{Z}_p$,
+and for $a, b \in \mathbb{Z}_p$ we say that *$(a, b)$ has a zero* if there are
+$X, Y, Z \in \mathbb{Z}_p$, not all zero, with $Z^2 = aX^2 + bY^2$. By Theorem 1 of
+`proofs/thm-local-pair.md`, for nonzero integers $a, b$ the symbol $(a, b)_p$ is $1$ if
+and only if $(a, b)$ has a zero. So each assertion "the symbol is $1$" below is proved by
+exhibiting a zero. We write LP for `proofs/thm-local-pair.md`: "LP (1.4)" is the
+statement (1.4) of that document, and "LP Theorem 1" its Theorem 1. Each statement of LP
+is recalled where it enters. A number without this prefix refers to the present document.
 
-- *Theorem 1.* For nonzero integers $a, b$: $(a, b)_p = 1$ if and only if $(a, b)$ has a
-  zero.
-- *(1.2).* For $c \ne 0$ in $\mathbb{Z}_p$: $(ac^2, b)$ has a zero if and only if $(a, b)$
-  has one.
-- *(1.4).* If $a$ or $b$ is a square in $\mathbb{Z}_p$, then $(a, b)$ has a zero.
-- *(2.1) and (2.2).* For odd $p$, an element of $\mathbb{Z}_p$ whose class modulo $p$ is a
-  nonzero square is a square. An element of $\mathbb{Z}_2$ that is $\equiv 1 \pmod 8$ is
-  a square.
-- *(4.1).* For units $u, v$ of $\mathbb{Z}_2$: $(u, v)$ has a zero if and only if
-  $u \equiv 1$ or $v \equiv 1 \pmod 4$.
-- *(4.2).* For units $u, v$ of $\mathbb{Z}_2$: $(2u, v)$ has a zero if and only if
-  $v \equiv 1$ or $v \equiv 1 - 2u \pmod 8$.
-
-*The setting.* By Proposition 1 (1), $\tilde d_1, \tilde d_2 \equiv 0, 1 \pmod 4$. So
-Theorem 2 applies to $(\tilde d_1, \tilde d_2, \tilde x)$: the number $\tilde m$ is a
-positive integer,
+*The setting.* Since $d_1, d_2 \ne 0$, Proposition 1 (1) gives
+$\tilde d_1, \tilde d_2 \equiv 0, 1 \pmod 4$, and Proposition 1 (2) says that the integer
+$\tilde d_i$ is of type $t_\ell(d_i)$ at $\ell$. So Theorem 2 applies to
+$(\tilde d_1, \tilde d_2, \tilde x)$: the number $\tilde m$ is a positive integer,
 $$4\tilde m = \tilde d_1\tilde d_2 - \tilde x^2, \tag{6.1}$$
-and $\tilde d_1, \tilde d_2 \ne 0$. Hence $d_1, d_2 \ne 0$, and by Proposition 1 (2) the
-integer $\tilde d_i$ is of type $t_\ell(d_i)$ at $\ell$.
+and $\tilde d_1, \tilde d_2 \ne 0$.
 
 **(6.2) Squares.** *An integer $D$ of type $\mathsf{L}$ at $p$ is a square in
 $\mathbb{Z}_p$.* For odd $p$ the condition $\bigl(\frac{D}{p}\bigr) = 1$ says that the
-class of $D$ modulo $p$ is a nonzero square, and (2.1) applies. For $p = 2$ the condition
-is $D \equiv 1 \pmod 8$, and (2.2) applies.
+class of $D$ modulo $p$ is a nonzero square, and an element of $\mathbb{Z}_p$ with that
+property is a square (LP (2.1)). For $p = 2$ the condition is $D \equiv 1 \pmod 8$, and
+an element of $\mathbb{Z}_2$ that is $\equiv 1 \pmod 8$ is a square (LP (2.2)).
 
 **(1)** In both cases we exhibit a zero of $(\tilde d_1, -\tilde m)$ in
-$\mathbb{Z}_\ell$; Theorem 1 then gives $(\tilde d_1, -\tilde m)_\ell = 1$. If
-$t_\ell(d_1) = \mathsf{L}$, then $\tilde d_1$ is a square in $\mathbb{Z}_\ell$ by (6.2),
-and $(\tilde d_1, -\tilde m)$ has a zero by (1.4). If $t_\ell(d_2) = \mathsf{L}$, then
+$\mathbb{Z}_\ell$. If $t_\ell(d_1) = \mathsf{L}$, then $\tilde d_1 = t^2$ with
+$t \in \mathbb{Z}_\ell$ by (6.2), and $(X, Y, Z) = (1, 0, t)$ is a zero: a pair whose
+first entry is a square has a zero (LP (1.4)). If $t_\ell(d_2) = \mathsf{L}$, then
 $\tilde d_2 = t^2$ with $t \in \mathbb{Z}_\ell$ by (6.2), and (6.1) reads
 $$\tilde x^2 = \tilde d_1\,t^2 - \tilde m \cdot 2^2.$$
 So $(X, Y, Z) = (t, 2, \tilde x)$ is a zero of $(\tilde d_1, -\tilde m)$. It is not the
 triple $(0, 0, 0)$, because $2 \ne 0$ in $\mathbb{Z}_\ell$.
 
-**(2)** Let $\ell \nmid \tilde m$. Then $-\tilde m$ is a unit of $\mathbb{Z}_\ell$, and
-(6.1) determines its class modulo $\ell$, or modulo $8$ when $\ell = 2$, in terms of
-$\tilde d_1$, $\tilde d_2$ and a square. In each case below this class is one for which
-the statements listed above produce a zero of $(\tilde d_1, -\tilde m)$.
+**(2)** Let $\ell \nmid \tilde m$. Then $-\tilde m$ is a unit of $\mathbb{Z}_\ell$. The
+idea is that the equation (6.1) pins down the class of $-\tilde m$ — modulo $\ell$ for odd
+$\ell$, modulo $4$ or $8$ for $\ell = 2$ — in terms of $\tilde d_1$, $\tilde d_2$ and a
+square, and that the class it allows is always one for which a zero exists.
 
 *Odd $\ell$.* If $\ell \nmid \tilde d_1$, then $\ell$ divides neither $\tilde d_1$ nor
 $-\tilde m$, and $(\tilde d_1, -\tilde m)_\ell = 1$ by Proposition 4 (3). If
 $\ell \mid \tilde d_1$, then (6.1) gives $-4\tilde m \equiv \tilde x^2 \pmod \ell$. Since
 $2$ is invertible modulo $\ell$, the class of $-\tilde m$ is the square of the class
-$\tilde x/2$, and it is not zero because $\ell \nmid \tilde m$. By (2.1), $-\tilde m$ is a
-square in $\mathbb{Z}_\ell$. So $(\tilde d_1, -\tilde m)$ has a zero by (1.4), and the
-symbol is $1$ by Theorem 1.
+$\tilde x/2$, and it is not zero because $\ell \nmid \tilde m$. By LP (2.1), $-\tilde m$
+is a square in $\mathbb{Z}_\ell$. So $(-\tilde m, \tilde d_1)$ has a zero by LP (1.4), and
+$(\tilde d_1, -\tilde m)$ has one by LP (1.1), which says that $(a, b)$ has a zero if and
+only if $(b, a)$ has one.
 
-*$\ell = 2$.* Now $\tilde m$ is odd. The integer $\tilde d_1$ has a type at $2$, so it is
-$\equiv 1 \pmod 8$, or $\equiv 5 \pmod 8$, or $\equiv 8, 12 \pmod{16}$. We find a zero of
-$(\tilde d_1, -\tilde m)$ in each case; Theorem 1 then gives
-$(\tilde d_1, -\tilde m)_2 = 1$.
+*$\ell = 2$.* Now $\tilde m$ is odd. For two units $u, v$ of $\mathbb{Z}_2$ we use the two
+criteria
+
+- LP (4.1): $(u, v)$ has a zero if and only if $u \equiv 1$ or $v \equiv 1 \pmod 4$;
+- LP (4.2): $(2u, v)$ has a zero if and only if $v \equiv 1$ or
+  $v \equiv 1 - 2u \pmod 8$.
+
+The integer $\tilde d_1$ has a type at $2$, so it is $\equiv 1 \pmod 8$, or
+$\equiv 5 \pmod 8$, or $\equiv 8, 12 \pmod{16}$.
 
 - *$\tilde d_1 \equiv 1 \pmod 8$.* Then $t_2(d_1) = \mathsf{L}$, and this is (1).
 - *$\tilde d_1 \equiv 5 \pmod 8$.* Then $\tilde d_1$ and $-\tilde m$ are units and
-  $\tilde d_1 \equiv 1 \pmod 4$, so $(\tilde d_1, -\tilde m)$ has a zero by (4.1).
+  $\tilde d_1 \equiv 1 \pmod 4$, so $(\tilde d_1, -\tilde m)$ has a zero by LP (4.1).
 - *$\tilde d_1 \equiv 8$ or $12 \pmod{16}$.* Write $\tilde d_1 = 4e$, so that
   $e \equiv 2$ or $3 \pmod 4$. By (6.1), $\tilde x^2 = 4(e\tilde d_2 - \tilde m)$ is even.
   So $\tilde x = 2y$ with an integer $y$, and
   $$\tilde m = e\,\tilde d_2 - y^2. \tag{6.3}$$
-  By (1.2), $(\tilde d_1, -\tilde m) = (e \cdot 2^2, -\tilde m)$ has a zero if and only
-  if $(e, -\tilde m)$ has one.
+  A square factor in the first entry does not change whether there is a zero
+  (LP (1.2)), so
+  $(\tilde d_1, -\tilde m) = (e \cdot 2^2, -\tilde m)$ has a zero if and only if
+  $(e, -\tilde m)$ has one.
 
-  Let $e \equiv 3 \pmod 4$. We show that $\tilde m \equiv 3 \pmod 4$. If
-  $\tilde d_2 \equiv 0 \pmod 4$, then $\tilde m \equiv -y^2 \pmod 4$ by (6.3); as
-  $\tilde m$ is odd, $y$ is odd, so $y^2 \equiv 1$ and $\tilde m \equiv 3 \pmod 4$. If
-  $\tilde d_2 \equiv 1 \pmod 4$, then $\tilde m \equiv 3 - y^2 \pmod 4$; as $\tilde m$ is
-  odd, $y$ is even, so $y^2 \equiv 0$ and again $\tilde m \equiv 3 \pmod 4$. Hence $e$ and
-  $-\tilde m$ are units with $-\tilde m \equiv 1 \pmod 4$, and $(e, -\tilde m)$ has a zero
-  by (4.1).
+  Let $e \equiv 3 \pmod 4$. Since $\tilde d_2 \equiv 0, 1$ and $y^2 \equiv 0, 1 \pmod 4$,
+  both $e\tilde d_2$ and $-y^2$ are $\equiv 0$ or $3 \pmod 4$. Their sum is $\tilde m$ by
+  (6.3), and $\tilde m$ is odd; so one of them is $\equiv 0$ and the other $\equiv 3$,
+  and $\tilde m \equiv 3 \pmod 4$. Hence $e$ and $-\tilde m$ are units with
+  $-\tilde m \equiv 1 \pmod 4$, and $(e, -\tilde m)$ has a zero by LP (4.1).
 
   Let $e \equiv 2 \pmod 4$, say $e = 2u$ with $u$ odd. By (6.3),
   $\tilde m = 2u\tilde d_2 - y^2$; as $\tilde m$ is odd, $y$ is odd, so
   $y^2 \equiv 1 \pmod 8$ and $-\tilde m \equiv 1 - 2u\tilde d_2 \pmod 8$. If
   $\tilde d_2 \equiv 0 \pmod 4$, this is $-\tilde m \equiv 1 \pmod 8$. If
   $\tilde d_2 \equiv 1 \pmod 4$, then $2u\tilde d_2 \equiv 2u \pmod 8$, and
-  $-\tilde m \equiv 1 - 2u \pmod 8$. These are the two cases of (4.2) for the units $u$
-  and $-\tilde m$: the pair $(2u, -\tilde m) = (e, -\tilde m)$ has a zero.
+  $-\tilde m \equiv 1 - 2u \pmod 8$. These are the two cases of LP (4.2) for the units
+  $u$ and $-\tilde m$: the pair $(2u, -\tilde m) = (e, -\tilde m)$ has a zero.
 
 **(3)** A supersingular index satisfies the Hilbert condition by definition. Conversely,
-let $\ell$ be the only prime $p$ with $(\tilde d_1, -\tilde m)_p = -1$. Then
-$(\tilde d_1, -\tilde m)_\ell = -1$ is not $1$. By (1), neither $t_\ell(d_1)$ nor
-$t_\ell(d_2)$ is $\mathsf{L}$; by (2), $\ell$ divides $\tilde m$. So $\tilde x$ is a
-supersingular index. $\square$
+if $\ell$ is the only prime $p$ with $(\tilde d_1, -\tilde m)_p = -1$, then
+$(\tilde d_1, -\tilde m)_\ell = -1 \ne 1$, so (1) excludes $t_\ell(d_i) = \mathsf{L}$ for
+$i = 1, 2$ and (2) excludes $\ell \nmid \tilde m$. Thus $\tilde x$ is a supersingular
+index. $\square$
 
 ### Corollary 7
 
 The symbol $(d_1, -m)_p$ is $1$ exactly when a pair of matrices with invariants
-$(d_1, d_2, x)$ exists, and the existence of such a pair does not depend on the order in
-which the two matrices are listed. This is the whole proof; no multiplicativity of the
-symbol is used.
+$(d_1, d_2, x)$ exists, and whether such a pair exists does not depend on the order in
+which the two matrices are listed.
 
-By Theorem 2, $m$ is a positive integer with $4m = d_1d_2 - x^2$, and $d_1, d_2 \ne 0$.
-The hypotheses on $(d_1, d_2, x)$ and the number $m$ do not change when $d_1$ and $d_2$
-are exchanged. So Theorem 3 of `proofs/thm-local-pair.md` applies to $(d_1, d_2, x)$ and
-to $(d_2, d_1, x)$: a pair of matrices in $M_2(\mathbb{Z}_p)$ with invariants
-$(d_1, d_2, x)$ exists if and only if $(d_1, -m)_p = 1$, and a pair with invariants
-$(d_2, d_1, x)$ exists if and only if $(d_2, -m)_p = 1$. If $(\tau_1, \tau_2)$ has
-invariants $(d_1, d_2, x)$, then $(\tau_2, \tau_1)$ has invariants $(d_2, d_1, x)$,
-because $\operatorname{tr}(\tau_2\tau_1) = \operatorname{tr}(\tau_1\tau_2)$, and
-conversely. Hence $(d_1, -m)_p = 1$ if and only if $(d_2, -m)_p = 1$. Both symbols are
-$\pm 1$ by Proposition 4 (1), so they are equal. $\square$
+By Theorem 2, $m$ is a positive integer with $4m = d_1d_2 - x^2$, and $d_1, d_2 \ne 0$;
+the hypotheses on $(d_1, d_2, x)$ and the number $m$ do not change when $d_1$ and $d_2$
+are exchanged. By Theorem 3 of `proofs/thm-local-pair.md`, $(d_1, -m)_p = 1$ if and only
+if some pair $(\tau_1, \tau_2)$ of matrices in $M_2(\mathbb{Z}_p)$ has invariants
+$(d_1, d_2, x)$, and $(d_2, -m)_p = 1$ if and only if some pair has invariants
+$(d_2, d_1, x)$. The exchange $(\tau_1, \tau_2) \mapsto (\tau_2, \tau_1)$ is a bijection
+between the two kinds of pairs, because
+$\operatorname{tr}(\tau_2\tau_1) = \operatorname{tr}(\tau_1\tau_2)$. Hence
+$(d_1, -m)_p = 1$ if and only if $(d_2, -m)_p = 1$, and since both symbols are $\pm 1$ by
+Proposition 4 (1), they are equal. The multiplicativity of the Hilbert symbol is not
+used. $\square$
 
 ### Corollary 8
 
@@ -528,48 +530,46 @@ $(\tilde d_2, -\tilde m)_\ell = -1$. So the hypotheses are symmetric in the two 
 
 **(1)** By this symmetry we may assume $t_\ell(d_1) = \mathsf{V}$. The point is that a
 symbol whose first entry is of type $\mathsf{V}$ sees only the parity of the valuation
-of its second entry. Suppose that $\mu = 2k$ is even, and write
-$\tilde m = m'\,(\ell^k)^2$ with $\ell \nmid m'$. By Proposition 4 (2),
+of its second entry. We prove the contrapositive: if $\mu = 2k$ is even, then
+$(\tilde d_1, -\tilde m)_\ell = 1$. Write $\tilde m = m'\,(\ell^k)^2$ with
+$\ell \nmid m'$. By Proposition 4 (2),
 $(\tilde d_1, -\tilde m)_\ell = (\tilde d_1, -m')_\ell$. For odd $\ell$, the type
 $\mathsf{V}$ means $\bigl(\frac{\tilde d_1}{\ell}\bigr) = -1$, so $\ell \nmid \tilde d_1$,
 and $(\tilde d_1, -m')_\ell = 1$ by Proposition 4 (3). For $\ell = 2$, the type
 $\mathsf{V}$ means $\tilde d_1 \equiv 5 \pmod 8$; then $\tilde d_1$ and $-m'$ are units
 of $\mathbb{Z}_2$ with $\tilde d_1 \equiv 1 \pmod 4$, so $(\tilde d_1, -m')$ has a zero by
-(4.1), and $(\tilde d_1, -m')_2 = 1$ by Theorem 1. In both cases this contradicts
-$(\tilde d_1, -\tilde m)_\ell = -1$. So $\mu$ is odd.
+LP (4.1), and $(\tilde d_1, -m')_2 = 1$ by LP Theorem 1.
 
-**(2)** Since $\mu \ge 1$, it remains to show that $\ell^2 \nmid \tilde m$. Let $D$ be
-the one of $\tilde d_1, \tilde d_2$ that is of type $\mathsf{E}$ and $D'$ the one of type
-$\mathsf{V}$, so that $4\tilde m = DD' - \tilde x^2$ by (6.1).
+**(2) and (3) for odd $\ell$.** Both rest on one observation. If $\ell$ divides
+$\tilde d_1\tilde d_2$ and $\tilde m$, then by (6.1) it divides
+$\tilde x^2 = \tilde d_1\tilde d_2 - 4\tilde m$, hence $\tilde x$, and so
+$v_\ell(\tilde x^2) \ge 2$. Recall that $\mu \ge 1$, and that for odd $\ell$ an integer
+of type $\mathsf{E}$ has valuation $1$ and one of type $\mathsf{V}$ has valuation $0$.
 
-*Odd $\ell$.* Here $\ell \mid D$, $\ell^2 \nmid D$ and $\ell \nmid D'$. Suppose
-$\ell^2 \mid \tilde m$. Then $\ell$ divides $\tilde x^2 = DD' - 4\tilde m$, so
-$\ell \mid \tilde x$ and $\ell^2 \mid \tilde x^2$. Hence $\ell^2$ divides
-$DD' = \tilde x^2 + 4\tilde m$, and since $\ell \nmid D'$ it divides $D$: a contradiction.
+In (2), $v_\ell(\tilde d_1\tilde d_2) = 1 < 2 \le v_\ell(\tilde x^2)$, so
+$v_\ell(4\tilde m) = v_\ell(\tilde d_1\tilde d_2 - \tilde x^2) = 1$, and $\mu = 1$ because
+$\ell$ is odd. In (3), $v_\ell(\tilde d_1\tilde d_2) = 2$ and $v_\ell(\tilde x^2) \ge 2$
+give $v_\ell(4\tilde m) \ge 2$, that is $\mu \ge 2$.
 
-*$\ell = 2$.* Here $D = 4e$ with $e \equiv 2$ or $3 \pmod 4$, and $D' \equiv 5 \pmod 8$,
-so $D' \equiv 1 \pmod 4$. As in the proof of Proposition 6 (2), $\tilde x = 2y$ and
-$\tilde m = eD' - y^2 \equiv e - y^2 \pmod 4$. Now $y^2 \equiv 0$ or $1 \pmod 4$. So
-$\tilde m$ is $\equiv 2$ or $1 \pmod 4$ if $e \equiv 2$, and $\equiv 3$ or $2 \pmod 4$ if
-$e \equiv 3$. In no case is $\tilde m$ divisible by $4$.
+**(2) for $\ell = 2$.** Since $\mu \ge 1$, it remains to show that $4 \nmid \tilde m$.
+Let $D$ be the one of $\tilde d_1, \tilde d_2$ that is of type $\mathsf{E}$ and $D'$ the
+one of type $\mathsf{V}$, so that $4\tilde m = DD' - \tilde x^2$ by (6.1). Here $D = 4e$
+with $e \equiv 2$ or $3 \pmod 4$, and $D' \equiv 5 \pmod 8$, so $D' \equiv 1 \pmod 4$. As
+in the proof of Proposition 6 (2), $\tilde x = 2y$ and
+$\tilde m = eD' - y^2 \equiv e - y^2 \pmod 4$. Since $e \equiv 2, 3$ while
+$y^2 \equiv 0, 1 \pmod 4$, we have $e \not\equiv y^2 \pmod 4$, and therefore
+$4 \nmid \tilde m$.
 
-**(3)** We show that $\ell^2 \mid \tilde m$, using $\ell \mid \tilde m$.
-
-*Odd $\ell$.* Both $\tilde d_1$ and $\tilde d_2$ are divisible by $\ell$, so
-$\ell^2 \mid \tilde d_1\tilde d_2$. As $\ell \mid \tilde m$, the prime $\ell$ divides
-$\tilde x^2 = \tilde d_1\tilde d_2 - 4\tilde m$, so $\ell \mid \tilde x$ and
-$\ell^2 \mid \tilde x^2$. Hence $\ell^2$ divides
-$4\tilde m = \tilde d_1\tilde d_2 - \tilde x^2$, and $\ell^2 \mid \tilde m$ because
-$\ell$ is odd.
-
-*$\ell = 2$.* Both $\tilde d_i$ are divisible by $4$, say $\tilde d_1 = 4e_1$ and
-$\tilde d_2 = 4e_2$. As before $\tilde x = 2y$, and $\tilde m = 4e_1e_2 - y^2$. As
+**(3) for $\ell = 2$.** Both $\tilde d_i$ are divisible by $4$, say $\tilde d_1 = 4e_1$
+and $\tilde d_2 = 4e_2$. As before $\tilde x = 2y$, and $\tilde m = 4e_1e_2 - y^2$. As
 $\tilde m$ is even, $y$ is even, and $4 \mid \tilde m$.
 
 *The three cases.* Neither type is $\mathsf{L}$, so each of them is $\mathsf{V}$ or
 $\mathsf{E}$, and (1), (2), (3) give the value or the range of $\mu$ for each of the
-possible pairs of types. The three cases exclude each other because the pairs of types
-differ. $\square$
+possible pairs of types. The three cases are mutually exclusive because the unordered
+pair $\{t_\ell(d_1), t_\ell(d_2)\}$ takes three distinct values in them:
+$\{\mathsf{V}, \mathsf{V}\}$, $\{\mathsf{V}, \mathsf{E}\}$ and
+$\{\mathsf{E}, \mathsf{E}\}$. $\square$
 
 ## Remarks
 
@@ -624,21 +624,60 @@ tests them. That they follow from the Hilbert condition is a statement about the
 symbol alone, with no orders in it; it is Proposition 6. So the definition agrees with
 the condition of Theorem F, and (F2), (F3), (F4) say the same with either description
 of the index set. The proof of Proposition 6 does not use the quaternion algebra: it
-produces a zero of $z^2 = \tilde d_1x^2 - \tilde my^2$ in $\mathbb{Z}_\ell$ directly,
+produces a zero of $Z^2 = \tilde d_1X^2 - \tilde mY^2$ in $\mathbb{Z}_\ell$ directly,
 through Theorem 1 of `proofs/thm-local-pair.md`.
 
-**Corollary 8 and the factor $I_\ell$.** The closed form of $I_\ell$ contains
-$\tfrac12(\mu + 1)$ for two inert fields with $s_1 = s_2$. By Corollary 8 (1) the number
-$\mu$ is then odd at every index that contributes, so the division is exact there. In
-the case of one inert and one ramified field the closed form does not depend on $\mu$,
-in accordance with Corollary 8 (2), by which $\mu = 1$.
+**Corollary 8 and the factor $I_\ell$.** The closed form of $I_\ell$ compares the
+numbers $N_i = 2s_i + \delta_i$, where $\delta_i = 0$ if $\ell$ is inert in the $i$-th
+field (type $\mathsf{V}$) and $\delta_i = 1$ if it is ramified (type $\mathsf{E}$); it
+depends on $\mu$ only if $N_1 = N_2$. The three cases of Corollary 8 are the three
+possibilities for $(\delta_1, \delta_2)$. Its conclusions are the ones that
+`proofs/q-3-0-1.md` draws from Lemma G (*Consequences for $\mu$*), where they come from
+the Gross–Keating invariants of the lattice of the two maximal orders; here they are
+obtained from the Hilbert symbol and (6.1) alone.
 
-**Hypotheses of Proposition 6 and its corollaries.** Parts (1) and (2) of Proposition 6
-use the type of $\tilde d_1$ at $\ell$ only for $\ell = 2$ in part (2); for odd $\ell$
-part (2) holds for any integers with (6.1), $\tilde d_1 \ne 0$ and $\ell \nmid \tilde m$.
-In Corollary 8 (1) one type $\mathsf{V}$ is enough, whatever the other type is; in
-Corollary 8 (2) the inequality $\ell^2 \nmid \tilde m$ holds without the hypothesis on
-the symbol, which is used only for $\ell \mid \tilde m$.
+- *Two inert fields.* Then $N_1 = N_2$ exactly if $s_1 = s_2$, and the closed form
+  contains $\tfrac12(\mu + 1)$. By Corollary 8 (1) the number $\mu$ is odd at every index
+  that contributes, so the division is exact there.
+- *One inert and one ramified field.* Then $N_1$ and $N_2$ have opposite parity, so
+  $N_1 \ne N_2$ for all $s_1, s_2$, and the closed form does not depend on $\mu$. This is
+  in accordance with Corollary 8 (2), by which $\mu = 1$ at every index that contributes.
+- *Two ramified fields.* Then $N_1 = N_2$ exactly if $s_1 = s_2 = s$, and the closed form
+  is $\mu\,\ell^s$. By Corollary 8 (3), $\mu \ge 2$; in `proofs/q-3-0-1.md` this is
+  $a_3 \ge a_2 = 1$ with $a_2 + a_3 = \mu$, for the invariants $(0, a_2, a_3)$ of the
+  two maximal orders.
+
+**Hypotheses of Proposition 6 and its corollaries.** Each part uses less than its
+statement assumes.
+
+- *Proposition 6 (1).* The first case uses only that $\tilde d_1$ is a square in
+  $\mathbb{Z}_\ell$, and the second only that $\tilde d_2$ is one, together with (6.1);
+  the type of the other discriminant plays no role.
+- *Proposition 6 (2), odd $\ell$.* The proof holds for any integers with (6.1),
+  $\tilde d_1 \ne 0$ and $\ell \nmid \tilde m$; no type and no congruence modulo $4$ is
+  used.
+- *Proposition 6 (2), $\ell = 2$.* The congruence $\tilde d_2 \equiv 0, 1 \pmod 4$ cannot
+  be dropped: $D_1 = 12$, $D_2 = 3$, $x = 4$ satisfy $4 \cdot 5 = D_1D_2 - x^2$ with
+  $m = 5$ odd, and $(12, -5)_2 = -1$. The maximality of $\tilde d_1$ at $2$, on the
+  other hand, only organizes the proof into the cases of Proposition 1 (2); the
+  assertion holds without it. Let $D_1, D_2$ be nonzero integers $\equiv 0, 1 \pmod 4$
+  and $4m = D_1D_2 - x^2$ with $m$ odd. Write $D_1 = 4^kD_1'$ with $k = w_2(D_1)$ and
+  $D_1' = D_1^{(2)}$ (Proposition 1 (1)). Then $4m = D_1' \cdot (4^kD_2) - x^2$, the
+  integer $4^kD_2$ is again $\equiv 0, 1 \pmod 4$, and $D_1'$ has a type at $2$
+  (Proposition 1 (2)). The proof
+  of part (2) uses of the second discriminant only its class modulo $4$, so it applies
+  to $(D_1', 4^kD_2, x)$ and gives $(D_1', -m)_2 = 1$; and
+  $(D_1, -m)_2 = (D_1', -m)_2$ by Proposition 4 (2). This extension is not used in the
+  sequel. It agrees with a computation: among the nonzero $D_1, D_2 \equiv 0, 1 \pmod 4$
+  with $|D_i| \le 120$ and the $0 \le x \le 240$ for which $m = \tfrac14(D_1D_2 - x^2)$ is
+  an odd integer, of either sign, there are $867{,}600$ triples, and $(D_1, -m)_2 = 1$ for
+  all of them.
+- *Corollary 8 (1).* One discriminant $D$ of type $\mathsf{V}$ with $(D, -m)_\ell = -1$
+  is enough: the proof uses neither the other discriminant nor (6.1).
+- *Corollary 8 (2) and (3).* The assertions $\ell^2 \nmid \tilde m$ in (2), and
+  "$\ell \mid \tilde m$ implies $\ell^2 \mid \tilde m$" in (3), follow from (6.1) and the
+  two types alone. The hypothesis on the symbol is used only to obtain
+  $\ell \mid \tilde m$.
 
 **The matrices in (F3).** In `proofs/q-3-0-1.md` the count at $p \ne \ell$ is made for
 the orders of discriminants $\tilde d_1, \tilde d_2$ and the invariant $\tilde x$, with
@@ -674,6 +713,11 @@ evaluating the function `localFactor`, which transcribes the closed form with on
 difference of presentation: its first branch is $\mu < 2(w_1 + w_2) + e_1 + e_2$, where
 $e_i = 1$ if $t_i = \mathsf{E}$, so that for $\mu = 0$ the case $w_1 = w_2 = 0$ with an
 edge is evaluated there and gives $\sigma_{a_1+a_2}(0) = 1$ as in case (II).
+Proposition 6 and Corollary 8 are stated in Lean without the hypotheses $d_i \ne 0$. The
+functions `conductorExp` and `maximalDisc` are defined for every integer, with
+`maximalDisc 0 p = 0`, and the hypothesis $\tilde x \in \tilde X$ gives
+$\tilde d_1\tilde d_2 > \tilde x^2 \ge 0$, hence $\tilde d_i \ne 0$ and $d_i \ne 0$. So
+the Lean statements and the statements above have the same content.
 
 **What is not in Lean.** The system of inputs of `proofs/q-3-0-1.md` is not constructed,
 for any $(d_1, d_2, \ell)$: the three objects $\nu$, $n$, $\iota$ of that document are
@@ -683,7 +727,9 @@ the factor $I_\ell$ receives it, the exponent of $\ell$ in the natural number $\
 Its last sentence is formalized as the disjunction of the three cases; that the cases
 exclude each other, which holds because the pairs of types differ, is not a Lean
 statement. The remark *Corollary 8 and the factor $I_\ell$* is not a Lean statement
-either.
+either, and neither is the extension of Proposition 6 (2) to discriminants that are not
+maximal at $2$, in the remark on the hypotheses: the Lean form of Proposition 6 (2) for
+integers assumes that $D_1$ has a type at $p$.
 
 ## Evidence
 
@@ -755,7 +801,7 @@ valuation $1$.
 | Proposition 6 (1), for integers with $4m = D_1D_2 - x^2$ and $D_2$ a square in $\mathbb{Z}_p$ | `QuadraticOrder.hilbertSym_eq_one_of_isSquare_of_four_mul` |
 | **Proposition 6 (1)** | `QuadraticOrder.hilbertSym_eq_one_of_localType_eq_line_left`, `QuadraticOrder.hilbertSym_eq_one_of_localType_eq_line_right`; $d_i \ne 0$ from $\tilde d_i \ne 0$: `QuadraticOrder.ne_zero_of_maximalDisc_ne_zero` |
 | Proposition 6 (2), $\ell = 2$: (6.3) and the congruences for $\tilde m$ | `QuadraticOrder.exists_eq_two_mul_of_four_mul`, `QuadraticOrder.sq_emod_eight`, `QuadraticOrder.emod_four_eq_three_of_odd`, `QuadraticOrder.neg_emod_eight_of_odd` |
-| Proposition 6 (2), $\ell = 2$: (4.1) and (4.2) with Theorem 1, for integers | `QuadraticOrder.four_dvd_intCast_sub_one_iff`, `QuadraticOrder.hilbertSym_two_eq_one_of_odd`, `QuadraticOrder.hilbertSym_two_eq_one_of_two_mul` |
+| Proposition 6 (2), $\ell = 2$: LP (4.1) and LP (4.2) with LP Theorem 1, for integers | `QuadraticOrder.four_dvd_intCast_sub_one_iff`, `QuadraticOrder.hilbertSym_two_eq_one_of_odd`, `QuadraticOrder.hilbertSym_two_eq_one_of_two_mul` |
 | Proposition 6 (2), for integers with $4m = D_1D_2 - x^2$ | `QuadraticOrder.hilbertSym_eq_one_of_not_dvd_of_four_mul` |
 | **Proposition 6 (2)** | `QuadraticOrder.hilbertSym_eq_one_of_not_dvd_mInvariant` |
 | **Proposition 6 (3)** | `QuadraticOrder.isSupersingularIndex_iff_hilbertNegOnlyAt` |
@@ -785,7 +831,7 @@ $t_\ell(d_i)$ is `localType d_i ℓ`, and $\mu$ is `primeVal ℓ` of $\tilde m$.
 - `proofs/thm-tree-dictionary.md` — the corollary for integer invariants.
 - `proofs/thm-tree-count.md` — the closed form of the local factor.
 - `proofs/thm-local-pair.md` — Theorem 1 (the symbol and the zeros of
-  $z^2 = ax^2 + by^2$), the statements (1.2), (1.4), (2.1), (2.2), (4.1), (4.2), and
+  $z^2 = ax^2 + by^2$), the statements (1.1), (1.2), (1.4), (2.1), (2.2), (4.1), (4.2), and
   Theorem 3 (existence of a pair), used for Proposition 6 and Corollaries 7 and 8.
 - [Ser73] J.-P. Serre, *A Course in Arithmetic*, Chapter III, Theorem 1 — the formulas
   for the Hilbert symbol.
