@@ -89,7 +89,12 @@ def check_imports() -> list[str]:
 
 def check_lean_sources() -> list[str]:
     errors: list[str] = []
-    lean_files = sorted(LEAN_ROOT.rglob("*.lean"))
+    # Skip the Lake build tree: after `lake exe cache get` it holds all of Mathlib and
+    # the other dependencies, which are not this project's sources.
+    lean_files = sorted(
+        path for path in LEAN_ROOT.rglob("*.lean")
+        if ".lake" not in path.relative_to(LEAN_ROOT).parts
+    )
     for path in lean_files:
         rel = path.relative_to(REPO_ROOT)
         raw = path.read_text(encoding="utf-8")

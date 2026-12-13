@@ -18,7 +18,7 @@ the only sensible norm (the thesis convention; see `proofs/notation.md`).
   for `I = ⊥`)
 * `idealCount d n` — `#{ I ⊆ O_d : [O_d : I] = n }`, the LHS of Theorem 3.1.2*
 * `IsInvertibleIdeal I` — invertibility in the fraction-free form
-  `∃ J, x ≠ 0, I·J = (x)`; `WP-G` proves this equivalent to locally principal
+  `∃ J, x ≠ 0, I·J = (x)`; `WP-D` proves this equivalent to locally principal
   (see `QuadraticOrder/Index/Invertible.lean` and `proofs/infra-invertibility.md`)
 * `invertibleIdealCount d n` — `#{ I : [O_d : I] = n, I invertible }`, the LHS
   of Corollary 3.1.3*
@@ -62,7 +62,7 @@ noncomputable def idealCount (d : ℤ) (n : ℕ) : ℕ :=
 invertible iff `I·J` is a nonzero principal ideal for some integral ideal `J`.
 
 For a domain this is equivalent to invertibility as a fractional ideal and to
-being locally principal (`isInvertibleIdeal_iff_isLocallyPrincipal`, WP-G);
+being locally principal (`isInvertibleIdeal_iff_isLocallyPrincipal`, WP-D);
 the thesis says "locally principal / proper". -/
 def IsInvertibleIdeal (I : Ideal (QuadraticOrder d)) : Prop :=
   ∃ (J : Ideal (QuadraticOrder d)) (x : QuadraticOrder d),

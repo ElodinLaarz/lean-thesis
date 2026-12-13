@@ -16,6 +16,19 @@ import QuadraticOrder.InvertibleCount
 import QuadraticOrder.Glue
 import QuadraticOrder.InvertibleCount.Torus
 import QuadraticOrder.Localization
+import ForMathlib.Combinatorics.SimpleGraph.Tree.Segment
+import QuadraticOrder.Extensions.Tree.GateCount
+import QuadraticOrder.Extensions.Tree.TreeCount
+import QuadraticOrder.Extensions.LatticeTree.Lattice
+import QuadraticOrder.Extensions.LatticeTree.Sphere
+import QuadraticOrder.Extensions.Tree.Potential
+import QuadraticOrder.Extensions.LatticeTree.Optimal
+import QuadraticOrder.Extensions.LatticeTree.HeightLocus
+import QuadraticOrder.Extensions.LatticeTree.Dictionary
+import QuadraticOrder.Extensions.LatticeTree.Examples
+import QuadraticOrder.Extensions.LatticeTree.Invariants
+import QuadraticOrder.Extensions.GlobalFormula
+import QuadraticOrder.Extensions.LocalCount
 
 /-!
 # Axiom audit (build-time gate)
@@ -45,8 +58,9 @@ headline names to a block below in the same pull request.  A name listed here
 that still depends on `sorry` breaks the build; that is the point.
 
 **Status.** Covers WP-0 foundations, WP-A, WP-A2, WP-B, WP-C, WP-D (D1–D4), WP-E,
-WP-F, WP-G and WP-H (H1, H2, H3).  With WP-D the last frozen `sorry` stubs are
-proved: the library contains no `sorry`.
+WP-F, WP-G and WP-H (H1, H2, H3), and WP-N (N1–N5, and the parts of N6 proved so
+far).  With WP-D the last frozen `sorry` stubs are proved: the library contains no
+`sorry`.
 -/
 
 open Lean Elab Command in
@@ -280,5 +294,287 @@ number of ideals of norm `p^{m−2w}` of the maximal order. -/
 assert_standard_axioms
   kroneckerAtPrime_trichotomy torusCard_of_ramified torusCard_of_inert torusCard_of_split
   torusCard_cast invertibleIdealCount_prime_pow_eq_torusCard_mul
+
+/-! ## WP-N: the tree toolkit (N1) and the counting engine (N2), `proofs/infra-tree.md`
+
+The first block is the metric toolkit for trees
+(`ForMathlib/Combinatorics/SimpleGraph/Tree/{Metric,Convex,Segment}.lean`): the neighbour
+towards a vertex, separation by an edge, convex sets, gates, unions, segments.  The
+second is the counting engine in a tree whose vertices all have `p + 1` neighbours
+(`ForMathlib/Combinatorics/SimpleGraph/Tree/Regular.lean`,
+`Extensions/Tree/GateCount.lean`): branches, fibres of the gate map, and the counting
+formula. -/
+
+assert_standard_axioms
+  SimpleGraph.Connected.exists_adj_dist_add_one_eq
+  SimpleGraph.IsTree.eq_of_adj_of_dist_add_one_eq
+  SimpleGraph.IsTree.dist_eq_add_one_or_of_adj
+  SimpleGraph.Connected.dist_add_one_eq_of_dist_add_dist_eq
+  SimpleGraph.IsTree.dist_eq_of_adj_of_sides
+  SimpleGraph.IsConvex SimpleGraph.distTo
+  SimpleGraph.distTo_le SimpleGraph.exists_mem_dist_eq_distTo
+  SimpleGraph.distTo_eq_zero_of_mem SimpleGraph.Connected.distTo_eq_zero_iff
+  SimpleGraph.distTo_singleton SimpleGraph.distTo_eq_add_distTo
+  SimpleGraph.distTo_eq_dist_add_distTo_of_gate SimpleGraph.distTo_eq_dist_of_gate
+  SimpleGraph.IsTree.mem_of_isConvex_of_adj
+  SimpleGraph.IsTree.dist_eq_dist_add_one_of_isConvex
+  SimpleGraph.IsTree.exists_gate SimpleGraph.Connected.eq_of_gate
+  SimpleGraph.IsTree.existsUnique_gate
+  SimpleGraph.IsTree.mem_of_isConvex_of_dist_add_dist_eq
+  SimpleGraph.IsTree.isConvex_union
+  SimpleGraph.isConvex_empty SimpleGraph.isConvex_singleton SimpleGraph.isConvex_pair
+  SimpleGraph.Connected.isConvex_univ
+  SimpleGraph.segment SimpleGraph.mem_segment
+  SimpleGraph.left_mem_segment SimpleGraph.right_mem_segment SimpleGraph.segment_comm
+  SimpleGraph.Connected.segment_self SimpleGraph.IsTree.segment_eq_insert
+  SimpleGraph.IsTree.isConvex_segment SimpleGraph.IsTree.finite_segment
+  SimpleGraph.IsTree.ncard_segment SimpleGraph.IsTree.segment_subset_of_isConvex
+  SimpleGraph.IsTree.existsUnique_mem_segment_dist_eq
+  SimpleGraph.IsTree.dist_add_dist_eq_of_mem_segment
+
+assert_standard_axioms
+  Set.Finite.ncard_biUnion_of_ncard_eq
+  SimpleGraph.IsTree.ncard_setOf_adj_dist_eq_add_one
+  SimpleGraph.IsTree.finite_branch SimpleGraph.IsTree.ncard_branch
+  SimpleGraph.Connected.gateFibre_zero SimpleGraph.IsTree.finite_gateFibre
+  SimpleGraph.IsTree.ncard_gateFibre_succ
+  ncard_gateFibre finite_setOf_distTo_eq ncard_setOf_distTo_eq_sum
+
+/-! ## WP-N: Definition 1 (N3) and Theorem B (N4), `proofs/thm-tree-count.md`
+
+Complements on convex sets (`ForMathlib/Combinatorics/SimpleGraph/Tree/Glue.lean`); loci
+and their relative position (`Extensions/Tree/{Locus,LocusProfile}.lean`); the count for
+loci apart and for loci meeting
+(`Extensions/Tree/{Skeleton,Bridge,Apart,Meet}.lean`); the comparison with `localFactor`
+(`Extensions/Tree/CountArith.lean`); and Theorem B itself
+(`Extensions/Tree/TreeCount.lean`). -/
+
+assert_standard_axioms
+  SimpleGraph.IsTree.isConvex_inter SimpleGraph.IsTree.exists_gate_mem_inter
+  SimpleGraph.IsTree.distTo_eq_distTo_inter SimpleGraph.IsTree.mem_of_adj_of_notMem
+  SimpleGraph.IsTree.neighborSet_inter_union_of_notMem
+  SimpleGraph.ncard_neighborSet_inter_union
+  SimpleGraph.IsTree.dist_eq_of_isConvex_of_forall_le
+  SimpleGraph.IsTree.segment_eq_pair
+  SimpleGraph.IsTree.exists_setOf_mem_segment_dist_eq
+  SimpleGraph.IsTree.adj_iff_of_mem_segment
+  SimpleGraph.IsTree.ncard_neighborSet_inter_segment
+
+assert_standard_axioms
+  IsLocus LocusType.profile InPosition
+  dist_line adj_line_iff isConvex_range_line neighborSet_inter_range_line
+  IsLocus.nonempty IsLocus.isConvex IsLocus.ncard_neighborSet_inter
+  sideProfile exists_eq_image_Icc_of_subset_range_line segment_line
+  distTo_image_Icc_line setOf_distTo_image_Icc_line
+  IsLocus.exists_segment_eq IsLocus.setOf_distTo_eq IsLocus.setOf_dist_eq
+
+assert_standard_axioms
+  ncard_setOf_distTo_eq_sum_toFinset ncard_setOf_distTo_eq_ncard_mul
+  mem_union_and_contributing_iff
+  IsBridge IsBridge.of_forall_le IsBridge.symm IsBridge.skeleton_comm
+  IsBridge.isConvex_left_union IsBridge.isConvex_skeleton
+  IsBridge.dist_eq_of_mem_left IsBridge.distTo_right_of_mem_left
+  IsBridge.distTo_left_of_mem_segment IsBridge.eq_of_mem_left_of_mem_segment
+  IsBridge.notMem_right_of_mem_left IsBridge.neighborSet_inter_skeleton_of_mem_left
+  IsBridge.ncard_neighborSet_inter_skeleton_left
+  IsBridge.ncard_neighborSet_inter_skeleton_of_mem_segment
+  apartCount ncard_setOf_distTo_of_forall_dist_le
+  meetCount ncard_setOf_distTo_of_inter_finite
+
+assert_standard_axioms
+  sphere_one sideCount_eq localFactor_of_lt apartCount_eq_localFactor
+  meetCount_zero localFactor_two_mul_add meetCount_zero_eq_localFactor
+  meetCount_vertex_vertex meetCount_edge_edge meetCount_edge_line meetCount_line_edge
+  meetCount_line_line
+  ncard_setOf_distTo_eq_localFactor_of_apart IsLocus.deg_add_deg_le
+  ncard_setOf_distTo_eq_localFactor_of_inter_eq_singleton
+  ncard_setOf_distTo_eq_localFactor_of_eq_vertex
+  ncard_setOf_distTo_eq_localFactor_of_eq_edge
+  ncard_setOf_distTo_eq_localFactor_of_edge_subset_line
+  ncard_setOf_distTo_eq_localFactor_of_line_supset_edge
+  ncard_setOf_distTo_eq_localFactor_of_line_line
+  ncard_setOf_distTo_eq_localFactor
+
+/-! ## WP-N: the lattice tree (N5), `proofs/infra-lattice-tree.md`
+
+A graph given by a parent map is a tree
+(`ForMathlib/Combinatorics/SimpleGraph/Tree/Rooted.lean`); the tree of the sublattices of
+`ℤ_p²` with cyclic quotient, in which every vertex has `p + 1` neighbours
+(`Extensions/LatticeTree/Basic.lean`); the lattice of a vertex
+(`Extensions/LatticeTree/Lattice.lean`); Theorem B in this tree
+(`Extensions/LatticeTree/Sphere.lean`). -/
+
+assert_standard_axioms
+  SimpleGraph.ofParent SimpleGraph.IsRooted SimpleGraph.isRooted_ofParent
+  SimpleGraph.IsRooted.adj_parent SimpleGraph.IsRooted.level_eq_or_of_adj
+  SimpleGraph.IsRooted.eq_parent_of_adj_of_level_le
+  SimpleGraph.IsRooted.exists_walk_length_eq_level SimpleGraph.IsRooted.connected
+  SimpleGraph.IsRooted.level_le_add_length SimpleGraph.IsRooted.dist_root
+  SimpleGraph.IsRooted.isAcyclic SimpleGraph.IsRooted.isTree
+  SimpleGraph.IsRooted.neighborSet_eq SimpleGraph.IsRooted.ncard_neighborSet
+
+assert_standard_axioms
+  LatticeVertex zmodPowReduce zmodPowReduce_apply zmodPowReduce_surjective
+  ncard_zmodPowReduce_fibre
+  LatticeVertex.level LatticeVertex.root LatticeVertex.parent LatticeVertex.level_parent
+  LatticeVertex.fin_zero_eq_root LatticeVertex.eq_root_of_level_eq_zero
+  LatticeVertex.fin_injective LatticeVertex.inf_injective
+  latticeTree isRooted_latticeTree latticeTree_adj_iff latticeTree_isTree
+  latticeTree_dist_root
+  LatticeVertex.children_root LatticeVertex.children_fin_succ LatticeVertex.children_inf
+  LatticeVertex.setOf_level_eq_zero LatticeVertex.setOf_level_eq_succ
+  LatticeVertex.disjoint_range_fin_range_inf LatticeVertex.ncard_setOf_level_eq
+  ncard_neighborSet_latticeTree
+
+assert_standard_axioms
+  natCast_mul_eq_zero_of_zmodPowReduce_eq_zero natCast_mul_eq_of_zmodPowReduce_eq
+  zmodPowReduce_cast natCast_mul_cast_zmodPowReduce zmodPowReduce_toZModPow
+  toZModPow_eq_zero_iff_dvd
+  LatticeVertex.lattice LatticeVertex.mem_lattice_fin LatticeVertex.mem_lattice_inf
+  LatticeVertex.mem_lattice_fin_iff_dvd LatticeVertex.mem_lattice_inf_iff_dvd
+  LatticeVertex.lattice_root LatticeVertex.lattice_le_lattice_parent
+  LatticeVertex.smul_mem_lattice_of_mem_lattice_parent
+  LatticeVertex.pow_level_smul_mem_lattice LatticeVertex.vec_mem_lattice_fin
+  LatticeVertex.vec_mem_lattice_inf
+
+assert_standard_axioms
+  localFactor_vertex_vertex_self sphere_zero_succ
+  ncard_setOf_dist_root_eq_localFactor ncard_setOf_dist_root
+  localFactor_vertex_vertex_eq_ncard_level
+  LatticeVertex.axis LatticeVertex.axis_injective LatticeVertex.adj_axis
+  isLocus_range_axis
+
+/-! ## WP-N: the dictionary with matrices (N6)
+
+`proofs/infra-tree-potential.md`: walks without backtracking in a tree are geodesics; a
+convex set whose points all have `deg t` neighbours in it is a locus of type `t`; the
+potential lemma.  `proofs/thm-tree-dictionary.md`: the count of simultaneous optimal
+embeddings, conditional on the dictionary (`TreeDictionary p`, proved further down);
+the step formula for the height of a matrix, its three local properties, and
+the locus of a matrix (a vertex, an edge or a line, with height `w` minus the distance
+to it); optimal embedding is height zero, hence the dictionary for one matrix
+(`hasLocus_heightLocus`). -/
+
+assert_standard_axioms
+  SimpleGraph.IsTree.dist_add_eq_of_adj_of_ne SimpleGraph.IsTree.dist_eq_natAbs_of_adj_of_ne
+  SimpleGraph.IsTree.injective_of_adj_of_ne
+  range_eq_of_isConvex_of_ncard_eq_two IsLocus.range_eq_of_line
+  exists_int_seq_of_forall_exists_adj_ne isLocus_of_isConvex_of_ncard_neighborSet_inter
+  le_add_dist_of_forall_adj_le le_add_one_of_adj_of_ascent exists_eq_and_dist_le_of_ascent
+  eq_sub_distTo_of_ascent isConvex_setOf_eq_of_ascent isLocus_setOf_eq_and_eq_sub_distTo
+
+assert_standard_axioms
+  ncard_setOf_isOptimalAt_eq_localFactor_of_inPosition
+  ncard_setOf_isOptimalAt_eq_localFactor_of_treeDictionary
+
+assert_standard_axioms
+  LatticeVertex.adj_iff_exists_nbr LatticeVertex.nbr_injective
+  LatticeVertex.basis_mul_dirMatrix height_eq_of_basis
+  height_nbr_of_not_dvd height_nbr_of_dvd height_nbr_of_sq_dvd
+  ncard_setOf_dvd_dirVal height_le exists_adj_height_eq_add_one exists_setOf_adj_height_eq
+  isLocus_heightLocus height_eq_sub_distTo height_eq_zero_iff_distTo_eq
+  isOptimalAt_iff_height_eq_zero hasLocus_heightLocus
+
+/-! `proofs/thm-tree-dictionary.md`, Theorem 3: the resultant of two forms and the key
+identity (Step 5); the position of the loci of two matrices (Step 6); the dictionary
+`TreeDictionary p` (`treeDictionary`) and the count of simultaneous optimal embeddings,
+with no hypothesis left. -/
+
+assert_standard_axioms
+  det_comm_mul_pow_level valuation_det_comm pow_dvd_formRes_iff not_dvd_formRes_of_vertex
+  position_of_disjoint inter_eq_singleton_of_valuation_eq false_of_vertex_of_ne_vertex
+  heightLocus_subset_of_edge add_two_le_valuation_of_edge_edge inPosition_heightLocus
+  inPosition_heightLocus_valuation treeDictionary ncard_setOf_isOptimalAt_eq_localFactor
+  two_mul_le_valuation_of_mem_inter HasForm.exists_conj_diagonal
+  ncard_heightLocus_inter_of_line_line
+
+/-! Concrete instances of the count (`LatticeTree/Examples.lean`): the hypotheses of the
+theorem are satisfiable, for each type and for `p = 3` and `p = 2`. -/
+
+assert_standard_axioms
+  ncard_setOf_isOptimalAt_three_vertex_line ncard_setOf_isOptimalAt_three_vertex_one_line
+  ncard_setOf_isOptimalAt_three_line_line ncard_setOf_isOptimalAt_two_edge_edge
+  ncard_setOf_isOptimalAt_two_edge_line
+
+/-! The count for integer invariants `(d₁, d₂, x)` (`LatticeTree/Invariants.lean`): the
+determinant of the commutator is `m = (d₁ d₂ - x²)/4`; the type of an integer at `p`; the
+count with `v_p(m)` the exponent of `p` in the integer `m`. -/
+
+assert_standard_axioms
+  four_mul_det_comm four_mul_det_comm_matrixDisc valuation_intCast
+  isFundamentalAt_intCast_iff isFundamentalAtInt_vertex_iff isFundamentalAtInt_line_iff
+  isFundamentalAtInt_edge_iff IsFundamentalDiscriminant.exists_isFundamentalAtInt
+  det_comm_eq_intCast ncard_setOf_isOptimalAt_eq_localFactor_of_pairInvariant
+  HasInvariants.symm HasInvariants.ncard_setOf_isOptimalAt
+
+/-! The right-hand side of Theorem F as a function (`Extensions/GlobalFormula.lean`): the
+computable pieces are the library notions (`p`-adic valuation, the symbol `χ_D(p)`, the
+type at `p`), and `valuationFormula` clears the denominators of `valuationFormulaRat`.
+The table `Extensions/GlobalFormulaVectors.lean` pins `valuationFormula` to values of
+`8 v_ℓ(J(d₁, d₂))` computed from class-polynomial resultants; its rows are `example`s
+proved by `decide`. -/
+
+assert_standard_axioms
+  primeVal_eq_padicValNat powMod_eq legendreEuler_eq_legendreSym
+  kroneckerSym_eq_kroneckerAtPrime localType_eq mem_admissibleX mem_primeDivisors
+  valuationFormula_cast
+
+/-! The count for two discriminants (`Extensions/GlobalCount.lean`): the conductor
+exponent, the fundamental part and the type of a discriminant at `p`, computed by
+functions, are the local data of the count; the factor is `1` at a prime not dividing
+`m`; formal properties of the Hilbert symbol from its formula. -/
+
+assert_standard_axioms
+  eq_pow_mul_maximalDisc isFundamentalAtInt_maximalDisc conductorExp_eq_padicValNat
+  four_mul_mInvariant mInvariant_ne_zero
+  HasInvariants.ncard_setOf_isOptimalAt_of_mem_admissibleX
+  HasInvariants.ncard_setOf_isOptimalAt_eq_localFactorAt localFactor_zero
+  localFactor_eq_one_of_not_dvd HasInvariants.ncard_setOf_isOptimalAt_eq_one
+  hilbertSym_comm hilbertSym_eq_one_or_neg_one hilbertSym_mul_sq_left
+  hilbertSym_mul_sq_right hilbertSym_eq_one_of_not_dvd
+
+/-! The Hilbert symbol criterion (`Extensions/HilbertSymbol.lean` and the files under
+`Extensions/HilbertSymbol/`): the symbol computed by `hilbertSym` is `1` if and only if
+`z² = a x² + b y²` has a nonzero solution in `ℤ_p`, at odd `p` and at `p = 2`. -/
+
+assert_standard_axioms
+  hilbertSym_eq_one_iff_of_ne_two hilbertSym_two_eq_one_iff hilbertSym_eq_one_iff_hasZero
+  hilbertSym_eq_one_iff
+
+/-! Existence of a pair of matrices over `ℤ_p` with invariants `(d₁, d₂, x)`
+(`LatticeTree/PairDescent.lean`, `LatticeTree/LocalPair.lean`): a pair gives a zero of
+`Z² = d₁ X² - m Y²`; a zero gives a pair up to squares; the descent removes the squares;
+a pair exists if and only if the symbol `(d₁, -m)_p` is `1`. -/
+
+assert_standard_axioms
+  HasInvariants.exists_zero hilbertSym_eq_one_of_hasInvariants existsPair_of_zero
+  ExistsPair.descent ExistsPair.of_mul_sq exists_hasInvariants_of_exists_zero
+  exists_hasInvariants_iff
+
+/-! The local factor is the count (`Extensions/LocalCount.lean`): the function
+`localFactorAt`, the factor `N_p(m_x)` of Definition 1 with the condition on the symbol,
+is the number of common optimal vertices of every pair with invariants `(d₁, d₂, x)`, and
+`0` if there is none. -/
+
+assert_standard_axioms
+  HasInvariants.hilbertSym_eq_one exists_hasInvariants_iff_of_mem_admissibleX
+  nonempty_localPair_iff
+  HasInvariants.ncard_setOf_isOptimalAt_eq_localFactorAt_of_mem_admissibleX
+  LocalPair.optimalCount_eq_localFactorAt_of_mem_admissibleX
+  localFactorAt_eq_zero_of_isEmpty localCount_eq_localFactorAt
+  LocalPair.optimalCount_eq_localCount
+
+/-! Theorem F over its cited inputs (`Extensions/TheoremF.lean`): for every system of
+inputs `TheoremFInputs d₁ d₂ ℓ` — the properties (F1)–(F4), which are hypotheses and not
+axioms — the valuation is `valuationFormulaRat d₁ d₂ ℓ`; and such systems exist. -/
+
+assert_standard_axioms
+  nodup_primeDivisors LocalPair.optimalCount_eq_localFactor
+  LocalPair.optimalCount_eq_one LocalPair.optimalCount_eq_localFactorAt
+  mul_pow_mem_admissibleX mInvariant_mul_pow hilbertSym_neg_mInvariant_mul_pow
+  hilbertSym_eq_one_of_hilbertNegOnlyAt finprod_optimalCount
+  TheoremFInputs.intersection_mul_orderCount
+  TheoremFInputs.valuation_eq_valuationFormulaRat TheoremFInputs.unitCount_mul_valuation
+  TheoremFInputs.nonempty_of_localPair TheoremFInputs.nonempty
 
 end QuadraticOrder

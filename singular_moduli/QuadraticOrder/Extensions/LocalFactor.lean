@@ -27,9 +27,9 @@ The thesis asks for a reformulation of the count `𝔄(N)` of Theorem 2.4.2
 
 **Proof strategy.** Nothing is proved here beyond the rows.  The definition transcribes
 the case table of Theorem B (cases (I), (II), (III) of the companion); the companion
-proves that table from the geometry of the tree and audits it numerically.  Formalizing
-Theorem B needs the Bruhat–Tits tree of lattices, which is not on the Mathlib pin
-(see `WORKPLAN.md`, WP-L).
+proves that table from the geometry of the tree and audits it numerically.  Theorem B
+itself is `ncard_setOf_distTo_eq_localFactor` (`Extensions/Tree/TreeCount.lean`), for
+any tree whose vertices all have `p + 1` neighbours; see `WORKPLAN.md`, WP-N.
 
 **Divergence from thesis.** Not in the thesis.  On the combinations of
 `(t₁, w₁, t₂, w₂, μ)` for which Definition 1 of the companion places no pair of loci —
