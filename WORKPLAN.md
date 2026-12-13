@@ -47,7 +47,7 @@ Mathlib `v4.28.0`, 2379 jobs, **no warnings** (there is no `sorry` left).
 | WP-D localization (Lem 3.2.2/7/8), invertible ⟺ locally principal | M1 | ✅ done (2026-12-02) | — | `Localization/{Basic,PrincipalMin,PrincipalEq}.lean`, `Index/Invertible.lean`, `ForMathlib/RingTheory/Ideal/LocallyPrincipal.lean` |
 | WP-L Question 3.0.1 | M4 | answered in prose + audited, for every prime and every pair of conductors (Theorem F, 2026-12-02); closed forms defined in Lean | — | `proofs/q-3-0-1.md`, `Extensions/{LocalFactor,EllFactor}.lean`, `scripts/audit_singular_moduli.py` |
 | WP-I, WP-J, WP-K | M3–M4 | not started | — | — |
-| **WP-N** the answer to Question 3.0.1 in Lean | M5 | ⏭ **current**: N1–N6 ✅ (Theorem B in any `(p+1)`-regular tree, 2026-12-03; the concrete lattice tree, 2026-12-10; the dictionary with matrices and the unconditional count `ncard_setOf_isOptimalAt_eq_localFactor`, 2026-12-12), N7 ✅ (2026-12-12: the count for integer invariants `(d₁, d₂, x)` and for two discriminants; the right-hand side of Theorem F as a function pinned to class-polynomial resultants; the Hilbert symbol criterion at every prime; a local pair exists iff the symbol is `1`; `localCount_eq_localFactorAt`: the factor `N_p(m_x)` is the number of common optimal vertices; Theorem F over its cited inputs, which are hypotheses and are shown consistent); in flight N8 (the factor at `ℓ`: the index condition, the second difference, Gross–Keating invariants of anisotropic ternary forms, Lemma G) | — | `ForMathlib/Combinatorics/SimpleGraph/Tree/`, `QuadraticOrder/Extensions/` |
+| **WP-N** the answer to Question 3.0.1 in Lean | M5 | ⏭ **current**: N1–N6 ✅ (Theorem B in any `(p+1)`-regular tree, 2026-12-03; the concrete lattice tree, 2026-12-10; the dictionary with matrices and the unconditional count `ncard_setOf_isOptimalAt_eq_localFactor`, 2026-12-12), N7 ✅ (2026-12-12: the count for integer invariants `(d₁, d₂, x)` and for two discriminants; the right-hand side of Theorem F as a function pinned to class-polynomial resultants; the Hilbert symbol criterion at every prime; a local pair exists iff the symbol is `1`; `localCount_eq_localFactorAt`: the factor `N_p(m_x)` is the number of common optimal vertices; Theorem F over its cited inputs, which are hypotheses and are shown consistent); N8a ✅ (2026-12-13: the index condition of the Lean statement of Theorem F is the Hilbert condition alone, `isSupersingularIndex_iff_hilbertNegOnlyAt`); next N8b–d (the factor at `ℓ`: the second difference, Gross–Keating invariants of anisotropic ternary forms, Lemma G) | — | `ForMathlib/Combinatorics/SimpleGraph/Tree/`, `QuadraticOrder/Extensions/` |
 | WP-M `𝔾_a`/`𝔾_m`/`ℙ¹` observation | M4 | counting statement proved (2026-12-02, item L3 of WP-L); the torsor structure is prose only | — | `InvertibleCount/Torus.lean` |
 
 Total: **0 `sorry`s.** The 25 frozen stubs of WP-0 are all proved; `check_frozen`-style
@@ -912,8 +912,17 @@ N1–N4. `Set.ncard` is an acceptable way to state the counts. A hypothesis `0 <
   proved by Hensel's lemma on the discriminant of `t ↦ Q(x + t y)`, and the graded-ring
   argument (e) becomes a computation of the discriminant of the form in a
   valuation-orthogonal basis. A new proof document records this route.
-  - **N8a, the index condition** (`Extensions/SupersingularIndex.lean`;
-    `proofs/thm-global-count.md`). For `x ∈ admissibleX d₁ d₂`, `d_i ≡ 0, 1 (mod 4)`:
+  - [x] **N8a, the index condition** — done 2026-12-13
+    (`Extensions/SupersingularIndex.lean`; Proposition 6 and Corollaries 7, 8 of
+    `proofs/thm-global-count.md`). Proved: `isSupersingularIndex_iff_hilbertNegOnlyAt`
+    (the three extra conditions of N7c follow from the Hilbert condition, for every `ℓ`
+    including 2); `hilbertSym_neg_mInvariant_comm` (item (2), by exchanging the two
+    matrices of a pair in the existence criterion, with no multiplicativity of the
+    symbol); `IsSupersingularIndex.primeVal_cases` (item (4), with `primeVal ℓ m̃`, the
+    argument `ellFactor` receives). Item (1) is proved in the form needed: for `ℓ ∤ m̃`
+    and `d̃₁` fundamental at `ℓ` (no type hypothesis for odd `ℓ`). Not Lean statements:
+    that the three cases of (4) exclude each other, and which branch of the closed form
+    of `ellFactor` each case selects. The plan as written was: For `x ∈ admissibleX d₁ d₂`, `d_i ≡ 0, 1 (mod 4)`:
     (1) `(d₁, −m)_p = 1` at every prime `p ∤ m`; (2) `(d₁, −m)_p = (d₂, −m)_p`;
     (3) the symbol is `1` when `p` splits in one of the fields. Hence
     `IsSupersingularIndex d₁ d₂ ℓ x̃ ↔ HilbertNegOnlyAt ℓ d̃₁ m̃`: the three extra

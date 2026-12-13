@@ -62,7 +62,8 @@ is `localFactorAt`.  With (F4) the term is `intersectionTerm`.
 **Divergence from thesis.** Not in the thesis.  Relative to `proofs/q-3-0-1.md`: the
 condition on `x̃` in the sum is `IsSupersingularIndex`, which adds to the Hilbert condition
 of Theorem F the three conditions that `intersectionTerm` and `intersectionSum` test
-(see its docstring and the Remarks of the companion); the pairs of matrices of (F3) have
+(they follow from the Hilbert condition: `isSupersingularIndex_iff_hilbertNegOnlyAt` in
+`Extensions/SupersingularIndex.lean`); the pairs of matrices of (F3) have
 invariants `(d₁, d₂, x)` rather than `(d̃₁, d̃₂, x̃)` (equivalent: Remarks of the companion).
 The hypothesis `IsDiscriminant d_i` of Theorem 5 is used only through `d_i ≡ 0, 1 (mod 4)`.
 
@@ -207,8 +208,9 @@ neither of the two fields — are consequences of it for an actual pair of order
 quaternion algebra is then ramified at `ℓ`).  They are part of the definition because the
 functions `intersectionTerm` and `intersectionSum`, which compute the right-hand side,
 test them.  The implication is a statement about the Hilbert symbol alone (the symbol at `ℓ`
-is `1` when `d̃₁` or `d̃₂` is a square in `ℚ_ℓ`, and when `ℓ ∤ m̃`); it would follow from
-`hilbertSym_eq_one_iff_hasZero`, and is not yet proved in Lean. -/
+is `1` when `d̃₁` or `d̃₂` is a square in `ℚ_ℓ`, and when `ℓ ∤ m̃`); it is proved in
+`Extensions/SupersingularIndex.lean` (`isSupersingularIndex_iff_hilbertNegOnlyAt`), which
+imports this file. -/
 def IsSupersingularIndex (d₁ d₂ : ℤ) (ℓ : ℕ) (x : ℤ) : Prop :=
   mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x % ℓ = 0 ∧
     HilbertNegOnlyAt ℓ (maximalDisc d₁ ℓ)

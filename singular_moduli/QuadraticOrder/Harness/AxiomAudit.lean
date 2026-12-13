@@ -29,6 +29,7 @@ import QuadraticOrder.Extensions.LatticeTree.Examples
 import QuadraticOrder.Extensions.LatticeTree.Invariants
 import QuadraticOrder.Extensions.GlobalFormula
 import QuadraticOrder.Extensions.LocalCount
+import QuadraticOrder.Extensions.SupersingularIndex
 
 /-!
 # Axiom audit (build-time gate)
@@ -576,5 +577,18 @@ assert_standard_axioms
   TheoremFInputs.intersection_mul_orderCount
   TheoremFInputs.valuation_eq_valuationFormulaRat TheoremFInputs.unitCount_mul_valuation
   TheoremFInputs.nonempty_of_localPair TheoremFInputs.nonempty
+
+/-! The index condition of Theorem F (`Extensions/SupersingularIndex.lean`): the symbol
+`(d̃₁, -m̃)_ℓ` is `1` when `ℓ` splits in one of the two fields and when `ℓ ∤ m̃`, so
+`IsSupersingularIndex` is the Hilbert condition of the prose theorem alone; the symbol
+is symmetric in the two discriminants; and at a supersingular index `v_ℓ(m̃)` is odd,
+`1`, or at least `2` according to the types of the two fields. -/
+
+assert_standard_axioms
+  hilbertSym_eq_one_of_localType_eq_line_left hilbertSym_eq_one_of_localType_eq_line_right
+  hilbertSym_eq_one_of_not_dvd_mInvariant isSupersingularIndex_iff_hilbertNegOnlyAt
+  hilbertSym_neg_mInvariant_comm dvd_mInvariant_of_hilbertSym_eq_neg_one
+  primeVal_mInvariant_odd_of_vertex primeVal_mInvariant_eq_one
+  two_le_primeVal_mInvariant IsSupersingularIndex.primeVal_cases
 
 end QuadraticOrder
