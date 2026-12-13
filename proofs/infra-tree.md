@@ -123,7 +123,8 @@ $d(s, c) = d(s, u) + 1$. Then $c \ne s$ and $u$ is the neighbour of $c$ towards 
 lies in $S$ by convexity; this contradicts $u \notin S$.
 
 **(3).** *Existence.* Choose $c \in S$ with $d(v, c)$ least. If $d(v, c) = 0$ then
-$v = c$ and the equation is trivial. Otherwise let $u$ be the neighbour of $c$ towards
+$v = c$ and the equation reduces to $d(c, s) = 0 + d(c, s)$. Otherwise let $u$ be the
+neighbour of $c$ towards
 $v$. Since $d(v, u) < d(v, c)$, the choice of $c$ gives $u \notin S$. So $v$ is on the
 $u$-side of the edge $c \sim u$, and by the side lemma every $s \in S$ is on the
 $c$-side. The separation statement (2) gives
@@ -170,7 +171,8 @@ $w$ be the neighbour of $a$ towards $x$. By the first paragraph of (4) it is the
 neighbour of $a$ towards $b$, so $w = a'$ by (1), and
 $d(a', x) + d(x, b) = d(a, x) - 1 + d(x, b) = d(a', b)$. By induction $[a', b]$ is finite
 and convex. So $[a, b] = \{a, a'\} \cup [a', b]$ is finite, and it is convex by (5): the
-two sets are convex and share $a'$. Clearly $a, b \in [a, b]$.
+two sets are convex and share $a'$. Both $a$ and $b$ lie in $[a, b]$, since
+$d(a, a) = d(b, b) = 0$.
 
 **(7).** First a count of neighbours. *For $v \ne c$, exactly $p$ neighbours $w$ of $v$
 satisfy $d(w, c) = d(v, c) + 1$.* By (M) every neighbour $w$ has

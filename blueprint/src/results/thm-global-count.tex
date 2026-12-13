@@ -151,9 +151,9 @@ $\delta_i = 0$ otherwise; $\tilde X$ is the set of the integers $\tilde x$ with
 $\tilde x^2 < \tilde d_1 \tilde d_2$ and $\tilde x \equiv \tilde d_1 \tilde d_2 \pmod 2$;
 and for $\tilde x \in \tilde X$,
 $\tilde m = (\tilde d_1 \tilde d_2 - \tilde x^2)/4$, $x = \ell^{s_1 + s_2} \tilde x$,
-$m = (d_1 d_2 - x^2)/4$. The left-hand side of Theorem~\ref{q-3-0-1-ell} cannot be
-defined in the library. The next definition isolates what its proof takes from the
-literature, as properties of a rational number and of two functions on $\tilde X$.
+$m = (d_1 d_2 - x^2)/4$. The next definition isolates what the proof of
+Theorem~\ref{q-3-0-1-ell} takes from the literature, as properties of a rational number
+and of two functions on $\tilde X$.
 
 \begin{definition}[Inputs for the formula at $\ell$]\label{thm-global-count-inputs}
   \lean{QuadraticOrder.factPrimeOfPrimes, QuadraticOrder.LocalPair,
@@ -165,9 +165,7 @@ literature, as properties of a rational number and of two functions on $\tilde X
   An element $\tilde x \in \tilde X$ is a \emph{supersingular index} if $\ell$ is the
   only prime $p$ with $(\tilde d_1, -\tilde m)_p = -1$, and moreover
   $\ell \mid \tilde m$, $t_\ell(d_1) \neq \mathsf{L}$ and $t_\ell(d_2) \neq \mathsf{L}$.
-  (For an actual pair of orders the last three conditions follow from the first. They
-  are part of the definition because the function of
-  Definition~\ref{q-3-0-1-formula-def} tests them.) A \emph{system of inputs} for
+  A \emph{system of inputs} for
   $(d_1, d_2, \ell)$ consists of a rational number $\nu$ and two functions
   $n, \iota \colon \tilde X \to \Z_{\geq 0}$ such that:
   \begin{enumerate}
@@ -183,15 +181,26 @@ literature, as properties of a rational number and of two functions on $\tilde X
       $\iota(\tilde x) = I_\ell\bigl(\delta_1, s_1;\, \delta_2, s_2;\, v_\ell(\tilde m)\bigr)$,
       with $I_\ell$ as in Definition~\ref{q-3-0-1-ell-def}.
   \end{enumerate}
+\end{definition}
+
+\begin{remark}[What the inputs stand for]\label{thm-global-count-inputs-remark}
   In the proof of Theorem~\ref{q-3-0-1-ell}, $\nu$ is
   $v_\ell\bigl(J(d_1, d_2)^{8/(W_1 W_2)}\bigr)$, $n(\tilde x)$ is a number of maximal
   orders of a quaternion algebra, and $\iota(\tilde x)$ is an intersection number of two
   divisors of quasi-canonical liftings. (F1) is the reduction of the valuation to
   intersection numbers, (F2) says which quaternion algebra occurs, (F3) is the
   local--global principle for maximal orders, and (F4) is the Gross--Keating formula
-  with Lemma~\ref{q-3-0-1-gk}. These four statements are hypotheses here; they are not
-  formalized.
-\end{definition}
+  with Lemma~\ref{q-3-0-1-gk}. These four statements are hypotheses of
+  Theorem~\ref{thm-global-count-main}. They are not formalized, and neither is the
+  number $J(d_1, d_2)$ itself: the library has no singular moduli.
+
+  In Theorem~\ref{q-3-0-1-ell} the sum is over the $\tilde x$ satisfying the first
+  condition of a supersingular index alone. The three further conditions follow from it:
+  the symbol $(\tilde d_1, -\tilde m)_\ell$ is $1$ when $\tilde d_1$ or $\tilde d_2$ is
+  a square in $\Q_\ell$, and when $\ell \nmid \tilde m$. This implication is not yet
+  formalized; the three conditions are in the definition because the function of
+  Definition~\ref{q-3-0-1-formula-def} tests them.
+\end{remark}
 
 \begin{theorem}[The formula at $\ell$ from its inputs]\label{thm-global-count-main}
   \lean{QuadraticOrder.nodup_primeDivisorsAux, QuadraticOrder.nodup_primeDivisors,

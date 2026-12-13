@@ -5,7 +5,21 @@
 (`singular_moduli/QuadraticOrder/Extensions/GlobalFormula.lean`). Theorem 1 of
 `proofs/thm-local-pair.md` says that `hilbert_sym(p, a, b) == 1` exactly when
 z^2 = a x^2 + b y^2 has a nonzero solution in Z_p. Here that is compared with the
-existence of a primitive solution modulo p^N, N = v_p(a) + v_p(b) + 3 (+ 5 for p = 2).
+existence of a primitive solution modulo p^N, where
+
+    N = 2 max(v_p(a), v_p(b)) + 2 v_p(2) + 1.
+
+This N decides the question. A nonzero solution in Z_p can be scaled to a primitive one,
+which is a primitive solution modulo every power of p. Conversely let (x, y, z) be a
+primitive solution modulo p^N of F = z^2 - a x^2 - b y^2. One coordinate is a unit, and
+the partial derivative of F in that coordinate (2z, -2ax or -2by) has valuation
+k <= max(v_p(a), v_p(b)) + v_p(2), so v_p(F) >= N > 2k and Hensel's lemma in that one
+variable gives a root of F in Z_p with the same coordinate still a unit.
+
+The search uses that the solutions are stable under scaling: a primitive solution has
+a unit coordinate, which is scaled to 1. So only the three charts z = 1, x = 1, y = 1
+are searched, each by intersecting two sets of residues; the cost is linear in p^N.
+All pairs (a, b) in the box are checked, in particular those with p dividing a or b.
 
 Usage: python3 scripts/audit_hilbert_symbol.py
 """
@@ -47,10 +61,34 @@ def hilbert_sym(p: int, a: int, b: int) -> int:
 
 
 def precision(p: int, a: int, b: int) -> int:
-    return prime_val(p, abs(a)) + prime_val(p, abs(b)) + (5 if p == 2 else 3)
+    return 2 * max(prime_val(p, abs(a)), prime_val(p, abs(b))) + (3 if p == 2 else 1)
+
+
+_SQUARES: dict[int, frozenset[int]] = {}
+
+
+def squares(modulus: int) -> frozenset[int]:
+    if modulus not in _SQUARES:
+        _SQUARES[modulus] = frozenset(t * t % modulus for t in range(modulus))
+    return _SQUARES[modulus]
 
 
 def has_primitive_zero(p: int, a: int, b: int) -> bool:
+    """Is there (x, y, z), not all divisible by p, with z^2 = a x^2 + b y^2 mod p^N?"""
+    modulus = p ** precision(p, a, b)
+    sq = squares(modulus)
+    ax2 = {a * s % modulus for s in sq}
+    by2 = {b * s % modulus for s in sq}
+    # z = 1: a x^2 + b y^2 = 1.   x = 1: z^2 - b y^2 = a.   y = 1: z^2 - a x^2 = b.
+    return (
+        any((1 - s) % modulus in by2 for s in ax2)
+        or any((s - a) % modulus in by2 for s in sq)
+        or any((s - b) % modulus in ax2 for s in sq)
+    )
+
+
+def has_primitive_zero_brute(p: int, a: int, b: int) -> bool:
+    """The same question by enumerating all triples; used to cross-check the charts."""
     modulus = p ** precision(p, a, b)
     roots: dict[int, list[int]] = {}
     for z in range(modulus):
@@ -65,18 +103,38 @@ def has_primitive_zero(p: int, a: int, b: int) -> bool:
 
 def main() -> int:
     bad = []
-    count = 0
-    for p, bound in ((2, 9), (3, 13), (5, 8), (7, 8)):
+    total = 0
+    for p, bound in ((2, 40), (3, 40), (5, 40), (7, 50), (11, 30), (13, 30)):
+        plus = minus = ramified = 0
         for a in range(-bound, bound + 1):
             for b in range(-bound, bound + 1):
-                if a == 0 or b == 0 or p ** precision(p, a, b) > 600:
+                if a == 0 or b == 0:
                     continue
-                count += 1
-                if (hilbert_sym(p, a, b) == 1) != has_primitive_zero(p, a, b):
+                sym = hilbert_sym(p, a, b)
+                plus += sym == 1
+                minus += sym == -1
+                ramified += a % p == 0 or b % p == 0
+                if (sym == 1) != has_primitive_zero(p, a, b):
                     bad.append((p, a, b))
-    print(f"audit_hilbert_symbol: {count} pairs checked, {len(bad)} disagreements")
+        total += plus + minus
+        print(
+            f"  p = {p:2d}, |a|, |b| <= {bound}: {plus + minus} pairs, "
+            f"{plus} with symbol +1, {minus} with symbol -1, {ramified} with p | ab"
+        )
+    # The chart search against plain enumeration, where enumeration is affordable.
+    cross = 0
+    for p, bound in ((2, 4), (3, 6), (5, 5), (7, 7)):
+        for a in range(-bound, bound + 1):
+            for b in range(-bound, bound + 1):
+                if a == 0 or b == 0 or p ** precision(p, a, b) > 130:
+                    continue
+                cross += 1
+                if has_primitive_zero(p, a, b) != has_primitive_zero_brute(p, a, b):
+                    bad.append((p, a, b, "chart search != enumeration"))
+    print(f"  chart search = enumeration on {cross} pairs with p^N <= 130")
+    print(f"audit_hilbert_symbol: {total} pairs checked, {len(bad)} disagreements")
     for row in bad[:20]:
-        print("  disagreement at (p, a, b) =", row)
+        print("  disagreement at", row)
     return 1 if bad else 0
 
 

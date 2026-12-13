@@ -528,19 +528,16 @@ is compared with the left-hand side on a table of values computed independently.
   then $W(d_1)W(d_2)H = 4\,W(d')\,h(d)$.
 \end{definition}
 
-\begin{proposition}[The function, and the formula on a table of resultants]
+\begin{proposition}[The function, and its values on a table]
   \label{q-3-0-1-formula-table}
   \lean{QuadraticOrder.valuationFormula_cast, QuadraticOrder.primeVal_eq_padicValNat,
         QuadraticOrder.kroneckerSym_eq_kroneckerAtPrime, QuadraticOrder.localType_eq,
         QuadraticOrder.mem_admissibleX, QuadraticOrder.mem_primeDivisors}
   \leanok
-  \uses{q-3-0-1-formula-def, q-3-0-1-ell}
+  \uses{q-3-0-1-formula-def}
   With the notation of Definition~\ref{q-3-0-1-formula-def}:
   \begin{enumerate}
-    \item $\widehat V_\ell(d_1, d_2) = W(d_1)W(d_2)\,V_\ell(d_1, d_2)$, so that
-      Theorem~\ref{q-3-0-1-ell} is the statement
-      $8\,v_\ell\bigl(J(d_1, d_2)\bigr) = \widehat V_\ell(d_1, d_2)$ for all $d_1 \neq d_2$
-      and every prime $\ell$.
+    \item $\widehat V_\ell(d_1, d_2) = W(d_1)W(d_2)\,V_\ell(d_1, d_2)$.
     \item The function $\widehat V_\ell(d_1, d_2)$ can be evaluated mechanically, by
       arithmetic that is the one of the definition: the valuation computed by repeated
       division is $v_p$; the symbol computed by Euler's criterion is $\chi_D(p)$ of
@@ -548,12 +545,37 @@ is compared with the left-hand side on a table of values computed independently.
       $x$ that are enumerated are those with $x^2 < d_1d_2$ and
       $x \equiv d_1d_2 \pmod 2$; and the primes found by trial division are the primes
       dividing $m$.
-    \item (\emph{Verified on a table.}) For each of the $227$ triples $(d_1, d_2, \ell)$
-      of the table described below,
-      $8\,v_\ell\bigl(J(d_1, d_2)\bigr) = \widehat V_\ell(d_1, d_2)$, where
-      $v_\ell(J(d_1, d_2))$ is the $\ell$-adic valuation of the resultant of the class
-      polynomials of $d_1$ and $d_2$.
+    \item For each of the $227$ triples $(d_1, d_2, \ell)$ of the table described in
+      Remark~\ref{q-3-0-1-formula-table-source}, $\widehat V_\ell(d_1, d_2)$ equals
+      the natural number recorded for that triple in the table.
   \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  (1) is a computation with the three values of $W$. (2) consists of four elementary
+  statements: on the valuation; Euler's criterion
+  $\bigl(\tfrac{a}{p}\bigr) \equiv a^{(p-1)/2} \pmod p$; the bound
+  $\lvert x\rvert < \max(\lvert d_1\rvert, \lvert d_2\rvert)$ for $x^2 < d_1d_2$; and
+  the correctness of trial division. (3) is checked by evaluating the function on each
+  triple.
+\end{proof}
+
+\begin{remark}[Where the table comes from, and what it shows]
+  \label{q-3-0-1-formula-table-source}
+  By part (1) of Proposition~\ref{q-3-0-1-formula-table},
+  Theorem~\ref{q-3-0-1-ell} is the statement
+  $8\,v_\ell\bigl(J(d_1, d_2)\bigr) = \widehat V_\ell(d_1, d_2)$ for all $d_1 \neq d_2$
+  and every prime $\ell$. The number recorded in the table for a triple
+  $(d_1, d_2, \ell)$ is $8v$, where $v$ is the $\ell$-adic valuation of the resultant
+  of the class polynomials of $d_1$ and $d_2$, computed by the computer algebra system
+  PARI/GP independently of the formula. That computation is \emph{not} formalized:
+  neither $J(d_1, d_2)$ nor the class polynomials are defined in the library, and the
+  resultants are not computed there. So part (3) of the proposition is evidence for
+  Theorem~\ref{q-3-0-1-ell} on these $227$ triples only if the external computation is
+  trusted; it is not a formal proof of any case of the theorem. No triple had to be left
+  out of the table.
+
   The table consists of $53$ triples from $17$ ordered pairs of discriminants of class
   number one, each pair with every prime dividing $J$ --- among them
   $\lvert J(-3, -4)\rvert = 2^6 3^3$, $\lvert J(-3, -12)\rvert = 2^4 3^3 5^3$ and the
@@ -566,17 +588,4 @@ is compared with the left-hand side on a table of values computed independently.
   triples $\ell$ divides neither conductor, in $78$ exactly one, in $53$ both; $82$
   have $\ell = 2$, of which $18$ with $2$ ramified in both fields; $40$ have
   $H \neq 0$.
-\end{proposition}
-
-\begin{proof}
-  (1) is a computation with the three values of $W$. (2) consists of four elementary
-  statements: on the valuation; Euler's criterion
-  $\bigl(\tfrac{a}{p}\bigr) \equiv a^{(p-1)/2} \pmod p$; the bound
-  $\lvert x\rvert < \max(\lvert d_1\rvert, \lvert d_2\rvert)$ for $x^2 < d_1d_2$; and
-  the correctness of trial division. All of them are proved in Lean. For (3), the
-  valuation $v$ of the resultant is computed for each triple by a computer algebra
-  system, from the class polynomials and independently of the formula, and the
-  equality $\widehat V_\ell(d_1, d_2) = 8v$ is then checked in Lean by evaluating the
-  function. The resultants themselves are not computed in Lean, and no triple had to
-  be left out of the table.
-\end{proof}
+\end{remark}

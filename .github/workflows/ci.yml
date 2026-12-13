@@ -31,6 +31,9 @@ jobs:
       - name: Question 3.0.1 local oracle audit
         run: python3 scripts/audit_singular_moduli.py --local-only --quick
 
+      - name: Hilbert symbol audit
+        run: python3 scripts/audit_hilbert_symbol.py
+
   checks:
     runs-on: ubuntu-latest
     steps:

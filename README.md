@@ -44,10 +44,12 @@ Formalization of *Singular Moduli and the Ideal Class Group*
   computed from `d₁, d₂, x, p`, **is** the number of common optimal vertices of every
   such pair, and `0` when there is none (`localCount_eq_localFactorAt`). The right-hand
   side of Theorem F is a computable function `valuationFormula d₁ d₂ ℓ`, and 227 of its
-  values are proved by `decide` to equal `8 v_ℓ(J(d₁, d₂))` as computed by PARI from the
-  resultant of the class polynomials (`Extensions/GlobalFormulaVectors.lean`). Theorem F
-  is proved **over its cited inputs**: the three statements quoted from the literature
-  are the fields of a structure (`TheoremFInputs`; hypotheses, never axioms), and for
+  values are proved by `decide` to equal a tabulated number
+  (`Extensions/GlobalFormulaVectors.lean`); the table holds `8 v_ℓ(J(d₁, d₂))` as computed
+  by PARI from the resultant of the class polynomials, outside Lean, so this is evidence
+  for the formula on those triples and not a formal proof of any case. Theorem F
+  is proved **over its cited inputs**: the four properties (F1)–(F4) quoted from the
+  literature are fields of a structure (`TheoremFInputs`; hypotheses, never axioms), and for
   every such system the valuation is the function above
   (`TheoremFInputs.valuation_eq_valuationFormulaRat`); the hypotheses are shown to be
   consistent (`TheoremFInputs.nonempty`). Not in Lean: the cited inputs themselves

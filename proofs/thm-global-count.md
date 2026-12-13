@@ -121,7 +121,8 @@ spaces, the pairs of embeddings are counted through maximal orders of a quaterni
 algebra, a maximal order is a family of local maximal orders, and the intersection
 number is given by the Gross–Keating formula. The other is the arithmetic that turns
 these statements into the explicit right-hand side of (F). The next definition isolates
-the first layer as three statements about a rational number and two functions; Theorem 5
+the first layer as four properties, (F1)–(F4), of a rational number and two functions;
+Theorem 5
 is the second layer.
 
 > **Definition (inputs for Theorem F).** A *system of inputs for Theorem F* for
@@ -402,10 +403,14 @@ orders: the algebra $(\tilde d_1, -\tilde m)$ is then ramified at $\ell$, so
 $\mathbb{Q}_\ell(\sqrt{d_i})$ is a field for both $i$, and the reduced discriminant
 $\tilde m$ of the order $\mathbb{Z}[\tilde\tau_1, \tilde\tau_2]$ is divisible by $\ell$.
 They are part of the definition because the function that computes the right-hand side
-tests them, and proving that they are implied would need the theory of the Hilbert
-symbol, which this document does not use. Granting those implications, the definition
-agrees with the condition of Theorem F. Without them, (F2) as stated asks slightly more
-than with the Hilbert condition alone — that $n(\tilde x) = 0$ also for a $\tilde x$
+tests them. That they follow from the Hilbert condition is a statement about the Hilbert
+symbol alone, with no orders in it: for $p = \ell$, the symbol $(\tilde d_1, -\tilde m)_\ell$
+is $1$ if $\tilde d_1$ or $\tilde d_2$ is a square in $\mathbb{Q}_\ell$, and also if
+$\ell \nmid \tilde m$. The criterion needed for this is Theorem 1 of
+`proofs/thm-local-pair.md` (the symbol is $1$ exactly when $z^2 = ax^2 + by^2$ has a
+nonzero solution), but the implication itself is not yet written out or proved in Lean.
+Granting it, the definition agrees with the condition of Theorem F. Without it, (F2) as
+stated asks slightly more than with the Hilbert condition alone — that $n(\tilde x) = 0$ also for a $\tilde x$
 satisfying the Hilbert condition but not the three others — and (F3), (F4) ask slightly
 less.
 

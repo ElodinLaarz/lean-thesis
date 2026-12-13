@@ -19,8 +19,10 @@ and every vertex has $p + 1$ neighbours.
 
 > **Definition (optimal embedding).** A matrix $\tau \in M_2(\mathbb{Z}_p)$ is *optimally
 > embedded at* $v$ if $\tau L(v) \subseteq L(v)$ and there is no $s \in \mathbb{Z}_p$ with
-> $(\tau - s)L(v) \subseteq pL(v)$. Equivalently
-> $\operatorname{End}(L(v)) \cap \mathbb{Q}_p[\tau] = \mathbb{Z}_p[\tau]$.
+> $(\tau - s)L(v) \subseteq pL(v)$. For a non-scalar $\tau$ this says
+> $\operatorname{End}(L(v)) \cap \mathbb{Q}_p[\tau] = \mathbb{Z}_p[\tau]$. A scalar matrix
+> $\tau = s$ is optimally embedded at no vertex, since $(\tau - s)L(v) = 0$; the
+> reformulation fails for it, both sides being $\mathbb{Z}_p$.
 >
 > **Definition (discriminant, type).** The discriminant of $\tau$ is
 > $\operatorname{disc}\tau = (\operatorname{tr}\tau)^2 - 4\det\tau$. An element
@@ -56,10 +58,22 @@ $e_i = 2\tau_i - \operatorname{tr}\tau_i$ one has $e_1e_2 - e_2e_1 = 4(\tau_1\ta
 and $(e_1e_2 - x)^2 = x^2 - d_1d_2$, so that
 $$16\det(\tau_1\tau_2 - \tau_2\tau_1) = \det(e_1e_2 - e_2e_1) = 4(d_1d_2 - x^2):$$
 the number $m$ is the determinant of the commutator. Taking $\tau_1, \tau_2$ with entries
-in $\mathbb{Z}_p$ loses nothing: when $m \in \mathbb{Z}_p$ the ring
-$\mathbb{Z}_p[\tau_1, \tau_2]$ is an order, it lies in a maximal order
-$\operatorname{End}(L)$, and in a basis of $L$ both matrices are integral. That reduction
-is not formalized; the Lean statements start from integral matrices.
+in $\mathbb{Z}_p$ loses nothing, under three hypotheses on a pair
+$\tau_1, \tau_2 \in M_2(\mathbb{Q}_p)$: each $\tau_i$ is integral over $\mathbb{Z}_p$,
+that is $\operatorname{tr}\tau_i, \det\tau_i \in \mathbb{Z}_p$; the product is integral,
+$s := \operatorname{tr}(\tau_1\tau_2) \in \mathbb{Z}_p$; and $m \ne 0$. Then
+$R := \mathbb{Z}_p + \mathbb{Z}_p\tau_1 + \mathbb{Z}_p\tau_2 + \mathbb{Z}_p\tau_1\tau_2$
+is closed under multiplication, because
+$\tau_2\tau_1 = (s - t_1t_2) + t_2\tau_1 + t_1\tau_2 - \tau_1\tau_2$ with
+$t_i = \operatorname{tr}\tau_i$, and it has rank $4$ because $m \ne 0$ makes
+$1, \tau_1, \tau_2, \tau_1\tau_2$ linearly independent. So $R$ is an order of
+$M_2(\mathbb{Q}_p)$; it lies in a maximal order $\operatorname{End}(L)$, and in a basis
+of $L$ both matrices have entries in $\mathbb{Z}_p$. The hypothesis on $s$ is needed
+separately only for $p = 2$: since $x = 2s - t_1t_2$, for odd $p$ it follows from
+$x \in \mathbb{Z}_p$, while for $p = 2$ the integrality of $m$ and of $x$ does not give
+it (the condition is $x \equiv t_1t_2 \pmod 2$). In the application the $\tau_i$ are
+elements of an order of a quaternion algebra and all three hypotheses hold. That
+reduction is not formalized; the Lean statements start from integral matrices.
 
 ## Proof
 
@@ -849,8 +863,8 @@ script, applied to these five pairs, returns the same five counts.
 | discriminant, type | `QuadraticOrder.matrixDisc`, `QuadraticOrder.IsFundamentalAt` |
 | hypothesis of Theorem 1 for one matrix | `QuadraticOrder.HasLocus` |
 | Theorem 1 | `QuadraticOrder.ncard_setOf_isOptimalAt_eq_localFactor_of_inPosition` |
-| Theorems 2 and 3, as a statement | `QuadraticOrder.TreeDictionary` (a `Prop`; its proof is `QuadraticOrder.treeDictionary`, row *Theorem 3*) |
-| the count, given that statement | `QuadraticOrder.ncard_setOf_isOptimalAt_eq_localFactor_of_treeDictionary` |
+| Theorems 2 and 3, packaged as one `Prop` (internal; cite the row *Theorem 3*) | `QuadraticOrder.TreeDictionary`, proved by `QuadraticOrder.treeDictionary` |
+| the count, given that `Prop` (internal) | `QuadraticOrder.ncard_setOf_isOptimalAt_eq_localFactor_of_treeDictionary` |
 | (1.1) basis, determinant | `QuadraticOrder.LatticeVertex.basis`, `QuadraticOrder.LatticeVertex.mem_lattice_iff`, `QuadraticOrder.LatticeVertex.det_basis_fin`, `QuadraticOrder.LatticeVertex.det_basis_inf`, `QuadraticOrder.LatticeVertex.exists_det_basis`, `QuadraticOrder.LatticeVertex.det_basis_sq` |
 | directions, $E_P$, $\nu_P(v)$ | `Option (ZMod p)` (`none` is $\infty$), `QuadraticOrder.dirMatrix`, `QuadraticOrder.LatticeVertex.child`, `QuadraticOrder.LatticeVertex.nbr` |
 | (1.2) | `QuadraticOrder.LatticeVertex.adj_nbr`, `QuadraticOrder.LatticeVertex.nbr_injective`, `QuadraticOrder.LatticeVertex.range_nbr`, `QuadraticOrder.LatticeVertex.adj_iff_exists_nbr` |
@@ -916,5 +930,7 @@ first six rows), `Basis.lean` (Step 1), `Height.lean` (Step 2), `LocalStep.lean`
 `Position.lean` (Step 6), `Diagonal.lean` and `LineLine.lean` (the section *Two lines*),
 `Dictionary.lean` (Theorem 3), `Invariants.lean` (the section *In terms of
 $(d_1, d_2, x)$*).
-All the declarations listed are proved; `QuadraticOrder.TreeDictionary` is a statement, and
-`QuadraticOrder.treeDictionary` is its proof.
+All the declarations listed are proved. `QuadraticOrder.TreeDictionary` is a `Prop` left
+from the stage at which Theorems 2 and 3 were a target; `QuadraticOrder.treeDictionary` is
+its proof, and the statement to cite is
+`QuadraticOrder.ncard_setOf_isOptimalAt_eq_localFactor`, which has no hypothesis.

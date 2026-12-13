@@ -119,8 +119,9 @@ $d(a, c) + 1$ unless $d(a, c) = d(a, b)$, that is, $c = b$.
 Let $A$ be a locus of type $t$.
 
 **(L1) A line is a geodesic:** $d(\gamma(i), \gamma(j)) = |i - j|$. We show
-$d(\gamma(i), \gamma(i + k)) = k$ for all $i$ by induction on $k \ge 0$. The cases
-$k = 0, 1$ are clear. Let $k \ge 1$ and assume the claim for $k - 1$ and $k$. By (M),
+$d(\gamma(i), \gamma(i + k)) = k$ for all $i$ by induction on $k \ge 0$. For $k = 0$
+both sides are $0$, and for $k = 1$ we have $\gamma(i) \sim \gamma(i + 1)$ because
+$\gamma$ is a line. Let $k \ge 1$ and assume the claim for $k - 1$ and $k$. By (M),
 $d(\gamma(i), \gamma(i + k + 1))$ is $k + 1$ or $k - 1$. In the second case
 $\gamma(i + k + 1)$ and $\gamma(i + k - 1)$ are both neighbours of $\gamma(i + k)$ one
 step nearer to $\gamma(i)$, hence equal by (1), against injectivity.
@@ -129,7 +130,9 @@ step nearer to $\gamma(i)$, hence equal by (1), against injectivity.
 and $i \ne j$, the neighbour $\gamma(i \pm 1)$ of $\gamma(i)$ on the side of $j$ is one
 step nearer to $\gamma(j)$ by (L1).
 
-**(L3) $\deg_A(c) = a(t)$ for every $c \in A$.** Clear for a vertex and an edge. On a
+**(L3) $\deg_A(c) = a(t)$ for every $c \in A$.** A vertex $a$ has no neighbour in
+$\{a\}$, and each end of an edge $\{a, b\}$ has only the other end as a neighbour in
+$\{a, b\}$. On a
 line, by (L1), $\gamma(j) \sim \gamma(i)$ if and only if $j = i \pm 1$.
 
 **(L4) A nonempty finite convex subset $I$ of $A$ is a segment.** For a vertex,

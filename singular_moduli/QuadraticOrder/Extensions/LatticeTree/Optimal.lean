@@ -54,9 +54,10 @@ open SimpleGraph LatticeVertex Matrix
 variable {p : ℕ} [Fact p.Prime]
 
 /-- The order `ℤ_p[τ]` is **optimally embedded** at the vertex `v`: the matrix `τ`
-preserves the lattice `L` of `v`, and there is no `s ∈ ℤ_p` with `(τ − s) L ⊆ p L`.  In
-other words `End(L) ∩ ℚ_p[τ] = ℤ_p[τ]`: the order `ℤ_p[τ]` lies in the maximal order
-`End(L)`, and no larger order of `ℚ_p[τ]` does. -/
+preserves the lattice `L` of `v`, and there is no `s ∈ ℤ_p` with `(τ − s) L ⊆ p L`.  For a
+non-scalar `τ` this says `End(L) ∩ ℚ_p[τ] = ℤ_p[τ]`: the order `ℤ_p[τ]` lies in the maximal
+order `End(L)`, and no larger order of `ℚ_p[τ]` does.  A scalar matrix `τ = s` is optimally
+embedded at no vertex (take that `s`), although `End(L) ∩ ℚ_p = ℤ_p` for it. -/
 def IsOptimalAt (τ : Matrix (Fin 2) (Fin 2) ℤ_[p]) (v : LatticeVertex p) : Prop :=
   (∀ z ∈ v.lattice, τ *ᵥ z ∈ v.lattice) ∧
     ¬ ∃ s : ℤ_[p], ∀ z ∈ v.lattice, ∃ y ∈ v.lattice, (τ - s • 1) *ᵥ z = (p : ℤ_[p]) • y
@@ -116,7 +117,9 @@ of `proofs/q-3-0-1.md`), as a statement about the lattice tree at `p`: two matri
 type `t_i`, and with `m = det (τ₁ τ₂ − τ₂ τ₁) ≠ 0`, have loci of types `t₁`, `t₂` in the
 relative position prescribed by `v_p(m)`.
 
-This is a `Prop`; its proof is `treeDictionary` in `LatticeTree/Dictionary.lean`. -/
+This `Prop` is internal packaging, kept from the stage at which the statement was a
+target: its proof is `treeDictionary` in `LatticeTree/Dictionary.lean`, and the result to
+cite is `ncard_setOf_isOptimalAt_eq_localFactor` there, which has no hypothesis. -/
 def TreeDictionary (p : ℕ) [Fact p.Prime] : Prop :=
   ∀ (τ₁ τ₂ : Matrix (Fin 2) (Fin 2) ℤ_[p]) (t₁ t₂ : LocusType) (w₁ w₂ : ℕ) (D₁ D₂ : ℤ_[p]),
     matrixDisc τ₁ = (p : ℤ_[p]) ^ (2 * w₁) * D₁ → IsFundamentalAt p D₁ t₁ →

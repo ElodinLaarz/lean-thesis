@@ -18,8 +18,9 @@ Definition~\ref{infra-lattice-tree-def}, for matrices with entries in $\Z_p$.
   \uses{infra-lattice-tree-def}
   A matrix $\tau \in M_2(\Z_p)$ is \emph{optimally embedded at} a vertex $v$ of $T_p$ if
   $\tau L(v) \subseteq L(v)$ and there is no $s \in \Z_p$ with
-  $(\tau - s) L(v) \subseteq p L(v)$; equivalently,
-  $\operatorname{End}(L(v)) \cap \Q_p[\tau] = \Z_p[\tau]$. Its \emph{discriminant} is
+  $(\tau - s) L(v) \subseteq p L(v)$. For a non-scalar $\tau$ this says
+  $\operatorname{End}(L(v)) \cap \Q_p[\tau] = \Z_p[\tau]$; a scalar matrix is optimally
+  embedded at no vertex. The \emph{discriminant} of $\tau$ is
   $(\operatorname{tr} \tau)^2 - 4 \det \tau$. An element $D \in \Z_p$ is
   \emph{fundamental at $p$ of type} $\mathsf{V}$, $\mathsf{L}$, $\mathsf{E}$ if, for odd
   $p$, it is a unit and not a square modulo $p$, a unit and a square modulo $p$, or of
@@ -29,7 +30,7 @@ Definition~\ref{infra-lattice-tree-def}, for matrices with entries in $\Z_p$.
   $v$ exactly when $d(v, A) = w$.
 \end{definition}
 
-\begin{theorem}[The count, given the dictionary]\label{thm-tree-dictionary-count}
+\begin{theorem}[The count, given the loci]\label{thm-tree-dictionary-count}
   \lean{QuadraticOrder.ncard_setOf_isOptimalAt_eq_localFactor_of_inPosition}
   \leanok
   \uses{thm-tree-dictionary-def, thm-tree-count, infra-lattice-tree}
@@ -45,35 +46,9 @@ Definition~\ref{infra-lattice-tree-def}, for matrices with entries in $\Z_p$.
   whose vertices all have $p + 1$ neighbours. Apply Theorem~\ref{thm-tree-count}.
 \end{proof}
 
-\begin{definition}[The dictionary at $p$]\label{thm-tree-dictionary-target}
-  \lean{QuadraticOrder.TreeDictionary}
-  \leanok
-  \uses{thm-tree-dictionary-def}
-  The \emph{dictionary at $p$} is the following statement. Let
-  $\tau_1, \tau_2 \in M_2(\Z_p)$ have discriminants $p^{2 w_i} D_i$ with $D_i$ fundamental
-  at $p$ of type $t_i$, and suppose that
-  $m := \det(\tau_1 \tau_2 - \tau_2 \tau_1) \neq 0$. Then $\tau_1, \tau_2$ have loci
-  $A_1, A_2$ of types $t_1, t_2$ at distances $w_1, w_2$, in the position prescribed by
-  $v_p(m)$. It is proved at the end of this section
-  (Theorem~\ref{thm-tree-dictionary-final}).
-\end{definition}
-
-\begin{corollary}[The count of simultaneous optimal embeddings]\label{thm-tree-dictionary-cor}
-  \lean{QuadraticOrder.ncard_setOf_isOptimalAt_eq_localFactor_of_treeDictionary}
-  \leanok
-  \uses{thm-tree-dictionary-count, thm-tree-dictionary-target}
-  Assume the dictionary at $p$. For $\tau_1, \tau_2$ as in
-  Definition~\ref{thm-tree-dictionary-target}, the number of vertices of $T_p$ at which
-  both are optimally embedded is $N_p(t_1, w_1;\, t_2, w_2;\, v_p(m))$.
-\end{corollary}
-
-\begin{proof}
-  \leanok
-  Theorem~\ref{thm-tree-dictionary-count}, with the loci and the position given by the
-  dictionary.
-\end{proof}
-
-The rest of this section proves the dictionary. It begins with the statements about one
+The rest of this section proves that two matrices whose commutator has non-zero
+determinant $m$ do have such loci, in the position prescribed by $v_p(m)$
+(Theorem~\ref{thm-tree-dictionary-final}). It begins with the statements about one
 matrix: a height function on the vertices of $T_p$, its variation from a vertex to its
 neighbours, and the fact that optimal embedding is height zero. Divisibility is
 divisibility in $\Z_p$; $\operatorname{adj}(g)$ is the adjugate of a matrix $g$; a matrix
@@ -792,9 +767,8 @@ commutator, which is the resultant of the two forms.
     QuadraticOrder.ncard_setOf_isOptimalAt_eq_localFactor}
   \leanok
   \uses{thm-tree-dictionary-position, thm-tree-dictionary-lines, thm-tree-dictionary-locus,
-    thm-tree-dictionary-target, thm-tree-dictionary-cor}
-  The dictionary at $p$ (Definition~\ref{thm-tree-dictionary-target}) holds for every
-  prime $p$. More precisely, let $\tau_1, \tau_2 \in M_2(\Z_p)$ have discriminants
+    thm-tree-dictionary-count}
+  Let $p$ be a prime, let $\tau_1, \tau_2 \in M_2(\Z_p)$ have discriminants
   $p^{2 w_i} D_i$ with $D_i$ fundamental at $p$ of type $t_i$, and suppose that
   $m := \det(\tau_1 \tau_2 - \tau_2 \tau_1) \neq 0$. Then the sets
   $A_i = \{v : h_{\tau_i}(v) = w_i\}$ are loci of types $t_1, t_2$, the matrix $\tau_i$ is
@@ -809,7 +783,7 @@ commutator, which is the resultant of the two forms.
   The statement about each $A_i$ is Theorem~\ref{thm-tree-dictionary-locus}. The position
   is Theorem~\ref{thm-tree-dictionary-position}, whose hypothesis on two lines is
   Proposition~\ref{thm-tree-dictionary-lines}. The count is then
-  Corollary~\ref{thm-tree-dictionary-cor}.
+  Theorem~\ref{thm-tree-dictionary-count}.
 \end{proof}
 
 Theorem~\ref{thm-tree-dictionary-final} reads the count off the determinant of the

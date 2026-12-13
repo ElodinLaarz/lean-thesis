@@ -694,6 +694,10 @@ N1–N4. `Set.ncard` is an acceptable way to state the counts. A hypothesis `0 <
   `IsTree.eq_of_adj_of_dist_add_one_eq`), the separation lemma
   (`IsTree.dist_eq_of_adj_of_sides`), `IsConvex`, `distTo`, gates
   (`IsTree.existsUnique_gate`), unions (`IsTree.isConvex_union`), segments.
+  `TODO(upstream):` the files under `ForMathlib/Combinatorics/SimpleGraph/Tree/`
+  (`Metric`, `Convex`, `Segment`, `Geodesic`, `Glue`, `Regular`, `Rooted`) are statements
+  about `SimpleGraph.IsTree` with no reference to this project and are candidates for Mathlib;
+  to be proposed by a human (AGENTS §6), after a pass for Mathlib naming and generality.
 - [x] **N2** counting engine — done 2026-12-03: `Tree/Regular.lean`
   (`IsTree.ncard_branch`: `p^k` vertices at depth `k`) and
   `QuadraticOrder/Extensions/Tree/GateCount.lean` (`ncard_gateFibre`,
@@ -878,8 +882,9 @@ N1–N4. `Set.ncard` is an acceptable way to state the counts. A hypothesis `0 <
     route planned (an order in `M₂(ℚ_p)` conjugated into a maximal order) but by a descent
     inside `ℤ_p`: a zero of `Z² = d₁X² − mY²` gives a pair with invariants
     `(c₁²d₁, c₂²d₂, c₁c₂x)`, and one step removes a factor `p²` (`ExistsPair.descent`).
-    `scripts/audit_hilbert_symbol.py`: 1352 pairs, no disagreement with a search for
-    zeros.
+    `scripts/audit_hilbert_symbol.py`: 36,400 pairs `(a, b)` for `p ≤ 13`, 6,436 of them
+    with symbol `−1`, no disagreement with a search for zeros (the first version skipped
+    all pairs with `p ∣ ab` for `p = 5, 7`; fixed 2026-12-13 after review).
   - [x] **N7e, the local factor is the count** (2026-12-12; `Extensions/LocalCount.lean`;
     Corollary 4 of `proofs/thm-local-pair.md`). `localCount p d₁ d₂ x` — the number of
     common optimal vertices of a chosen pair with invariants `(d₁, d₂, x)`, and `0` if
@@ -889,7 +894,7 @@ N1–N4. `Set.ncard` is an acceptable way to state the counts. A hypothesis `0 <
     consistent for all `d₁, d₂` and every `ℓ` (a check of the hypotheses against each
     other, not a statement about `J`).
   - What stays in prose after N7: that the vertices of the rooted tree are all the
-    maximal orders of `M₂(ℚ_p)`; the three cited inputs of N7c themselves (so Theorem F,
+    maximal orders of `M₂(ℚ_p)`; the cited inputs (F1)–(F4) of N7c themselves (so Theorem F,
     as a statement about `J(d₁, d₂)`, is not a Lean theorem); the factor `ellFactor` at
     `ℓ` is a definition checked on a grid, its derivation (Lemma G) is N8.
 - [ ] **N8** — the factor at `ℓ`. **Design (2026-12-12).** Goal: in the Lean statement

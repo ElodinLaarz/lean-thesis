@@ -206,7 +206,9 @@ prime `p` with `(d̃₁, -m̃)_p = -1`.  The three other conditions — `ℓ ∣
 neither of the two fields — are consequences of it for an actual pair of orders (the
 quaternion algebra is then ramified at `ℓ`).  They are part of the definition because the
 functions `intersectionTerm` and `intersectionSum`, which compute the right-hand side,
-test them, and the implication is not proved here. -/
+test them.  The implication is a statement about the Hilbert symbol alone (the symbol at `ℓ`
+is `1` when `d̃₁` or `d̃₂` is a square in `ℚ_ℓ`, and when `ℓ ∤ m̃`); it would follow from
+`hilbertSym_eq_one_iff_hasZero`, and is not yet proved in Lean. -/
 def IsSupersingularIndex (d₁ d₂ : ℤ) (ℓ : ℕ) (x : ℤ) : Prop :=
   mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x % ℓ = 0 ∧
     HilbertNegOnlyAt ℓ (maximalDisc d₁ ℓ)

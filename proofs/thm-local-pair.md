@@ -283,7 +283,9 @@ $$r^2 - d_1s^2 = 4md_1c^2, \qquad c \ne 0. \tag{7.1.1}$$
 
 Let $Z^2 = d_1X^2 - mY^2$ be a zero. If $Y \ne 0$, take $(r, s, c) = (2d_1X, 2Z, Y)$:
 then $r^2 - d_1s^2 = 4d_1(d_1X^2 - Z^2) = 4md_1Y^2$. If $Y = 0$, then $Z^2 = d_1X^2$, and
-$X \ne 0$ (otherwise $Z = 0$ too), so $Z \ne 0$. Take
+$X \ne 0$ (otherwise $Z = 0$ too), so $Z \ne 0$. In this case $d_1 = (Z/X)^2$ is a
+square, and $4m$ is a difference of two squares, $(1 + m)^2 - (m - 1)^2 = 4m$; clearing
+the denominator $X$ gives the triple
 $(r, s, c) = (Z^2(1 + m),\ XZ(m - 1),\ XZ)$: then
 $r^2 - d_1s^2 = Z^4(1 + m)^2 - Z^4(m - 1)^2 = 4mZ^4 = 4md_1(XZ)^2$.
 
@@ -335,10 +337,12 @@ $p\,x(\tau_1', \tau_2) = px$; cancel.
 *Case 2: $C$ is a unit.* We first choose four elements of $\mathbb{Z}_p$.
 
 - $\rho \in \{0, 1\}$ with $4 \mid \rho^2 - d$: possible by the first part of $C$.
-- $\mu$ with $2C\mu = A - D + p\rho$. We need $2 \mid A - D + p\rho$. For odd $p$ this is
-  clear. For $p = 2$, (7.3.1) shows that $(A - D)^2$ is even, so $A - D$ is even.
+- $\mu$ with $2C\mu = A - D + p\rho$. We need $2 \mid A - D + p\rho$. For odd $p$, $2$ is
+  a unit in $\mathbb{Z}_p$. For $p = 2$, (7.3.1) shows that $(A - D)^2$ is even, so
+  $A - D$ is even.
 - $k$ with $4Ck = \rho^2 - d$.
-- $w$ with $2w = x + \rho(a - e)$. For odd $p$ this is clear. For $p = 2$: $\rho^2 = \rho$
+- $w$ with $2w = x + \rho(a - e)$. For odd $p$, $2$ is a unit in $\mathbb{Z}_p$. For
+  $p = 2$: $\rho^2 = \rho$
   and $4 \mid \rho^2 - d$ give $d \equiv \rho \pmod 2$, and
   $\operatorname{disc}\tau_2 \equiv (a - e)^2 \pmod 2$, so the second part of $C$ gives
   $x \equiv \rho(a - e)^2 \pmod 2$, and
@@ -449,8 +453,25 @@ the cited results.
 
 `scripts/audit_hilbert_symbol.py` compares the symbol of the Definition, computed by the
 same formulas as the Lean function, with a search for primitive solutions of
-$z^2 \equiv ax^2 + by^2$ modulo $p^N$ ($N = v_p(a) + v_p(b) + 3$, and $+5$ for $p = 2$):
-1352 pairs $(a, b)$ with $p \in \{2, 3, 5, 7\}$, no disagreement.
+$z^2 \equiv ax^2 + by^2$ modulo $p^N$, $N = 2\max(v_p(a), v_p(b)) + 2v_p(2) + 1$. This
+$N$ decides the question: in a primitive solution modulo $p^N$ one coordinate is a unit,
+the partial derivative in that coordinate has valuation at most
+$\max(v_p(a), v_p(b)) + v_p(2)$, and Hensel's lemma in that one variable lifts the
+solution to $\mathbb{Z}_p$. The script checks every pair $(a, b)$ of nonzero integers in
+a box, including the pairs with $p \mid ab$, which are the ones where the symbol is not
+forced:
+
+| $p$ | box | pairs | symbol $+1$ | symbol $-1$ | with $p \mid ab$ |
+|---|---|---|---|---|---|
+| 2 | $\lvert a\rvert, \lvert b\rvert \le 40$ | 6400 | 3932 | 2468 | 4800 |
+| 3 | $\le 40$ | 6400 | 5000 | 1400 | 3484 |
+| 5 | $\le 40$ | 6400 | 5408 | 992 | 2304 |
+| 7 | $\le 50$ | 10000 | 8872 | 1128 | 2604 |
+| 11 | $\le 30$ | 3600 | 3368 | 232 | 464 |
+| 13 | $\le 30$ | 3600 | 3384 | 216 | 464 |
+
+In total 36,400 pairs, no disagreement. (An earlier version of the script skipped every
+pair with $p \mid ab$ for $p = 5, 7$; the table above is from the corrected script.)
 
 ## Lean correspondence
 
