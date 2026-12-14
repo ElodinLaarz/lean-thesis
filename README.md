@@ -52,7 +52,11 @@ Formalization of *Singular Moduli and the Ideal Class Group*
   literature are fields of a structure (`TheoremFInputs`; hypotheses, never axioms), and for
   every such system the valuation is the function above
   (`TheoremFInputs.valuation_eq_valuationFormulaRat`); the hypotheses are shown to be
-  consistent (`TheoremFInputs.nonempty`). Not in Lean: the cited inputs themselves
+  consistent (`TheoremFInputs.nonempty`). Its index condition matches the prose theorem —
+  `ℓ` is the unique prime where `(d̃₁, −m̃)_p = −1`
+  (`isSupersingularIndex_iff_hilbertNegOnlyAt`, `isSupersingularIndex_iff_forall_prime`,
+  `Extensions/SupersingularIndex.lean`).
+  Not in Lean: the cited inputs themselves
   (the geometry of [LV15b], quasi-canonical liftings, the Gross–Keating formula) — so
   Theorem F as a statement about `J(d₁, d₂)` is not a Lean theorem — and the derivation
   of the factor at `ℓ` (Lemma G), whose closed form is a definition checked on a grid.

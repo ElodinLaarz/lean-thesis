@@ -2,7 +2,9 @@
 % inputs. Research layer; not in the thesis.
 % Prose twin: proofs/thm-global-count.md.
 %
-% Lean: QuadraticOrder/Extensions/{GlobalCount,TheoremF}.lean (namespace QuadraticOrder).
+% Lean: QuadraticOrder/Extensions/{GlobalCount,TheoremF,SupersingularAtTwo,
+%   SupersingularIndex,SupersingularValuation}.lean
+% (namespace QuadraticOrder).
 
 Corollary~\ref{thm-tree-dictionary-invariants} counts the vertices at which two matrices
 over $\Z_p$ are optimally embedded when their discriminants are given in the form
@@ -195,12 +197,215 @@ and of two functions on $\tilde X$.
   number $J(d_1, d_2)$ itself: the library has no singular moduli.
 
   In Theorem~\ref{q-3-0-1-ell} the sum is over the $\tilde x$ satisfying the first
-  condition of a supersingular index alone. The three further conditions follow from it:
-  the symbol $(\tilde d_1, -\tilde m)_\ell$ is $1$ when $\tilde d_1$ or $\tilde d_2$ is
-  a square in $\Q_\ell$, and when $\ell \nmid \tilde m$. This implication is not yet
-  formalized; the three conditions are in the definition because the function of
-  Definition~\ref{q-3-0-1-formula-def} tests them.
+  condition of a supersingular index alone. The three further conditions follow from it
+  (Proposition~\ref{thm-global-count-index}); they are in the definition because the
+  function of Definition~\ref{q-3-0-1-formula-def} tests them.
 \end{remark}
+
+In the next three statements $d_1$ and $d_2$ are any nonzero integers
+$\equiv 0, 1 \pmod 4$; they need not be negative. The condition $d_i \neq 0$ is the one
+under which $s_i$, $\tilde d_i$ and the types $t_\ell(d_i)$ are defined
+(Proposition~\ref{thm-global-count-local}).
+
+\begin{proposition}[The index condition]\label{thm-global-count-index}
+  \lean{QuadraticOrder.sq_emod_eight, QuadraticOrder.exists_eq_two_mul_of_four_mul,
+    QuadraticOrder.emod_four_eq_three_of_odd, QuadraticOrder.neg_emod_eight_of_odd,
+    QuadraticOrder.four_dvd_intCast_sub_one_iff,
+    QuadraticOrder.hilbertSym_two_eq_one_of_odd,
+    QuadraticOrder.hilbertSym_two_eq_one_of_two_mul,
+    QuadraticOrder.IsFundamentalAtInt.not_dvd,
+    QuadraticOrder.IsFundamentalAtInt.isSquare_intCast,
+    QuadraticOrder.hilbertSym_eq_one_of_line,
+    QuadraticOrder.hilbertSym_eq_one_of_isSquare_of_four_mul,
+    QuadraticOrder.hilbertSym_eq_one_of_vertex_of_not_dvd,
+    QuadraticOrder.hilbertSym_eq_one_of_not_dvd_of_four_mul,
+    QuadraticOrder.ne_zero_of_maximalDisc_ne_zero,
+    QuadraticOrder.hilbertSym_eq_one_of_localType_eq_line_left,
+    QuadraticOrder.hilbertSym_eq_one_of_localType_eq_line_right,
+    QuadraticOrder.hilbertSym_eq_one_of_not_dvd_mInvariant,
+    QuadraticOrder.isSupersingularIndex_iff_hilbertNegOnlyAt,
+    QuadraticOrder.hilbertNegOnlyAt_iff,
+    QuadraticOrder.isSupersingularIndex_iff_forall_prime}
+  \leanok
+  \uses{thm-global-count-inputs, thm-global-count-local, thm-global-count-count,
+    thm-global-count-hilbert, thm-local-pair-def, thm-local-pair-criterion,
+    thm-local-pair-formal, thm-local-pair-squares, thm-local-pair-two}
+  Let $d_1, d_2$ be nonzero integers with $d_i \equiv 0, 1 \pmod 4$, let $\ell$ be a
+  prime, and let $\tilde x \in \tilde X$, with $\tilde d_i = d_i \ell^{-2 s_i}$ and
+  $\tilde m = (\tilde d_1 \tilde d_2 - \tilde x^2)/4$.
+  \begin{enumerate}
+    \item If $t_\ell(d_1) = \mathsf{L}$ or $t_\ell(d_2) = \mathsf{L}$, then
+      $(\tilde d_1, -\tilde m)_\ell = 1$.
+    \item If $\ell \nmid \tilde m$, then $(\tilde d_1, -\tilde m)_\ell = 1$.
+    \item The index $\tilde x$ is a supersingular index if and only if $\ell$ is the only
+      prime $p$ with $(\tilde d_1, -\tilde m)_p = -1$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Since $d_i \neq 0$, Proposition~\ref{thm-global-count-local} says that
+  $\tilde d_i \equiv 0, 1 \pmod 4$ is a nonzero integer of type $t_\ell(d_i)$ at $\ell$.
+  By Theorem~\ref{thm-global-count-count}, applied to
+  $(\tilde d_1, \tilde d_2, \tilde x)$, $\tilde m$ is a positive integer with
+  $4 \tilde m = \tilde d_1 \tilde d_2 - \tilde x^2$. By
+  Theorem~\ref{thm-local-pair-criterion} it is enough, in (1) and (2), to find a zero of
+  $(\tilde d_1, -\tilde m)$ in $\Z_\ell$, in the sense of
+  Definition~\ref{thm-local-pair-def}. An integer of type $\mathsf{L}$ at $\ell$ is a
+  square in $\Z_\ell$, by Lemma~\ref{thm-local-pair-squares}: for odd $\ell$ its class
+  modulo $\ell$ is a nonzero square, and for $\ell = 2$ it is $\equiv 1 \pmod 8$.
+
+  (1) If $\tilde d_1$ is a square in $\Z_\ell$, Lemma~\ref{thm-local-pair-formal} (4)
+  applies. If $\tilde d_2 = t^2$ with $t \in \Z_\ell$, then
+  $\tilde x^2 = \tilde d_1 t^2 - \tilde m \cdot 2^2$, so $(t, 2, \tilde x)$ is a zero; it
+  is not $(0, 0, 0)$ because $2 \neq 0$.
+
+  (2) Let $\ell$ be odd. If $\ell \nmid \tilde d_1$, the symbol is $1$ by
+  Proposition~\ref{thm-global-count-hilbert} (3). If $\ell \mid \tilde d_1$, then
+  $-4 \tilde m \equiv \tilde x^2 \pmod \ell$, so the class of $-\tilde m$ modulo $\ell$
+  is a nonzero square; hence $-\tilde m$ is a square in $\Z_\ell$, and
+  Lemma~\ref{thm-local-pair-formal} (1) and (4) give a zero.
+
+  Let $\ell = 2$, so that $\tilde m$ is odd. If $\tilde d_1 \equiv 1 \pmod 8$, this is
+  (1). If $\tilde d_1 \equiv 5 \pmod 8$, then $\tilde d_1$ and $-\tilde m$ are units with
+  $\tilde d_1 \equiv 1 \pmod 4$, and Proposition~\ref{thm-local-pair-two} (1) applies.
+  Otherwise $\tilde d_1 = 4e$ with $e \equiv 2, 3 \pmod 4$. Then $\tilde x^2$ is even, so
+  $\tilde x = 2y$ and $\tilde m = e \tilde d_2 - y^2$, and by
+  Lemma~\ref{thm-local-pair-formal} (2) it is enough to find a zero of $(e, -\tilde m)$.
+  Let $e \equiv 3 \pmod 4$. Since $\tilde d_2 \equiv 0, 1$ and $y^2 \equiv 0, 1 \pmod 4$,
+  both $e \tilde d_2$ and $-y^2$ are $\equiv 0$ or $3 \pmod 4$. Their sum $\tilde m$ is
+  odd, so one of them is $\equiv 0$ and the other $\equiv 3$. Hence
+  $-\tilde m \equiv 1 \pmod 4$, and Proposition~\ref{thm-local-pair-two} (1) applies. Let
+  $e = 2u$ with $u$ odd. Then $\tilde m = 2 u \tilde d_2 - y^2$ is odd, so $y$ is odd,
+  $y^2 \equiv 1 \pmod 8$, and $-\tilde m \equiv 1 - 2 u \tilde d_2 \pmod 8$. This is
+  $\equiv 1 \pmod 8$ if $\tilde d_2 \equiv 0 \pmod 4$ and $\equiv 1 - 2u \pmod 8$ if
+  $\tilde d_2 \equiv 1 \pmod 4$, and Proposition~\ref{thm-local-pair-two} (2) applies.
+
+  (3) If $\ell$ is the only prime $p$ with $(\tilde d_1, -\tilde m)_p = -1$, then
+  $(\tilde d_1, -\tilde m)_\ell \neq 1$. By (1) neither type is $\mathsf{L}$, and by (2)
+  $\ell \mid \tilde m$. The converse holds by definition.
+\end{proof}
+
+The next statement does not depend on Proposition~\ref{thm-global-count-index}. It is a
+corollary of Theorem~\ref{thm-local-pair}, placed here because
+Corollary~\ref{thm-global-count-valuation} uses it together with that proposition.
+
+\begin{corollary}[Symmetry of the symbol]\label{thm-global-count-symmetry}
+  \lean{QuadraticOrder.mInvariant_comm, QuadraticOrder.mem_admissibleX_comm,
+    QuadraticOrder.hilbertSym_neg_mInvariant_comm}
+  \leanok
+  \uses{thm-local-pair, thm-global-count-count, thm-global-count-hilbert}
+  Let $d_1, d_2$ be integers with $d_i \equiv 0, 1 \pmod 4$, let $x$ be an integer with
+  $x^2 < d_1 d_2$ and $x \equiv d_1 d_2 \pmod 2$, and put $m = (d_1 d_2 - x^2)/4$. Then
+  $(d_1, -m)_p = (d_2, -m)_p$ for every prime $p$.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  The hypotheses and the number $m$ do not change when $d_1$ and $d_2$ are exchanged. By
+  Theorem~\ref{thm-local-pair}, $(d_1, -m)_p = 1$ if and only if a pair of matrices in
+  $M_2(\Z_p)$ with invariants $(d_1, d_2, x)$ exists, and $(d_2, -m)_p = 1$ if and only
+  if a pair with invariants $(d_2, d_1, x)$ exists. Exchanging the two matrices of a pair
+  passes from one to the other, because
+  $\operatorname{tr}(\tau_2 \tau_1) = \operatorname{tr}(\tau_1 \tau_2)$. Both symbols are
+  $\pm 1$ by Proposition~\ref{thm-global-count-hilbert} (1), so they are equal.
+\end{proof}
+
+\begin{corollary}[The valuation of $\tilde m$ at a supersingular index]
+  \label{thm-global-count-valuation}
+  \lean{QuadraticOrder.not_four_dvd_of_emod_four, QuadraticOrder.primeVal_odd_of_vertex,
+    QuadraticOrder.not_sq_dvd_of_edge_of_vertex, QuadraticOrder.sq_dvd_of_edge_of_edge,
+    QuadraticOrder.dvd_mInvariant_of_hilbertSym_eq_neg_one,
+    QuadraticOrder.primeVal_mInvariant_odd_of_vertex,
+    QuadraticOrder.primeVal_mInvariant_eq_one,
+    QuadraticOrder.two_le_primeVal_mInvariant,
+    QuadraticOrder.IsSupersingularIndex.hilbertSym_eq_neg_one,
+    QuadraticOrder.IsSupersingularIndex.primeVal_cases}
+  \leanok
+  \uses{thm-global-count-index, thm-global-count-symmetry, thm-global-count-hilbert,
+    thm-local-pair-criterion, thm-local-pair-two}
+  In the situation of Proposition~\ref{thm-global-count-index}, suppose that
+  $(\tilde d_1, -\tilde m)_\ell = -1$, as is the case at a supersingular index, and put
+  $\mu = v_\ell(\tilde m)$. Then neither $t_\ell(d_1)$ nor $t_\ell(d_2)$ is $\mathsf{L}$,
+  and:
+  \begin{enumerate}
+    \item if $t_\ell(d_1) = \mathsf{V}$ or $t_\ell(d_2) = \mathsf{V}$, then $\mu$ is odd;
+    \item if one of the two types is $\mathsf{V}$ and the other is $\mathsf{E}$, then
+      $\mu = 1$;
+    \item if $t_\ell(d_1) = t_\ell(d_2) = \mathsf{E}$, then $\mu \geq 2$.
+  \end{enumerate}
+  So exactly one of the following holds: both types are $\mathsf{V}$ and $\mu$ is odd;
+  one type is $\mathsf{V}$, the other $\mathsf{E}$, and $\mu = 1$; both types are
+  $\mathsf{E}$ and $\mu \geq 2$.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  By Proposition~\ref{thm-global-count-index} (1) and (2), neither type is $\mathsf{L}$
+  and $\ell \mid \tilde m$, so $\mu \geq 1$. By
+  Corollary~\ref{thm-global-count-symmetry} also $(\tilde d_2, -\tilde m)_\ell = -1$, so
+  the hypotheses are symmetric in the two indices. We use
+  $4 \tilde m = \tilde d_1 \tilde d_2 - \tilde x^2$.
+
+  (1) By this symmetry we may assume $t_\ell(d_1) = \mathsf{V}$. We prove the
+  contrapositive: if $\mu = 2k$ is even, then $(\tilde d_1, -\tilde m)_\ell = 1$. Write
+  $\tilde m = m' (\ell^k)^2$ with $\ell \nmid m'$; then
+  $(\tilde d_1, -\tilde m)_\ell = (\tilde d_1, -m')_\ell$ by
+  Proposition~\ref{thm-global-count-hilbert} (2). For odd $\ell$ this is $1$ by
+  Proposition~\ref{thm-global-count-hilbert} (3), as $\ell \nmid \tilde d_1$. For
+  $\ell = 2$, $\tilde d_1 \equiv 5 \pmod 8$ and $-m'$ are units with
+  $\tilde d_1 \equiv 1 \pmod 4$, so the symbol is $1$ by
+  Proposition~\ref{thm-local-pair-two} (1) and Theorem~\ref{thm-local-pair-criterion}.
+
+  (2) and (3) for odd $\ell$. If $\ell$ divides $\tilde d_1 \tilde d_2$ and $\tilde m$,
+  then it divides $\tilde x^2 = \tilde d_1 \tilde d_2 - 4 \tilde m$, so
+  $\ell \mid \tilde x$ and $\ell^2 \mid \tilde x^2$; here $\tilde x$ may be $0$. An
+  integer of type $\mathsf{E}$ at an odd prime $\ell$ is divisible by $\ell$ and not by
+  $\ell^2$, and one of type $\mathsf{V}$ is prime to $\ell$. In (2), $\ell^2$ does not
+  divide $\tilde d_1 \tilde d_2$ and divides $\tilde x^2$, so it does not divide
+  $4 \tilde m = \tilde d_1 \tilde d_2 - \tilde x^2$; hence $\ell^2 \nmid \tilde m$ and
+  $\mu = 1$. In (3), $\ell^2$ divides $\tilde d_1 \tilde d_2$ and $\tilde x^2$, so it
+  divides $4 \tilde m$, and $\tilde m$ because $\ell$ is odd: $\mu \geq 2$.
+
+  (2) for $\ell = 2$. Let $D$ be the one of $\tilde d_1, \tilde d_2$ of type
+  $\mathsf{E}$ and $D'$ the other. Then $D = 4e$ with $e \equiv 2, 3 \pmod 4$ and
+  $D' \equiv 1 \pmod 4$, so $\tilde x = 2y$ and
+  $\tilde m = e D' - y^2 \equiv e - y^2 \pmod 4$. As $y^2 \equiv 0, 1 \pmod 4$, we have
+  $e \not\equiv y^2 \pmod 4$, so $4 \nmid \tilde m$ and $\mu = 1$.
+
+  (3) for $\ell = 2$. Here $\tilde d_i = 4 e_i$, so $\tilde x = 2y$ and
+  $\tilde m = 4 e_1 e_2 - y^2$. As $\tilde m$ is even, $y$ is even, and
+  $4 \mid \tilde m$.
+
+  Neither type is $\mathsf{L}$, so (1), (2), (3) cover all pairs of types. The three
+  cases exclude each other because the unordered pair
+  $\{t_\ell(d_1), t_\ell(d_2)\}$ takes three distinct values in them.
+\end{proof}
+
+\begin{remark}\label{thm-global-count-valuation-remark}
+  \uses{thm-global-count-index, thm-global-count-valuation}
+  In the formal statements, Proposition~\ref{thm-global-count-index} and
+  Corollary~\ref{thm-global-count-valuation} do not assume $d_i \neq 0$: the functions
+  computing $s_i$ and $\tilde d_i$ are defined for every integer, with value $0$ at
+  $d = 0$, and $\tilde x \in \tilde X$ gives $\tilde d_1 \tilde d_2 > \tilde x^2 \geq 0$,
+  hence $d_i \neq 0$. Part (3) of Proposition~\ref{thm-global-count-index} is formalized
+  twice: with the condition as the function of Definition~\ref{q-3-0-1-formula-def}
+  tests it, at the primes dividing $2 \tilde d_1 \tilde m$, and with the condition at
+  every prime. The two agree by Proposition~\ref{thm-global-count-hilbert} (1) and (3):
+  at a prime dividing $2 \tilde d_1 \tilde m$ a symbol that is not $-1$ is $1$, and at
+  an odd prime dividing neither argument the symbol is $1$. The last
+  sentence of Corollary~\ref{thm-global-count-valuation} is
+  formalized as the disjunction of the three cases; that they exclude each other is not
+  part of the formal statement.
+\end{remark}
+
+Since $\delta_i = 1$ exactly when $t_\ell(d_i) = \mathsf{E}$,
+Corollary~\ref{thm-global-count-valuation} says that at a supersingular index the factor
+$I_\ell(\delta_1, s_1;\, \delta_2, s_2;\, \mu)$ of Definition~\ref{q-3-0-1-ell-def} is
+evaluated in (F4) with $\mu$ odd if $\delta_1 = \delta_2 = 0$, with $\mu = 1$ if
+$\delta_1 \neq \delta_2$, and with $\mu \geq 2$ if $\delta_1 = \delta_2 = 1$. In the
+second case the numbers $N_i = 2 s_i + \delta_i$ of that definition have opposite parity,
+so $N_1 \neq N_2$ and the closed form of $I_\ell$ does not depend on $\mu$.
 
 \begin{theorem}[The formula at $\ell$ from its inputs]\label{thm-global-count-main}
   \lean{QuadraticOrder.nodup_primeDivisorsAux, QuadraticOrder.nodup_primeDivisors,
