@@ -1,79 +1,67 @@
-% Theorem 3.1.2* (CORRECTED): all ideals of norm p^m in O_d, p | f.
-% Corrected p-uniform form per ERRATA E1, E2, E4. Do NOT restore the thesis's
-% separate five-case 2-adic display: two of its branches are false as stated.
-%
-% Route (WORKPLAN F0-F4): the supporting lemmas come first -- the reindexed
-% summation formula (F3), completing the square (F1), the valuation and unit part
-% of the square class (F0), the root-count table and its p-uniform form (F2) --
-% and the theorem (F4) is the last node.
-%
-% Tags of the Lean docstrings (they cite proofs/thm-3-1-2.md): Lemma D =
-% completing the square; Lemma E, cases (E1)-(E5) = valuation and unit part;
-% Lemma T, lines T1-T9 = the root-count table (T5 is the ERRATA E2 term, T7 the
-% ERRATA E1 terms); Corollary U, (U0)-(U3) = the p-uniform root counts (ERRATA E4
-% at the level of root counts).
+% Theorem 3.1.2 (corrected p-uniform form): all ideals of norm p^m in O_d, p | f.
 
-Throughout this node: $D < 0$ is a fundamental discriminant, $f \geq 1$,
-$d := D f^2$, $\mathcal{O}_d = \mathbb{Z}[\tau]$ with $\tau := (d + \sqrt d)/2$, so
-that $\mathcal{O}_d \cong \mathbb{Z}[x]/(g)$ with
-$g(x) := x^2 - d\,x + \tfrac{d^2 - d}{4}$; $p$ is a prime with $p \mid f$ and
-$w := v_p(f) \geq 1$. For $m \geq 0$ put $\mu := m \bmod 2$ and
-$\varepsilon := 1 - \mu$ (so $\varepsilon = 1$ iff $m$ is even). We write
+In contrast to the maximal order, counting ideals of norm $p^m$ in an order
+$\mathcal{O}_d$ of conductor $f$ when $p \mid f$ requires working without
+unique factorization into prime ideals. As we saw in Theorem~\ref{lem-3-2-4},
+every ideal of index $p^m$ corresponds bijectively to a pair $(k, [A])$ with
+$\lceil m/2 \rceil \leq k \leq m$ and $g(A) \equiv 0 \pmod{p^{2k-m}}$, where
+$g(x) = x^2 - dx + \tfrac{d^2 - d}{4}$ is the minimal polynomial of $\tau$.
+Completing the square turns the roots of $g$ modulo $p^i$ into square roots of
+$d$ (for odd $p$) or $d/4$ (for $p = 2$), which Lemma~\ref{lem-3-2-6} counts.
+
+One subtlety makes the $2$-adic case look different on the surface. Once
+$q = d$ (for odd $p$) or $q = d/4$ (for $p = 2$) is factored as $q = p^v u$ with
+$p \nmid u$, Lemma~\ref{lem-3-2-6} tests congruences on $u$ modulo
+$p^{i - v}$, the modulus that remains after removing $p^v$, rather than modulo
+$p^i$. For odd $p$, quadratic residuosity modulo $p^{i - v}$ reduces immediately
+to $p$ itself, so the offset $v$ is harmless; for $p = 2$, however, squares of
+units stabilize only modulo $8$, so the transition between $i - v = 1, 2$, and
+$\ge 3$ must be tracked carefully. Doing so reconciles the $p = 2$ counts with
+the odd-$p$ formulas and yields a single $p$-uniform theorem.
+
+Let $D < 0$ be a fundamental discriminant, let $f \geq 1$, and put $d := Df^2$
+and $\mathcal{O}_d = \mathbb{Z}[\tau]$ with $\tau := (d + \sqrt d)/2$. Fix a
+rational prime $p \mid f$ with $w := v_p(f) \geq 1$, and let $m \geq 0$. Write
+$\mu := m \bmod 2$ and $\varepsilon := 1 - \mu$ (so $\varepsilon = 1$ if $m$
+is even and $0$ if $m$ is odd, matching the convention in the thesis). Set
 \[
 v := v_p(d/4) :=
 \begin{cases}
-v_p(d) & p \text{ odd},\\
-v_2(d) - 2 & p = 2 \quad (\text{legitimate: } 2 \mid f \Rightarrow 4 \mid d),
+v_p(d) & \text{if } p \text{ is odd},\\
+v_2(d) - 2 & \text{if } p = 2,
 \end{cases}
 \qquad
 q :=
 \begin{cases}
-d & p \text{ odd},\\
-d/4 & p = 2,
+d & \text{if } p \text{ is odd},\\
+d/4 & \text{if } p = 2,
 \end{cases}
 \]
-so that $v = v_p(q)$. As in Definition~\ref{notation}, for $i \geq 0$
-\[
-\rho_d(p^i) := \#\{A \in \mathbb{Z}/p^{i} : g(A) \equiv 0 \bmod p^{i}\},
-\qquad
-r_d(p^m) := \#\{\mathfrak a \subseteq \mathcal{O}_d :
-[\mathcal{O}_d : \mathfrak a] = p^m\}
-\]
-are the number of roots of $g$ modulo $p^i$ and the number of ideals of norm $p^m$.
-The splitting symbol $\legendre{D}{p} \in \{0, 1, -1\}$ is the Legendre symbol for
-$p$ odd, and for $p = 2$ it is $1$, $-1$, $0$ according as $D \equiv 1 \bmod 8$,
-$D \equiv 5 \bmod 8$, $4 \mid D$ (Definition~\ref{notation}); $p$ is \emph{ramified},
-\emph{inert}, \emph{split} in $\mathcal{O}_K$ according as it is $0$, $-1$, $1$.
-$N_s(c)$ is the square-root count of Definition~\ref{lem-3-2-6-cardSqrts}.
-
-The strategy is that of the thesis. The normal form of Theorem~\ref{lem-3-2-4}
-turns the count of ideals into a count of roots of $g$ modulo powers of $p$;
-completing the square turns the roots of $g$ into the square roots of the integer
-$q$; and Lemma~\ref{lem-3-2-6} counts those. One point needs care. The integer $q$
-is divisible by a large power of $p$, and the conditions of Lemma~\ref{lem-3-2-6}
-concern the modulus that remains after that power has been removed, not the modulus
-one started with. For odd $p$ the distinction is invisible; for $p = 2$ it decides
-the answer.
+(noting that $2 \mid f$ forces $4 \mid d$, so $v = v_p(q) \geq 0$ in both cases).
+We denote by $r_d(p^m) := \#\{\mathfrak{a} \subseteq \mathcal{O}_d : [\mathcal{O}_d : \mathfrak{a}] = p^m\}$
+the number of ideals of norm $p^m$, by $\rho_d(p^i) := \#\{A \in \mathbb{Z}/p^i\mathbb{Z} : g(A) \equiv 0 \bmod p^i\}$
+the number of roots of $g$ modulo $p^i$, and by $\legendre{D}{p} \in \{0, 1, -1\}$
+the Kronecker symbol (Definition~\ref{notation}).
 
 \begin{lemma}[Reindexed summation formula]
 \label{thm-3-1-2-reindex}
 \lean{QuadraticOrder.idealCount_prime_pow_eq_sum_range}
 \leanok
 \uses{lem-3-2-4, notation}
-For every prime $p$, every $d$ and every $m \geq 0$,
+For every prime $p$, every $d \equiv 0, 1 \pmod 4$, and every $m \geq 0$,
 \[
 r_d(p^m) \;=\; \sum_{j=0}^{\lfloor m/2 \rfloor} \rho_d\bigl(p^{\mu + 2j}\bigr),
-\qquad
+\qquad\text{with}\qquad
 \Bigl\lfloor \frac{\mu + 2j}{2} \Bigr\rfloor = j .
 \]
 \end{lemma}
 
 \begin{proof}
 \uses{lem-3-2-4}
-By the summation formula of Theorem~\ref{lem-3-2-4},
-$r_d(p^m) = \sum_{k = \lceil m/2 \rceil}^{m} \rho_d(p^{2k - m})$. Write
-$k = \lceil m/2 \rceil + j$ with $0 \leq j \leq m - \lceil m/2 \rceil = \lfloor m/2 \rfloor$;
-then $2k - m = 2\lceil m/2 \rceil - m + 2j = \mu + 2j$.
+In the formula $r_d(p^m) = \sum_{k = \lceil m/2 \rceil}^{m} \rho_d(p^{2k - m})$
+of Theorem~\ref{lem-3-2-4}, write $k = \lceil m/2 \rceil + j$ with
+$0 \leq j \leq m - \lceil m/2 \rceil = \lfloor m/2 \rfloor$; then
+$2k - m = (2\lceil m/2 \rceil - m) + 2j = \mu + 2j$.
 \end{proof}
 
 \begin{lemma}[Completing the square]
@@ -81,28 +69,27 @@ then $2k - m = 2\lceil m/2 \rceil - m + 2j = \mu + 2j$.
 \lean{QuadraticOrder.rootCountMod_eq_cardSqrts_of_odd, QuadraticOrder.rootCountMod_eq_cardSqrts_of_four_dvd, QuadraticOrder.rootCountMod_prime_pow_eq_cardSqrts, QuadraticOrder.rootCountMod_two_pow_eq_cardSqrts, QuadraticOrder.rootCountMod_eq_card_filter, QuadraticOrder.rootCountMod_one, QuadraticOrder.ConductorPrimeSetup.emod_four, QuadraticOrder.ConductorPrimeSetup.four_dvd_of_two, QuadraticOrder.valD4_of_ne_two, QuadraticOrder.valD4_two, QuadraticOrder.exists_eq_pow_valD4_mul_of_ne_two, QuadraticOrder.exists_div_four_eq_pow_valD4_mul, QuadraticOrder.exists_rootCountMod_eq_cardSqrts_pow_valD4_mul}
 \leanok
 \uses{notation, lem-3-2-6-cardSqrts}
-Let $d$ be any integer with $d \equiv 0, 1 \pmod 4$ and let $N \geq 1$.
-\begin{itemize}
+Let $d \equiv 0, 1 \pmod 4$ and let $N \geq 1$.
+\begin{enumerate}
 \item[(i)] If $N$ is odd, then
-$\#\{A \in \mathbb{Z}/N : g(A) \equiv 0\} = \#\{y \in \mathbb{Z}/N : y^2 \equiv d\}$.
-\item[(ii)] If $4 \mid d$, then for every $N$,
-$\#\{A \in \mathbb{Z}/N : g(A) \equiv 0\} = \#\{y \in \mathbb{Z}/N : y^2 \equiv d/4\}$.
-\end{itemize}
-Consequently, in the setting of this node, $\rho_d(p^i) = N_i(q)$ for every
-$i \geq 1$, and $q = p^{v} u_0$ for an integer $u_0$ prime to $p$.
+$\#\{A \in \mathbb{Z}/N\mathbb{Z} : g(A) \equiv 0\} = \#\{y \in \mathbb{Z}/N\mathbb{Z} : y^2 \equiv d\}$.
+\item[(ii)] If $4 \mid d$, then for every $N \geq 1$,
+$\#\{A \in \mathbb{Z}/N\mathbb{Z} : g(A) \equiv 0\} = \#\{y \in \mathbb{Z}/N\mathbb{Z} : y^2 \equiv d/4\}$.
+\end{enumerate}
+Consequently, when $p \mid f$, we have $\rho_d(p^i) = N_i(q)$ for every
+$i \geq 1$, where $q = p^v u_0$ for an integer $u_0$ coprime to $p$.
 \end{lemma}
 
 \begin{proof}
-Since $4 \mid d^2 - d$, in $\mathbb{Z}[x]$ one has
-$4\,g(x) = 4x^2 - 4dx + d^2 - d = (2x - d)^2 - d$.
-(i) $2$ and $4$ are units of $\mathbb{Z}/N$, so $A \mapsto 2A - d$ is a bijection of
-$\mathbb{Z}/N$ and $g(A) \equiv 0 \iff 4g(A) \equiv 0 \iff (2A - d)^2 \equiv d$.
-(ii) Write $d = 4e$; then $\tfrac{d^2 - d}{4} = 4e^2 - e$ and
-$g(x) = (x - 2e)^2 - e$ in $\mathbb{Z}[x]$, and the translation $A \mapsto A - 2e$ is a
-bijection of $\mathbb{Z}/N$ carrying the roots of $g$ onto the square roots of $e$.
-For the last sentence: $d = Df^2 \equiv 0, 1 \pmod 4$, and $4 \mid d$ when $p = 2$
-(as $2 \mid f$); apply (i) with $N = p^i$ for $p$ odd and (ii) for $p = 2$. Finally
-$v = v_p(q)$ by the definition of $v$, and $q \neq 0$.
+Because $4 \mid d^2 - d$, we have
+$4\,g(x) = 4x^2 - 4dx + d^2 - d = (2x - d)^2 - d$ in $\mathbb{Z}[x]$.
+For~(i), $2$ and $4$ are invertible modulo odd $N$, so $A \mapsto 2A - d$
+permutes $\mathbb{Z}/N\mathbb{Z}$ and carries roots of $g$ to square roots of
+$d$. For~(ii), writing $d = 4e$ gives $\tfrac{d^2 - d}{4} = 4e^2 - e$ and
+$g(x) = (x - 2e)^2 - e$, so the translation $A \mapsto A - 2e$ carries roots
+of $g$ to square roots of $e = d/4$. Applying~(i) at $N = p^i$ for odd $p$
+and~(ii) for $p = 2$ (where $2 \mid f$ guarantees $4 \mid d$) yields
+$\rho_d(p^i) = N_i(q)$ with $v = v_p(q)$.
 \end{proof}
 
 \begin{lemma}[Valuation and unit part of the square class]
@@ -110,11 +97,11 @@ $v = v_p(q)$ by the definition of $v$, and $q \neq 0$.
 \lean{QuadraticOrder.ConductorPrimeSetup.exists_eq_pow_mul, QuadraticOrder.ConductorPrimeSetup.padicValNat_pos, QuadraticOrder.exists_eq_pow_mul_of_not_dvd, QuadraticOrder.exists_eq_pow_mul_of_ne_two_of_dvd, QuadraticOrder.exists_div_four_eq_pow_mul, QuadraticOrder.exists_div_four_eq_pow_mul_of_four_mod_eight, QuadraticOrder.exists_div_four_eq_pow_mul_of_zero_mod_eight, QuadraticOrder.valD4_of_ne_two_of_not_dvd, QuadraticOrder.valD4_of_ne_two_of_dvd, QuadraticOrder.valD4_two_of_odd, QuadraticOrder.valD4_two_of_four_mod_eight, QuadraticOrder.valD4_two_of_zero_mod_eight, QuadraticOrder.two_mul_padicValNat_le_valD4_add_two, QuadraticOrder.two_mul_padicValNat_le_valD4_of_ramified, QuadraticOrder.IsRamified, QuadraticOrder.IsInert, QuadraticOrder.IsSplit, QuadraticOrder.kroneckerAtPrime_of_ne_two, QuadraticOrder.kroneckerAtPrime_eq_zero_iff_of_ne_two, QuadraticOrder.kroneckerAtPrime_two_eq_one_iff, QuadraticOrder.kroneckerAtPrime_two_eq_neg_one_iff, QuadraticOrder.kroneckerAtPrime_two_eq_zero_iff, QuadraticOrder.kroneckerAtPrime_two_eq_zero_iff_of_emod_four, QuadraticOrder.not_dvd_of_kroneckerAtPrime_ne_zero, QuadraticOrder.IsFundamentalDiscriminant.not_sq_dvd_of_ne_two, QuadraticOrder.IsFundamentalDiscriminant.emod_eight_cases}
 \leanok
 \uses{notation}
-Write $f = p^w f'$ with $p \nmid f'$. Exactly one of the following five cases holds,
-and in each $q = p^{v} u$ with $p \nmid u$ as stated.
+Write $f = p^w f'$ with $p \nmid f'$. Exactly one of the following five cases
+holds, and in each case $q = p^v u$ with $p \nmid u$ as tabulated:
 \begin{center}
 \begin{tabular}{llllll}
- & case & splitting & $v$ & $u$ & property of $u$\\ \hline
+ & case & splitting in $\mathcal{O}_K$ & $v$ & $u$ & property of $u$\\ \hline
 (E1) & $p$ odd, $p \nmid D$ & split or inert & $2w$ & $D f'^2$ & $\legendre{u}{p} = \legendre{D}{p}$\\
 (E2) & $p$ odd, $p \mid D$ & ramified & $2w + 1$ & $(D/p) f'^2$ & $p \nmid u$\\
 (E3) & $p = 2$, $D$ odd & split or inert & $2w - 2$ & $D f'^2$ & $u \equiv D \bmod 8$\\
@@ -122,51 +109,42 @@ and in each $q = p^{v} u$ with $p \nmid u$ as stated.
 (E5) & $p = 2$, $D \equiv 0 \bmod 8$ & ramified & $2w + 1$ & $(D/8) f'^2$ & $u$ odd
 \end{tabular}
 \end{center}
-(In (E2), $D/p$ is the integer quotient.) In particular
-$2w - 2 \leq v \leq 2w + 1$, and $v \geq 2w$ if $p$ is ramified.
+(Here $D/p$ in~(E2) denotes the integer quotient.) In particular,
+$2w - 2 \leq v \leq 2w + 1$, and $v \geq 2w$ whenever $p$ is ramified in
+$\mathcal{O}_K$.
 \end{lemma}
 
 \begin{proof}
 \uses{notation}
-We have $d = D\,p^{2w} f'^2$. The five cases are exhaustive and exclusive because
-$D \equiv 0, 1 \bmod 4$.
+Because $D$ is fundamental, $D \equiv 0, 1 \pmod 4$, so the five cases
+partition all possibilities. For odd $p$, $q = d = p^{2w} D f'^2$ with
+$p \nmid f'$; if $p \nmid D$, then $v = 2w$ and
+$\legendre{u}{p} = \legendre{D}{p}\legendre{f'^2}{p} = \legendre{D}{p}$, while
+if $p \mid D$, fundamentality gives $p^2 \nmid D$, so $D = pD'$ with $p \nmid D'$
+and $v = 2w + 1$.
 
-\emph{$p$ odd.} Here $q = d = p^{2w} \cdot D f'^2$ and $p \nmid f'^2$.
-(E1) If $p \nmid D$, then $u := D f'^2$ is prime to $p$, $v = 2w$, and
-$\legendre{u}{p} = \legendre{D}{p}\legendre{f'^2}{p} = \legendre{D}{p}$.
-(E2) If $p \mid D$, then $p^2 \nmid D$: if $D \equiv 1 \bmod 4$, $D$ is squarefree; if
-$D = 4D_0$ with $D_0$ squarefree, $p^2 \mid 4D_0$ and $p$ odd would give
-$p^2 \mid D_0$. So $D = pD'$ with $p \nmid D'$, $q = p^{2w+1} \cdot D' f'^2$, and
-$v = 2w + 1$.
-
-\emph{$p = 2$.} Here $f'$ is odd, so $f'^2 \equiv 1 \bmod 8$, and
-$q = d/4 = D\,2^{2w-2} f'^2$.
-(E3) If $D$ is odd, $u := D f'^2$ is odd, $q = 2^{2(w-1)}u$, $v = 2w - 2$ and
-$u \equiv D \bmod 8$.
-If $D$ is even, $D = 4D_0$ with $D_0 \equiv 2$ or $3 \bmod 4$, and
-$q = 2^{2w} \cdot D_0 f'^2$.
-(E4) $D \equiv 4 \bmod 8$ means $D_0 \equiv 3 \bmod 4$; then $u := D_0 f'^2$ is odd,
-$v = 2w$ and $u \equiv 3 \bmod 4$.
-(E5) $D \equiv 0 \bmod 8$ means $D_0 = 2D_1$ with $D_1$ odd; then
-$q = 2^{2w+1} \cdot D_1 f'^2$, $u := D_1 f'^2$ is odd, and $v = 2w + 1$.
+For $p = 2$, $f'$ is odd so $f'^2 \equiv 1 \pmod 8$, and
+$q = d/4 = D\,2^{2w - 2} f'^2$ (using $w \geq 1$). If $D$ is odd, then
+$u := D f'^2$ is odd with $u \equiv D \pmod 8$ and $v = 2w - 2$. If $D$ is even,
+write $D = 4D_0$ with $D_0 \equiv 2$ or $3 \pmod 4$, giving
+$q = 2^{2w} D_0 f'^2$: when $D \equiv 4 \pmod 8$, we have $D_0 \equiv 3 \pmod 4$,
+so $u := D_0 f'^2 \equiv 3 \pmod 4$ and $v = 2w$; when $D \equiv 0 \pmod 8$,
+$D_0 = 2D_1$ with $D_1$ odd, giving $u := D_1 f'^2$ odd and $v = 2w + 1$.
 \end{proof}
 
-We must count the square roots of $q = p^v u_0$ modulo $p^i$. For $i \leq v$ this is
-the count of the zero class. For $i > v$, Lemma~\ref{lem-3-2-6} applies: there is no
-root if $v$ is odd, and if $v = 2r$ is even the answer depends on the unit $u_0$ and
-on the \emph{residual exponent} $i - 2r = i - v$. The reason is that a square root of
-$p^{2r}u$ is $p^r$ times a square root of the unit $u$ modulo $p^{i - 2r}$, and a
-$2$-adic unit has a square root modulo $2$ always, modulo $4$ only if it is
-$\equiv 1 \bmod 4$, and modulo $2^t$ with $t \geq 3$ only if it is $\equiv 1 \bmod 8$.
+We can now evaluate $\rho_d(p^i) = N_i(p^v u_0)$ by reading
+Lemma~\ref{lem-3-2-6} against the five rows above. When $i \leq v$, $q$
+vanishes modulo $p^i$, leaving $p^{\lfloor i/2 \rfloor}$ roots; when $i > v$,
+there are no roots if $v$ is odd, while for even $v$ the count depends on the
+residual exponent $i - v$.
 
 \begin{lemma}[Root-count table]
 \label{thm-3-1-2-root-table}
 \lean{QuadraticOrder.rootCountMod_prime_pow_of_le_valD4, QuadraticOrder.rootCountMod_prime_pow_eq_zero_of_odd_valD4, QuadraticOrder.rootCountMod_prime_pow_eq_zero_of_ne_two_of_inert, QuadraticOrder.rootCountMod_prime_pow_of_ne_two_of_split, QuadraticOrder.rootCountMod_two_pow_valD4_add_one_of_four_mod_eight, QuadraticOrder.rootCountMod_two_pow_eq_zero_of_four_mod_eight, QuadraticOrder.rootCountMod_two_pow_valD4_add_one_of_odd, QuadraticOrder.rootCountMod_two_pow_valD4_add_two_of_odd, QuadraticOrder.rootCountMod_two_pow_eq_zero_of_five_mod_eight, QuadraticOrder.rootCountMod_two_pow_of_one_mod_eight}
 \leanok
 \uses{thm-3-1-2-complete-square, thm-3-1-2-unit-part, lem-3-2-6}
-The root counts $\rho_d(p^i)$ are given by the following table; every pair
-consisting of a case of Lemma~\ref{thm-3-1-2-unit-part} and an $i \geq 0$ is covered
-by exactly one line.
+For every $i \geq 0$ and every case of Lemma~\ref{thm-3-1-2-unit-part}, the
+root count $\rho_d(p^i)$ is given by the unique matching line below:
 \begin{center}
 \begin{tabular}{llll}
 line & range of $i$ & case & $\rho_d(p^i)$\\ \hline
@@ -185,71 +163,48 @@ T9 & $i \geq v + 3$ & $p = 2$, $D \equiv 1 \bmod 8$ & $2^{w+1}$
 
 \begin{proof}
 \uses{thm-3-1-2-complete-square, thm-3-1-2-unit-part, lem-3-2-6}
-Throughout $\rho_d(p^i) = N_i(q)$ (Lemma~\ref{thm-3-1-2-complete-square}), and
-$q = p^{v}u_0$ with $p \nmid u_0$.
+By Lemma~\ref{thm-3-1-2-complete-square}, $\rho_d(p^i) = N_i(q)$ for $i \geq 1$,
+and $\rho_d(p^0) = 1 = p^0$. For $1 \leq i \leq v$, $q \equiv 0 \pmod{p^i}$ so
+Lemma~\ref{lem-3-2-6}(iii) gives line~T1. When $i > v$ and $v$ is odd,
+Lemma~\ref{lem-3-2-6}(ii) gives line~T2.
 
-\emph{Below the valuation (T1).} We have $\rho_d(p^0) = 1$. For $1 \leq i \leq v$,
-$q \equiv 0 \bmod p^i$, so $\rho_d(p^i) = N_i(0) = p^{\lfloor i/2 \rfloor}$ by
-Lemma~\ref{lem-3-2-6}(iii).
-
-\emph{Odd valuation (T2).} If $v = 2r + 1 < i$, then $N_i(p^{2r+1}u_0) = 0$ by
-Lemma~\ref{lem-3-2-6}(ii).
-
-\emph{$p$ odd, $p \nmid D$ (T3, T4).} Here $q = p^{2w}u$ with $2w = v < i$, so
-Lemma~\ref{lem-3-2-6}(i) with $r = w$ gives $2p^w$ if $\legendre{u}{p} = 1$ and $0$
-otherwise; and $\legendre{u}{p} = \legendre{D}{p}$.
-
-\emph{$p = 2$, $D \equiv 4 \bmod 8$ (T5, T6).} Here $q = 2^{2w}u$ with
-$u \equiv 3 \bmod 4$ and $v = 2w$. We apply Lemma~\ref{lem-3-2-6}(i) with $r = w$,
-$s = i$, so that the residual exponent is $s - 2r = i - v$. If $i - v = 1$, the
-count is $2^{r} = 2^{w}$, unconditionally. If $i - v = 2$, a root needs
-$u \equiv 1 \bmod 4$, and if $i - v \geq 3$ it needs $u \equiv 1 \bmod 8$; both
-fail, so the count is $0$.
-
-\emph{$p = 2$, $D$ odd (T7, T8, T9).} Here $q = 2^{2(w-1)}u$ with
-$u \equiv D \bmod 8$ and $v = 2w - 2$. We apply Lemma~\ref{lem-3-2-6}(i) with
-$r = w - 1$, $s = i$; again the residual exponent is $s - 2r = i - v$. If
-$i - v = 1$, the count is $2^{r} = 2^{w-1}$. If $i - v = 2$, then
-$u \equiv D \equiv 1 \bmod 4$ and the count is $2^{r+1} = 2^{w}$. If $i - v \geq 3$,
-the count is $2^{r+2} = 2^{w+1}$ if $D \equiv 1 \bmod 8$ and $0$ if
-$D \equiv 5 \bmod 8$.
-
-We stress that the residual exponent is $i - 2r = i - v$, not $i$. The proof in the
-thesis tests $2k - m \in \{1, 2\}$ where it should test
-$(2k - m) - v \in \{1, 2\}$; it therefore finds the two values of line T7 only when
-$w = 1$, and it misses line T5 altogether.
+For the remaining even-$v$ cases with $i > v$, we apply Lemma~\ref{lem-3-2-6}(i)
+with $r = v/2$ and $s = i$, so the residual exponent is $s - 2r = i - v$. If
+$p$ is odd and $p \nmid D$, then $r = w$ and $\legendre{u}{p} = \legendre{D}{p}$,
+giving lines~T3 and~T4. If $p = 2$ and $D \equiv 4 \pmod 8$, then $v = 2w$,
+$r = w$, and $u \equiv 3 \pmod 4$; hence $i - v = 1$ yields $2^w$ unconditionally
+(line~T5), whereas $i - v \geq 2$ requires $u \equiv 1 \pmod 4$ or
+$\pmod 8$ and yields $0$ (line~T6). Finally, if $p = 2$ and $D$ is odd, then
+$v = 2w - 2$, $r = w - 1$, and $u \equiv D \pmod 8$; since an odd fundamental
+discriminant satisfies $D \equiv 1 \pmod 4$, we obtain $2^{w-1}$ at $i - v = 1$,
+$2^w$ at $i - v = 2$ (line~T7), and for $i - v \geq 3$ either $0$ when
+$D \equiv 5 \pmod 8$ (line~T8) or $2^{w+1}$ when $D \equiv 1 \pmod 8$ (line~T9).
 \end{proof}
 
-The table is organized by the valuation $v$, and $v$ mixes two things: the
-conductor, which contributes $2w$, and the fundamental discriminant, which
-contributes $v_p(D)$, shifted by $-2$ when $p = 2$. The root counts depend on the
-two separately, and one can see how before reading the table. Put
-$\omega := (D + \sqrt D)/2$, so that $\tau = f\omega + c$ with the integer
-$c = Df(f-1)/2$. In the variable $X := x - c$,
+Looking at the table above, the threshold $v$ looks awkward because it mixes
+the conductor contribution $2w$ with $v_p(D)$ (and shifts by $-2$ when $p = 2$).
+Heuristically, the true threshold ought to be $2w$ for every prime $p$: writing
+$\omega := (D + \sqrt D)/2$ and $\tau = f\omega + c$ with $c = Df(f - 1)/2$,
+the shifted polynomial in $X := x - c$ is
 \[
-g(x) = (X - f\omega)(X - f\bar\omega) = X^2 - Df\,X + f^2\,\frac{D^2 - D}{4},
+g(x) = X^2 - Df\,X + f^2\,\frac{D^2 - D}{4}.
 \]
-and $f = p^w f'$ is divisible by exactly $p^w$. As long as the modulus $p^i$ is at
-most $p^{2w}$, the last two terms never matter: they are divisible by a higher power
-of $p$ than $X^2$ is, unless all three terms vanish modulo $p^i$. So $g$ behaves
-like $X^2$, and the count is that of the zero class. Beyond $p^{2w}$ a root must
-have $X = p^w y$, and then
-$g(x) = p^{2w}\bigl(y^2 - Df'\,y + f'^2\,\tfrac{D^2 - D}{4}\bigr)$. Up to the unit
-$f'$, the second factor is the minimal polynomial of $\omega$, whose roots modulo
-powers of $p$ see only the splitting of $p$ in $\mathcal{O}_K$
-(Proposition~\ref{prop-3-1-1-roots}), and each of them accounts for $p^w$ roots of
-$g$. We therefore expect the root counts to depend on $i$ only through its position
-relative to $2w$, and on $p$ only through its splitting type, with no special role
-for $p = 2$. The following corollary says exactly this. Its proof does not use the
-heuristic; it substitutes the values of $v$ into the table.
+Modulo $p^i$ with $i \leq 2w$, the terms divisible by $f$ or $f^2$ behave
+negligibly compared to $X^2$ unless $X$ is already divisible by $p^{\lceil i/2 \rceil}$,
+leaving $p^{\lfloor i/2 \rfloor}$ roots; beyond $p^{2w}$, a root forces
+$X = p^w y$, and factoring out $p^{2w}$ leaves the minimal polynomial of
+$\omega$ (up to the unit $f'$), whose roots depend only on the splitting of $p$
+in $\mathcal{O}_K$. To make this precise without repeating the heuristic, we
+simply substitute the values of $v$ from Lemma~\ref{thm-3-1-2-unit-part} into
+the root-count table, and the $p = 2$ shifts cancel out completely.
 
 \begin{corollary}[$p$-uniform root counts]
 \label{thm-3-1-2-uniform}
 \lean{QuadraticOrder.RootTable.up_to_threshold, QuadraticOrder.RootTable.Ramified.at_threshold_succ, QuadraticOrder.RootTable.Ramified.above, QuadraticOrder.RootTable.Inert.above, QuadraticOrder.RootTable.Split.above}
 \leanok
 \uses{thm-3-1-2-root-table, thm-3-1-2-unit-part}
-For every prime $p \mid f$, with $w = v_p(f)$, the root count $\rho_d(p^i)$ is given
-by the following table.
+For every prime $p \mid f$ with $w = v_p(f)$, the root count $\rho_d(p^i)$ is
+independent of $p = 2$ versus $p$ odd:
 \begin{center}
 \begin{tabular}{llll}
  & $i \leq 2w$ & $i = 2w + 1$ & $i \geq 2w + 2$\\ \hline
@@ -258,32 +213,23 @@ $p$ inert, $\legendre{D}{p} = -1$ & $p^{\lfloor i/2 \rfloor}$ & $0$ & $0$\\
 $p$ split, $\legendre{D}{p} = 1$ & $p^{\lfloor i/2 \rfloor}$ & $2p^{w}$ & $2p^{w}$
 \end{tabular}
 \end{center}
-The table is the same for $p = 2$ and for $p$ odd.
 \end{corollary}
 
 \begin{proof}
 \uses{thm-3-1-2-root-table, thm-3-1-2-unit-part}
-We go through the cases of Lemma~\ref{thm-3-1-2-unit-part} and read
-Lemma~\ref{thm-3-1-2-root-table}.
+For $i \leq 2w$, every case with $v \geq 2w$ falls under line~T1 of
+Lemma~\ref{thm-3-1-2-root-table}; in the lone remaining case ($p = 2$ and $D$
+odd, where $v = 2w - 2$), line~T1 covers $i \leq 2w - 2$, while line~T7 gives
+$2^{w-1} = 2^{\lfloor (2w-1)/2 \rfloor}$ at $i = 2w - 1$ and
+$2^w = 2^{\lfloor 2w/2 \rfloor}$ at $i = 2w$.
 
-\emph{Up to the threshold (U0): $\rho_d(p^i) = p^{\lfloor i/2 \rfloor}$ for
-$i \leq 2w$.} In every case except $p = 2$ with $D$ odd we have $v \geq 2w \geq i$,
-and line T1 applies. When $p = 2$ and $D$ is odd, $v = 2w - 2$: for $i \leq 2w - 2$
-line T1 applies again; for $i = 2w - 1 = v + 1$ and for $i = 2w = v + 2$ the two
-values of line T7 are $2^{w-1} = 2^{\lfloor (2w-1)/2 \rfloor}$ and $2^{w}$.
-
-\emph{Ramified (U1).} If $v = 2w + 1$ (cases (E2) and (E5)), then
-$\rho_d(p^{2w + 1}) = p^{w}$ by line T1, and $\rho_d(p^i) = 0$ for $i \geq 2w + 2$
-by line T2. If $p = 2$ and $D \equiv 4 \bmod 8$, then $v = 2w$, so
-$\rho_d(2^{2w + 1}) = 2^{w}$ by line T5 and $\rho_d(2^i) = 0$ for
-$i \geq 2w + 2 = v + 2$ by line T6.
-
-\emph{Inert (U2).} If $p$ is odd, this is line T3. If $p = 2$, then
-$D \equiv 5 \bmod 8$ and $i \geq 2w + 1 = v + 3$, and line T8 applies.
-
-\emph{Split (U3).} If $p$ is odd, this is line T4. If $p = 2$, then
-$D \equiv 1 \bmod 8$ and $i \geq 2w + 1 = v + 3$, so line T9 gives
-$2^{w+1} = 2 \cdot 2^{w}$.
+For $i \geq 2w + 1$, we check the three splitting types. If $p$ is ramified
+and $v = 2w + 1$ (cases (E2) and (E5)), line~T1 gives $\rho_d(p^{2w+1}) = p^w$
+and line~T2 gives $0$ for $i \geq 2w + 2$; if $p = 2$ and $D \equiv 4 \pmod 8$,
+then $v = 2w$, so line~T5 gives $\rho_d(2^{2w+1}) = 2^w$ and line~T6 gives $0$
+for $i \geq 2w + 2$. If $p$ is inert, line~T3 (for odd $p$, $v = 2w$) and
+line~T8 (for $p = 2$, $v = 2w - 2$, so $i \geq v + 3$) give $0$. If $p$ is
+split, line~T4 (for odd $p$) and line~T9 (for $p = 2$) give $2p^w$.
 \end{proof}
 
 \begin{theorem}[Ideals of norm $p^m$ in $\mathcal{O}_d$, $p \mid f$; corrected Theorem 3.1.2]
@@ -291,123 +237,85 @@ $2^{w+1} = 2 \cdot 2^{w}$.
 \lean{QuadraticOrder.idealCount_prime_pow_of_le, QuadraticOrder.idealCount_prime_pow_ramified, QuadraticOrder.idealCount_prime_pow_inert, QuadraticOrder.idealCount_prime_pow_split}
 \leanok
 \uses{notation, infra-index, thm-3-1-2-reindex, thm-3-1-2-root-table, thm-3-1-2-uniform, thm-3-1-2-unit-part}
-Let $D < 0$ be a fundamental discriminant, $K = \mathbb{Q}(\sqrt D)$ with maximal
-order $\mathcal{O}_K = \mathbb{Z}[(D + \sqrt D)/2]$, let $f \geq 1$ and
-$d := D f^2$, and let $\mathcal{O}_d = \mathbb{Z}[\tau]$, $\tau := (d + \sqrt d)/2$,
-be the order of discriminant $d$ and conductor $f$, so that
-$\mathcal{O}_d \cong \mathbb{Z}[x]/(g)$ with
-$g(x) := x^2 - d\,x + \tfrac{d^2 - d}{4}$. Write
-$[\mathcal{O}_d : \mathfrak a]$ for the (finite) index of a nonzero ideal
-$\mathfrak a \subseteq \mathcal{O}_d$, i.e.\ its norm.
-
-Let $p$ be a prime with $p \mid f$, set $w := v_p(f) \geq 1$, let $m \geq 0$, and
-let $\varepsilon := 1$ if $m$ is even and $\varepsilon := 0$ if $m$ is odd. Define
-\[
-v := v_p(d/4) :=
-\begin{cases}
-v_p(d) & p \text{ odd},\\
-v_2(d) - 2 & p = 2 \quad (\text{legitimate: } 2 \mid f \Rightarrow 4 \mid d),
-\end{cases}
-\qquad\text{so } v =
-\begin{cases}
-v_p(D) + 2w & p \text{ odd},\\
-v_2(D) + 2w - 2 & p = 2.
-\end{cases}
-\]
-Then the number
-$r_d(p^m) = \#\{\mathfrak a \subseteq \mathcal{O}_d : [\mathcal{O}_d : \mathfrak a] = p^m\}$
-of ideals of norm $p^m$ in $\mathcal{O}_d$ (invertible or not) is given as follows.
+Let $D < 0$ be a fundamental discriminant, $f \geq 1$, and $d := Df^2$, and
+let $\mathcal{O}_d = \mathbb{Z}[\tau]$ be the order of discriminant $d$. Fix a
+rational prime $p \mid f$ with $w := v_p(f) \geq 1$, an integer $m \geq 0$, and
+put $\varepsilon := 1$ if $m$ is even and $0$ if $m$ is odd, and
+$v := v_p(d/4)$. Then the number
+$r_d(p^m) = \#\{\mathfrak{a} \subseteq \mathcal{O}_d : [\mathcal{O}_d : \mathfrak{a}] = p^m\}$
+of all ideals of norm $p^m$ in $\mathcal{O}_d$ is as follows:
 \begin{itemize}
-\item If $v \geq m$:
+\item if $v \geq m$, then
 \[
 r_d(p^m)
 = \sum_{i=0}^{\lfloor m/2 \rfloor} p^i
-= \frac{p^{\lfloor m/2 \rfloor + 1} - 1}{p - 1}.
+= \frac{p^{\lfloor m/2 \rfloor + 1} - 1}{p - 1};
 \]
-\item If $v < m$:
+\item if $v < m$, then uniformly for every prime $p$ (including $p = 2$),
 \[
 r_d(p^m)
 = \begin{cases}
-\displaystyle\sum_{i=0}^{w} p^i
-  & p \text{ ramified in } \mathcal{O}_K \ (p \mid D),\\[2ex]
-\displaystyle\sum_{i=0}^{w + \varepsilon - 1} p^i
-  & p \text{ inert in } \mathcal{O}_K,\\[2ex]
+\displaystyle\sum_{i=0}^{w} p^i = \frac{p^{w+1} - 1}{p - 1}
+  & \text{if } p \text{ ramifies in } \mathcal{O}_K \ (p \mid D),\\[2ex]
+\displaystyle\sum_{i=0}^{w + \varepsilon - 1} p^i = \frac{p^{w + \varepsilon} - 1}{p - 1}
+  & \text{if } p \text{ is inert in } \mathcal{O}_K,\\[2ex]
 \displaystyle\sum_{i=0}^{w + \varepsilon - 1} p^i + p^w\,(m + 1 - 2w - \varepsilon)
-  & p \text{ split in } \mathcal{O}_K.
+  & \text{if } p \text{ splits in } \mathcal{O}_K.
 \end{cases}
 \]
 \end{itemize}
-The statement is uniform in $p$: there is no separate display for $p = 2$.
 \end{theorem}
 
 \begin{proof}
 \uses{thm-3-1-2-reindex, thm-3-1-2-root-table, thm-3-1-2-uniform, thm-3-1-2-unit-part}
 By Lemma~\ref{thm-3-1-2-reindex},
-$r_d(p^m) = \sum_{j=0}^{\lfloor m/2 \rfloor} \rho_d(p^{\mu + 2j})$ and
-$\lfloor (\mu + 2j)/2 \rfloor = j$.
+$r_d(p^m) = \sum_{j=0}^{\lfloor m/2 \rfloor} \rho_d(p^{\mu + 2j})$ with
+$\lfloor (\mu + 2j)/2 \rfloor = j$. When $v \geq m$, every index in the sum
+satisfies $\mu + 2j \leq m \leq v$, so line~T1 of
+Lemma~\ref{thm-3-1-2-root-table} gives $r_d(p^m) = \sum_{j=0}^{\lfloor m/2 \rfloor} p^j$.
 
-\emph{The case $v \geq m$.} Every index satisfies $\mu + 2j \leq m \leq v$, so by
-line T1 of Lemma~\ref{thm-3-1-2-root-table},
-$r_d(p^m) = \sum_{j=0}^{\lfloor m/2 \rfloor} p^{j}$. (This covers $m = 0$.)
-
-\emph{The case $v < m$.} By Lemma~\ref{thm-3-1-2-unit-part}, $m > v \geq 2w - 2$, so
-$m \geq 2w - 1$, and $m \geq 2w + 1$ if $p$ is ramified. By
-Corollary~\ref{thm-3-1-2-uniform}, the summands form a geometric block up to the
-threshold, followed by a constant tail: in each case below there are
-$J \leq \lfloor m/2 \rfloor + 1$ and a constant $c$ with
-$\rho_d(p^{\mu + 2j}) = p^{j}$ for $j < J$ and $\rho_d(p^{\mu + 2j}) = c$ for
-$J \leq j \leq \lfloor m/2 \rfloor$, whence
+Suppose now that $v < m$. By Lemma~\ref{thm-3-1-2-unit-part}, we have
+$m > v \geq 2w - 2$, so $m \geq 2w - 1$, and $m \geq 2w + 1$ whenever $p$ is
+ramified. Corollary~\ref{thm-3-1-2-uniform} shows that in each splitting type,
+the summands $\rho_d(p^{\mu + 2j})$ follow the geometric progression $p^j$ for
+$j < J$ and stabilize at a constant value $c$ for $J \leq j \leq \lfloor m/2 \rfloor$,
+for a suitable cutoff $J \leq \lfloor m/2 \rfloor + 1$:
 \[
-r_d(p^m) = \sum_{j=0}^{J-1} p^{j} + \bigl(\lfloor m/2 \rfloor + 1 - J\bigr)\,c . \tag{$\dagger$}
+r_d(p^m) = \sum_{j=0}^{J-1} p^j + \bigl(\lfloor m/2 \rfloor + 1 - J\bigr)\,c.
 \]
-It remains to find $J$ and $c$ in the three cases.
-
-\emph{Ramified.} We take $J = w + 1$ and $c = 0$. Let $j \leq w$. If
-$\mu + 2j \leq 2w$, then $\rho_d(p^{\mu + 2j}) = p^{j}$ by the first column of the
-corollary; otherwise $\mu + 2j = 2w + 1$, $j = w$, and
-$\rho_d(p^{2w + 1}) = p^{w}$ by the ramified row. For $j \geq w + 1$ we have
-$\mu + 2j \geq 2w + 2$, and the root count is $0$ by the ramified row. Finally
-$w + 1 \leq \lfloor m/2 \rfloor + 1$, since $m \geq 2w + 1$. Hence
-$r_d(p^m) = \sum_{j=0}^{w} p^{j}$. (For $p = 2$, $D \equiv 4 \bmod 8$ and $m$ odd,
-the top term $j = w$ is the one supplied by line T5; it is missing from the count
-printed in the thesis.)
-
-\emph{Inert.} We take $J = w + \varepsilon$ and $c = 0$. For $j < w + \varepsilon$,
-i.e.\ $j \leq w - \mu$, we have $\mu + 2j \leq 2w - \mu \leq 2w$, so
-$\rho_d(p^{\mu + 2j}) = p^{j}$ by the first column. For $j \geq w + \varepsilon$ we
-have $\mu + 2j \geq \mu + 2w + 2\varepsilon = 2w + 1 + \varepsilon > 2w$, and the
-root count is $0$ by the inert row. And
-$w + \varepsilon \leq \lfloor m/2 \rfloor + 1$: for $m$ odd,
-$\lfloor m/2 \rfloor \geq w - 1$; for $m$ even, $m \geq 2w - 1$ gives $m \geq 2w$.
-Hence $r_d(p^m) = \sum_{j=0}^{w + \varepsilon - 1} p^{j}$. (For $p = 2$ the top term
-of this sum is the one supplied by line T7; the thesis has it only for $w = 1$.)
-
-\emph{Split.} We take $J = w + \varepsilon$ again, and $c = 2p^{w}$: the block
-$j < w + \varepsilon$ is as in the inert case, and for $j \geq w + \varepsilon$ the
-root count is $2p^{w}$ by the split row. The number of such $j$ is
-$T := \lfloor m/2 \rfloor + 1 - w - \varepsilon \geq 0$, and
-$2T = m + 1 - 2w - \varepsilon$ (for $m$ even, $2T = m - 2w$; for $m$ odd,
-$2T = m + 1 - 2w$). Hence
-\[
-r_d(p^m) = \sum_{j=0}^{w+\varepsilon-1} p^{j} + T \cdot 2p^{w}
-= \sum_{j=0}^{w+\varepsilon-1} p^{j} + p^{w}(m + 1 - 2w - \varepsilon).
-\]
+We read off $J$ and $c$ from Corollary~\ref{thm-3-1-2-uniform} in the three cases:
+\begin{itemize}
+\item If $p$ is ramified, take $J = w + 1$ and $c = 0$. For $j \leq w$, either
+  $\mu + 2j \leq 2w$ (giving $p^j$) or $\mu + 2j = 2w + 1$ with $j = w$
+  (giving $\rho_d(p^{2w+1}) = p^w$); for $j \geq w + 1$, $\mu + 2j \geq 2w + 2$
+  and $\rho_d = 0$. Since $m \geq 2w + 1$, we have $w + 1 \leq \lfloor m/2 \rfloor + 1$,
+  yielding $r_d(p^m) = \sum_{j=0}^{w} p^j$.
+\item If $p$ is inert, take $J = w + \varepsilon$ and $c = 0$. Since
+  $j < w + \varepsilon$ is equivalent to $j \leq w - \mu$, we have
+  $\mu + 2j \leq 2w - \mu \leq 2w$ for $j < J$ (giving $p^j$), and
+  $\mu + 2j \geq 2w + 1 + \varepsilon > 2w$ for $j \geq J$ (giving $0$).
+  Moreover, $m \geq 2w - 1$ ensures $w + \varepsilon \leq \lfloor m/2 \rfloor + 1$
+  for both parities of $m$, leaving $r_d(p^m) = \sum_{j=0}^{w + \varepsilon - 1} p^j$.
+\item If $p$ splits, take $J = w + \varepsilon$ and $c = 2p^w$: the block
+  $j < J$ behaves identically to the inert case, while each of the
+  $T := \lfloor m/2 \rfloor + 1 - w - \varepsilon \ge 0$ remaining indices
+  contributes $2p^w$. Checking $m$ even ($\varepsilon = 1$) and $m$ odd
+  ($\varepsilon = 0$) gives $2T = m + 1 - 2w - \varepsilon$, so
+  $T \cdot 2p^w = p^w(m + 1 - 2w - \varepsilon)$, completing the proof.
+\end{itemize}
 \end{proof}
 
-\paragraph{Corrections to the thesis.} The theorem above corrects Theorem~3.1.2 of
-the thesis in its $2$-adic cases. When $2$ is inert and $w \geq 2$, the thesis
-prints the count $2^{w-1+\varepsilon} - 1$; the correct count is
-$2^{w+\varepsilon} - 1$, for all $w \geq 1$. When $2$ is ramified with
-$D \equiv 4 \bmod 8$, the thesis prints $2^{w+\varepsilon} - 1$; the correct count
-is $2^{w+1} - 1$, for both parities of $m$. With these two corrections the five-case
-$2$-adic display of the thesis coincides with its odd-$p$ formulas evaluated at
-$p = 2$, and the two displays merge into the single $p$-uniform statement above.
-The printed counts fail in the following examples, where the ideals have been
-enumerated explicitly: for $d = -16$ and $m = 3$ there are $3$ ideals, namely
-$(4, 2\tau)$, $(8, \tau - 2)$ and $(8, \tau - 6)$, against the printed $1$; for
-$d = -48$ there are $3$ ideals of norm $2^3$ and $7$ of norm $2^4$, against the
-printed $1$ and $3$; and for $d = -192$ there are $7$ ideals of norm $2^5$, against
-the printed $3$. The thesis organizes the sum by the threshold $\kappa = (v + m)/2$
-into a geometric block, a boundary term and a tail; the proof above replaces this
-by the $p$-uniform table of Corollary~\ref{thm-3-1-2-uniform}. The comparison of
-the two organizations is tabulated in \texttt{proofs/thm-3-1-2.md}, Remark~5.
+\begin{remark}[Corrections to the $2$-adic display in the thesis]
+In~\S3.1 of the thesis, Theorem~3.1.2 prints a separate five-case display for
+$p = 2$. Two of those branches are slightly off because the proof in~\S3.3
+applies Lemma~\ref{lem-3-2-6}(i) testing whether $2k - m \in \{1, 2\}$ rather
+than whether the residual exponent $(2k - m) - v$ lies in $\{1, 2\}$. When $2$
+is inert with $w \geq 2$ ($v = 2w - 2$), this drops the boundary term from
+line~T7, giving $2^{w-1+\varepsilon} - 1$ instead of $2^{w+\varepsilon} - 1$
+(for instance, $d = -48$ has $3$ ideals of norm $8$ and $7$ of norm $16$, not
+$1$ and $3$). Similarly, when $D \equiv 4 \pmod 8$ and $m$ is odd ($v = 2w$),
+it drops line~T5, giving $2^w - 1$ instead of $2^{w+1} - 1$ (for $d = -16$ and
+$m = 3$, the three ideals $(4, 2\tau)$, $(8, \tau - 2)$, and $(8, \tau - 6)$
+already outnumber $1$). Once those boundary terms are restored, the $2$-adic
+formulas agree completely with the odd-$p$ formulas evaluated at $p = 2$.
+\end{remark}

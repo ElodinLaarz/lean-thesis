@@ -1,28 +1,15 @@
-% infra-glue — Glue: counts for arbitrary norm n (beyond the thesis)
-%
-% Prose twin: proofs/infra-glue.md. Ground truth for the per-prime inputs is
-% ERRATA.md (E4 corrected Thm 3.1.2, E5 corrected Cor 3.1.3). Nothing in this
-% file is stated in the thesis itself: the thesis counts only prime-power norms.
-%
-% Route R4 of WORKPLAN.md: the transfer to the maximal order (Theorem
-% infra-glue-coprime) is proved by a bijection of ROOTS of the defining
-% polynomials modulo N, not by an ideal correspondence. The classical
-% extension-contraction correspondence is recorded in the remark
-% infra-glue-classical and is not used.
-%
-% Standing notation (restated from \ref{notation}): $d < 0$, $d \equiv 0, 1
-% \pmod 4$, $d = Df^2$ with $D$ fundamental and $f \geq 1$ the conductor;
-% $K = \mathbb{Q}(\sqrt d)$; $\tau_d = (d + \sqrt d)/2$; $\mathcal{O}_d =
-% \mathbb{Z}[\tau_d] = \mathbb{Z} + f\mathcal{O}_K$; $\mathcal{O}_K =
-% \mathcal{O}_D$ the maximal order. The norm of a nonzero ideal is the index
-% $N(\mathfrak{a}) = [\mathcal{O}_d : \mathfrak{a}]$. We write
-% $r_d(n)$ (resp.\ $r_d^{\times}(n)$) for the number of ideals (resp.\
-% invertible ideals) of index $n$ in $\mathcal{O}_d$, and $r_D(n)$ for the
-% count in $\mathcal{O}_K$; $w = v_p(f)$; $v = v_p(d/4)$ means $v_p(d)$ for
-% odd $p$ and $v_2(d) - 2$ for $p = 2$; $\varepsilon(m) = 1$ if $m$ is even,
-% $0$ if $m$ is odd (thesis convention); split/inert/ramified always refers to
-% the behavior of $p$ in $\mathcal{O}_K$, i.e.\ to the Kronecker symbol
-% $\chi_D(p)$.
+% infra-glue -- Glue: ideal counts for arbitrary norm n (beyond the thesis)
+
+Chapter~3 of the thesis counts ideals of prime-power norm: in the maximal order
+for every prime (Proposition~\ref{prop-3-1-1}), and in $\mathcal{O}_d$ at primes
+dividing the conductor (Theorem~\ref{thm-3-1-2} and Corollary~\ref{cor-3-1-3}).
+Because Question~3.0.1 asks about ideals of arbitrary composite norm $N$, we
+assemble those prime-power counts here into multiplicative formulas for $r_d(n)$
+and $r_d^{\times}(n)$. Even though ideal index fails to be multiplicative for
+non-invertible ideals in $\mathcal{O}_d$, the Chinese remainder theorem still
+factors the ideal counts across coprime norms, and away from the conductor an
+elementary affine shift on polynomial roots identifies the counts in
+$\mathcal{O}_d$ with those in the maximal order $\mathcal{O}_K$.
 
 \begin{lemma}[Prime-power factorization of the total count]
   \label{infra-glue-primary-total}
@@ -31,8 +18,9 @@
   \leanok
   \uses{notation, infra-index, infra-index-count}
   Let $d$ be any integer, $\mathcal{O} = \mathbb{Z}[x]/(g_d)$ with
-  $g_d(x) = x^2 - dx + \lfloor (d^2 - d)/4 \rfloor$, and let $r_d(n)$ be the number of
-  ideals of $\mathcal{O}$ of index $n$. Then $r_d(1) = 1$, and for every $n \geq 1$
+  $g_d(x) = x^2 - dx + \lfloor (d^2 - d)/4 \rfloor$, and let $r_d(n)$ be the
+  number of ideals of $\mathcal{O}$ of index $n$. Then $r_d(1) = 1$, and for
+  every $n \geq 1$,
   \[
     r_d(n) = \prod_{p \mid n} r_d\bigl(p^{v_p(n)}\bigr).
   \]
@@ -40,15 +28,14 @@
 
 \begin{proof}
   \uses{infra-index, infra-index-count}
-  An ideal has index $1$ iff its quotient has exactly one element, i.e.\ iff it is
-  $\mathcal{O}$; so $r_d(1) = 1$. By Theorem~\ref{infra-index-count},
-  $r_d(n_1n_2) = r_d(n_1)\,r_d(n_2)$ for coprime $n_1, n_2 \geq 1$. The product formula
-  follows by induction on the number of distinct primes dividing $n$: for $p \mid n$
-  write $n = p^{v_p(n)}n'$ with $p \nmid n'$ and apply the induction hypothesis to $n'$.
-  No hypothesis on $d$ is used.
+  The only ideal of index $1$ is $\mathcal{O}$ itself, so $r_d(1) = 1$. By
+  Theorem~\ref{infra-index-count}, $r_d(n_1 n_2) = r_d(n_1)\,r_d(n_2)$ whenever
+  $\gcd(n_1, n_2) = 1$. Inducting on the number of distinct primes dividing $n$
+  (splitting off $p^{v_p(n)}$ for one prime $p \mid n$) yields the product
+  formula.
 \end{proof}
 
-\begin{lemma}[Prime-power factorization of the invertible count, as formalized]
+\begin{lemma}[Prime-power factorization of the invertible count]
   \label{infra-glue-primary-inv}
   \lean{QuadraticOrder.invertibleIdealCount_one,
         QuadraticOrder.isInvertibleIdeal_iff_sup_span_natCast,
@@ -57,17 +44,17 @@
   \leanok
   \uses{notation, infra-index, infra-index-split, infra-invertibility-def,
     infra-invertibility-witness}
-  Let $d$ be an integer for which $\mathcal{O} = \mathcal{O}_d$ is an integral domain
-  (for instance an imaginary quadratic discriminant), and let $r_d^{\times}(n)$ be the
-  number of invertible ideals of index $n$, invertibility being taken in the
-  fraction-free sense of Definition~\ref{infra-invertibility-def}.
+  Let $d$ be an integer for which $\mathcal{O} = \mathcal{O}_d$ is an integral
+  domain (for instance, an imaginary quadratic discriminant), and let
+  $r_d^{\times}(n)$ be the number of invertible ideals of index $n$.
   \begin{enumerate}
-    \item[(U$^\times$)] $r_d^{\times}(1) = 1$ (this holds for every $d$).
-    \item[(I)] If $n_1, n_2$ are coprime and $\mathfrak{a}$ has index $n_1n_2$, then
-      $\mathfrak{a}$ is invertible if and only if both
-      $\mathfrak{a} + n_1\mathcal{O}$ and $\mathfrak{a} + n_2\mathcal{O}$ are.
-    \item[(M$^\times$)] $r_d^{\times}(n_1n_2) = r_d^{\times}(n_1)\,r_d^{\times}(n_2)$ for
-      coprime $n_1, n_2 \geq 1$.
+    \item[(U$^\times$)] $r_d^{\times}(1) = 1$.
+    \item[(I)] If $n_1, n_2 \geq 1$ are coprime and $\mathfrak{a}$ has index
+      $n_1 n_2$, then $\mathfrak{a}$ is invertible if and only if both
+      $\mathfrak{a} + n_1\mathcal{O}$ and $\mathfrak{a} + n_2\mathcal{O}$ are
+      invertible.
+    \item[(M$^\times$)] $r_d^{\times}(n_1 n_2) = r_d^{\times}(n_1)\,r_d^{\times}(n_2)$
+      for coprime $n_1, n_2 \geq 1$.
   \end{enumerate}
   Consequently, for every $n \geq 1$,
   \[
@@ -77,28 +64,23 @@
 
 \begin{proof}
   \uses{infra-index-split, infra-invertibility-witness, infra-glue-primary-total}
-  (U$^\times$) The only ideal of index $1$ is $\mathcal{O}$
-  (Lemma~\ref{infra-glue-primary-total}), and $\mathcal{O} = 1\cdot\mathcal{O}$ is
-  invertible.
-  (I) By Proposition~\ref{infra-index-split}(a),
-  $\mathfrak{a} = (\mathfrak{a} + n_1\mathcal{O})(\mathfrak{a} + n_2\mathcal{O})$, and in a
-  domain a product of two ideals is invertible if and only if both factors are
-  (Proposition~\ref{infra-invertibility-witness}(d)).
-  (M$^\times$) By (I), the two-factor bijection of
-  Proposition~\ref{infra-index-split} restricts to a bijection between the invertible
-  ideals of index $n_1n_2$ and the pairs of invertible ideals of indices $n_1$ and $n_2$.
-  The product formula follows from (M$^\times$) and (U$^\times$) by the induction on the
-  number of distinct primes dividing $n$ used for
-  Lemma~\ref{infra-glue-primary-total}.
+  The unit ideal $\mathcal{O}$ is invertible, giving~(U$^\times$). For~(I),
+  Proposition~\ref{infra-index-split} factors
+  $\mathfrak{a} = (\mathfrak{a} + n_1\mathcal{O})(\mathfrak{a} + n_2\mathcal{O})$,
+  and in an integral domain a product of two ideals is invertible if and only
+  if both factors are (Proposition~\ref{infra-invertibility-witness}). Hence the
+  two-factor bijection of Proposition~\ref{infra-index-split} restricts to
+  invertible ideals, proving~(M$^\times$), and induction on the number of
+  distinct prime divisors of $n$ yields the product formula.
 \end{proof}
 
-\begin{proposition}[Prime-power factorization of ideal counts]
+\begin{proposition}[Primary-component bijection for ideal counts]
   \label{infra-glue-primary}
   \lean{QuadraticOrder.invertibleIdealCount_eq_prod_primeFactors}
   \leanok
   \uses{notation, infra-index, infra-glue-primary-total, infra-glue-primary-inv}
   Let $d$ be an imaginary quadratic discriminant, $\mathcal{O} = \mathcal{O}_d$,
-  and $n \geq 1$. Sending an ideal to its family of primary components is a
+  and $n \geq 1$. Sending an ideal to its primary components induces a
   bijection
   \[
     \{\mathfrak{a} \subseteq \mathcal{O} : [\mathcal{O} : \mathfrak{a}] = n\}
@@ -107,90 +89,55 @@
     \{\mathfrak{b} \subseteq \mathcal{O} : [\mathcal{O} : \mathfrak{b}] = p^{v_p(n)}\},
   \]
   under which $\mathfrak{a}$ is invertible if and only if every component is
-  invertible. Consequently
+  invertible. Consequently,
   \[
     r_d(n) = \prod_{p \mid n} r_d\bigl(p^{v_p(n)}\bigr),
     \qquad
     r_d^{\times}(n) = \prod_{p \mid n} r_d^{\times}\bigl(p^{v_p(n)}\bigr).
   \]
-  (The first formula is Lemma~\ref{infra-glue-primary-total}, which is how it is
-  formalized; the Lean declaration attached to this proposition is the second, and it is
-  formalized as in Lemma~\ref{infra-glue-primary-inv}, through the two-factor bijection.
-  The multi-component bijection displayed above is proved below in prose only.)
 \end{proposition}
 
 \begin{proof}
   \uses{notation, infra-index}
-  We use the following index facts from the index layer, each elementary:
-  (0.1) an ideal of finite index $N$ contains $N$ (Lagrange in
-  $\mathcal{O}/\mathfrak{a}$);
-  (0.2) if $\mathfrak{b} \subseteq \mathfrak{c}$ then
-  $[\mathcal{O} : \mathfrak{c}] \mid [\mathcal{O} : \mathfrak{b}]$;
-  (0.3) ideals of coprime finite indices are comaximal (by (0.2), the index of
-  the sum divides both indices);
-  (0.4) $[\mathcal{O} : \mathfrak{b}\mathfrak{c}]$ is finite and divides
-  $N_{\mathfrak{b}}^2 N_{\mathfrak{c}}$, since
-  $N_{\mathfrak{b}}\mathfrak{c} \subseteq \mathfrak{b}\mathfrak{c}$ by (0.1)
-  and $[\mathcal{O} : N_{\mathfrak{b}}\mathfrak{c}] =
-  N_{\mathfrak{b}}^2 N_{\mathfrak{c}}$;
-  (0.5) comaximal ideals satisfy
-  $\mathfrak{b} \cap \mathfrak{c} = \mathfrak{b}\mathfrak{c}$
-  (write $1 = b + c$ and expand $x = xb + xc$);
-  (0.6) the Chinese remainder theorem for finitely many pairwise comaximal
-  ideals.
+  Let $\mathfrak{a} \subseteq \mathcal{O}$ have index $n$, and write
+  $M := \mathcal{O}/\mathfrak{a}$. As a finite abelian group, $M$ splits into
+  its $p$-primary components $M = \bigoplus_{p \mid n} M_p$ with
+  $|M_p| = p^{v_p(n)}$. Because multiplication by any $y \in \mathcal{O}$
+  commutes with multiplication by $p^k$, each $M_p$ is an $\mathcal{O}$-submodule,
+  so the projections $\pi_p \colon M \to M_p$ are $\mathcal{O}$-linear. Setting
+  $\mathfrak{a}_p := \ker(\mathcal{O} \twoheadrightarrow M \xrightarrow{\pi_p} M_p)$
+  gives ideals with $[\mathcal{O} : \mathfrak{a}_p] = p^{v_p(n)}$ and
+  $\bigcap_{p \mid n} \mathfrak{a}_p = \mathfrak{a}$. Conversely, ideals
+  $\mathfrak{b}_p$ of pairwise coprime indices $p^{v_p(n)}$ are pairwise
+  comaximal (any common containment would give a common index divisor), so by
+  the Chinese remainder theorem $\mathfrak{b} := \bigcap_{p \mid n} \mathfrak{b}_p$
+  satisfies $\mathcal{O}/\mathfrak{b} \cong \prod_{p \mid n} \mathcal{O}/\mathfrak{b}_p$
+  of index $n$, whose $p$-primary component recovers $\mathfrak{b}_p$.
 
-  \emph{Components.} Let $[\mathcal{O} : \mathfrak{a}] = n$ and
-  $M := \mathcal{O}/\mathfrak{a}$, a finite $\mathcal{O}$-module of cardinality
-  $n$. As a finite abelian group, $M = \bigoplus_{p \mid n} M_p$ with $M_p$ the
-  $p$-primary component, of order $p^{v_p(n)}$. Each $M_p$ is an
-  $\mathcal{O}$-submodule: multiplication by $y \in \mathcal{O}$ is an additive
-  endomorphism, and $p^k x = 0$ implies $p^k(yx) = y(p^k x) = 0$. Hence the
-  projections $\pi_p : M \to M_p$ are $\mathcal{O}$-linear, and
-  \[
-    \mathfrak{a}_p := \ker\bigl(\mathcal{O} \twoheadrightarrow M
-      \xrightarrow{\pi_p} M_p\bigr)
-  \]
-  is an ideal containing $\mathfrak{a}$ with
-  $\mathcal{O}/\mathfrak{a}_p \cong M_p$, so
-  $[\mathcal{O} : \mathfrak{a}_p] = p^{v_p(n)}$; and
-  $\bigcap_{p \mid n} \mathfrak{a}_p = \ker(\mathcal{O} \to \bigoplus_p M_p
-  = M) = \mathfrak{a}$.
-
-  \emph{Inverse map.} Given ideals $\mathfrak{b}_p$ with
-  $[\mathcal{O} : \mathfrak{b}_p] = p^{v_p(n)}$, they are pairwise comaximal by
-  (0.3), so by (0.6) the intersection
-  $\mathfrak{b} := \bigcap_p \mathfrak{b}_p$ satisfies
-  $\mathcal{O}/\mathfrak{b} \cong \prod_p \mathcal{O}/\mathfrak{b}_p$ and has
-  index $n$. The $p$-primary component of the product is the factor
-  $\mathcal{O}/\mathfrak{b}_p$ (a $p$-group; the other factors have order prime
-  to $p$), so the component construction applied to $\mathfrak{b}$ returns
-  exactly the $\mathfrak{b}_p$. The two constructions are therefore mutually
-  inverse, and counting gives the product formula for $r_d$.
-
-  \emph{Invertibility.} By (0.5) and induction,
-  $\mathfrak{a} = \bigcap_p \mathfrak{a}_p = \prod_p \mathfrak{a}_p$. If each
-  $\mathfrak{a}_p$ has a fractional inverse $\mathfrak{c}_p$, then
-  $\mathfrak{a} \cdot \prod_p \mathfrak{c}_p = \mathcal{O}$. Conversely, if
-  $\mathfrak{a}\mathfrak{c} = \mathcal{O}$, then for each $p$,
-  $\mathfrak{a}_p \cdot \bigl(\mathfrak{c}\prod_{q \neq p}
-  \mathfrak{a}_q\bigr) = \mathcal{O}$. So the bijection restricts to invertible
-  ideals on both sides, giving the product formula for $r_d^{\times}$.
-  (For a nonzero ideal of the domain $\mathcal{O}_d$ the fractional notion of
-  invertibility used in this paragraph agrees with
-  Definition~\ref{infra-invertibility-def}; see
-  Remark~\ref{infra-invertibility-def-remark}. The formal proof of the second product
-  formula is that of Lemma~\ref{infra-glue-primary-inv}.)
+  Moreover, pairwise comaximality turns intersection into product:
+  $\mathfrak{a} = \bigcap_{p \mid n} \mathfrak{a}_p = \prod_{p \mid n} \mathfrak{a}_p$.
+  If each $\mathfrak{a}_p$ has fractional inverse $\mathfrak{c}_p$, then
+  $\prod_p \mathfrak{c}_p$ inverts $\mathfrak{a}$; conversely, if
+  $\mathfrak{a}\mathfrak{c} = \mathcal{O}$, then
+  $\mathfrak{c}\prod_{q \neq p} \mathfrak{a}_q$ inverts $\mathfrak{a}_p$.
+  Taking cardinalities produces both product formulas.
 \end{proof}
+
+Away from the conductor, one can count ideals in $\mathcal{O}_d$ without
+relating the rings $\mathcal{O}_d$ and $\mathcal{O}_K$ directly: a simple
+linear change of variables matches the roots of $g_d$ and $g_D$ modulo any
+integer coprime to $f$, and Theorem~\ref{lem-3-2-4} translates that root
+bijection directly into equal ideal counts.
 
 \begin{lemma}[The substitution $x = fy + c_0$]
   \label{infra-glue-shift}
   \lean{QuadraticOrder.emod_four_mul_sq, QuadraticOrder.normEval_mul_sq_conductor}
   \leanok
   \uses{notation, prop-3-1-1-identities}
-  For an integer $e \equiv 0, 1 \pmod 4$ write
-  $g_e(x) = x^2 - ex + \tfrac{e^2 - e}{4}$. Let $D \equiv 0, 1 \pmod 4$, let $f$ be an
-  integer, $d := Df^2$ and $c_0 := \tfrac{Df(f-1)}{2} \in \mathbb{Z}$. Then
-  $d \equiv 0, 1 \pmod 4$, and for every integer $y$
+  For $e \equiv 0, 1 \pmod 4$, write $g_e(x) = x^2 - ex + \tfrac{e^2 - e}{4}$.
+  Let $D \equiv 0, 1 \pmod 4$ and $f \in \mathbb{Z}$, and put $d := Df^2$ and
+  $c_0 := \tfrac{Df(f-1)}{2} \in \mathbb{Z}$. Then $d \equiv 0, 1 \pmod 4$, and
+  for every integer $y$,
   \[
     g_d(fy + c_0) = f^2\, g_D(y).
   \]
@@ -198,16 +145,16 @@
 
 \begin{proof}
   \uses{prop-3-1-1-identities}
-  If $D \equiv 0 \pmod 4$ then $d \equiv 0$; if $D \equiv 1 \pmod 4$ then
-  $d \equiv f^2 \equiv 0, 1 \pmod 4$. So the identity
-  $4g_e(a) = (2a - e)^2 - e$ of Lemma~\ref{prop-3-1-1-identities} holds for $e = d$ and
-  $e = D$. Since $2(fy + c_0) - d = 2fy + Df(f-1) - Df^2 = f(2y - D)$,
+  Checking $D \equiv 0$ or $1 \pmod 4$ gives $d = Df^2 \equiv 0, 1 \pmod 4$, so
+  the identity $4g_e(a) = (2a - e)^2 - e$ of Lemma~\ref{prop-3-1-1-identities}
+  applies to both $d$ and $D$. Since
+  $2(fy + c_0) - d = 2fy + Df(f - 1) - Df^2 = f(2y - D)$, we find
   \[
     4\,g_d(fy + c_0) = f^2(2y - D)^2 - Df^2 = f^2\bigl((2y - D)^2 - D\bigr)
-    = 4f^2\,g_D(y).
+    = 4f^2\,g_D(y),
   \]
-  (Conceptually $\tau_d = f\tau_D + c_0$, so $fy + c_0 - \tau_d = f(y - \tau_D)$, and the
-  identity is the multiplicativity of the norm.)
+  and cancelling $4$ proves the identity. (Conceptually, $\tau_d = f\tau_D + c_0$,
+  so this simply expresses multiplicativity of the norm on $f(y - \tau_D)$.)
 \end{proof}
 
 \begin{lemma}[Root bijection away from the conductor]
@@ -215,23 +162,22 @@
   \lean{QuadraticOrder.rootCountMod_eq_of_coprime_conductor}
   \leanok
   \uses{infra-glue-shift, notation}
-  In the situation of Lemma~\ref{infra-glue-shift}, let $N \geq 1$ with
+  In the setting of Lemma~\ref{infra-glue-shift}, let $N \geq 1$ satisfy
   $\gcd(N, f) = 1$, and write
-  $\rho_e(N) := \#\{x \in \mathbb{Z}/N\mathbb{Z} : g_e(x) \equiv 0 \bmod N\}$. The map
-  $\varphi(y) := fy + c_0$ is a bijection of $\mathbb{Z}/N\mathbb{Z}$ which maps the roots
-  of $g_D$ modulo $N$ onto the roots of $g_d$ modulo $N$. In particular
-  \[
-    \rho_d(N) = \rho_D(N).
-  \]
+  $\rho_e(N) := \#\{x \in \mathbb{Z}/N\mathbb{Z} : g_e(x) \equiv 0 \bmod N\}$.
+  Then $\varphi(y) := fy + c_0$ is a bijection of $\mathbb{Z}/N\mathbb{Z}$
+  sending the roots of $g_D$ modulo $N$ onto those of $g_d$ modulo $N$; in
+  particular, $\rho_d(N) = \rho_D(N)$.
 \end{lemma}
 
 \begin{proof}
   \uses{infra-glue-shift}
-  $f$ is a unit modulo $N$, so $\varphi$ is a bijection. For an integer $\tilde y$
-  representing $y$, Lemma~\ref{infra-glue-shift} gives
-  $N \mid g_d(f\tilde y + c_0) = f^2 g_D(\tilde y)$ iff $N \mid g_D(\tilde y)$, because
-  $\gcd(N, f^2) = 1$. So $y$ is a root of $g_D$ iff $\varphi(y)$ is a root of $g_d$, and a
-  bijection with this property restricts to a bijection between the two root sets.
+  Because $\gcd(N, f) = 1$, $f$ is a unit modulo $N$, so $\varphi$ permutes
+  $\mathbb{Z}/N\mathbb{Z}$. For any integer representative $\tilde y$ of $y$,
+  Lemma~\ref{infra-glue-shift} gives
+  $N \mid g_d(f\tilde y + c_0) = f^2 g_D(\tilde y) \iff N \mid g_D(\tilde y)$,
+  since $\gcd(N, f^2) = 1$. Thus $\varphi$ restricts to a bijection between the
+  two root sets.
 \end{proof}
 
 \begin{theorem}[Transfer to the maximal order away from the conductor]
@@ -240,37 +186,32 @@
         QuadraticOrder.idealCount_eq_of_coprime_conductor}
   \leanok
   \uses{notation, infra-glue-primary-total, infra-glue-roots, lem-3-2-4}
-  Let $d = Df^2$ with $D \equiv 0, 1 \pmod 4$ (in particular: $D$ a fundamental
-  discriminant and $f \geq 1$ the conductor of $d$), and let $n \geq 1$ with
-  $\gcd(n, f) = 1$. Then
-  \[
-    r_d(n) = r_D(n).
-  \]
-  Neither $d < 0$ nor the fundamentality of $D$ is needed.
+  Let $d = Df^2$ with $D \equiv 0, 1 \pmod 4$ and $f \geq 1$, and let $n \geq 1$
+  satisfy $\gcd(n, f) = 1$. Then $r_d(n) = r_D(n)$. (Neither $d < 0$ nor
+  fundamentality of $D$ is needed.)
 \end{theorem}
 
 \begin{proof}
   \uses{infra-glue-primary-total, infra-glue-roots, lem-3-2-4}
-  By Lemma~\ref{infra-glue-primary-total} for $d$ and for $D$ it suffices to show
-  $r_d(p^m) = r_D(p^m)$ for every prime $p \mid n$ and $m \geq 0$. By the counting
-  formula of Theorem~\ref{lem-3-2-4}, valid for every prime and every integer
-  discriminant,
+  By Lemma~\ref{infra-glue-primary-total} applied to $d$ and to $D$, it
+  suffices to check $r_d(p^m) = r_D(p^m)$ for every prime $p \mid n$ and
+  $m \geq 0$. By Theorem~\ref{lem-3-2-4},
   \[
     r_d(p^m) = \sum_{k = \lceil m/2\rceil}^{m} \rho_d\bigl(p^{2k-m}\bigr),
     \qquad
     r_D(p^m) = \sum_{k = \lceil m/2\rceil}^{m} \rho_D\bigl(p^{2k-m}\bigr).
   \]
-  As $p \mid n$ and $\gcd(n, f) = 1$, every power $p^i$ is coprime to $f$, so
-  $\rho_d(p^i) = \rho_D(p^i)$ by Lemma~\ref{infra-glue-roots}; the sums agree term by
-  term.
+  Because $p \nmid f$, every $p^{2k-m}$ is coprime to $f$, so
+  $\rho_d(p^{2k-m}) = \rho_D(p^{2k-m})$ by Lemma~\ref{infra-glue-roots}, and
+  the sums match term by term.
 \end{proof}
 
 \begin{corollary}[Total and invertible counts away from the conductor]
   \label{infra-glue-coprime-inv}
   \uses{infra-glue-coprime, infra-invertibility-coprime}
-  Let $d = Df^2$ be an imaginary quadratic discriminant with $D$ fundamental, and
-  let $n \geq 1$ with $\gcd(n, f) = 1$. Then every ideal of $\mathcal{O}_d$ of index
-  $n$ is invertible, and
+  Let $d = Df^2 < 0$ be an imaginary quadratic discriminant with $D$
+  fundamental, and let $n \geq 1$ satisfy $\gcd(n, f) = 1$. Then every ideal of
+  $\mathcal{O}_d$ of index $n$ is invertible, and
   \[
     r_d(n) = r_d^{\times}(n) = r_D(n) = r_D^{\times}(n).
   \]
@@ -278,270 +219,105 @@
 
 \begin{proof}
   \uses{infra-glue-coprime, infra-invertibility-coprime}
-  Invertibility is Theorem~\ref{infra-invertibility-coprime}, applied to
-  $\mathcal{O}_d$ and (with conductor $1$) to $\mathcal{O}_K = \mathcal{O}_D$; the
-  middle equality is Theorem~\ref{infra-glue-coprime}.
+  Every ideal of index coprime to the conductor is invertible by
+  Theorem~\ref{infra-invertibility-coprime} (applied to $\mathcal{O}_d$ and to
+  $\mathcal{O}_K = \mathcal{O}_D$), and Theorem~\ref{infra-glue-coprime} gives
+  $r_d(n) = r_D(n)$.
 \end{proof}
 
-\begin{remark}[The classical route: the conductor-avoiding correspondence]
+\begin{remark}[The classical conductor-avoiding correspondence]
   \label{infra-glue-classical}
   \uses{infra-glue-coprime, infra-index}
-  Classically, Theorem~\ref{infra-glue-coprime} is proved by an explicit
-  bijection of ideals. The argument is recorded here for comparison; it is not
-  used above and is not what the Lean development formalizes. It proves more than
-  the equality of counts (it identifies the bijection as extension and
-  contraction, and it contains a self-contained proof of the invertibility clause
-  of Corollary~\ref{infra-glue-coprime-inv}), and it requires the standing setting
-  ($d < 0$, $D$ fundamental, $\mathcal{O}_d \subseteq \mathcal{O}_K$ inside $K$),
-  whereas Theorem~\ref{infra-glue-coprime} needs only $d = Df^2$ with
-  $D \equiv 0, 1 \pmod 4$.
-
-  \emph{Lemma C (conductor-avoiding extension and contraction).}
-  Let $d = Df^2$ and let $N \geq 1$ with $\gcd(N, f) = 1$. Then:
-  \begin{enumerate}
-    \item $\mathcal{O}_d \cap N\mathcal{O}_K = N\mathcal{O}_d$, and the
-      inclusion $\mathcal{O}_d \hookrightarrow \mathcal{O}_K$ induces a ring
-      isomorphism
-      $\mathcal{O}_d/N\mathcal{O}_d \xrightarrow{\ \sim\ }
-       \mathcal{O}_K/N\mathcal{O}_K$;
-    \item for every ideal $\mathfrak{c} \subseteq \mathcal{O}_d$ of index $N$:
-      $\mathfrak{c}\mathcal{O}_K = \mathfrak{c} + N\mathcal{O}_K$,
-      \quad
-      $\mathfrak{c}\mathcal{O}_K \cap \mathcal{O}_d = \mathfrak{c}$,
-      \quad and \quad
-      $[\mathcal{O}_K : \mathfrak{c}\mathcal{O}_K] = N$.
-  \end{enumerate}
-
-  \emph{Proof of Lemma C.}
-  Fix $\alpha, \beta \in \mathbb{Z}$ with $1 = \alpha N + \beta f$, and recall
-  $f\mathcal{O}_K \subseteq \mathcal{O}_d = \mathbb{Z} + f\mathcal{O}_K$.
-
-  (1) If $x = Ny \in \mathcal{O}_d$ with $y \in \mathcal{O}_K$, then
-  $y = \alpha Ny + \beta fy = \alpha x + \beta(fy) \in \mathcal{O}_d$ since
-  $fy \in f\mathcal{O}_K \subseteq \mathcal{O}_d$; hence
-  $x \in N\mathcal{O}_d$, proving
-  $\mathcal{O}_d \cap N\mathcal{O}_K \subseteq N\mathcal{O}_d$ (the reverse
-  inclusion is clear). The composite
-  $\mathcal{O}_d \hookrightarrow \mathcal{O}_K \to
-  \mathcal{O}_K/N\mathcal{O}_K$ is a ring homomorphism with kernel
-  $\mathcal{O}_d \cap N\mathcal{O}_K = N\mathcal{O}_d$, so the induced map is
-  injective; it is surjective because every $z \in \mathcal{O}_K$ satisfies
-  $z = \alpha Nz + \beta fz \equiv \beta fz \pmod{N\mathcal{O}_K}$ with
-  $\beta fz \in \mathcal{O}_d$.
-
-  (2) First, $N \in \mathfrak{c}$ (Lagrange), so
-  $N\mathcal{O}_K \subseteq \mathfrak{c}\mathcal{O}_K$ and
-  $\mathfrak{c} + N\mathcal{O}_K \subseteq \mathfrak{c}\mathcal{O}_K$;
-  conversely each generator $cz$ ($c \in \mathfrak{c}$, $z \in \mathcal{O}_K$)
-  satisfies $cz = \alpha N(cz) + \beta c(fz) \in N\mathcal{O}_K + \mathfrak{c}$
-  because $fz \in \mathcal{O}_d$ makes $c(fz) \in \mathfrak{c}$. This proves
-  $\mathfrak{c}\mathcal{O}_K = \mathfrak{c} + N\mathcal{O}_K$.
-  Next, if $x \in \mathfrak{c}\mathcal{O}_K \cap \mathcal{O}_d$, write
-  $x = c + Ny$ with $c \in \mathfrak{c}$, $y \in \mathcal{O}_K$; then
-  $Ny = x - c \in \mathcal{O}_d \cap N\mathcal{O}_K = N\mathcal{O}_d
-  \subseteq \mathfrak{c}$ by (1) and Lagrange, so $x \in \mathfrak{c}$, proving
-  $\mathfrak{c}\mathcal{O}_K \cap \mathcal{O}_d = \mathfrak{c}$.
-  Finally, under the isomorphism of (1) the image of
-  $\mathfrak{c}/N\mathcal{O}_d$ is
-  $(\mathfrak{c} + N\mathcal{O}_K)/N\mathcal{O}_K =
-  \mathfrak{c}\mathcal{O}_K/N\mathcal{O}_K$, so
-  $[\mathcal{O}_K : \mathfrak{c}\mathcal{O}_K] =
-   [\mathcal{O}_d/N\mathcal{O}_d : \mathfrak{c}/N\mathcal{O}_d] = N$.
-
-  \emph{Proposition C$'$ (conductor-avoiding correspondence).}
-  Let $d = Df^2$ and let $n \geq 1$ with $\gcd(n, f) = 1$. Then extension
+  Classically, Corollary~\ref{infra-glue-coprime-inv} is obtained by identifying
+  $\mathcal{O}_d/n\mathcal{O}_d \xrightarrow{\sim} \mathcal{O}_K/n\mathcal{O}_K$
+  when $\gcd(n, f) = 1$ (since $1 = \alpha n + \beta f$ puts $f\mathcal{O}_K$
+  inside $\mathcal{O}_d$), which shows that extension
   $\mathfrak{a} \mapsto \mathfrak{a}\mathcal{O}_K$ and contraction
-  $\mathfrak{A} \mapsto \mathfrak{A} \cap \mathcal{O}_d$ are mutually inverse,
-  index-preserving bijections
-  \[
-    \{\mathfrak{a} \subseteq \mathcal{O}_d :
-      [\mathcal{O}_d : \mathfrak{a}] = n\}
-    \;\longleftrightarrow\;
-    \{\mathfrak{A} \subseteq \mathcal{O}_K :
-      [\mathcal{O}_K : \mathfrak{A}] = n\},
-  \]
-  and every ideal of $\mathcal{O}_d$ of index coprime to $f$ is invertible.
-  In particular
-  \[
-    r_d(n) = r_d^{\times}(n) = r_D(n) = r_D^{\times}(n).
-  \]
-
-  \emph{Proof of Proposition C$'$.}
-  \emph{Bijection.} Every ideal of index $n$ contains $n$ (Lagrange), so ideals
-  of index $n$ in $\mathcal{O}_d$ (resp.\ $\mathcal{O}_K$) correspond to ideals
-  of $\mathcal{O}_d/n\mathcal{O}_d$ (resp.\ $\mathcal{O}_K/n\mathcal{O}_K$)
-  with quotient of cardinality $n$. The ring isomorphism of
-  Lemma~C(1) (with $N = n$) matches the two collections
-  bijectively, preserving indices. By Lemma~C(2) the
-  forward map is $\mathfrak{a} \mapsto \mathfrak{a}\mathcal{O}_K$ (of index
-  $n$), and the inverse is
-  $\mathfrak{A} \mapsto \mathfrak{A} \cap \mathcal{O}_d$ (the preimage of
-  $\mathfrak{A}/n\mathcal{O}_K$ in $\mathcal{O}_d$, using
-  $n\mathcal{O}_K \subseteq \mathfrak{A}$); mutual inversion is
-  $\mathfrak{c}\mathcal{O}_K \cap \mathcal{O}_d = \mathfrak{c}$ together with
-  bijectivity of the mod-$n$ isomorphism.
-
-  \emph{Invertibility.} Let $[\mathcal{O}_d : \mathfrak{a}] = n$ and
-  $\mathfrak{A} := \mathfrak{a}\mathcal{O}_K$. In the maximal order,
-  $\mathfrak{A}\bar{\mathfrak{A}} = N(\mathfrak{A})\mathcal{O}_K =
-  n\mathcal{O}_K$ (standard; by multiplicativity this reduces to prime ideals,
-  where it is checked in each splitting case — cf.\ Cox, Lemma~7.14).
-  Conjugation is a ring automorphism of $\mathcal{O}_d$
-  ($\bar\tau_d = d - \tau_d$), so $\bar{\mathfrak{a}}$ is an ideal of index
-  $n$, and $[\mathcal{O}_d : \mathfrak{a}\bar{\mathfrak{a}}]$ is finite and
-  divides $n^3$, hence is coprime to $f$. Applying
-  Lemma~C(2) to
-  $\mathfrak{c} = \mathfrak{a}\bar{\mathfrak{a}}$, and using that extension is
-  multiplicative and commutes with conjugation,
-  \[
-    \mathfrak{a}\bar{\mathfrak{a}}
-    = \bigl(\mathfrak{a}\bar{\mathfrak{a}}\bigr)\mathcal{O}_K \cap \mathcal{O}_d
-    = \mathfrak{A}\bar{\mathfrak{A}} \cap \mathcal{O}_d
-    = n\mathcal{O}_K \cap \mathcal{O}_d
-    = n\mathcal{O}_d,
-  \]
-  the last step by Lemma~C(1). Hence
-  $\mathfrak{a} \cdot \frac{1}{n}\bar{\mathfrak{a}} = \mathcal{O}_d$ and
-  $\mathfrak{a}$ is invertible.
-
-  \emph{Counts.} The bijection gives $r_d(n) = r_D(n)$; invertibility of every
-  ideal in sight gives $r_d^{\times}(n) = r_d(n)$, and $\mathcal{O}_K$ is
-  Dedekind, so $r_D^{\times}(n) = r_D(n)$.
-
-  \emph{Relation to the root bijection.} Let $p \nmid f$,
-  $\lceil m/2\rceil \le k \le m$, and let $y$ be an integer with
-  $p^{2k-m} \mid g_D(y)$; put $A := fy + c_0$, so $p^{2k-m} \mid g_d(A)$ by
-  Lemma~\ref{infra-glue-shift}. Since $\tau_d - A = f(\tau_D - y)$, the extension
-  to $\mathcal{O}_K$ of the $\mathcal{O}_d$-ideal $(p^k, p^{m-k}(\tau_d - A))$ is
-  generated by $p^k$ and $p^{m-k}f(\tau_D - y)$; choosing $f'$ with
-  $ff' \equiv 1 \pmod{p^k}$ shows that it equals
-  $(p^k, p^{m-k}(\tau_D - y))\mathcal{O}_K$. So on the normal-form parameters of
-  Theorem~\ref{lem-3-2-4}, extension is $(k, [\varphi(y)]) \mapsto (k, [y])$:
-  the root bijection of Lemma~\ref{infra-glue-roots} is the correspondence above
-  read on parameters.
+  $\mathfrak{A} \mapsto \mathfrak{A} \cap \mathcal{O}_d$ are inverse,
+  index-preserving bijections on ideals of index $n$. Under the normal-form
+  parametrization of Theorem~\ref{lem-3-2-4}, extension simply maps
+  $(k, [fy + c_0])$ back to $(k, [y])$, which is the inverse of the root
+  bijection in Lemma~\ref{infra-glue-roots}.
 \end{remark}
 
-\begin{theorem}[Ideal counts for arbitrary norm: assembled closed form]
+\begin{theorem}[Ideal counts for arbitrary norm]
   \label{infra-glue}
   \uses{notation}
-  Let $d = Df^2$ be an imaginary quadratic discriminant. For a prime $p$ and
-  $m \geq 0$ define local factors as follows. If $p \nmid f$:
+  Let $d = Df^2 < 0$ be an imaginary quadratic discriminant with $D$
+  fundamental. For a rational prime $p$ and an integer $m \geq 0$ (writing
+  $\varepsilon(m) = 1$ for even $m$ and $0$ for odd $m$), define local factors as
+  follows. When $p \nmid f$:
   \[
     t_p(m) = u_p(m) =
     \begin{cases}
-      m + 1 & p \text{ split in } \mathcal{O}_K,\\
-      \varepsilon(m) & p \text{ inert in } \mathcal{O}_K,\\
-      1 & p \mid D.
+      m + 1 & \text{if } p \text{ splits in } \mathcal{O}_K,\\
+      \varepsilon(m) & \text{if } p \text{ is inert in } \mathcal{O}_K,\\
+      1 & \text{if } p \mid D.
     \end{cases}
   \]
-  If $p \mid f$, with $w = v_p(f)$ and $v = v_p(d/4)$:
+  When $p \mid f$, put $w = v_p(f) \geq 1$ and $v = v_p(d/4)$ (meaning $v_p(d)$
+  for odd $p$ and $v_2(d) - 2$ for $p = 2$):
   \[
     t_p(m) =
     \begin{cases}
-      \dfrac{p^{\lfloor m/2 \rfloor + 1} - 1}{p - 1} & m \leq v,\\[2ex]
-      \dfrac{p^{w+1} - 1}{p - 1} & m > v,\ p \mid D,\\[2ex]
-      \dfrac{p^{w+\varepsilon(m)} - 1}{p - 1} & m > v,\ p \text{ inert},\\[2ex]
+      \dfrac{p^{\lfloor m/2 \rfloor + 1} - 1}{p - 1} & \text{if } m \leq v,\\[2ex]
+      \dfrac{p^{w+1} - 1}{p - 1} & \text{if } m > v \text{ and } p \mid D,\\[2ex]
+      \dfrac{p^{w+\varepsilon(m)} - 1}{p - 1} & \text{if } m > v \text{ and } p \text{ is inert},\\[2ex]
       \dfrac{p^{w+\varepsilon(m)} - 1}{p - 1}
-        + p^w\bigl(m + 1 - 2w - \varepsilon(m)\bigr) & m > v,\ p \text{ split},
+        + p^w\bigl(m + 1 - 2w - \varepsilon(m)\bigr) & \text{if } m > v \text{ and } p \text{ splits},
     \end{cases}
   \]
+  and
   \[
     u_p(m) =
     \begin{cases}
       \varepsilon(m)\, p^{m/2}
-        & m < v,\ \text{or } m = v = 2w - 2,\\
+        & \text{if } m < v \text{ or } m = v = 2w - 2,\\
       p^w
-        & (m > v \text{ or } m = v \geq 2w),\ p \mid D,\\
+        & \text{if } (m > v \text{ or } m = v \geq 2w) \text{ and } p \mid D,\\
       \varepsilon(m)\bigl(p^w + p^{w-1}\bigr)
-        & (m > v \text{ or } m = v \geq 2w),\ p \text{ inert},\\
+        & \text{if } (m > v \text{ or } m = v \geq 2w) \text{ and } p \text{ is inert},\\
       \bigl(p^w - p^{w-1}\bigr)\bigl(m + 1 - 2w\bigr)
-        & (m > v \text{ or } m = v \geq 2w),\ p \text{ split}.
+        & \text{if } (m > v \text{ or } m = v \geq 2w) \text{ and } p \text{ splits},
     \end{cases}
   \]
-  (Read $\varepsilon(m)\,p^{m/2}$ as $p^{m/2}$ for $m$ even and $0$ for $m$
-  odd. For $p \mid f$ one has $v \in \{2w, 2w+1\}$ for $p$ odd and
-  $v \in \{2w-2, 2w, 2w+1\}$ for $p = 2$, with $v = 2w-2$ iff $D$ odd; so the
-  two regimes of $u_p$ are exhaustive and mutually exclusive.)
-  Then for every $n \geq 1$,
+  where $\varepsilon(m)p^{m/2}$ is read as $p^{m/2}$ for even $m$ and $0$ for
+  odd $m$. Then for every $n \geq 1$,
   \[
     r_d(n) = \prod_{p \mid n} t_p\bigl(v_p(n)\bigr),
     \qquad
-    r_d^{\times}(n) = \prod_{p \mid n} u_p\bigl(v_p(n)\bigr);
+    r_d^{\times}(n) = \prod_{p \mid n} u_p\bigl(v_p(n)\bigr),
   \]
-  equivalently the products may run over all primes, since
-  $t_p(0) = u_p(0) = 1$.
+  and the products may equally run over all primes since $t_p(0) = u_p(0) = 1$.
 \end{theorem}
 
 \begin{proof}
   \uses{infra-glue-primary, infra-glue-primary-total, infra-glue-coprime,
         infra-glue-coprime-inv, prop-3-1-1, thm-3-1-2, cor-3-1-3}
-  Write $m_p := v_p(n)$. Proposition~\ref{infra-glue-primary} factors both
-  counts over the primes dividing $n$:
+  Putting $m_p := v_p(n)$, Proposition~\ref{infra-glue-primary} factors
   $r_d(n) = \prod_{p \mid n} r_d(p^{m_p})$ and
-  $r_d^{\times}(n) = \prod_{p \mid n} r_d^{\times}(p^{m_p})$.
-
-  For $p \nmid f$, $\gcd(p^{m_p}, f) = 1$, so
-  Corollary~\ref{infra-glue-coprime-inv} gives
-  $r_d(p^{m_p}) = r_d^{\times}(p^{m_p}) = r_D(p^{m_p})$, and
-  Proposition~\ref{prop-3-1-1} evaluates $r_D(p^m)$ as $m+1$ ($p$ split),
-  $\varepsilon(m)$ ($p$ inert), $1$ ($p$ ramified); this is
-  $t_p(m_p) = u_p(m_p)$.
-
-  For $p \mid f$, the corrected Theorem~\ref{thm-3-1-2}, in its $p$-uniform
-  form, evaluates $r_d(p^{m_p}) = t_p(m_p)$, and the corrected
-  Corollary~\ref{cor-3-1-3}, with the two regimes stated there, evaluates
-  $r_d^{\times}(p^{m_p}) = u_p(m_p)$. The parenthetical trichotomy of $v$
-  follows from $d = Df^2$ with $D$ fundamental: for odd $p \mid f$,
-  $v = 2w + v_p(D)$ with $v_p(D) \in \{0,1\}$; for $p = 2 \mid f$,
-  $v = 2w - 2 + v_2(D)$ with $v_2(D) \in \{0, 2, 3\}$; in particular
-  $v = 2w - 1$ never occurs, so at $m = v$ exactly one of $v = 2w-2$,
-  $v \geq 2w$ holds.
-
-  Finally, $t_p(0) = u_p(0) = 1$ for every prime $p$: if $p \nmid f$ all three
-  cases give $1$ at $m = 0$; if $p \mid f$ then $0 = m \leq v$ gives
-  $t_p(0) = (p - 1)/(p - 1) = 1$, and for $u_p$ either $v > 0$ (trivial branch,
-  value $\varepsilon(0)p^0 = 1$) or $v = 0$, which forces $p = 2$, $D$ odd,
-  $w = 1$, i.e.\ $m = v = 2w - 2$ (again the trivial branch, value $1$).
-  Substituting the factor evaluations completes the proof.
+  $r_d^{\times}(n) = \prod_{p \mid n} r_d^{\times}(p^{m_p})$. For $p \nmid f$,
+  Corollary~\ref{infra-glue-coprime-inv} and Proposition~\ref{prop-3-1-1} give
+  $r_d(p^{m_p}) = r_d^{\times}(p^{m_p}) = t_p(m_p) = u_p(m_p)$. For $p \mid f$,
+  Theorem~\ref{thm-3-1-2} evaluates $r_d(p^{m_p}) = t_p(m_p)$, and
+  Corollary~\ref{cor-3-1-3} evaluates $r_d^{\times}(p^{m_p}) = u_p(m_p)$ (noting
+  that $v - 2w \in \{0, 1, -2\}$, so the regimes of $u_p$ are exhaustive and
+  disjoint). Finally, checking $m = 0$ shows $t_p(0) = u_p(0) = 1$ in every
+  case (at $p \mid f$ and $v = 0$, one has $p = 2$, odd $D$, and $w = 1$, so
+  $m = v = 2w - 2$ gives $1$).
 \end{proof}
 
-\begin{remark}
+\begin{remark}[Non-multiplicativity of ideal index and coprimality]
   \label{infra-glue-remarks}
   \uses{infra-glue}
-  (i) \emph{Divergence from the thesis.} None of the above is stated in the
-  thesis, which counts only prime-power norms; and the local factors at
-  $p \mid f$ are the corrected statements of Theorem~\ref{thm-3-1-2} and
-  Corollary~\ref{cor-3-1-3}, not those printed in the thesis: two of the
-  $2$-adic branches of its Theorem~3.1.2 are false, and so is the regime of its
-  Corollary~3.1.3 for $p = 2$ and odd $D$ (see the corrections recorded after
-  Theorem~\ref{thm-3-1-2} and Remark~\ref{cor-3-1-3-errata}). The thesis's
-  Corollary~3.1.3 display also reads like a total count but means
-  \emph{invertible} ideals; the notation $r_d$ vs.\
-  $r_d^{\times}$ removes the ambiguity.
-  (ii) \emph{Index is not multiplicative in $\mathcal{O}_d$.} For $d = -12$,
-  $\mathfrak{p} = (2, 1 + \sqrt{-3})$ has index $2$ but $\mathfrak{p}^2$ has
-  index $8$; hence Proposition~\ref{infra-glue-primary} is proved via comaximal
-  CRT decomposition, never via norm multiplicativity of products (and Mathlib's
-  Dedekind-gated \texttt{Ideal.absNorm} API is unusable here).
-  (iii) \emph{Coprimality is necessary} in
-  Theorem~\ref{infra-glue-coprime}: $r_{-12}(2) = 1$ while $r_{-3}(2) = 0$
-  ($g_{-12} = x^2 + 12x + 39$ has the root $1$ modulo $2$, $g_{-3} = x^2 + 3x + 3$
-  has none, and $y \mapsto 2y + c_0$ is not a bijection of $\mathbb{Z}/2$).
-  (iv) \emph{Lean route.} Theorem~\ref{infra-glue-coprime} is formalized exactly
-  as proved above: an integer identity, an affine permutation of
-  $\mathbb{Z}/N$ restricted to two root sets, and the counting formula on both
-  sides; the two rings $\mathbb{Z}[x]/(g_d)$ and $\mathbb{Z}[x]/(g_D)$ are never
-  related to one another. The classical alternative is the
-  extension--contraction correspondence of Remark~\ref{infra-glue-classical},
-  which is where Mathlib's conductor machinery would apply
-  (\texttt{conductor},
-  \texttt{Localization.localRingHom\_bijective\_of\_not\_conductor\_le},
-  \texttt{comap\_map\_eq\_map\_adjoin\_of\_coprime\_conductor}).
-  (v) For $\gcd(n, f) = 1$ the closed form collapses to the classical divisor
-  sum $r_d(n) = \sum_{c \mid n} \chi_D(c)$.
-  (vi) \emph{Role.} This theorem is the counting instrument for the
-  Question~3.0.1 falsification loop: candidate reformulations of the
-  Lauter--Viray count $A(N)$ for $\gcd(m, f_1) > 1$ are tested numerically
-  against $v_\ell(F(m))$, which requires exact invertible-ideal counts of
-  arbitrary composite norm, including norms meeting the conductor.
+  Two features of non-maximal orders stand out here. First, ideal index is not
+  multiplicative in general: for $d = -12$ ($\mathcal{O}_{-12} = \mathbb{Z}[\sqrt{-3}]$),
+  the prime $\mathfrak{p} = (2, 1 + \sqrt{-3})$ has index $2$, whereas
+  $\mathfrak{p}^2 = 2\mathfrak{p}$ has index $8 \neq 4$. This is why
+  Proposition~\ref{infra-glue-primary} relies only on comaximal Chinese
+  remainder decomposition rather than index multiplicativity. Second, the
+  coprimality condition in Theorem~\ref{infra-glue-coprime} is genuinely
+  required: $r_{-12}(2) = 1$ while $r_{-3}(2) = 0$, because $x \mapsto 2x + c_0$
+  collapses modulo $2$. When $\gcd(n, f) = 1$, the product formula recovers the
+  classical divisor sum $r_d(n) = \sum_{c \mid n} \chi_D(c)$.
 \end{remark}

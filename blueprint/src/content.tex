@@ -1,8 +1,7 @@
-% Blueprint content — assembled from per-result fragments in results/.
+% Blueprint content -- assembled from per-result fragments in results/.
 % Conventions: every result carries \label{<id>} matching its proofs/<id>.md twin,
 % \lean{} listing its Lean declarations, \uses{} for dependency edges, and \leanok
-% only once the Lean proof is sorry-free (flipped by the owning work package).
-% See AGENTS.md for the binding write-up rules.
+% only once the Lean proof is sorry-free.
 
 \chapter{Notation and standing conventions}\label{ch:notation}
 
@@ -10,9 +9,11 @@
 
 \chapter{Infrastructure}\label{ch:infrastructure}
 
-The general-purpose layer beneath the thesis's counting arguments: the index
-layer replacing Mathlib's Dedekind-gated norm API, the invertibility
-interface, and the unit groups of imaginary quadratic orders.
+Before turning to ideal counting, we set up the elementary algebraic machinery
+needed when an imaginary quadratic order fails to be a Dedekind domain: the
+index of an ideal as an additive sublattice, the notion of invertibility (and
+its equivalence with local principality), and the coordinate description and
+unit groups of imaginary quadratic orders.
 
 \input{results/infra-index.tex}
 \input{results/infra-invertibility.tex}
@@ -20,15 +21,18 @@ interface, and the unit groups of imaginary quadratic orders.
 
 \chapter{Ideal counting in imaginary quadratic orders}\label{ch:counting}
 
-Chapter 3 of the thesis: the classification of the primes of
-$\mathcal{O}_d$ over a rational prime, the localization lemmas, the normal
-form of ideals of $p$-power norm, the counts of roots of the defining
-polynomial modulo $p^i$, and the two counting theorems --- all ideals and
-invertible ideals of norm $p^m$ at a prime dividing the conductor --- followed
-by the passage to arbitrary norms. Where a statement differs from the one
-printed in the thesis, the difference and a counterexample to the printed form
-are given in a remark after the statement.
-% Tracker: the corrections are catalogued in ERRATA.md.
+In Chapter~3 of the thesis, we take up the problem of counting ideals of fixed
+norm in an imaginary quadratic order $\mathcal{O}_d$ of arbitrary discriminant.
+Once $p$ divides the conductor $f$, unique factorization into prime ideals
+breaks down, and the counts depend delicately on the arithmetic of $p$ and $d$.
+We first classify the primes of $\mathcal{O}_d$ lying over a rational prime,
+establish the localization lemmas, and place every ideal of $p$-power norm into
+a canonical normal form indexed by roots of the defining polynomial modulo
+powers of $p$. Combining this normal form with a careful count of square roots
+modulo $p^s$ (including the $2$-adic boundary cases) yields closed formulas for
+the number of all ideals and of invertible ideals of norm $p^m$, and hence of
+arbitrary norm. Where the corrected statements diverge from those printed in the
+thesis, we record the exact difference and a small counterexample in a remark.
 
 \input{results/prop-3-2-1.tex}
 \input{results/lem-3-2-6.tex}
@@ -43,22 +47,27 @@ are given in a remark after the statement.
 
 \chapter{Singular moduli: the statement layer}\label{ch:singular-moduli}
 
-This chapter will carry the statements of Chapter 2 of the thesis: the
-factorization formulas of Gross--Zagier, Dorman and Lauter--Viray for
-differences of singular moduli, and Conjecture~1.7 of Lauter--Viray. They are
-not transcribed yet; the results of the next chapter are stated against the
-published form of the Lauter--Viray theorem.
-% Tracker: WP-I in WORKPLAN.md (transcription from papers/, CM axiom layer).
+This chapter is reserved for the statements of Chapter~2 of the thesis: the
+factorization formulas of Gross--Zagier, Dorman, and Lauter--Viray for
+differences of singular moduli, together with Conjecture~1.7 of Lauter--Viray.
+Pending their formal transcription from the source papers, the results of the
+following chapter are stated directly against the published Lauter--Viray
+theorems.
 
 \chapter{Research extensions}\label{ch:extensions}
 
-Results beyond the thesis. The answer to Question~3.0.1 --- the count of
-Lauter and Viray without the hypothesis that $m$ be prime to the conductor of
-$d_1$ --- as a product of local factors counted in the Bruhat--Tits tree; the
-factor at the prime $\ell$ itself, for every pair of conductors, as an
-intersection number of two divisors of quasi-canonical liftings; and a uniform
-form of Corollary~3.1.3 that explains the observation of \S3.4. Complete
-proofs are in \texttt{proofs/q-3-0-1.md}.
+Here we take up Question~3.0.1, left open at the beginning of Chapter~3 of the
+thesis, and the related questions from~\S3.4. Counting invertible ideals of
+fixed norm in $\mathcal{O}_{d_1}$ turns out to be the wrong lens once $m$ shares
+a factor with the conductor $f_1$: instead, at every prime $p \neq \ell$, the
+local factor in Lauter and Viray's formula counts vertices in the Bruhat--Tits
+tree of $M_2(\mathbb{Q}_p)$ at prescribed distances from the loci of the two
+maximal orders. At the prime $\ell$ itself, for every pair of conductors, the
+local factor is an intersection number of two divisors of quasi-canonical
+liftings in a deformation space, computed via the Gross--Keating formula. Along
+the way, we also resolve the observation from~\S3.4 of the thesis relating the
+invertible ideal counts to the maximal order through the finite-group sizes of
+$\mathbb{G}_a$, $\mathbb{G}_m$, and $\mathbb{P}^1$.
 
 \input{results/infra-tree.tex}
 \input{results/thm-tree-count.tex}
