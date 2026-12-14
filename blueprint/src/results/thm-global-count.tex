@@ -286,6 +286,10 @@ under which $s_i$, $\tilde d_i$ and the types $t_\ell(d_i)$ are defined
   $\ell \mid \tilde m$. The converse holds by definition.
 \end{proof}
 
+The next statement does not depend on Proposition~\ref{thm-global-count-index}. It is a
+corollary of Theorem~\ref{thm-local-pair}, placed here because
+Corollary~\ref{thm-global-count-valuation} uses it together with that proposition.
+
 \begin{corollary}[Symmetry of the symbol]\label{thm-global-count-symmetry}
   \lean{QuadraticOrder.mInvariant_comm, QuadraticOrder.mem_admissibleX_comm,
     QuadraticOrder.hilbertSym_neg_mInvariant_comm}
@@ -343,7 +347,8 @@ under which $s_i$, $\tilde d_i$ and the types $t_\ell(d_i)$ are defined
   the hypotheses are symmetric in the two indices. We use
   $4 \tilde m = \tilde d_1 \tilde d_2 - \tilde x^2$.
 
-  (1) Let $t_\ell(d_1) = \mathsf{V}$, and suppose $\mu = 2k$. Write
+  (1) By this symmetry we may assume $t_\ell(d_1) = \mathsf{V}$. We prove the
+  contrapositive: if $\mu = 2k$ is even, then $(\tilde d_1, -\tilde m)_\ell = 1$. Write
   $\tilde m = m' (\ell^k)^2$ with $\ell \nmid m'$; then
   $(\tilde d_1, -\tilde m)_\ell = (\tilde d_1, -m')_\ell$ by
   Proposition~\ref{thm-global-count-hilbert} (2). For odd $\ell$ this is $1$ by
@@ -351,22 +356,26 @@ under which $s_i$, $\tilde d_i$ and the types $t_\ell(d_i)$ are defined
   $\ell = 2$, $\tilde d_1 \equiv 5 \pmod 8$ and $-m'$ are units with
   $\tilde d_1 \equiv 1 \pmod 4$, so the symbol is $1$ by
   Proposition~\ref{thm-local-pair-two} (1) and Theorem~\ref{thm-local-pair-criterion}.
-  This contradicts the hypothesis.
 
-  (2) Let $D$ be the one of $\tilde d_1, \tilde d_2$ of type $\mathsf{E}$ and $D'$ the
-  other; we show $\ell^2 \nmid \tilde m$. Let $\ell$ be odd, so that $\ell \mid D$,
-  $\ell^2 \nmid D$, $\ell \nmid D'$. If $\ell^2 \mid \tilde m$, then $\ell$ divides
-  $\tilde x^2 = D D' - 4 \tilde m$, so $\ell^2 \mid \tilde x^2$, and $\ell^2$ divides
-  $D D' = \tilde x^2 + 4 \tilde m$, hence $D$: a contradiction. Let $\ell = 2$. Then
-  $D = 4e$ with $e \equiv 2, 3 \pmod 4$ and $D' \equiv 1 \pmod 4$, so $\tilde x = 2y$ and
-  $\tilde m = e D' - y^2 \equiv e - y^2 \pmod 4$. As $y^2 \equiv 0, 1 \pmod 4$, this is
-  not $\equiv 0 \pmod 4$.
+  (2) and (3) for odd $\ell$. If $\ell$ divides $\tilde d_1 \tilde d_2$ and $\tilde m$,
+  then it divides $\tilde x^2 = \tilde d_1 \tilde d_2 - 4 \tilde m$, so
+  $\ell \mid \tilde x$ and $\ell^2 \mid \tilde x^2$; here $\tilde x$ may be $0$. An
+  integer of type $\mathsf{E}$ at an odd prime $\ell$ is divisible by $\ell$ and not by
+  $\ell^2$, and one of type $\mathsf{V}$ is prime to $\ell$. In (2), $\ell^2$ does not
+  divide $\tilde d_1 \tilde d_2$ and divides $\tilde x^2$, so it does not divide
+  $4 \tilde m = \tilde d_1 \tilde d_2 - \tilde x^2$; hence $\ell^2 \nmid \tilde m$ and
+  $\mu = 1$. In (3), $\ell^2$ divides $\tilde d_1 \tilde d_2$ and $\tilde x^2$, so it
+  divides $4 \tilde m$, and $\tilde m$ because $\ell$ is odd: $\mu \geq 2$.
 
-  (3) Let $\ell$ be odd. Then $\ell^2 \mid \tilde d_1 \tilde d_2$, and $\ell \mid \tilde m$
-  gives $\ell \mid \tilde x^2$, so $\ell^2 \mid \tilde x^2$. Hence $\ell^2$ divides
-  $4 \tilde m$, and $\tilde m$. Let $\ell = 2$. Then $\tilde d_i = 4 e_i$, so
-  $\tilde x = 2y$ and $\tilde m = 4 e_1 e_2 - y^2$. As $\tilde m$ is even, $y$ is even,
-  and $4 \mid \tilde m$.
+  (2) for $\ell = 2$. Let $D$ be the one of $\tilde d_1, \tilde d_2$ of type
+  $\mathsf{E}$ and $D'$ the other. Then $D = 4e$ with $e \equiv 2, 3 \pmod 4$ and
+  $D' \equiv 1 \pmod 4$, so $\tilde x = 2y$ and
+  $\tilde m = e D' - y^2 \equiv e - y^2 \pmod 4$. As $y^2 \equiv 0, 1 \pmod 4$, we have
+  $e \not\equiv y^2 \pmod 4$, so $4 \nmid \tilde m$ and $\mu = 1$.
+
+  (3) for $\ell = 2$. Here $\tilde d_i = 4 e_i$, so $\tilde x = 2y$ and
+  $\tilde m = 4 e_1 e_2 - y^2$. As $\tilde m$ is even, $y$ is even, and
+  $4 \mid \tilde m$.
 
   Neither type is $\mathsf{L}$, so (1), (2), (3) cover all pairs of types. The three
   cases exclude each other because the unordered pair
@@ -382,7 +391,9 @@ under which $s_i$, $\tilde d_i$ and the types $t_\ell(d_i)$ are defined
   hence $d_i \neq 0$. Part (3) of Proposition~\ref{thm-global-count-index} is formalized
   twice: with the condition as the function of Definition~\ref{q-3-0-1-formula-def}
   tests it, at the primes dividing $2 \tilde d_1 \tilde m$, and with the condition at
-  every prime; the two agree by Proposition~\ref{thm-global-count-hilbert} (3). The last
+  every prime. The two agree by Proposition~\ref{thm-global-count-hilbert} (1) and (3):
+  at a prime dividing $2 \tilde d_1 \tilde m$ a symbol that is not $-1$ is $1$, and at
+  an odd prime dividing neither argument the symbol is $1$. The last
   sentence of Corollary~\ref{thm-global-count-valuation} is
   formalized as the disjunction of the three cases; that they exclude each other is not
   part of the formal statement.

@@ -184,9 +184,9 @@ supersingular point. The four properties are quoted from Part 7 of that document
 **The index condition.** A supersingular index is defined by four conditions, whereas
 the sum of Theorem F in `proofs/q-3-0-1.md` is over the $\tilde x$ that satisfy the first
 of them alone. Proposition 6 shows that the other three follow from the first. We then
-record the symmetry of the symbol in $d_1$ and $d_2$ (Corollary 7; it does not depend on
-Proposition 6, it is a consequence of Theorem 3 of `proofs/thm-local-pair.md`), and use
-both in Corollary 8 to find the values that $v_\ell(\tilde m)$ takes at a supersingular
+record the symmetry of the symbol in $d_1$ and $d_2$ (Corollary 7, which follows from
+Theorem 3 of `proofs/thm-local-pair.md` independently of Proposition 6), and use both in
+Corollary 8 to determine the values that $v_\ell(\tilde m)$ takes at a supersingular
 index. In these three statements the notation is that of the paragraph *Theorem F and
 its inputs*, except that $d_1$ and $d_2$ may be any nonzero integers
 $\equiv 0, 1 \pmod 4$: they need not be negative. (Nothing is lost by assuming
@@ -544,14 +544,18 @@ LP (4.1), and $(\tilde d_1, -m')_2 = 1$ by LP Theorem 1.
 
 **(2) and (3) for odd $\ell$.** Both rest on one observation. If $\ell$ divides
 $\tilde d_1\tilde d_2$ and $\tilde m$, then by (6.1) it divides
-$\tilde x^2 = \tilde d_1\tilde d_2 - 4\tilde m$, hence $\tilde x$, and so
-$v_\ell(\tilde x^2) \ge 2$. Recall that $\mu \ge 1$, and that for odd $\ell$ an integer
-of type $\mathsf{E}$ has valuation $1$ and one of type $\mathsf{V}$ has valuation $0$.
+$\tilde x^2 = \tilde d_1\tilde d_2 - 4\tilde m$, hence $\ell \mid \tilde x$ and
+$\ell^2 \mid \tilde x^2$. We argue with divisibility and not with $v_\ell(\tilde x^2)$,
+because $\tilde x$ may be $0$: this happens for $d_1 = -27$, $d_2 = -4$, $\ell = 3$ in
+*Evidence*. Recall that $\mu \ge 1$, and that for odd $\ell$ an integer of type
+$\mathsf{E}$ is divisible by $\ell$ and not by $\ell^2$, while one of type $\mathsf{V}$
+is prime to $\ell$.
 
-In (2), $v_\ell(\tilde d_1\tilde d_2) = 1 < 2 \le v_\ell(\tilde x^2)$, so
-$v_\ell(4\tilde m) = v_\ell(\tilde d_1\tilde d_2 - \tilde x^2) = 1$, and $\mu = 1$ because
-$\ell$ is odd. In (3), $v_\ell(\tilde d_1\tilde d_2) = 2$ and $v_\ell(\tilde x^2) \ge 2$
-give $v_\ell(4\tilde m) \ge 2$, that is $\mu \ge 2$.
+In (2), $\ell$ divides $\tilde d_1\tilde d_2$ and $\ell^2$ does not, while
+$\ell^2 \mid \tilde x^2$. So $\ell^2$ does not divide
+$\tilde d_1\tilde d_2 - \tilde x^2 = 4\tilde m$; hence $\ell^2 \nmid \tilde m$, and
+$\mu = 1$. In (3), $\ell^2$ divides both $\tilde d_1\tilde d_2$ and $\tilde x^2$, so
+$\ell^2 \mid 4\tilde m$, and $\ell^2 \mid \tilde m$ because $\ell$ is odd: $\mu \ge 2$.
 
 **(2) for $\ell = 2$.** Since $\mu \ge 1$, it remains to show that $4 \nmid \tilde m$.
 Let $D$ be the one of $\tilde d_1, \tilde d_2$ that is of type $\mathsf{E}$ and $D'$ the
@@ -670,10 +674,10 @@ statement assumes.
   of part (2) uses of the second discriminant only its class modulo $4$, so it applies
   to $(D_1', 4^kD_2, x)$ and gives $(D_1', -m)_2 = 1$; and
   $(D_1, -m)_2 = (D_1', -m)_2$ by Proposition 4 (2). This extension is not used in the
-  sequel. It agrees with a computation: among the nonzero $D_1, D_2 \equiv 0, 1 \pmod 4$
-  with $|D_i| \le 120$ and the $0 \le x \le 240$ for which $m = \tfrac14(D_1D_2 - x^2)$ is
-  an odd integer, of either sign, there are $867{,}600$ triples, and $(D_1, -m)_2 = 1$ for
-  all of them.
+  sequel. As a check of the argument: among the nonzero $D_1, D_2 \equiv 0, 1 \pmod 4$
+  with $|D_i| \le 120$ and integers $0 \le x \le 240$ for which
+  $m = \tfrac14(D_1D_2 - x^2)$ is an odd integer, of either sign, there are $867{,}600$
+  triples, and $(D_1, -m)_2 = 1$ for all of them.
 - *Corollary 8 (1).* One discriminant $D$ of type $\mathsf{V}$ with $(D, -m)_\ell = -1$
   is enough: the proof uses neither the other discriminant nor (6.1).
 - *Corollary 8 (2) and (3).* The assertions $\ell^2 \nmid \tilde m$ in (2), and
@@ -733,7 +737,8 @@ not defined in the library. (The system of the remark *The four properties are
 consistent* is constructed.) Corollary 8 is formalized with $\mu$ in the form in which
 the factor $I_\ell$ receives it, the exponent of $\ell$ in the natural number $\tilde m$.
 Its last sentence is formalized as the disjunction of the three cases; that the cases
-exclude each other, which holds because the pairs of types differ, is not a Lean
+exclude each other, which holds because the unordered pair
+$\{t_\ell(d_1), t_\ell(d_2)\}$ takes three distinct values in them, is not a Lean
 statement. The remark *Corollary 8 and the factor $I_\ell$* is not a Lean statement
 either, and neither is the extension of Proposition 6 (2) to discriminants that are not
 maximal at $2$, in the remark on the hypotheses: the Lean form of Proposition 6 (2) for

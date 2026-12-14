@@ -62,8 +62,9 @@ is `localFactorAt`.  With (F4) the term is `intersectionTerm`.
 **Divergence from thesis.** Not in the thesis.  Relative to `proofs/q-3-0-1.md`: the
 condition on `x̃` in the sum is `IsSupersingularIndex`, which adds to the Hilbert condition
 of Theorem F the three conditions that `intersectionTerm` and `intersectionSum` test
-(they follow from the Hilbert condition: `isSupersingularIndex_iff_hilbertNegOnlyAt` in
-`Extensions/SupersingularIndex.lean`); the pairs of matrices of (F3) have
+(they follow from the Hilbert condition: `isSupersingularIndex_iff_hilbertNegOnlyAt` and
+`isSupersingularIndex_iff_forall_prime` in `Extensions/SupersingularIndex.lean`); the pairs
+of matrices of (F3) have
 invariants `(d₁, d₂, x)` rather than `(d̃₁, d̃₂, x̃)` (equivalent: Remarks of the companion).
 The hypothesis `IsDiscriminant d_i` of Theorem 5 is used only through `d_i ≡ 0, 1 (mod 4)`.
 
@@ -209,8 +210,9 @@ quaternion algebra is then ramified at `ℓ`).  They are part of the definition 
 functions `intersectionTerm` and `intersectionSum`, which compute the right-hand side,
 test them.  The implication is a statement about the Hilbert symbol alone (the symbol at `ℓ`
 is `1` when `d̃₁` or `d̃₂` is a square in `ℚ_ℓ`, and when `ℓ ∤ m̃`); it is proved in
-`Extensions/SupersingularIndex.lean` (`isSupersingularIndex_iff_hilbertNegOnlyAt`), which
-imports this file. -/
+`Extensions/SupersingularIndex.lean` (`isSupersingularIndex_iff_hilbertNegOnlyAt`; with the
+quantifier over all primes, `isSupersingularIndex_iff_forall_prime`), which imports this
+file. -/
 def IsSupersingularIndex (d₁ d₂ : ℤ) (ℓ : ℕ) (x : ℤ) : Prop :=
   mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x % ℓ = 0 ∧
     HilbertNegOnlyAt ℓ (maximalDisc d₁ ℓ)
