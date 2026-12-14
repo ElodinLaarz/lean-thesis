@@ -3,6 +3,10 @@
 Formalization of *Singular Moduli and the Ideal Class Group*
 (C. Geiger, MSc thesis, University of Washington, 2020) in Lean 4 / Mathlib.
 
+**Written proof (PDF):** [blueprint.pdf](blueprint.pdf) (compiled blueprint covering the
+corrected Chapter 3 proofs, the answer to Question 3.0.1, and the Lean correspondence
+appendix).
+
 ## Status (2026-12-02)
 
 - **Done and sorry-free:** the order `O_d`, its coordinates, conjugation and norm (it is
@@ -77,8 +81,8 @@ Formalization of *Singular Moduli and the Ideal Class Group*
   and where the Lean form is narrower, wider or corrected.
 - [PLAN.md](PLAN.md) — architecture and the Mathlib audit (July 2026; see its status note).
 - [proofs/](proofs/) — the human-readable proofs: the review surface.
-- [blueprint/](blueprint/) — the LaTeX blueprint; [docs/blueprint.pdf](docs/blueprint.pdf)
-  is the compiled copy, [docs/proof-map.html](docs/proof-map.html) the dependency graph.
+- [blueprint/](blueprint/) — the LaTeX blueprint; [blueprint.pdf](blueprint.pdf)
+  is the compiled copy at the repository root, [docs/proof-map.html](docs/proof-map.html) the dependency graph.
 - `singular_moduli/` — the Lean code (lake project, Mathlib `v4.28.0`).
 - `scripts/audit_counts.py` — the independent enumeration oracle for Chapter 3.
 - `scripts/audit_singular_moduli.py` — the oracle for Chapter 2 and Question 3.0.1:
