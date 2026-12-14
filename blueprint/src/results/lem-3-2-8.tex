@@ -1,0 +1,87 @@
+% lem-3-2-8: Equality criterion for principal local ideals (thesis Lemma 3.2.8).
+% Blueprint twin of proofs/lem-3-2-8.md; \input into the results chapter.
+
+\begin{lemma}[Equality criterion for principal local ideals]
+  \label{lem-3-2-8}
+  \lean{QuadraticOrder.map_span_tau_sub_eq_iff_canonicalIdeal_eq,
+    QuadraticOrder.canonicalAdmissible_add_padicValInt,
+    QuadraticOrder.map_span_tau_sub_eq_iff}
+  \leanok
+  \uses{notation, lem-3-2-7, lem-3-2-4-index, lem-3-2-4-inj}
+  Let $d = Df^2 < 0$ be an imaginary quadratic discriminant with $D$
+  fundamental and $f$ the conductor, let
+  $\mathcal{O} = \mathcal{O}_d = \mathbb{Z}[\tau]$ with
+  $\tau = \tfrac{d+\sqrt d}{2}$, and let $g(x) = x^2 - dx + \tfrac{d^2-d}{4}$ be
+  the minimal polynomial of $\tau$, so that
+  $N(\tau - t) = (\tau - t)(\bar\tau - t) = g(t) > 0$ for every
+  $t \in \mathbb{Z}$. Let $p$ be a rational prime with $p \mid f$ (the standing
+  hypothesis of \S 3.2 of the thesis, made explicit here), let $\mathfrak{P}$ be
+  the unique prime of $\mathcal{O}$ containing $p$, and let
+  $\mathcal{O}_{\mathfrak{P}}$ be the localization of $\mathcal{O}$ at
+  $\mathfrak{P}$.
+
+  Then for all $\alpha, \beta \in \mathbb{Z}$ and all integers $r \geq 0$,
+  \[
+    p^r(\tau - \alpha)\,\mathcal{O}_{\mathfrak{P}}
+      \;=\; p^r(\tau - \beta)\,\mathcal{O}_{\mathfrak{P}}
+    \quad\Longleftrightarrow\quad
+    v_p\bigl(g(\alpha)\bigr) = v_p\bigl(g(\beta)\bigr)
+    \ \text{ and }\
+    \alpha \equiv \beta \pmod{p^{\,v_p(g(\alpha))}} .
+  \]
+\end{lemma}
+
+\begin{proof}
+  \uses{lem-3-2-7, lem-3-2-4-index, lem-3-2-4-inj}
+  Put $\nu := v_p(g(\alpha))$, $\mu := v_p(g(\beta))$ and
+  \[
+    \mathfrak{a}_\alpha := \bigl(p^{r+\nu}, p^r(\tau - \alpha)\bigr), \qquad
+    \mathfrak{a}_\beta := \bigl(p^{r+\mu}, p^r(\tau - \beta)\bigr).
+  \]
+
+  \emph{Step 1: reduction to the contractions.} Every ideal $L$ of
+  $\mathcal{O}_{\mathfrak{P}}$ is the extension of its contraction
+  $L \cap \mathcal{O}$: an element $b/s$ of $L$ is $1/s$ times
+  $b = s\cdot(b/s) \in L \cap \mathcal{O}$. So two ideals of
+  $\mathcal{O}_{\mathfrak{P}}$ are equal if and only if their contractions are
+  equal. By Lemma~\ref{lem-3-2-7} the contractions of
+  $p^r(\tau - \alpha)\mathcal{O}_{\mathfrak{P}}$ and
+  $p^r(\tau - \beta)\mathcal{O}_{\mathfrak{P}}$ are $\mathfrak{a}_\alpha$ and
+  $\mathfrak{a}_\beta$; hence the two local ideals are equal if and only if
+  $\mathfrak{a}_\alpha = \mathfrak{a}_\beta$.
+
+  \emph{Step 2: normal form.} With $k = r + \nu$ and $m = 2r + \nu$ we have
+  $m/2 \leq k \leq m$, $m - k = r$, $2k - m = \nu$ and $p^{\nu} \mid g(\alpha)$,
+  so $\mathfrak{a}_\alpha$ is a canonical ideal with admissible parameters, of
+  index $p^{2r+\nu}$ by Lemma~\ref{lem-3-2-4-index}. Likewise
+  $\mathfrak{a}_\beta$ is canonical of index $p^{2r+\mu}$.
+
+  \emph{Step 3: $(\Rightarrow)$.} If $\mathfrak{a}_\alpha = \mathfrak{a}_\beta$,
+  comparing indices gives $\nu = \mu$. The two ideals are then canonical with
+  the same $k$ and $m$, and Proposition~\ref{lem-3-2-4-inj} gives
+  $\alpha \equiv \beta \pmod{p^{2k-m}}$, that is, modulo $p^{\nu}$.
+
+  \emph{Step 4: $(\Leftarrow)$.} If $\nu = \mu$ and
+  $\alpha \equiv \beta \pmod{p^{\nu}}$, the ideals $\mathfrak{a}_\alpha$ and
+  $\mathfrak{a}_\beta$ are canonical with the same $k$ and $m$ and with residues
+  congruent modulo $p^{2k-m}$, hence equal by the converse direction of
+  Proposition~\ref{lem-3-2-4-inj}.
+\end{proof}
+
+\begin{remark}[Hypothesis and comparison with the thesis]
+  \label{lem-3-2-8-remarks}
+  \uses{lem-3-2-8}
+  The thesis's proof is two sentences, referring to Lemma~3.2.7 for the
+  contractions and to the uniqueness clause of Lemma~3.2.4. The proof above
+  supplies what that leaves implicit: the contraction identity itself
+  (Lemma~\ref{lem-3-2-7}), the equality of the two indices before uniqueness
+  can be applied (Step~3), and the passage from equal contractions back to
+  equal local ideals (Step~1).
+
+  The statement is false at a prime over a split $p$: for $d = -4$, $p = 5$
+  and $\mathfrak{p} = (5, \tau)$ with $\tau = -2 + i$, both $\tau - 1$ and
+  $\tau - 2$ are units of $\mathcal{O}_{\mathfrak{p}}$, although
+  $v_5(g(1)) = 1 \neq 0 = v_5(g(2))$. In the ring $\mathbb{Z}_{(p)}[\tau]$,
+  which is $\mathcal{O}_{\mathfrak{P}}$ when $p \mid f$, the same proof gives
+  the criterion for every prime $p$.
+\end{remark}

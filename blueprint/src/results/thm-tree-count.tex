@@ -1,0 +1,310 @@
+% thm-tree-count — Theorem B of q-3-0-1 in an abstract (p+1)-regular tree.
+% Prose twin: proofs/thm-tree-count.md.
+%
+% Lean: ForMathlib/Combinatorics/SimpleGraph/Tree/Glue.lean (complements on convex sets,
+% namespace SimpleGraph) and QuadraticOrder/Extensions/Tree/{Locus,LocusProfile,Skeleton,
+% Bridge,Apart,Meet,CountArith,TreeCount}.lean (namespace QuadraticOrder).
+
+The closed form of Definition~\ref{q-3-0-1-closed-def} is now proved to be the count of
+Definition~\ref{q-3-0-1-def} in every tree whose vertices all have $p + 1$ neighbours.
+Notation is that of the preceding section; $\deg_S(c)$ is the number of neighbours of
+$c$ in a set $S$.
+
+\begin{lemma}[Complements on convex sets]\label{thm-tree-count-glue}
+  \lean{SimpleGraph.IsTree.isConvex_inter, SimpleGraph.IsTree.exists_gate_mem_inter,
+    SimpleGraph.IsTree.distTo_eq_distTo_inter, SimpleGraph.IsTree.mem_of_adj_of_notMem,
+    SimpleGraph.IsTree.neighborSet_inter_union_of_notMem,
+    SimpleGraph.ncard_neighborSet_inter_union,
+    SimpleGraph.IsTree.dist_eq_of_isConvex_of_forall_le,
+    SimpleGraph.IsTree.exists_setOf_mem_segment_dist_eq,
+    SimpleGraph.IsTree.adj_iff_of_mem_segment,
+    SimpleGraph.IsTree.ncard_neighborSet_inter_segment}
+  \leanok
+  \uses{infra-tree-gate, infra-tree-between, infra-tree-separation, infra-tree-segment}
+  Let $X$, $Y$ be convex sets of a tree.
+  \begin{enumerate}
+    \item[(a)] $X \cap Y$ is convex.
+    \item[(b)] If $X \cap Y \neq \emptyset$ and $c \in X$, the gate of $c$ in $Y$ lies in
+      $X \cap Y$, and $d(c, Y) = d(c, X \cap Y)$.
+    \item[(c)] If $X \cap Y \neq \emptyset$ and $c \in X \setminus Y$, every neighbour of
+      $c$ in $Y$ lies in $X$, so $\deg_{X \cup Y}(c) = \deg_X(c)$. For every vertex $c$
+      with finitely many neighbours,
+      $\deg_{X \cup Y}(c) + \deg_{X \cap Y}(c) = \deg_X(c) + \deg_Y(c)$.
+    \item[(d)] If $a_1 \in X$, $a_2 \in Y$, $D = d(a_1, a_2) \geq 1$ and
+      $D \leq d(b_1, b_2)$ for all $b_1 \in X$, $b_2 \in Y$, then
+      $d(b_1, b_2) = d(b_1, a_1) + D + d(a_2, b_2)$ for all $b_1 \in X$, $b_2 \in Y$.
+    \item[(e)] Two points $c$, $x$ of a segment $[a, b]$ are adjacent if and only if
+      $d(a, x) = d(a, c) \pm 1$, and $\deg_{[a, b]}(c) = [c \neq a] + [c \neq b]$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{infra-tree-gate, infra-tree-between, infra-tree-separation, infra-tree-segment}
+  (a) The neighbour of $c$ towards $t$ lies in both sets.
+  (b) Let $x_0 \in X \cap Y$ and let $g$ be the gate of $c$ in $Y$. The gate equation at
+  $x_0$ puts $g$ between $c$ and $x_0$, so $g \in X$ by Lemma~\ref{infra-tree-between};
+  both distances are $d(c, g)$.
+  (c) For a neighbour $c' \in Y$ of $c$, $1 = d(c, g) + d(g, c')$ and $d(c, g) \geq 1$,
+  so $c' = g \in X$. The second statement is inclusion--exclusion.
+  (d) Let $u$ be the neighbour of $a_1$ towards $a_2$; it is outside $X$ because
+  $d(u, a_2) < D$, so $d(b_1, u) = d(b_1, a_1) + 1$ by
+  Proposition~\ref{infra-tree-gate}(a). The gate of $a_1$ in $Y$ is $a_2$, by
+  minimality of $D$; hence $d(u, b_2) \leq d(a_1, b_2) - 1$ and, by
+  \eqref{infra-tree-parity}, $d(b_2, a_1) = d(b_2, u) + 1$.
+  Lemma~\ref{infra-tree-separation} at the edge $a_1 \sim u$ concludes.
+  (e) By \eqref{infra-tree-parity} and Lemma~\ref{infra-tree-segment}: the distance
+  between two points of the segment is the difference of their distances from $a$, and
+  there is one point at each distance $0, \dots, d(a, b)$.
+\end{proof}
+
+\begin{definition}[Loci, profile, position]\label{thm-tree-count-locus}
+  \lean{QuadraticOrder.IsLocus, QuadraticOrder.LocusType.profile,
+    QuadraticOrder.InPosition}
+  \leanok
+  \uses{q-3-0-1-def, q-3-0-1-closed-def}
+  A \emph{locus of type} $\mathsf{V}$ is a set $\{a\}$; of type $\mathsf{E}$, a set
+  $\{a, b\}$ with $a \sim b$; of type $\mathsf{L}$, the image of an injective map
+  $\gamma : \mathbb{Z} \to V$ with $\gamma(i) \sim \gamma(i + 1)$ for all $i$. The
+  \emph{profile} is $\pi_{\mathsf{V}}(k) = 0$, $\pi_{\mathsf{E}}(k) = [k = 1]$,
+  $\pi_{\mathsf{L}}(k) = 2$. Loci $A_1, A_2$ of types $t_1, t_2$ are \emph{in the
+  position prescribed by} $\mu$, for given $w_1, w_2 \geq 0$ and
+  $n = \mu - 2(w_1 + w_2)$, if: for $n < 0$, $\mu$ is even, the loci are disjoint and
+  there are $a_i \in A_i$ with $d(a_1, a_2) = -n/2 \leq d(b_1, b_2)$ for all
+  $b_i \in A_i$; for $n = 0$, $A_1 \cap A_2$ is a single vertex; for $n > 0$,
+  $A_1 = A_2$ (types $\mathsf{V}/\mathsf{V}$, and $\mathsf{E}/\mathsf{E}$ when
+  $n \geq 2$), the edge is contained in the line ($\mathsf{E}/\mathsf{L}$,
+  $\mathsf{L}/\mathsf{E}$), or $A_1 \cap A_2$ has exactly $n + 1$ points
+  ($\mathsf{L}/\mathsf{L}$). No other pair is in position.
+\end{definition}
+
+\begin{lemma}[Loci in a tree]\label{thm-tree-count-locus-facts}
+  \lean{QuadraticOrder.dist_line, QuadraticOrder.adj_line_iff,
+    QuadraticOrder.isConvex_range_line, QuadraticOrder.neighborSet_inter_range_line,
+    QuadraticOrder.IsLocus.nonempty, QuadraticOrder.IsLocus.isConvex,
+    QuadraticOrder.IsLocus.ncard_neighborSet_inter, QuadraticOrder.sideProfile,
+    QuadraticOrder.exists_eq_image_Icc_of_subset_range_line, QuadraticOrder.segment_line,
+    QuadraticOrder.distTo_image_Icc_line, QuadraticOrder.setOf_distTo_image_Icc_line,
+    SimpleGraph.IsTree.segment_eq_pair, QuadraticOrder.IsLocus.exists_segment_eq,
+    QuadraticOrder.IsLocus.setOf_distTo_eq, QuadraticOrder.IsLocus.setOf_dist_eq}
+  \leanok
+  \uses{thm-tree-count-locus, infra-tree, infra-tree-between, infra-tree-union,
+    infra-tree-gate}
+  Let $A$ be a locus of type $t$ in a tree, and $a(t) = 0, 1, 2$ for
+  $t = \mathsf{V}, \mathsf{E}, \mathsf{L}$.
+  \begin{enumerate}
+    \item[(a)] A line is a geodesic: $d(\gamma(i), \gamma(j)) = |i - j|$.
+    \item[(b)] $A$ is nonempty and convex, and $\deg_A(c) = a(t)$ for every $c \in A$.
+    \item[(c)] A nonempty finite convex subset $I$ of $A$ is a segment; on a line it
+      is $\gamma([i_0, i_1])$.
+    \item[(d)] Let $I \subseteq A$ be nonempty, finite and convex, with $m + 1$ points,
+      and $k \geq 1$. The number of $c \in A$ with $d(c, I) = k$ is $\pi_t(k)$ if
+      $m = 0$ or $t = \mathsf{L}$, and $0$ otherwise. In particular the number of
+      $c \in A$ with $d(c, a) = k$ is $\pi_t(k)$, for every $a \in A$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{infra-tree, infra-tree-between, infra-tree-union, infra-tree-gate}
+  (a) We show $d(\gamma(i), \gamma(i + k)) = k$ by induction on $k$. By
+  \eqref{infra-tree-parity} the distance to $\gamma(i + k + 1)$ is $k + 1$ or $k - 1$;
+  in the second case $\gamma(i + k + 1)$ and $\gamma(i + k - 1)$ are both the neighbour
+  of $\gamma(i + k)$ towards $\gamma(i)$, against Lemma~\ref{infra-tree} and
+  injectivity.
+  (b) For a vertex and an edge this is Proposition~\ref{infra-tree-union}(b); for a
+  line it follows from (a), by which $\gamma(j) \sim \gamma(i)$ if and only if
+  $j = i \pm 1$.
+  (c) For a vertex or an edge the subsets are $\{a\}$, $\{b\}$, $\{a, b\}$. On a line
+  let $i_0 \leq i_1$ be the least and the greatest index of a point of $I$; the points
+  $\gamma(j)$, $i_0 \leq j \leq i_1$, are between $\gamma(i_0)$ and $\gamma(i_1)$ by
+  (a), hence in $I$ by Lemma~\ref{infra-tree-between}.
+  (d) For a vertex, and for an edge with $I = A$, there is no such point; for an edge
+  with $I = \{a\}$ the only candidate is $b$, at distance $1$. On a line, for
+  $j < i_0$ the point $\gamma(i_0)$ satisfies the gate equation of $\gamma(j)$ in $I$
+  by (a), so $d(\gamma(j), I) = i_0 - j$, and likewise on the other side: the points
+  at distance $k$ are $\gamma(i_0 - k)$ and $\gamma(i_1 + k)$.
+\end{proof}
+
+\begin{lemma}[The counting formula over the contributing points]
+  \label{thm-tree-count-skeleton}
+  \lean{QuadraticOrder.ncard_setOf_distTo_eq_sum_toFinset,
+    QuadraticOrder.ncard_setOf_distTo_eq_ncard_mul,
+    QuadraticOrder.mem_union_and_contributing_iff}
+  \leanok
+  \uses{infra-tree-count, thm-tree-count-glue}
+  In the setting of Theorem~\ref{infra-tree-count}, let $T$ be the set of contributing
+  points of $S$ and suppose it is finite.
+  \begin{enumerate}
+    \item[(a)] $\#\{v : d(v, A_1) = w_1,\ d(v, A_2) = w_2\}
+      = \sum_{c \in T} \sigma_{k(c)}(w_1 - a_1(c))$; if $k(c) = k$ and
+      $w_1 - a_1(c) = h$ for all $c \in T$, this is $\#T \cdot \sigma_k(h)$.
+    \item[(b)] If $S = X_1 \cup X_2$ with $X_1$, $X_2$ convex with a common point and
+      $A_i = X_i$, then $c \in S$ is contributing if and only if $c \in X_1$ and
+      $w_1 + d(c, X_1 \cap X_2) = w_2$, or $c \in X_2$ and
+      $w_2 + d(c, X_1 \cap X_2) = w_1$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{infra-tree-count, thm-tree-count-glue}
+  (a) is Theorem~\ref{infra-tree-count} with $C = T$. (b) On $X_1$ we have
+  $d(c, X_1) = 0$ and $d(c, X_2) = d(c, X_1 \cap X_2)$ by
+  Lemma~\ref{thm-tree-count-glue}(b), and symmetrically on $X_2$.
+\end{proof}
+
+Write $N(A_1, w_1; A_2, w_2) = \#\{v : d(v, A_1) = w_1,\ d(v, A_2) = w_2\}$ and
+$a_i = a(t_i)$.
+
+\begin{theorem}[Loci apart]\label{thm-tree-count-apart}
+  \lean{QuadraticOrder.apartCount, QuadraticOrder.IsBridge,
+    QuadraticOrder.IsBridge.of_forall_le, QuadraticOrder.IsBridge.symm,
+    QuadraticOrder.IsBridge.skeleton_comm, QuadraticOrder.IsBridge.isConvex_left_union,
+    QuadraticOrder.IsBridge.isConvex_skeleton, QuadraticOrder.IsBridge.dist_eq_of_mem_left,
+    QuadraticOrder.IsBridge.distTo_right_of_mem_left,
+    QuadraticOrder.IsBridge.distTo_left_of_mem_segment,
+    QuadraticOrder.IsBridge.eq_of_mem_left_of_mem_segment,
+    QuadraticOrder.IsBridge.notMem_right_of_mem_left,
+    QuadraticOrder.IsBridge.neighborSet_inter_skeleton_of_mem_left,
+    QuadraticOrder.IsBridge.ncard_neighborSet_inter_skeleton_left,
+    QuadraticOrder.IsBridge.ncard_neighborSet_inter_skeleton_of_mem_segment,
+    QuadraticOrder.ncard_setOf_distTo_of_forall_dist_le}
+  \leanok
+  \uses{thm-tree-count-locus-facts, thm-tree-count-skeleton, thm-tree-count-glue}
+  In a tree whose vertices all have $p + 1$ neighbours, let $A_1, A_2$ be loci of types
+  $t_1, t_2$ and $a_i \in A_i$ with $D = d(a_1, a_2) \geq 1$ and $D \leq d(b_1, b_2)$
+  for all $b_i \in A_i$. Then
+  \[
+    N(A_1, w_1; A_2, w_2) = \begin{cases}
+      \sigma_{a_1 + 1}(w_1) & w_2 = w_1 + D,\\
+      \pi_{t_1}(w_2 - w_1 - D)\,\sigma_{a_1}(w_1) & w_2 > w_1 + D,\\
+      \sigma_{a_2 + 1}(w_2) & w_1 = w_2 + D,\\
+      \pi_{t_2}(w_1 - w_2 - D)\,\sigma_{a_2}(w_2) & w_1 > w_2 + D,\\
+      \sigma_2\bigl(\tfrac12(w_1 + w_2 - D)\bigr) & |w_1 - w_2| < D \leq w_1 + w_2,\
+        w_1 + w_2 - D \text{ even},\\
+      0 & \text{otherwise.}
+    \end{cases}
+  \]
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm-tree-count-locus-facts, thm-tree-count-skeleton, thm-tree-count-glue,
+    infra-tree-union, infra-tree-gate}
+  Let $B = [a_1, a_2]$ and $S = A_1 \cup B \cup A_2$. By
+  Lemma~\ref{thm-tree-count-glue}(d), $d(b_1, b_2) = d(b_1, a_1) + D + d(a_2, b_2)$ for
+  $b_i \in A_i$. It follows that $A_1 \cap (B \cup A_2) = \{a_1\}$ and
+  $(A_1 \cup B) \cap A_2 = \{a_2\}$, so $S$ is convex by
+  Proposition~\ref{infra-tree-union}(a); that a point $c \in A_1$ has $d(c, A_1) = 0$
+  and $d(c, A_2) = d(c, a_1) + D$; and, with the triangle inequality, that a point
+  $c \in B$ has $d(c, A_1) = d(a_1, c)$ and $d(c, A_2) = d(c, a_2)$. By
+  Lemma~\ref{thm-tree-count-glue}(c), (e) and Lemma~\ref{thm-tree-count-locus-facts}(b),
+  $\deg_S$ is $a_1$ on $A_1 \setminus \{a_1\}$, $a_1 + 1$ at $a_1$, and $2$ at the inner
+  points of $B$. If $w_1 + D \leq w_2$, the contributing points are the $c \in A_1$
+  with $d(c, a_1) = w_2 - w_1 - D$: the point $a_1$, or $\pi_{t_1}$ points of degree
+  $a_1$ by Lemma~\ref{thm-tree-count-locus-facts}(d). If $|w_1 - w_2| < D$, the only
+  candidate is the point of $B$ at distance $j$ from $a_1$ with $2j = w_1 + D - w_2$,
+  which contributes if and only if $D \leq w_1 + w_2$; it is an inner point, at height
+  $w_1 - j$. Lemma~\ref{thm-tree-count-skeleton}(a) concludes.
+\end{proof}
+
+\begin{theorem}[Loci meeting]\label{thm-tree-count-meet}
+  \lean{QuadraticOrder.meetCount, QuadraticOrder.ncard_setOf_distTo_of_inter_finite}
+  \leanok
+  \uses{thm-tree-count-locus-facts, thm-tree-count-skeleton, thm-tree-count-glue}
+  In a tree whose vertices all have $p + 1$ neighbours, let $A_1, A_2$ be loci of types
+  $t_1, t_2$ such that $I = A_1 \cap A_2$ is finite with $m + 1 \geq 1$ points. Put
+  $\pi^{(m)}_t = \pi_t$ if $m = 0$ or $t = \mathsf{L}$, and $\pi^{(m)}_t = 0$ otherwise.
+  Then
+  \[
+    N(A_1, w_1; A_2, w_2) = \begin{cases}
+      \sigma_{a_1 + a_2}(w_1) & w_1 = w_2,\ m = 0,\\
+      2\,\sigma_{a_1 + a_2 - 1}(w_1) + (m - 1)\,\sigma_{a_1 + a_2 - 2}(w_1)
+        & w_1 = w_2,\ m \geq 1,\\
+      \pi^{(m)}_{t_1}(w_2 - w_1)\,\sigma_{a_1}(w_1) & w_1 < w_2,\\
+      \pi^{(m)}_{t_2}(w_1 - w_2)\,\sigma_{a_2}(w_2) & w_2 < w_1.
+    \end{cases}
+  \]
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm-tree-count-locus-facts, thm-tree-count-skeleton, thm-tree-count-glue,
+    infra-tree-union}
+  The set $S = A_1 \cup A_2$ is convex, and its contributing points are given by
+  Lemma~\ref{thm-tree-count-skeleton}(b). If $w_1 < w_2$ they are the $c \in A_1$ with
+  $d(c, I) = w_2 - w_1$; they are outside $A_2$, so $\deg_S(c) = a_1$ by
+  Lemma~\ref{thm-tree-count-glue}(c), and their number is given by
+  Lemma~\ref{thm-tree-count-locus-facts}(d). If $w_1 = w_2$ they are the points of $I$,
+  which is a segment $[x, y]$ with $d(x, y) = m$ by
+  Lemma~\ref{thm-tree-count-locus-facts}(c); for $c \in I$,
+  $\deg_S(c) = a_1 + a_2 - \deg_I(c)$ by Lemma~\ref{thm-tree-count-glue}(c), and
+  $\deg_I$ is $0$ if $m = 0$, and otherwise $1$ at the two ends and $2$ at the other
+  $m - 1$ points, by Lemma~\ref{thm-tree-count-glue}(e).
+\end{proof}
+
+\begin{lemma}[The two closed forms and the case table]\label{thm-tree-count-arith}
+  \lean{QuadraticOrder.sphere_one, QuadraticOrder.sideCount_eq,
+    QuadraticOrder.localFactor_of_lt, QuadraticOrder.apartCount_eq_localFactor,
+    QuadraticOrder.meetCount_zero, QuadraticOrder.localFactor_two_mul_add,
+    QuadraticOrder.meetCount_zero_eq_localFactor, QuadraticOrder.meetCount_vertex_vertex,
+    QuadraticOrder.meetCount_edge_edge, QuadraticOrder.meetCount_edge_line,
+    QuadraticOrder.meetCount_line_edge, QuadraticOrder.meetCount_line_line}
+  \leanok
+  \uses{q-3-0-1-closed-def, thm-tree-count-apart, thm-tree-count-meet}
+  Let $N^{\mathrm{cl}}_p$ be the function of Definition~\ref{q-3-0-1-closed-def}. The
+  right-hand side of Theorem~\ref{thm-tree-count-apart} at
+  $D = w_1 + w_2 - \mu/2$ equals $N^{\mathrm{cl}}_p(t_1, w_1; t_2, w_2; \mu)$ for even
+  $\mu < 2(w_1 + w_2)$. The right-hand side of Theorem~\ref{thm-tree-count-meet} equals
+  $N^{\mathrm{cl}}_p(t_1, w_1; t_2, w_2; \mu)$: at $m = 0$ for $\mu = 2(w_1 + w_2)$,
+  unless $p = 2$ and both types are $\mathsf{L}$; at $m = 0$ for
+  $\mathsf{V}/\mathsf{V}$ and $n > 0$; at $m = 1$ for $\mathsf{E}/\mathsf{E}$ and
+  $n \geq 2$, and for $\mathsf{E}/\mathsf{L}$, $\mathsf{L}/\mathsf{E}$ and $n > 0$; at
+  $m = n$ for $\mathsf{L}/\mathsf{L}$ and $n > 0$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Both sides are case distinctions on $w_1$, $w_2$, $\mu$. With $\mu = 2\xi$ and
+  $D = w_1 + w_2 - \xi$: $w_2 = w_1 + D$ means $\xi = 2w_1$, $w_2 > w_1 + D$ means
+  $\xi > 2w_1$, and $|w_1 - w_2| < D$ means $\xi < 2\min(w_1, w_2)$; in each case the
+  three terms $B$, $S_1$, $S_2$ of case (I) are evaluated, using $\sigma_1(w) = p^w$.
+  For $n \geq 0$ one compares the two sides for $w_1 < w_2$, $w_1 = w_2$, $w_1 > w_2$
+  and each pair of types.
+\end{proof}
+
+\begin{theorem}[The closed form is the count in every regular tree]
+  \label{thm-tree-count}
+  \lean{QuadraticOrder.ncard_setOf_distTo_eq_localFactor,
+    QuadraticOrder.ncard_setOf_distTo_eq_localFactor_of_apart,
+    QuadraticOrder.IsLocus.deg_add_deg_le,
+    QuadraticOrder.ncard_setOf_distTo_eq_localFactor_of_inter_eq_singleton,
+    QuadraticOrder.ncard_setOf_distTo_eq_localFactor_of_eq_vertex,
+    QuadraticOrder.ncard_setOf_distTo_eq_localFactor_of_eq_edge,
+    QuadraticOrder.ncard_setOf_distTo_eq_localFactor_of_edge_subset_line,
+    QuadraticOrder.ncard_setOf_distTo_eq_localFactor_of_line_supset_edge,
+    QuadraticOrder.ncard_setOf_distTo_eq_localFactor_of_line_line}
+  \leanok
+  \uses{thm-tree-count-locus, thm-tree-count-apart, thm-tree-count-meet,
+    thm-tree-count-arith, q-3-0-1-closed-def}
+  Let $T$ be a tree whose vertices all have $p + 1$ neighbours, $p \geq 0$ an integer,
+  and let $A_1, A_2$ be loci of types $t_1, t_2$ in the position prescribed by $\mu$
+  (Definition~\ref{thm-tree-count-locus}). Then
+  \[
+    \#\{v : d(v, A_1) = w_1,\ d(v, A_2) = w_2\} = N^{\mathrm{cl}}_p(t_1, w_1; t_2, w_2; \mu).
+  \]
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{thm-tree-count-apart, thm-tree-count-meet, thm-tree-count-arith,
+    thm-tree-count-glue, thm-tree-count-locus-facts}
+  For $n < 0$ apply Theorem~\ref{thm-tree-count-apart} with
+  $D = w_1 + w_2 - \mu/2 \geq 1$. For $n \geq 0$ apply
+  Theorem~\ref{thm-tree-count-meet}: $m = 0$ when $A_1 \cap A_2$ is one vertex, $m = 1$
+  when it is an edge, $m = n$ for two lines. Lemma~\ref{thm-tree-count-arith} identifies
+  the result. Its one exception does not occur: if two lines have exactly one common
+  vertex $x$, then $x$ has $2 + 2$ neighbours in $A_1 \cup A_2$ by
+  Lemma~\ref{thm-tree-count-glue}(c), so $p + 1 \geq 4$.
+\end{proof}

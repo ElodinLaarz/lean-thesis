@@ -1,16 +1,70 @@
 import Mathlib.RingTheory.AdjoinRoot
 
+/-!
+# The quadratic order `O_d` — definition and power basis
+
+**Thesis.** §1.2 (Notation) and §3.2, the order
+`O = O_d = ℤ[(d + √d)/2] ≅ ℤ[x]/(x² − dx + (d² − d)/4)`.
+
+**Human-readable companion.** `proofs/notation.md`.
+
+**This file states/proves** the core object and its most basic structure:
+
+* `poly d`            — the defining polynomial `X² − dX + (d² − d)/4`
+* `QuadraticOrder d`  — the order, as `AdjoinRoot (poly d)`
+* `tau`               — the root `τ = (d + √d)/2`
+* `tau_minimal_poly`  — `τ` satisfies its defining polynomial
+* `basis`             — the rank-2 `ℤ`-power basis `{1, τ}`, with the
+  `basis_repr_*` coordinate-extraction helpers
+* the free, finite, and nontrivial instances for the rank-two order
+* `dvd_four_of_valid_disc` — `4 ∣ d² − d` under `d ≡ 0, 1 (mod 4)` (shared by
+  the discriminant computations downstream)
+
+The norm form lives in `Norm.lean`; the discriminant identity `(τ − τ̄)² = d`
+in `Discriminant.lean`.
+
+**Proof strategy.** Use the universal `AdjoinRoot` construction for the
+quotient presentation. Monicity and degree two give the power basis and module
+instances; coefficient extraction is performed through the canonical
+remainder modulo the defining polynomial.
+
+**Divergence from thesis.** The thesis works over an honest discriminant `d`
+(so `d ≡ 0, 1 (mod 4)`). Here `QuadraticOrder d` is *defined for every* `d : ℤ`
+via Euclidean division in the constant term; the congruence hypothesis is
+introduced only where it is actually needed (see `Discriminant.lean`). For
+`d ≢ 0, 1 (mod 4)` the object is still a well-defined quadratic `ℤ`-algebra but
+no longer matches the order of discriminant `d`.
+
+**Status.** Foundational infrastructure proved; the added nontrivial instance
+is part of WP-A.
+-/
+
 open scoped Polynomial
 
 /-- The defining polynomial of `QuadraticOrder d`. -/
 noncomputable def poly (d : ℤ) : ℤ[X] :=
   Polynomial.X ^ 2 - Polynomial.C d * Polynomial.X + Polynomial.C ((d ^ 2 - d) / 4)
 
-/-- `QuadraticOrder d` is the quadratic `ℤ`-algebra `ℤ[X] / (X^2 - d·X + (d^2 - d)/4)`. -/
+/--
+`QuadraticOrder d` is the quadratic `ℤ`-algebra
+`ℤ[x] / (x^2 - d * x + (d^2 - d) / 4)`, where the constant term is formed
+using Euclidean division in `ℤ`.
+
+For integers `d` with `d ≡ 0, 1 (mod 4)`, this ring coincides with the
+(imaginary) quadratic order of discriminant `d` in the quadratic field
+`ℚ(√d)`. When `d` does not satisfy these congruence conditions, this
+definition should simply be understood as this explicit quadratic
+quotient ring over `ℤ`.
+-/
 abbrev QuadraticOrder (d : ℤ) : Type :=
   AdjoinRoot (poly d)
 
 namespace QuadraticOrder
+
+/-! ### Defining polynomial
+
+We define `poly` before the `variable` command so the auto-binder does not
+add a second implicit `d` to its signature. -/
 
 /-- The defining polynomial is monic of degree 2. -/
 lemma poly_monic (d : ℤ) : (poly d).Monic := by
@@ -20,17 +74,23 @@ lemma poly_monic (d : ℤ) : (poly d).Monic := by
   · exact (Polynomial.degree_C_mul_X_le d).trans_lt (by norm_cast)
   · exact Polynomial.degree_C_le.trans_lt (by norm_cast)
 
-/-- When `d ≡ 0` or `1 (mod 4)`, `4 * ((d^2 - d) / 4) = d^2 - d`. -/
-lemma four_mul_ediv_of_valid_disc {d : ℤ} (hd : d % 4 = 0 ∨ d % 4 = 1) :
-    4 * ((d ^ 2 - d) / 4) = d ^ 2 - d := by
-  refine Int.mul_ediv_cancel' (Int.dvd_of_emod_eq_zero ?_)
-  rcases hd with h | h <;> simp [Int.sub_emod, sq, Int.mul_emod, h]
+/-- The natural degree of the defining polynomial is `2`. -/
+lemma poly_natDegree (d : ℤ) : (poly d).natDegree = 2 := by
+  unfold poly; compute_degree!
+
+/-- The degree of the defining polynomial is `2`. -/
+lemma poly_degree (d : ℤ) : (poly d).degree = 2 := by
+  rw [Polynomial.degree_eq_natDegree (poly_monic d).ne_zero, poly_natDegree]
+  rfl
 
 variable {d : ℤ}
 
-/-- The element `τ` corresponding to `(d + √d) / 2` in the order. -/
+/-- The element `τ` corresponding to `(d + √d)/2` in the order. -/
 noncomputable def tau : QuadraticOrder d :=
   AdjoinRoot.root _
+
+/-! ### Layer 1: Basic algebraic properties -/
+
 
 /-- `τ` is a root of the defining polynomial `poly d` in `QuadraticOrder d`. -/
 @[simp] lemma poly_aeval_tau :
@@ -38,7 +98,7 @@ noncomputable def tau : QuadraticOrder d :=
   rw [tau, AdjoinRoot.aeval_eq]
   exact AdjoinRoot.mk_self
 
-/-- `τ` satisfies `τ² - d·τ + ((d² - d)/4)·1 = 0`. -/
+/-- `τ` is a root of the defining polynomial `X² - dX + (d²-d)/4`. -/
 lemma tau_minimal_poly :
     tau ^ 2 - d • tau + ((d ^ 2 - d) / 4 : ℤ) • (1 : QuadraticOrder d) = 0 := by
   simpa only [poly, map_sub, map_add, map_mul, map_pow, Polynomial.aeval_X, Polynomial.aeval_C,
@@ -48,7 +108,7 @@ lemma tau_minimal_poly :
 noncomputable def basis : PowerBasis ℤ (QuadraticOrder d) :=
   AdjoinRoot.powerBasis' (poly_monic d)
 
-/-- `QuadraticOrder d` is a free `ℤ`-module of rank 2. -/
+/-- `QuadraticOrder d` is a free `ℤ`-module (of rank 2). -/
 instance : Module.Free ℤ (QuadraticOrder d) :=
   (poly_monic d).free_adjoinRoot
 
@@ -56,66 +116,42 @@ instance : Module.Free ℤ (QuadraticOrder d) :=
 instance : Module.Finite ℤ (QuadraticOrder d) :=
   (poly_monic d).finite_adjoinRoot
 
-/-- The norm form on `QuadraticOrder d`: `N(a + b·τ) = a² + d·a·b + ((d² - d)/4)·b²`. -/
-def normForm (d a b : ℤ) : ℤ :=
-  a ^ 2 + d * a * b + ((d ^ 2 - d) / 4) * b ^ 2
+/-- The quadratic order is nontrivial: its monic defining polynomial has degree two. -/
+instance : Nontrivial (QuadraticOrder d) :=
+  AdjoinRoot.nontrivial _ (by rw [poly_degree]; norm_num)
 
-/-- The norm form is multiplicative: `N(αβ) = N(α)·N(β)`. -/
-theorem normForm_mul (a b c e : ℤ) :
-    normForm d (a * c - ((d ^ 2 - d) / 4) * (b * e)) (a * e + b * c + d * b * e) =
-    normForm d a b * normForm d c e := by
-  simp only [normForm]
-  ring
+/-- For an honest discriminant (`d ≡ 0 ∨ 1 (mod 4)`), `4 ∣ d² − d`. This is the
+shared arithmetic fact underlying the discriminant computations in
+`Discriminant.lean` and `Prime/PolyMod.lean`. -/
+lemma dvd_four_of_valid_disc (hd : d % 4 = 0 ∨ d % 4 = 1) : (4 : ℤ) ∣ d ^ 2 - d := by
+  refine Int.dvd_of_emod_eq_zero ?_
+  rcases hd with h | h <;> simp [Int.sub_emod, sq, Int.mul_emod, h]
 
-/-- The Galois conjugate of `τ`: `τ̄ = d·1 - τ`. -/
-noncomputable def tauConj : QuadraticOrder d := d • (1 : QuadraticOrder d) - tau
+/-! ### Basis helpers
 
-/-- Vieta sum: `τ + τ̄ = d·1`. -/
-lemma tau_add_tauConj : tau + tauConj = d • (1 : QuadraticOrder d) := by
-  unfold tauConj; ring
+These extract `(basis.basis.repr α) i` — the τ-component (or 1-component) of a
+ring element — via the `modByMonic` representation underlying `AdjoinRoot`'s
+`powerBasis'`. -/
 
-/-- Vieta product: `τ·τ̄ = ((d² - d)/4)·1`. -/
-lemma tau_mul_tauConj :
-    tau * tauConj = ((d ^ 2 - d) / 4 : ℤ) • (1 : QuadraticOrder d) := by
-  unfold tauConj
-  linear_combination -tau_minimal_poly (d := d)
+/-- The dimension of the power basis equals the degree of the defining
+polynomial, namely `2`. -/
+@[simp] lemma basis_dim : (basis (d := d)).dim = 2 := poly_natDegree d
 
-/-- The conjugate `τ̄` satisfies `τ̄² - d·τ̄ + ((d² - d)/4)·1 = 0`. -/
-lemma tauConj_minimal_poly :
-    tauConj ^ 2 - d • tauConj + ((d ^ 2 - d) / 4 : ℤ) • (1 : QuadraticOrder d) = 0 := by
-  unfold tauConj
-  linear_combination tau_minimal_poly (d := d)
+/-- The basis-representation coefficient at index `i` is the `i`-th coefficient
+of the unique polynomial of degree `< 2` representing `α` (its `modByMonic`
+remainder). -/
+lemma basis_repr_apply (α : QuadraticOrder d) (i : Fin (basis (d := d)).dim) :
+    (basis.basis.repr α) i =
+      (AdjoinRoot.modByMonicHom (poly_monic d) α).coeff i.val :=
+  AdjoinRoot.powerBasisAux'_repr_apply_to_fun _ _ _
 
-/-- The Galois conjugate `τ̄` is also a root of `poly d`. -/
-@[simp] lemma poly_aeval_tauConj :
-    Polynomial.aeval (tauConj (d := d)) (poly d) = 0 := by
-  simpa only [poly, map_sub, map_add, map_mul, map_pow, Polynomial.aeval_X, Polynomial.aeval_C,
-    Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul] using tauConj_minimal_poly (d := d)
-
-/-- Norm factorisation: `(a + b·τ)(a + b·τ̄) = N(a, b)·1`. -/
-lemma normForm_eq_mul_conj (a b : ℤ) :
-    (a • (1 : QuadraticOrder d) + b • tau) * (a • (1 : QuadraticOrder d) + b • tauConj) =
-      (normForm d a b) • (1 : QuadraticOrder d) := by
-  have h := tau_minimal_poly (d := d)
-  simp only [normForm, tauConj, zsmul_eq_mul] at h ⊢
-  push_cast at h ⊢
-  linear_combination -(b : QuadraticOrder d) ^ 2 * h
-
-/-- The difference of the two roots: `τ - τ̄ = 2·τ - d·1`. -/
-lemma tau_sub_tauConj : tau - tauConj = 2 • tau - d • (1 : QuadraticOrder d) := by
-  unfold tauConj; abel
-
-/-- General discriminant identity: `(τ - τ̄)² = (d² - 4·⌊(d² - d)/4⌋)·1`. -/
-lemma tau_sub_tauConj_sq :
-    (tau - tauConj) ^ 2 = (d ^ 2 - 4 * ((d ^ 2 - d) / 4) : ℤ) • (1 : QuadraticOrder d) := by
-  rw [tau_sub_tauConj]
-  linear_combination (4 : QuadraticOrder d) * tau_minimal_poly (d := d)
-
-/-- When `d ≡ 0` or `1 (mod 4)`, `(τ - τ̄)² = d·1`. -/
-lemma tau_sub_tauConj_sq_of_valid_disc (hd : d % 4 = 0 ∨ d % 4 = 1) :
-    (tau - tauConj) ^ 2 = d • (1 : QuadraticOrder d) := by
-  rw [tau_sub_tauConj_sq]
-  congr 1
-  linarith [four_mul_ediv_of_valid_disc hd]
+/-- The τ-coefficient (index `1`) of `τ` itself is `1`. -/
+lemma basis_repr_tau_one :
+    (basis.basis.repr (tau (d := d))) ⟨1, by simp⟩ = 1 := by
+  rw [basis_repr_apply, show (tau (d := d)) = AdjoinRoot.mk (poly d) Polynomial.X from rfl,
+    AdjoinRoot.modByMonicHom_mk,
+    (Polynomial.modByMonic_eq_self_iff (poly_monic d)).mpr
+      (by rw [poly_degree, Polynomial.degree_X]; decide)]
+  exact Polynomial.coeff_X_one
 
 end QuadraticOrder
