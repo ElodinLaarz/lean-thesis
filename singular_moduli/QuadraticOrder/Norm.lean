@@ -47,7 +47,6 @@ theorem normForm_mul (a b c e : ℤ) :
     normForm d (a * c - ((d ^ 2 - d) / 4) * (b * e)) (a * e + b * c + d * b * e) =
     normForm d a b * normForm d c e := by
   simp only [normForm]
-  set q := (d ^ 2 - d) / 4
   ring
 
 /-! ### Conjugate and norm involution
@@ -69,39 +68,28 @@ lemma tau_add_tauConj : tau + tauConj = d • (1 : QuadraticOrder d) := by
 lemma tau_mul_tauConj :
     tau * tauConj = ((d ^ 2 - d) / 4 : ℤ) • (1 : QuadraticOrder d) := by
   unfold tauConj
-  have h := tau_minimal_poly (d := d)
-  -- `tau * (d • 1 - tau) = d • tau - tau^2`, and `tau^2 = d • tau - q • 1`.
-  linear_combination -h
+  linear_combination -tau_minimal_poly (d := d)
 
 /-- The conjugate `tauConj` is also a root of the defining polynomial `poly d`. -/
 lemma tauConj_minimal_poly :
     tauConj ^ 2 - d • tauConj + ((d ^ 2 - d) / 4 : ℤ) • (1 : QuadraticOrder d) = 0 := by
   unfold tauConj
-  have h := tau_minimal_poly (d := d)
-  linear_combination h
+  linear_combination tau_minimal_poly (d := d)
 
 /-- The Galois conjugate `tauConj` is also a root of `poly d`. -/
 @[simp] lemma poly_aeval_tauConj :
     Polynomial.aeval (tauConj (d := d)) (poly d) = 0 := by
-  have h := tauConj_minimal_poly (d := d)
-  simp only [poly, map_sub, map_add, map_mul, map_pow,
-             Polynomial.aeval_X, Polynomial.aeval_C,
-             Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]
-  exact h
+  simpa only [poly, map_sub, map_add, map_mul, map_pow, Polynomial.aeval_X, Polynomial.aeval_C,
+    Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul] using tauConj_minimal_poly (d := d)
 
 /-- The norm involution: `(a + b·τ)(a + b·τ̄) = N(a, b)`. This exhibits the
 conjugate as the involution under which `normForm` is the multiplicative norm. -/
 lemma normForm_eq_mul_conj (a b : ℤ) :
-    (a • (1 : QuadraticOrder d) + b • tau)
-      * (a • (1 : QuadraticOrder d) + b • tauConj)
-    = (normForm d a b) • (1 : QuadraticOrder d) := by
-  have hsum : tau + tauConj = d • (1 : QuadraticOrder d) := tau_add_tauConj
-  have hprod : tau * tauConj = ((d ^ 2 - d) / 4 : ℤ) • (1 : QuadraticOrder d) :=
-    tau_mul_tauConj
-  simp only [normForm, zsmul_eq_mul] at hsum hprod ⊢
-  push_cast
-  linear_combination
-    ((b : QuadraticOrder d) * (a : QuadraticOrder d)) * hsum
-      + ((b : QuadraticOrder d) ^ 2) * hprod
+    (a • (1 : QuadraticOrder d) + b • tau) * (a • (1 : QuadraticOrder d) + b • tauConj) =
+      (normForm d a b) • (1 : QuadraticOrder d) := by
+  have h := tau_minimal_poly (d := d)
+  simp only [normForm, tauConj, zsmul_eq_mul] at h ⊢
+  push_cast at h ⊢
+  linear_combination -(b : QuadraticOrder d) ^ 2 * h
 
 end QuadraticOrder

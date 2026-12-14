@@ -68,14 +68,9 @@ add a second implicit `d` to its signature. -/
 
 /-- The defining polynomial is monic of degree 2. -/
 lemma poly_monic (d : ℤ) : (poly d).Monic := by
-  have heq : poly d =
-      Polynomial.X ^ 2 -
-      (Polynomial.C d * Polynomial.X - Polynomial.C ((d ^ 2 - d) / 4)) := by
-    unfold poly; ring
-  rw [heq]
-  apply Polynomial.monic_X_pow_sub
-  apply (Polynomial.degree_sub_le _ _).trans_lt
-  apply max_lt
+  rw [show poly d = Polynomial.X ^ 2 - (Polynomial.C d * Polynomial.X -
+      Polynomial.C ((d ^ 2 - d) / 4)) from by unfold poly; ring]
+  refine Polynomial.monic_X_pow_sub ((Polynomial.degree_sub_le _ _).trans_lt (max_lt ?_ ?_))
   · exact (Polynomial.degree_C_mul_X_le d).trans_lt (by norm_cast)
   · exact Polynomial.degree_C_le.trans_lt (by norm_cast)
 
@@ -97,27 +92,17 @@ noncomputable def tau : QuadraticOrder d :=
 /-! ### Layer 1: Basic algebraic properties -/
 
 
-/-- `τ` is a root of the defining polynomial `X² - dX + (d²-d)/4`.
-
-Proof sketch: `aeval τ (poly d) = mk (poly d) (poly d) = 0` by
-`AdjoinRoot.aeval_eq` and `AdjoinRoot.mk_self`. -/
-lemma tau_minimal_poly :
-    tau ^ 2 - d • tau + ((d ^ 2 - d) / 4 : ℤ) • (1 : QuadraticOrder d) = 0 := by
-  have h : Polynomial.aeval (tau (d := d)) (poly d) = 0 := by
-    unfold tau
-    rw [AdjoinRoot.aeval_eq]
-    exact AdjoinRoot.mk_self
-  simp only [poly, map_sub, map_add, map_mul, map_pow,
-             Polynomial.aeval_X, Polynomial.aeval_C,
-             Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul] at h
-  exact h
-
 /-- `τ` is a root of the defining polynomial `poly d` in `QuadraticOrder d`. -/
 @[simp] lemma poly_aeval_tau :
     Polynomial.aeval (tau (d := d)) (poly d) = 0 := by
-  unfold tau
-  rw [AdjoinRoot.aeval_eq]
+  rw [tau, AdjoinRoot.aeval_eq]
   exact AdjoinRoot.mk_self
+
+/-- `τ` is a root of the defining polynomial `X² - dX + (d²-d)/4`. -/
+lemma tau_minimal_poly :
+    tau ^ 2 - d • tau + ((d ^ 2 - d) / 4 : ℤ) • (1 : QuadraticOrder d) = 0 := by
+  simpa only [poly, map_sub, map_add, map_mul, map_pow, Polynomial.aeval_X, Polynomial.aeval_C,
+    Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul] using poly_aeval_tau (d := d)
 
 /-- `QuadraticOrder d` has a `ℤ`-module power basis `{1, τ}` of rank 2. -/
 noncomputable def basis : PowerBasis ℤ (QuadraticOrder d) :=
@@ -139,11 +124,8 @@ instance : Nontrivial (QuadraticOrder d) :=
 shared arithmetic fact underlying the discriminant computations in
 `Discriminant.lean` and `Prime/PolyMod.lean`. -/
 lemma dvd_four_of_valid_disc (hd : d % 4 = 0 ∨ d % 4 = 1) : (4 : ℤ) ∣ d ^ 2 - d := by
-  have hdd : d ^ 2 - d = d * (d - 1) := by ring
-  rw [hdd]
-  rcases hd with h | h
-  · exact Dvd.dvd.mul_right (Int.dvd_of_emod_eq_zero h) _
-  · exact Dvd.dvd.mul_left (Int.dvd_of_emod_eq_zero (by omega)) _
+  refine Int.dvd_of_emod_eq_zero ?_
+  rcases hd with h | h <;> simp [Int.sub_emod, sq, Int.mul_emod, h]
 
 /-! ### Basis helpers
 
@@ -166,14 +148,10 @@ lemma basis_repr_apply (α : QuadraticOrder d) (i : Fin (basis (d := d)).dim) :
 /-- The τ-coefficient (index `1`) of `τ` itself is `1`. -/
 lemma basis_repr_tau_one :
     (basis.basis.repr (tau (d := d))) ⟨1, by simp⟩ = 1 := by
-  rw [basis_repr_apply]
-  have htau_eq : (tau (d := d)) = AdjoinRoot.mk (poly d) Polynomial.X := rfl
-  rw [htau_eq, AdjoinRoot.modByMonicHom_mk]
-  have hX_mod : Polynomial.X %ₘ poly d = (Polynomial.X : ℤ[X]) := by
-    rw [Polynomial.modByMonic_eq_self_iff (poly_monic d), poly_degree,
-        Polynomial.degree_X]
-    decide
-  rw [hX_mod]
+  rw [basis_repr_apply, show (tau (d := d)) = AdjoinRoot.mk (poly d) Polynomial.X from rfl,
+    AdjoinRoot.modByMonicHom_mk,
+    (Polynomial.modByMonic_eq_self_iff (poly_monic d)).mpr
+      (by rw [poly_degree, Polynomial.degree_X]; decide)]
   exact Polynomial.coeff_X_one
 
 end QuadraticOrder

@@ -22,58 +22,28 @@ open Polynomial
 namespace QuadraticOrder
 
 /-- The ideal `(p)` in `QuadraticOrder d` is maximal iff `polyMod d p` is
-irreducible in `(ZMod p)[X]`. This is the ideal-theoretic inert
-characterisation: `(p)` is maximal — equivalently, `(p)` does not factor in
-`QuadraticOrder d` — exactly when its mod-`p` polynomial form is irreducible
-over `ZMod p`.
-
-Combined with `polyMod_splits_iff_legendreSym_ne_neg_one` (and the field
-structure on `(ZMod p)[X] / (irreducible)`), this connects the Legendre
-symbol `(d/p) = -1` characterisation to the ring-theoretic notion that
-`(p)` remains prime in `QuadraticOrder d`. -/
+irreducible in `(ZMod p)[X]`. -/
 theorem span_p_isMaximal_iff_irreducible_polyMod
     (d : ℤ) (p : ℕ) [Fact p.Prime] :
     (Ideal.span {(p : QuadraticOrder d)}).IsMaximal ↔ Irreducible (polyMod d p) := by
-  constructor
-  · intro hMax
-    -- Transport maximality through the ring equiv to get maximality of
-    -- `Ideal.span {polyMod d p}` in `(ZMod p)[X]`.
-    have hField :
-        IsField (QuadraticOrder d ⧸ Ideal.span {(p : QuadraticOrder d)}) :=
-      (Ideal.Quotient.maximal_ideal_iff_isField_quotient _).mp hMax
-    have hField' :
-        IsField ((ZMod p)[X] ⧸ Ideal.span {polyMod d p}) :=
-      (quadraticOrderModP_equiv_polyModQuot d p).symm.toMulEquiv.isField hField
-    have hMax' : (Ideal.span {polyMod d p}).IsMaximal :=
-      (Ideal.Quotient.maximal_ideal_iff_isField_quotient _).mpr hField'
-    -- IsMaximal → IsPrime → Prime → Irreducible (using `polyMod` is nonzero).
-    have hne : (polyMod d p) ≠ 0 := (polyMod_monic d p).ne_zero
-    have hPrime : Prime (polyMod d p) :=
-      (Ideal.span_singleton_prime hne).mp hMax'.isPrime
-    exact hPrime.irreducible
-  · intro hIrred
-    -- `(ZMod p)[X]` is a PID, so irreducible generates a maximal ideal.
-    have hMax' : (Ideal.span {polyMod d p}).IsMaximal :=
-      PrincipalIdealRing.isMaximal_of_irreducible hIrred
-    have hField' :
-        IsField ((ZMod p)[X] ⧸ Ideal.span {polyMod d p}) :=
-      (Ideal.Quotient.maximal_ideal_iff_isField_quotient _).mp hMax'
-    -- Transport `IsField` back through the ring equiv.
-    have hField :
-        IsField (QuadraticOrder d ⧸ Ideal.span {(p : QuadraticOrder d)}) :=
-      (quadraticOrderModP_equiv_polyModQuot d p).toMulEquiv.isField hField'
-    exact (Ideal.Quotient.maximal_ideal_iff_isField_quotient _).mpr hField
+  let e := quadraticOrderModP_equiv_polyModQuot d p
+  have hmax : (Ideal.span {(p : QuadraticOrder d)}).IsMaximal ↔
+      (Ideal.span {polyMod d p}).IsMaximal := by
+    simp only [Ideal.Quotient.maximal_ideal_iff_isField_quotient]
+    exact ⟨fun h => e.symm.toMulEquiv.isField h, fun h => e.toMulEquiv.isField h⟩
+  rw [hmax]
+  exact ⟨fun h =>
+      ((Ideal.span_singleton_prime (polyMod_monic d p).ne_zero).mp h.isPrime).irreducible,
+    PrincipalIdealRing.isMaximal_of_irreducible⟩
 
 variable {d : ℤ} {p : ℕ}
 
-/-- **Issue #7's inert iff at the ideal level**: the ideal `(p)` is maximal
-in `QuadraticOrder d` (i.e. `p` is "inert") iff the Legendre symbol
-`(d/p) = -1`. Direct composition of `span_p_isMaximal_iff_irreducible_polyMod`
-with `polyMod_irreducible_iff_legendreSym_eq_neg_one`. -/
+/-- **Inert iff at the ideal level**: `(p)` is maximal in `QuadraticOrder d` iff
+`(d/p) = -1`. -/
 theorem prime_inert_iff
     [Fact p.Prime] (hp2 : p ≠ 2) (hd : d % 4 = 0 ∨ d % 4 = 1) :
     (Ideal.span {(p : QuadraticOrder d)}).IsMaximal ↔ legendreSym p d = -1 := by
   rw [span_p_isMaximal_iff_irreducible_polyMod,
-      polyMod_irreducible_iff_legendreSym_eq_neg_one hp2 hd]
+    polyMod_irreducible_iff_legendreSym_eq_neg_one hp2 hd]
 
 end QuadraticOrder

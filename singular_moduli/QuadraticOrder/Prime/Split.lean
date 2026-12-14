@@ -27,45 +27,17 @@ namespace QuadraticOrder
 
 variable {d : ℤ} {p : ℕ}
 
-/-- **Issue #7's split iff at the ideal level**: the ideal `(p)` is radical
-but not maximal in `QuadraticOrder d` — equivalently, `(p)` factors as a
-product of two distinct primes (the "split" case) — iff the Legendre symbol
-`(d/p) = 1`. This is the remaining case of the prime-classification iff
-trichotomy, complementing `prime_inert_iff` (`(d/p) = -1`) and
-`prime_ramified_iff` (`(d/p) = 0`). The proof composes the latter two with
-the trichotomy of `legendreSym p d ∈ {-1, 0, 1}`. -/
+/-- **Split iff at the ideal level**: `(p)` is radical and not maximal in
+`QuadraticOrder d` iff `(d/p) = 1`. -/
 theorem prime_split_iff [Fact p.Prime] (hp2 : p ≠ 2)
     (hd : d % 4 = 0 ∨ d % 4 = 1) :
     ((Ideal.span {(p : QuadraticOrder d)}).IsRadical
         ∧ ¬ (Ideal.span {(p : QuadraticOrder d)}).IsMaximal)
       ↔ legendreSym p d = 1 := by
-  constructor
-  · rintro ⟨hrad, hnm⟩
-    -- From `¬IsMaximal` and `prime_inert_iff`: `legendreSym p d ≠ -1`.
-    have h_ne_neg : legendreSym p d ≠ -1 := fun heq =>
-      hnm ((prime_inert_iff hp2 hd).mpr heq)
-    -- From `IsRadical` and `prime_ramified_iff` + `legendreSym_eq_zero_iff_dvd`:
-    -- `legendreSym p d ≠ 0`.
-    have h_ne_zero : legendreSym p d ≠ 0 := fun heq =>
-      (prime_ramified_iff hp2 hd).mpr
-        (legendreSym_eq_zero_iff_dvd.mp heq) hrad
-    -- Trichotomy of `legendreSym p d`: split on `(d : ZMod p) = 0`.
-    by_cases h0 : (d : ZMod p) = 0
-    · exact absurd ((legendreSym.eq_zero_iff p d).mpr h0) h_ne_zero
-    · rcases legendreSym.eq_one_or_neg_one (p := p) h0 with hone | hnone
-      · exact hone
-      · exact absurd hnone h_ne_neg
-  · intro h1
-    have h_ne_neg : legendreSym p d ≠ -1 := by rw [h1]; decide
-    have h_ne_zero : legendreSym p d ≠ 0 := by rw [h1]; decide
-    refine ⟨?_, ?_⟩
-    · -- `IsRadical`: contrapose via `prime_ramified_iff` and
-      -- `legendreSym_eq_zero_iff_dvd`.
-      by_contra hnr
-      exact h_ne_zero
-        (legendreSym_eq_zero_iff_dvd.mpr ((prime_ramified_iff hp2 hd).mp hnr))
-    · -- `¬IsMaximal`: if `IsMaximal` then `prime_inert_iff` gives
-      -- `legendreSym p d = -1`, contradicting `h_ne_neg`.
-      exact fun hmax => h_ne_neg ((prime_inert_iff hp2 hd).mp hmax)
+  rw [prime_inert_iff hp2 hd, (not_iff_comm.mp (prime_ramified_iff hp2 hd)).symm,
+    ← legendreSym_eq_zero_iff_dvd (p := p)]
+  by_cases h0 : (d : ZMod p) = 0
+  · simp [(legendreSym.eq_zero_iff p d).mpr h0]
+  · rcases legendreSym.eq_one_or_neg_one (p := p) h0 with h | h <;> simp [h]
 
 end QuadraticOrder
