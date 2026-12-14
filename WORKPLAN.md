@@ -913,7 +913,8 @@ N1–N4. `Set.ncard` is an acceptable way to state the counts. A hypothesis `0 <
   argument (e) becomes a computation of the discriminant of the form in a
   valuation-orthogonal basis. A new proof document records this route.
   - [x] **N8a, the index condition** — done 2026-12-13
-    (`Extensions/SupersingularIndex.lean` and, for the valuation,
+    (`Extensions/SupersingularIndex.lean`, with the integer lemmas at `2` in
+    `Extensions/SupersingularAtTwo.lean` and the valuation in
     `Extensions/SupersingularValuation.lean`; Proposition 6 and Corollaries 7, 8 of
     `proofs/thm-global-count.md`). Proved: `isSupersingularIndex_iff_hilbertNegOnlyAt`
     (the three extra conditions of N7c follow from the Hilbert condition, for every `ℓ`

@@ -14,8 +14,9 @@ literature. Those four statements are hypotheses of Theorem 5 (in Lean, fields o
 structure); they are argued in `proofs/q-3-0-1.md`, Part 7, and they are not formalized.
 Theorem F itself — the statement about $J(d_1, d_2)$ — is therefore not proved in Lean.
 Proposition 6 and Corollaries 7 and 8 (the index condition) are proved in Lean:
-Proposition 6 and Corollary 7 in `Extensions/SupersingularIndex.lean`, Corollary 8 in
-`Extensions/SupersingularValuation.lean`. They do not depend on (F1)–(F4).
+Proposition 6 and Corollary 7 in `Extensions/SupersingularIndex.lean`, with the integer
+congruences and the symbol at $2$ in `Extensions/SupersingularAtTwo.lean`, and Corollary 8
+in `Extensions/SupersingularValuation.lean`. They do not depend on (F1)–(F4).
 
 ## Statement
 
@@ -830,8 +831,9 @@ The declarations of the first row and of the row of $H$ are definitions of
 `Extensions/GlobalFormula.lean`, `Extensions/LocalFactor.lean` and
 `Extensions/EllFactor.lean`. The rows up to the instances of Theorem 2 are in
 `Extensions/GlobalCount.lean`, the rows from (6.2) to Corollary 7 in
-`Extensions/SupersingularIndex.lean`, the rows of Corollary 8 in
-`Extensions/SupersingularValuation.lean`, the others in `Extensions/TheoremF.lean`. In the
+`Extensions/SupersingularIndex.lean` — except the two rows "Proposition 6 (2),
+$\ell = 2$", which are in `Extensions/SupersingularAtTwo.lean` — the rows of Corollary 8
+in `Extensions/SupersingularValuation.lean`, the others in `Extensions/TheoremF.lean`. In the
 rows of Proposition 6 and its corollaries, $\tilde d_i$ is `maximalDisc d_i ℓ`,
 $\tilde m$ is `mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x`, the type
 $t_\ell(d_i)$ is `localType d_i ℓ`, and $\mu$ is `primeVal ℓ` of $\tilde m$.
