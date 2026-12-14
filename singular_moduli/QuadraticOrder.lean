@@ -88,6 +88,7 @@ import QuadraticOrder.Extensions.LatticeTree.PairDescent
 import QuadraticOrder.Extensions.LatticeTree.LocalPair
 import QuadraticOrder.Extensions.LocalCount
 import QuadraticOrder.Extensions.SupersingularIndex
+import QuadraticOrder.Extensions.SupersingularValuation
 import QuadraticOrder.Harness.Enumerate
 import QuadraticOrder.Harness.Regression
 import QuadraticOrder.Harness.AxiomAudit

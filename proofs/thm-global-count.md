@@ -13,8 +13,9 @@ system of data satisfying the statements (F1)–(F4) below, which are quoted fro
 literature. Those four statements are hypotheses of Theorem 5 (in Lean, fields of a
 structure); they are argued in `proofs/q-3-0-1.md`, Part 7, and they are not formalized.
 Theorem F itself — the statement about $J(d_1, d_2)$ — is therefore not proved in Lean.
-Proposition 6 and Corollaries 7 and 8 (the index condition) are proved in Lean, in
-`Extensions/SupersingularIndex.lean`; they do not depend on (F1)–(F4).
+Proposition 6 and Corollaries 7 and 8 (the index condition) are proved in Lean:
+Proposition 6 and Corollary 7 in `Extensions/SupersingularIndex.lean`, Corollary 8 in
+`Extensions/SupersingularValuation.lean`. They do not depend on (F1)–(F4).
 
 ## Statement
 
@@ -713,6 +714,12 @@ evaluating the function `localFactor`, which transcribes the closed form with on
 difference of presentation: its first branch is $\mu < 2(w_1 + w_2) + e_1 + e_2$, where
 $e_i = 1$ if $t_i = \mathsf{E}$, so that for $\mu = 0$ the case $w_1 = w_2 = 0$ with an
 edge is evaluated there and gives $\sigma_{a_1+a_2}(0) = 1$ as in case (II).
+In Proposition 6 (3) the Lean predicate `HilbertNegOnlyAt ℓ d̃₁ m̃`, which is a field of
+the definition of a supersingular index, inspects the symbol at the primes dividing
+$2\tilde d_1\tilde m$ only, so that it can be evaluated. That this is the condition at
+every prime — the symbol is $1$ at an odd prime dividing neither argument, by
+Proposition 4 (3) — is a separate Lean statement, and Proposition 6 (3) is formalized in
+both forms.
 Proposition 6 and Corollary 8 are stated in Lean without the hypotheses $d_i \ne 0$. The
 functions `conductorExp` and `maximalDisc` are defined for every integer, with
 `maximalDisc 0 p = 0`, and the hypothesis $\tilde x \in \tilde X$ gives
@@ -798,13 +805,16 @@ valuation $1$.
 | Theorem 5, the last assertion | `QuadraticOrder.TheoremFInputs.unitCount_mul_valuation` |
 | the instance of Theorem 5 in *Evidence* | four `example`s at the end of `Extensions/TheoremF.lean` |
 | (6.2): an integer of type $\mathsf{L}$ at $p$ is a square in $\mathbb{Z}_p$; its symbol with any nonzero integer is $1$ | `QuadraticOrder.IsFundamentalAtInt.isSquare_intCast`, `QuadraticOrder.hilbertSym_eq_one_of_line` |
+| an integer of type $\mathsf{V}$ or $\mathsf{L}$ at an odd prime $p$ is prime to $p$; if $D$ is of type $\mathsf{V}$ at $p$ and $p \nmid v$, then $(D, v)_p = 1$ (used in Proposition 6 (2) and in Corollary 8 (1)) | `QuadraticOrder.IsFundamentalAtInt.not_dvd`; `QuadraticOrder.hilbertSym_eq_one_of_vertex_of_not_dvd` |
 | Proposition 6 (1), for integers with $4m = D_1D_2 - x^2$ and $D_2$ a square in $\mathbb{Z}_p$ | `QuadraticOrder.hilbertSym_eq_one_of_isSquare_of_four_mul` |
 | **Proposition 6 (1)** | `QuadraticOrder.hilbertSym_eq_one_of_localType_eq_line_left`, `QuadraticOrder.hilbertSym_eq_one_of_localType_eq_line_right`; $d_i \ne 0$ from $\tilde d_i \ne 0$: `QuadraticOrder.ne_zero_of_maximalDisc_ne_zero` |
 | Proposition 6 (2), $\ell = 2$: (6.3) and the congruences for $\tilde m$ | `QuadraticOrder.exists_eq_two_mul_of_four_mul`, `QuadraticOrder.sq_emod_eight`, `QuadraticOrder.emod_four_eq_three_of_odd`, `QuadraticOrder.neg_emod_eight_of_odd` |
 | Proposition 6 (2), $\ell = 2$: LP (4.1) and LP (4.2) with LP Theorem 1, for integers | `QuadraticOrder.four_dvd_intCast_sub_one_iff`, `QuadraticOrder.hilbertSym_two_eq_one_of_odd`, `QuadraticOrder.hilbertSym_two_eq_one_of_two_mul` |
 | Proposition 6 (2), for integers with $4m = D_1D_2 - x^2$ | `QuadraticOrder.hilbertSym_eq_one_of_not_dvd_of_four_mul` |
 | **Proposition 6 (2)** | `QuadraticOrder.hilbertSym_eq_one_of_not_dvd_mInvariant` |
-| **Proposition 6 (3)** | `QuadraticOrder.isSupersingularIndex_iff_hilbertNegOnlyAt` |
+| **Proposition 6 (3)**, with the condition as the function `valuationFormula` tests it, at the primes dividing $2\tilde d_1\tilde m$ | `QuadraticOrder.isSupersingularIndex_iff_hilbertNegOnlyAt` |
+| that condition is the condition at every prime | `QuadraticOrder.hilbertNegOnlyAt_iff` |
+| **Proposition 6 (3)**, as stated: $(\tilde d_1, -\tilde m)_\ell = -1$ and $(\tilde d_1, -\tilde m)_p = 1$ for every prime $p \ne \ell$ | `QuadraticOrder.isSupersingularIndex_iff_forall_prime` |
 | Corollary 7: $m$ and the hypotheses on $x$ are symmetric | `QuadraticOrder.mInvariant_comm`, `QuadraticOrder.mem_admissibleX_comm` |
 | **Corollary 7** | `QuadraticOrder.hilbertSym_neg_mInvariant_comm` |
 | Corollary 8: $\ell \mid \tilde m$; the symbol at a supersingular index is $-1$ | `QuadraticOrder.dvd_mInvariant_of_hilbertSym_eq_neg_one`; `QuadraticOrder.IsSupersingularIndex.hilbertSym_eq_neg_one` |
@@ -819,8 +829,9 @@ valuation $1$.
 The declarations of the first row and of the row of $H$ are definitions of
 `Extensions/GlobalFormula.lean`, `Extensions/LocalFactor.lean` and
 `Extensions/EllFactor.lean`. The rows up to the instances of Theorem 2 are in
-`Extensions/GlobalCount.lean`, the rows from (6.2) on in
-`Extensions/SupersingularIndex.lean`, the others in `Extensions/TheoremF.lean`. In the
+`Extensions/GlobalCount.lean`, the rows from (6.2) to Corollary 7 in
+`Extensions/SupersingularIndex.lean`, the rows of Corollary 8 in
+`Extensions/SupersingularValuation.lean`, the others in `Extensions/TheoremF.lean`. In the
 rows of Proposition 6 and its corollaries, $\tilde d_i$ is `maximalDisc d_i ℓ`,
 $\tilde m$ is `mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x`, the type
 $t_\ell(d_i)$ is `localType d_i ℓ`, and $\mu$ is `primeVal ℓ` of $\tilde m$.

@@ -9,38 +9,36 @@ Theorem F of `proofs/q-3-0-1.md` sums over the integers `x̃` for which `ℓ` is
 `m̃ = (d̃₁ d̃₂ - x̃²)/4`.  The predicate `IsSupersingularIndex` of `Extensions/TheoremF.lean`
 adds three conditions, which the function computing the right-hand side tests: `ℓ ∣ m̃`,
 and `ℓ` split in neither of the two fields.  This file proves that the three conditions
-follow from the first, that the symbol `(d₁, -m)_p` is symmetric in `d₁`, `d₂`, and which
-values `v_ℓ(m̃)` takes at a supersingular index.
+follow from the first; that the first, which `HilbertNegOnlyAt` tests at the primes dividing
+`2 d̃₁ m̃`, is the condition at all primes; and that the symbol `(d₁, -m)_p` is symmetric in
+`d₁`, `d₂`.  The values of `v_ℓ(m̃)` at a supersingular index are in
+`Extensions/SupersingularValuation.lean`.
 
-**Human-readable companion.** `proofs/thm-global-count.md`: Proposition 6, Corollary 7 and
-Corollary 8.
+**Human-readable companion.** `proofs/thm-global-count.md`: Proposition 6 and Corollary 7.
 
 **This file proves** (in the namespace `QuadraticOrder`):
 
 * `sq_emod_eight`, `exists_eq_two_mul_of_four_mul`, `emod_four_eq_three_of_odd`,
-  `neg_emod_eight_of_odd`, `not_four_dvd_of_emod_four` — the congruences modulo `4` and `8`
-  for `m = e D - y²`
+  `neg_emod_eight_of_odd` — the congruences modulo `4` and `8` for `m = e D - y²`
 * `four_dvd_intCast_sub_one_iff`, `hilbertSym_two_eq_one_of_odd`,
   `hilbertSym_two_eq_one_of_two_mul` — the symbol at `2` in the cases (4.1) and (4.2) of
   `proofs/thm-local-pair.md`, for integers
-* `IsFundamentalAtInt.isSquare_intCast` — (6.2): an integer of type line at `p` is a
-  square in `ℤ_p`
+* `IsFundamentalAtInt.not_dvd`, `IsFundamentalAtInt.isSquare_intCast` — an integer of type
+  vertex or line at an odd prime `p` is prime to `p`; (6.2): an integer of type line at `p`
+  is a square in `ℤ_p`
 * `hilbertSym_eq_one_of_line`, `hilbertSym_eq_one_of_isSquare_of_four_mul`,
-  `hilbertSym_eq_one_of_not_dvd_of_four_mul` — Proposition 6 (1) and (2) for integers
-  `D₁, D₂, x, m` with `4 m = D₁ D₂ - x²`
+  `hilbertSym_eq_one_of_vertex_of_not_dvd`, `hilbertSym_eq_one_of_not_dvd_of_four_mul` —
+  Proposition 6 (1) and (2) for integers `D₁, D₂, x, m` with `4 m = D₁ D₂ - x²`
 * `ne_zero_of_maximalDisc_ne_zero`, `hilbertSym_eq_one_of_localType_eq_line_left`,
   `hilbertSym_eq_one_of_localType_eq_line_right`,
   `hilbertSym_eq_one_of_not_dvd_mInvariant` — Proposition 6 (1) and (2)
 * `isSupersingularIndex_iff_hilbertNegOnlyAt` — **Proposition 6 (3)**: an index is
   supersingular if and only if `ℓ` is the only prime `p` with `(d̃₁, -m̃)_p = -1`
+* `hilbertNegOnlyAt_iff`, `isSupersingularIndex_iff_forall_prime` — Proposition 6 (3) with
+  a quantifier over all primes: `HilbertNegOnlyAt ℓ d m` holds if and only if
+  `(d, -m)_ℓ = -1` and `(d, -m)_p = 1` at every prime `p ≠ ℓ`
 * `mInvariant_comm`, `mem_admissibleX_comm`, `hilbertSym_neg_mInvariant_comm` —
   **Corollary 7**: `(d₁, -m)_p = (d₂, -m)_p`
-* `primeVal_odd_of_vertex`, `not_sq_dvd_of_edge_of_vertex`, `sq_dvd_of_edge_of_edge` —
-  Corollary 8 for integers `D, D', x, m` with `4 m = D D' - x²`
-* `dvd_mInvariant_of_hilbertSym_eq_neg_one`, `primeVal_mInvariant_odd_of_vertex`,
-  `primeVal_mInvariant_eq_one`, `two_le_primeVal_mInvariant` — Corollary 8 (1), (2), (3)
-* `IsSupersingularIndex.hilbertSym_eq_neg_one`, `IsSupersingularIndex.primeVal_cases` —
-  **Corollary 8** at a supersingular index: the three cases for the types and `v_ℓ(m̃)`
 
 **Proof strategy.** As in the companion.  The symbol is `1` exactly when
 `Z² = a X² + b Y²` has a nonzero solution in `ℤ_p` (`hilbertSym_eq_one_iff_hasZero`), and
@@ -49,14 +47,16 @@ each part of Proposition 6 produces such a solution, or reduces to one of the cr
 `omega`.  The statements are first proved for integers `D₁, D₂, x, m` with
 `4 m = D₁ D₂ - x²` and a type of `D₁` at `p`, then specialized to `D_i = maximalDisc d_i ℓ`
 and `m = mInvariant D₁ D₂ x`, where the type is `localType d_i ℓ`
-(`isFundamentalAtInt_maximalDisc`).  Corollary 7 applies
+(`isFundamentalAtInt_maximalDisc`).  The list of primes in `HilbertNegOnlyAt` is removed by
+`mem_primeDivisors`: a prime outside the list is odd and divides neither `d` nor `m`, so
+its symbol is `1` (`hilbertSym_eq_one_of_not_dvd`), and at a prime of the list the symbol
+is `±1` (`hilbertSym_eq_one_or_neg_one`).  Corollary 7 applies
 `exists_hasInvariants_iff_of_mem_admissibleX` to `(d₁, d₂, x)` and to `(d₂, d₁, x)`, with
-`HasInvariants.symm`.  In Corollary 8 the valuation `v_ℓ(m̃)` is `primeVal ℓ m̃`, the form
-in which `ellFactor` receives it in `intersectionTerm` and in `TheoremFInputs`.
+`HasInvariants.symm`.
 
-**Divergence from thesis.** Not in the thesis.  Corollary 8 (1) is proved when one of the
-two types is a vertex, and Corollary 8 (1)–(3) under the hypothesis
-`(d̃₁, -m̃)_ℓ = -1` alone, which a supersingular index satisfies.
+**Divergence from thesis.** Not in the thesis.  In `hilbertNegOnlyAt_iff` the number `ℓ`
+need not be a prime; `d` and `m` must be nonzero, because the formula `hilbertSym` can take
+the value `0` when one of its arguments is `0` (`hilbertSym 3 15 0 = 0`).
 
 **Status.** WP-N (N8a) proved.
 -/
@@ -118,15 +118,6 @@ theorem neg_emod_eight_of_odd {u D y m : ℤ} (hm : m = 2 * u * D - y ^ 2)
     right
     omega
 
-/-- Let `m = e D - y²` with `e ≡ 2, 3 (mod 4)` and `D ≡ 1 (mod 4)`.  Then `4 ∤ m`: modulo
-`4`, `m ≡ e - y²` and `y² ≡ 0, 1`. -/
-theorem not_four_dvd_of_emod_four {e D y m : ℤ} (hm : m = e * D - y ^ 2)
-    (he : e % 4 = 2 ∨ e % 4 = 3) (hD : D % 4 = 1) : ¬(4 : ℤ) ∣ m := by
-  have hy := sq_emod_eight y
-  obtain ⟨i, rfl⟩ : ∃ i, D = 4 * i + 1 := ⟨D / 4, by omega⟩
-  have h1 : m = 4 * (e * i) + e - y ^ 2 := by rw [hm]; ring
-  omega
-
 /-! ### The symbol at `2`, for integers -/
 
 /-- An integer `w` is `≡ 1 (mod 4)` in `ℤ_2` exactly when `w % 4 = 1`. -/
@@ -170,6 +161,19 @@ variable {p : ℕ} [Fact p.Prime]
 
 /-! ### Proposition 6 (1) and (2), for integers with `4 m = D₁ D₂ - x²` -/
 
+/-- An integer of type vertex or line at an odd prime `p` is not divisible by `p`: its
+Legendre symbol at `p` is `-1` or `1`, and the symbol of a multiple of `p` is `0`. -/
+theorem IsFundamentalAtInt.not_dvd {D : ℤ} {t : LocusType} (h : IsFundamentalAtInt p D t)
+    (hp : p ≠ 2) (ht : t ≠ .edge) : ¬(p : ℤ) ∣ D := fun hd => by
+  have h0 : legendreSym p D = 0 :=
+    (legendreSym.eq_zero_iff p D).mpr ((ZMod.intCast_zmod_eq_zero_iff_dvd D p).mpr hd)
+  cases t
+  · rw [IsFundamentalAtInt, if_neg hp, h0] at h
+    exact absurd h (by norm_num)
+  · exact ht rfl
+  · rw [IsFundamentalAtInt, if_neg hp, h0] at h
+    exact absurd h (by norm_num)
+
 /-- **(6.2) of `proofs/thm-global-count.md`.**  An integer of type line at `p` is a square
 in `ℤ_p`: for odd `p` its class modulo `p` is a nonzero square, and for `p = 2` it is
 `≡ 1 (mod 8)`. -/
@@ -181,10 +185,9 @@ theorem IsFundamentalAtInt.isSquare_intCast {D : ℤ} (h : IsFundamentalAtInt p 
     apply isSquare_of_eight_dvd_sub_one
     rw [← Int.cast_one, ← Int.cast_sub, eight_dvd_intCast_iff]
     exact Int.modEq_iff_dvd.mp h.symm
-  · rw [IsFundamentalAtInt, if_neg hp] at h
-    have h0 : (D : ZMod p) ≠ 0 := fun h' => by
-      rw [(legendreSym.eq_zero_iff p D).mpr h'] at h
-      exact absurd h (by norm_num)
+  · have h0 : (D : ZMod p) ≠ 0 := fun h' =>
+      h.not_dvd hp (by decide) ((ZMod.intCast_zmod_eq_zero_iff_dvd D p).mp h')
+    rw [IsFundamentalAtInt, if_neg hp] at h
     refine isSquare_of_isSquare_toZMod hp ?_ ?_
     · rwa [map_intCast]
     · rw [map_intCast]
@@ -212,6 +215,19 @@ theorem hilbertSym_eq_one_of_isSquare_of_four_mul {D₁ D₂ x m : ℤ}
   push_cast
   linear_combination hm'
 
+/-- If the integer `D` is of type vertex at `p` and `p ∤ v`, then `(D, v)_p = 1`.  For odd
+`p` neither `D` nor `v` is divisible by `p`, which is Proposition 4 (3) of
+`proofs/thm-global-count.md`; for `p = 2` both are odd and `D ≡ 5 (mod 8)` is
+`≡ 1 (mod 4)`, which is (4.1). -/
+theorem hilbertSym_eq_one_of_vertex_of_not_dvd {D v : ℤ}
+    (hF : IsFundamentalAtInt p D .vertex) (hv : ¬(p : ℤ) ∣ v) : hilbertSym p D v = 1 := by
+  by_cases hp : p = 2
+  · subst hp
+    rw [IsFundamentalAtInt, if_pos rfl, Int.ModEq] at hF
+    rw [Nat.cast_ofNat] at hv
+    exact hilbertSym_two_eq_one_of_odd (by omega) (by omega) (Or.inl (by omega))
+  · exact hilbertSym_eq_one_of_not_dvd hp (hF.not_dvd hp (by decide)) hv
+
 /-- **Proposition 6 (2) of `proofs/thm-global-count.md`, for integers.**  Let
 `4 m = D₁ D₂ - x²` with `D₁ ≠ 0` of some type at `p` and `D₂ ≡ 0, 1 (mod 4)`.  If
 `p ∤ m`, then `(D₁, -m)_p = 1`. -/
@@ -229,27 +245,23 @@ theorem hilbertSym_eq_one_of_not_dvd_of_four_mul {D₁ D₂ x m : ℤ} {t : Locu
     have hodd : m % 2 = 1 := by omega
     cases t
     · -- `D₁ ≡ 5 (mod 8)`: two units, the first `≡ 1 (mod 4)`; (4.1)
-      rw [IsFundamentalAtInt, if_pos rfl, Int.ModEq] at hF
-      exact hilbertSym_two_eq_one_of_odd (by omega) (by omega) (Or.inl (by omega))
+      exact hilbertSym_eq_one_of_vertex_of_not_dvd hF (by rwa [Nat.cast_ofNat, dvd_neg])
     · -- `D₁ ≡ 8, 12 (mod 16)`: `D₁ = 4 e`, `x = 2 y` and `m = e D₂ - y²`, (6.3)
       rw [IsFundamentalAtInt, if_pos rfl, Int.ModEq, Int.ModEq] at hF
       obtain ⟨e, rfl⟩ : ∃ e, D₁ = 4 * e := ⟨D₁ / 4, by omega⟩
       obtain ⟨y, -, hmy⟩ := exists_eq_two_mul_of_four_mul hm
+      -- `(4 e, -m) = (e, -m)` by (1.2)
+      have hsym : hilbertSym 2 (4 * e) (-m) = hilbertSym 2 e (-m) := by
+        rw [show (4 : ℤ) * e = e * 2 ^ 2 by ring]
+        exact hilbertSym_mul_sq_left (by omega) two_ne_zero _
+      rw [hsym]
       rcases (by omega : e % 4 = 3 ∨ e % 4 = 2) with he | he
-      · -- `e ≡ 3 (mod 4)`: `(4 e, -m) = (e, -m)` by (1.2), and `-m ≡ 1 (mod 4)`; (4.1)
-        have hsym : hilbertSym 2 (4 * e) (-m) = hilbertSym 2 e (-m) := by
-          rw [show (4 : ℤ) * e = e * 2 ^ 2 by ring]
-          exact hilbertSym_mul_sq_left (by omega) two_ne_zero _
+      · -- `e ≡ 3 (mod 4)`: `-m ≡ 1 (mod 4)`; (4.1)
         have hm4 := emod_four_eq_three_of_odd hmy he hD₂ hodd
-        rw [hsym]
         exact hilbertSym_two_eq_one_of_odd (by omega) (by omega) (Or.inr (by omega))
-      · -- `e = 2 u` with `u` odd: `(4 e, -m) = (2 u, -m)`, and (4.2)
+      · -- `e = 2 u` with `u` odd: (4.2)
         obtain ⟨u, rfl⟩ : ∃ u, e = 2 * u := ⟨e / 2, by omega⟩
-        have hsym : hilbertSym 2 (4 * (2 * u)) (-m) = hilbertSym 2 (2 * u) (-m) := by
-          rw [show (4 : ℤ) * (2 * u) = 2 * u * 2 ^ 2 by ring]
-          exact hilbertSym_mul_sq_left (by omega) two_ne_zero _
         have hm8 := neg_emod_eight_of_odd hmy hD₂ hodd
-        rw [hsym]
         exact hilbertSym_two_eq_one_of_two_mul (by omega) (by omega) hm8
     · -- `D₁ ≡ 1 (mod 8)`: Proposition 6 (1)
       exact hilbertSym_eq_one_of_line hD₁ (neg_ne_zero.mpr hm0) hF
@@ -368,6 +380,57 @@ theorem isSupersingularIndex_iff_hilbertNegOnlyAt (hd₁ : d₁ % 4 = 0 ∨ d₁
     rw [h.1] at h1
     exact absurd h1 (by norm_num)
 
+omit [Fact ℓ.Prime] in
+/-- **The condition of Theorem F, at every prime.**  Let `d ≠ 0` be an integer and `m ≠ 0` a
+natural number.  The condition `HilbertNegOnlyAt ℓ d m` inspects the primes dividing
+`2 d m` only; it holds if and only if `(d, -m)_ℓ = -1` and `(d, -m)_p = 1` at every prime
+`p ≠ ℓ`.  At an odd prime dividing neither `d` nor `m` the symbol is `1` (Proposition 4 (3)
+of `proofs/thm-global-count.md`), and a symbol that is not `-1` is `1` (Proposition 4 (1)).
+The number `ℓ` need not be a prime. -/
+theorem hilbertNegOnlyAt_iff {d : ℤ} {m : ℕ} (hd : d ≠ 0) (hm : m ≠ 0) :
+    HilbertNegOnlyAt ℓ d m ↔
+      hilbertSym ℓ d (-(m : ℤ)) = -1 ∧
+        ∀ p : ℕ, p.Prime → p ≠ ℓ → hilbertSym p d (-(m : ℤ)) = 1 := by
+  have hm' : -(m : ℤ) ≠ 0 := neg_ne_zero.mpr (by exact_mod_cast hm)
+  refine and_congr_right fun _ => ⟨fun h p hp hne => ?_, fun h p hmem hne => ?_⟩
+  · haveI : Fact p.Prime := ⟨hp⟩
+    by_cases hmem : p ∈ primeDivisors m ++ primeDivisors d.natAbs ++ [2]
+    · -- a prime dividing `2 d m`: the symbol is `±1` and not `-1`
+      exact (hilbertSym_eq_one_or_neg_one hd hm').resolve_right (h p hmem hne)
+    · -- an odd prime dividing neither `d` nor `m`
+      simp only [List.mem_append, List.mem_singleton, not_or] at hmem
+      obtain ⟨⟨h1, h2⟩, h3⟩ := hmem
+      refine hilbertSym_eq_one_of_not_dvd h3 (fun hdiv => ?_) (fun hdiv => ?_)
+      · exact h2 ((mem_primeDivisors (Int.natAbs_ne_zero.mpr hd)).mpr
+          ⟨hp, Int.natCast_dvd.mp hdiv⟩)
+      · exact h1 ((mem_primeDivisors hm).mpr
+          ⟨hp, Int.natCast_dvd_natCast.mp (dvd_neg.mp hdiv)⟩)
+  · -- every member of the list is a prime, so its symbol is `1`
+    have hp : p.Prime := by
+      simp only [List.mem_append, List.mem_singleton] at hmem
+      rcases hmem with (h1 | h2) | rfl
+      · exact ((mem_primeDivisors hm).mp h1).1
+      · exact ((mem_primeDivisors (Int.natAbs_ne_zero.mpr hd)).mp h2).1
+      · exact Nat.prime_two
+    rw [h p hp hne]
+    norm_num
+
+/-- **Proposition 6 (3) of `proofs/thm-global-count.md`, at every prime.**  In the situation
+of `isSupersingularIndex_iff_hilbertNegOnlyAt`: `x̃` is a supersingular index if and only if
+`(d̃₁, -m̃)_ℓ = -1` and `(d̃₁, -m̃)_p = 1` at every prime `p ≠ ℓ`.  This is the condition on
+`x̃` in the sum of Theorem F of `proofs/q-3-0-1.md`, with no list of primes in it. -/
+theorem isSupersingularIndex_iff_forall_prime (hd₁ : d₁ % 4 = 0 ∨ d₁ % 4 = 1)
+    (hd₂ : d₂ % 4 = 0 ∨ d₂ % 4 = 1)
+    (hx : x ∈ admissibleX (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ)) :
+    IsSupersingularIndex d₁ d₂ ℓ x ↔
+      hilbertSym ℓ (maximalDisc d₁ ℓ)
+          (-(mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x : ℤ)) = -1 ∧
+        ∀ p : ℕ, p.Prime → p ≠ ℓ → hilbertSym p (maximalDisc d₁ ℓ)
+          (-(mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x : ℤ)) = 1 :=
+  (isSupersingularIndex_iff_hilbertNegOnlyAt hd₁ hd₂ hx).trans
+    (hilbertNegOnlyAt_iff (ne_zero_of_mem_admissibleX hx).1
+      (mInvariant_ne_zero (maximalDisc_emod_four hd₁) (maximalDisc_emod_four hd₂) hx))
+
 end Index
 
 /-! ### Corollary 7: the symbol is symmetric in `d₁`, `d₂` -/
@@ -417,270 +480,5 @@ theorem hilbertSym_neg_mInvariant_comm (p : ℕ) [Fact p.Prime] (hd₁ : d₁ % 
   · rw [a₁, a₂]
 
 end Symmetry
-
-/-! ### Corollary 8, for integers with `4 m = D D' - x²` -/
-
-/-- **Corollary 8 (1) of `proofs/thm-global-count.md`, for integers.**  Let `D` be of type
-vertex at `p` and `m ≠ 0` a natural number with `(D, -m)_p = -1`.  Then `v_p(m)` is odd:
-for `m = m' (p^k)²` with `p ∤ m'`, the symbol is `(D, -m')_p = 1`. -/
-theorem primeVal_odd_of_vertex {D : ℤ} {m : ℕ} (hF : IsFundamentalAtInt p D .vertex)
-    (hm : m ≠ 0) (hs : hilbertSym p D (-(m : ℤ)) = -1) : primeVal p m % 2 = 1 := by
-  by_contra hodd
-  -- `-m = p^(2k) v` with `p ∤ v`
-  have hb0 : -(m : ℤ) ≠ 0 := neg_ne_zero.mpr (by exact_mod_cast hm)
-  have hval : primeVal p (-(m : ℤ)).natAbs = primeVal p m := by
-    rw [Int.natAbs_neg, Int.natAbs_natCast]
-  have hbv := eq_pow_primeVal_mul (p := p) (-(m : ℤ))
-  have hv := not_dvd_div_pow_primeVal (p := p) hb0
-  obtain ⟨k, hk⟩ : ∃ k, primeVal p m = 2 * k := ⟨primeVal p m / 2, by omega⟩
-  rw [hval, hk] at hbv hv
-  generalize -(m : ℤ) / ((p ^ (2 * k) : ℕ) : ℤ) = v at hbv hv
-  have hv0 : v ≠ 0 := by
-    rintro rfl
-    exact hv (dvd_zero _)
-  have hp0 : (p : ℤ) ^ k ≠ 0 :=
-    pow_ne_zero _ (by exact_mod_cast (Fact.out : p.Prime).ne_zero)
-  -- Proposition 4 (2): the symbol is `(D, v)_p`
-  have hsym : hilbertSym p D (-(m : ℤ)) = hilbertSym p D v := by
-    rw [hbv, show (p : ℤ) ^ (2 * k) * v = v * ((p : ℤ) ^ k) ^ 2 by ring]
-    exact hilbertSym_mul_sq_right D hv0 hp0
-  -- and `(D, v)_p = 1` for the units `D`, `v`
-  have hone : hilbertSym p D v = 1 := by
-    by_cases hp : p = 2
-    · -- `p = 2`: `D ≡ 5 (mod 8)` is `≡ 1 (mod 4)`; (4.1)
-      subst hp
-      rw [IsFundamentalAtInt, if_pos rfl, Int.ModEq] at hF
-      rw [Nat.cast_ofNat] at hv
-      exact hilbertSym_two_eq_one_of_odd (by omega) (by omega) (Or.inl (by omega))
-    · -- odd `p`: `p ∤ D` because `(D/p) = -1`; Proposition 4 (3)
-      rw [IsFundamentalAtInt, if_neg hp] at hF
-      refine hilbertSym_eq_one_of_not_dvd hp (fun hd => ?_) hv
-      rw [(legendreSym.eq_zero_iff p D).mpr
-        ((ZMod.intCast_zmod_eq_zero_iff_dvd D p).mpr hd)] at hF
-      exact absurd hF (by norm_num)
-  rw [hsym, hone] at hs
-  exact absurd hs (by norm_num)
-
-/-- **Corollary 8 (2) of `proofs/thm-global-count.md`, for integers.**  Let
-`4 m = D D' - x²` with `D` of type edge and `D'` of type vertex at `p`.  Then `p² ∤ m`. -/
-theorem not_sq_dvd_of_edge_of_vertex {D D' x m : ℤ} (hE : IsFundamentalAtInt p D .edge)
-    (hV : IsFundamentalAtInt p D' .vertex) (hm : 4 * m = D * D' - x ^ 2) :
-    ¬(p : ℤ) ^ 2 ∣ m := by
-  by_cases hp : p = 2
-  · -- `p = 2`: `D = 4 e` with `e ≡ 2, 3 (mod 4)`, `D' ≡ 1 (mod 4)`, `m = e D' - y²`
-    subst hp
-    rw [IsFundamentalAtInt, if_pos rfl, Int.ModEq, Int.ModEq] at hE
-    rw [IsFundamentalAtInt, if_pos rfl, Int.ModEq] at hV
-    obtain ⟨e, rfl⟩ : ∃ e, D = 4 * e := ⟨D / 4, by omega⟩
-    obtain ⟨y, -, hmy⟩ := exists_eq_two_mul_of_four_mul hm
-    have h4 := not_four_dvd_of_emod_four hmy (by omega) (by omega)
-    intro hd
-    apply h4
-    norm_num at hd
-    exact hd
-  · -- odd `p`: `p ∣ D`, `p² ∤ D`, `p ∤ D'`
-    rw [IsFundamentalAtInt, if_neg hp] at hE
-    rw [IsFundamentalAtInt, if_neg hp] at hV
-    have hprime : Prime (p : ℤ) := Nat.prime_iff_prime_int.mp Fact.out
-    have hD' : ¬(p : ℤ) ∣ D' := fun hd => by
-      rw [(legendreSym.eq_zero_iff p D').mpr
-        ((ZMod.intCast_zmod_eq_zero_iff_dvd D' p).mpr hd)] at hV
-      exact absurd hV (by norm_num)
-    obtain ⟨⟨a, rfl⟩, hE2⟩ := hE
-    rintro ⟨k, rfl⟩
-    -- `p` divides `x² = D D' - 4 m`, so `p ∣ x`
-    have hx : (p : ℤ) ∣ x :=
-      hprime.dvd_of_dvd_pow (n := 2) ⟨a * D' - 4 * p * k, by linear_combination hm⟩
-    obtain ⟨z, rfl⟩ := hx
-    -- then `p² ∣ D D'`, and `p ∤ D'` gives `p² ∣ D`
-    have h1 : (p : ℤ) * z ^ 2 = a * D' - 4 * p * k := by
-      apply mul_left_cancel₀ hprime.ne_zero
-      linear_combination hm
-    have h2 : (p : ℤ) ∣ a * D' := ⟨z ^ 2 + 4 * k, by linear_combination -h1⟩
-    rcases hprime.dvd_or_dvd h2 with h | h
-    · obtain ⟨a', rfl⟩ := h
-      exact hE2 ⟨a', by ring⟩
-    · exact hD' h
-
-/-- **Corollary 8 (3) of `proofs/thm-global-count.md`, for integers.**  Let
-`4 m = D D' - x²` with `D` and `D'` of type edge at `p`.  If `p ∣ m`, then `p² ∣ m`. -/
-theorem sq_dvd_of_edge_of_edge {D D' x m : ℤ} (hE : IsFundamentalAtInt p D .edge)
-    (hE' : IsFundamentalAtInt p D' .edge) (hm : 4 * m = D * D' - x ^ 2)
-    (hpm : (p : ℤ) ∣ m) : (p : ℤ) ^ 2 ∣ m := by
-  by_cases hp : p = 2
-  · -- `p = 2`: `D = 4 e`, `D' = 4 e'`, `m = 4 e e' - y²` is even, so `y` is even
-    subst hp
-    rw [IsFundamentalAtInt, if_pos rfl, Int.ModEq, Int.ModEq] at hE hE'
-    obtain ⟨e, rfl⟩ : ∃ e, D = 4 * e := ⟨D / 4, by omega⟩
-    obtain ⟨e', rfl⟩ : ∃ e', D' = 4 * e' := ⟨D' / 4, by omega⟩
-    obtain ⟨y, -, hmy⟩ := exists_eq_two_mul_of_four_mul hm
-    have hy := sq_emod_eight y
-    have h1 : m = 4 * (e * e') - y ^ 2 := by rw [hmy]; ring
-    rw [Nat.cast_ofNat] at hpm ⊢
-    have h4 : (4 : ℤ) ∣ m := by omega
-    norm_num
-    exact h4
-  · -- odd `p`: `p ∣ D`, `p ∣ D'`, `p ∣ m`
-    rw [IsFundamentalAtInt, if_neg hp] at hE hE'
-    have hprime : Prime (p : ℤ) := Nat.prime_iff_prime_int.mp Fact.out
-    obtain ⟨a, rfl⟩ := hE.1
-    obtain ⟨a', rfl⟩ := hE'.1
-    obtain ⟨k, rfl⟩ := hpm
-    -- `p` divides `x² = D D' - 4 m`, so `p ∣ x`
-    have hx : (p : ℤ) ∣ x :=
-      hprime.dvd_of_dvd_pow (n := 2) ⟨p * a * a' - 4 * k, by linear_combination hm⟩
-    obtain ⟨z, rfl⟩ := hx
-    -- then `p² ∣ 4 m`, that is, `p ∣ 4 k`
-    have h1 : 4 * k = p * (a * a' - z ^ 2) := by
-      apply mul_left_cancel₀ hprime.ne_zero
-      linear_combination hm
-    have h4 : ¬(p : ℤ) ∣ 4 := by
-      intro h
-      have h' : (p : ℤ) ∣ 2 := hprime.dvd_of_dvd_pow (n := 2) (by norm_num; exact h)
-      have h'' : p ∣ 2 := by exact_mod_cast h'
-      exact hp ((Nat.prime_dvd_prime_iff_eq Fact.out Nat.prime_two).mp h'')
-    obtain ⟨k', rfl⟩ := (hprime.dvd_or_dvd ⟨_, h1⟩).resolve_left h4
-    exact ⟨k', by ring⟩
-
-/-! ### Corollary 8 -/
-
-section Valuation
-
-variable {d₁ d₂ x : ℤ} {ℓ : ℕ} [Fact ℓ.Prime]
-
-/-- **Corollary 8 of `proofs/thm-global-count.md`, first assertion.**  In the situation of
-`isSupersingularIndex_iff_hilbertNegOnlyAt`: if `(d̃₁, -m̃)_ℓ = -1`, then `ℓ ∣ m̃`. -/
-theorem dvd_mInvariant_of_hilbertSym_eq_neg_one (hd₁ : d₁ % 4 = 0 ∨ d₁ % 4 = 1)
-    (hd₂ : d₂ % 4 = 0 ∨ d₂ % 4 = 1)
-    (hx : x ∈ admissibleX (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ))
-    (hs : hilbertSym ℓ (maximalDisc d₁ ℓ)
-      (-(mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x : ℤ)) = -1) :
-    ℓ ∣ mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x := by
-  by_contra hℓ
-  rw [hilbertSym_eq_one_of_not_dvd_mInvariant hd₁ hd₂ hx hℓ] at hs
-  exact absurd hs (by norm_num)
-
-/-- **Corollary 8 (1) of `proofs/thm-global-count.md`.**  In the situation of
-`isSupersingularIndex_iff_hilbertNegOnlyAt`: if `(d̃₁, -m̃)_ℓ = -1` and `ℓ` is inert in one
-of the two fields, then `v_ℓ(m̃)` is odd. -/
-theorem primeVal_mInvariant_odd_of_vertex (hd₁ : d₁ % 4 = 0 ∨ d₁ % 4 = 1)
-    (hd₂ : d₂ % 4 = 0 ∨ d₂ % 4 = 1)
-    (hx : x ∈ admissibleX (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ))
-    (hs : hilbertSym ℓ (maximalDisc d₁ ℓ)
-      (-(mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x : ℤ)) = -1)
-    (hv : localType d₁ ℓ = .vertex ∨ localType d₂ ℓ = .vertex) :
-    primeVal ℓ (mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x) % 2 = 1 := by
-  obtain ⟨hD₁, hD₂⟩ := ne_zero_of_mem_admissibleX hx
-  have hm0 := mInvariant_ne_zero (maximalDisc_emod_four hd₁) (maximalDisc_emod_four hd₂) hx
-  have hF₁ := isFundamentalAtInt_maximalDisc (p := ℓ) (ne_zero_of_maximalDisc_ne_zero hD₁) hd₁
-  have hF₂ := isFundamentalAtInt_maximalDisc (p := ℓ) (ne_zero_of_maximalDisc_ne_zero hD₂) hd₂
-  rcases hv with hv | hv
-  · rw [hv] at hF₁
-    exact primeVal_odd_of_vertex hF₁ hm0 hs
-  · -- by Corollary 7 the symbol with `d̃₂` is `-1` as well
-    rw [hv] at hF₂
-    rw [hilbertSym_neg_mInvariant_comm ℓ (maximalDisc_emod_four hd₁)
-      (maximalDisc_emod_four hd₂) hx] at hs
-    exact primeVal_odd_of_vertex hF₂ hm0 hs
-
-/-- **Corollary 8 (2) of `proofs/thm-global-count.md`.**  In the situation of
-`isSupersingularIndex_iff_hilbertNegOnlyAt`: if `(d̃₁, -m̃)_ℓ = -1` and `ℓ` is inert in one
-of the two fields and ramified in the other, then `v_ℓ(m̃) = 1`. -/
-theorem primeVal_mInvariant_eq_one (hd₁ : d₁ % 4 = 0 ∨ d₁ % 4 = 1)
-    (hd₂ : d₂ % 4 = 0 ∨ d₂ % 4 = 1)
-    (hx : x ∈ admissibleX (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ))
-    (hs : hilbertSym ℓ (maximalDisc d₁ ℓ)
-      (-(mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x : ℤ)) = -1)
-    (ht : (localType d₁ ℓ = .vertex ∧ localType d₂ ℓ = .edge) ∨
-      (localType d₁ ℓ = .edge ∧ localType d₂ ℓ = .vertex)) :
-    primeVal ℓ (mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x) = 1 := by
-  obtain ⟨hD₁, hD₂⟩ := ne_zero_of_mem_admissibleX hx
-  have hm0 := mInvariant_ne_zero (maximalDisc_emod_four hd₁) (maximalDisc_emod_four hd₂) hx
-  have h4 := four_mul_mInvariant (maximalDisc_emod_four hd₁) (maximalDisc_emod_four hd₂) hx
-  have hF₁ := isFundamentalAtInt_maximalDisc (p := ℓ) (ne_zero_of_maximalDisc_ne_zero hD₁) hd₁
-  have hF₂ := isFundamentalAtInt_maximalDisc (p := ℓ) (ne_zero_of_maximalDisc_ne_zero hD₂) hd₂
-  -- `ℓ ∣ m̃` by Proposition 6 (2)
-  have hdvd := dvd_mInvariant_of_hilbertSym_eq_neg_one hd₁ hd₂ hx hs
-  -- `ℓ² ∤ m̃`
-  have hsq : ¬(ℓ : ℤ) ^ 2 ∣ (mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x : ℤ) := by
-    rcases ht with ⟨t₁, t₂⟩ | ⟨t₁, t₂⟩
-    · rw [t₁] at hF₁
-      rw [t₂] at hF₂
-      exact not_sq_dvd_of_edge_of_vertex (x := x) hF₂ hF₁ (by linear_combination h4)
-    · rw [t₁] at hF₁
-      rw [t₂] at hF₂
-      exact not_sq_dvd_of_edge_of_vertex hF₁ hF₂ h4
-  have hsq' : ¬ℓ ^ 2 ∣ mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x := fun h =>
-    hsq (by exact_mod_cast Int.natCast_dvd_natCast.mpr h)
-  rw [padicValNat_dvd_iff_le hm0] at hsq'
-  have h1 := one_le_padicValNat_of_dvd hm0 hdvd
-  rw [primeVal_eq_padicValNat]
-  omega
-
-/-- **Corollary 8 (3) of `proofs/thm-global-count.md`.**  In the situation of
-`isSupersingularIndex_iff_hilbertNegOnlyAt`: if `(d̃₁, -m̃)_ℓ = -1` and `ℓ` is ramified in
-both fields, then `v_ℓ(m̃) ≥ 2`. -/
-theorem two_le_primeVal_mInvariant (hd₁ : d₁ % 4 = 0 ∨ d₁ % 4 = 1)
-    (hd₂ : d₂ % 4 = 0 ∨ d₂ % 4 = 1)
-    (hx : x ∈ admissibleX (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ))
-    (hs : hilbertSym ℓ (maximalDisc d₁ ℓ)
-      (-(mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x : ℤ)) = -1)
-    (t₁ : localType d₁ ℓ = .edge) (t₂ : localType d₂ ℓ = .edge) :
-    2 ≤ primeVal ℓ (mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x) := by
-  obtain ⟨hD₁, hD₂⟩ := ne_zero_of_mem_admissibleX hx
-  have hm0 := mInvariant_ne_zero (maximalDisc_emod_four hd₁) (maximalDisc_emod_four hd₂) hx
-  have h4 := four_mul_mInvariant (maximalDisc_emod_four hd₁) (maximalDisc_emod_four hd₂) hx
-  have hF₁ := isFundamentalAtInt_maximalDisc (p := ℓ) (ne_zero_of_maximalDisc_ne_zero hD₁) hd₁
-  have hF₂ := isFundamentalAtInt_maximalDisc (p := ℓ) (ne_zero_of_maximalDisc_ne_zero hD₂) hd₂
-  rw [t₁] at hF₁
-  rw [t₂] at hF₂
-  -- `ℓ ∣ m̃` by Proposition 6 (2), hence `ℓ² ∣ m̃`
-  have hdvd := dvd_mInvariant_of_hilbertSym_eq_neg_one hd₁ hd₂ hx hs
-  have hsq := sq_dvd_of_edge_of_edge hF₁ hF₂ h4 (Int.natCast_dvd_natCast.mpr hdvd)
-  have hsq' : ℓ ^ 2 ∣ mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x := by
-    exact_mod_cast hsq
-  rw [primeVal_eq_padicValNat]
-  exact (padicValNat_dvd_iff_le hm0).mp hsq'
-
-omit [Fact ℓ.Prime] in
-/-- At a supersingular index the symbol `(d̃₁, -m̃)_ℓ` is `-1`. -/
-theorem IsSupersingularIndex.hilbertSym_eq_neg_one (h : IsSupersingularIndex d₁ d₂ ℓ x) :
-    hilbertSym ℓ (maximalDisc d₁ ℓ)
-      (-(mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x : ℤ)) = -1 :=
-  h.2.1.1
-
-/-- **Corollary 8 of `proofs/thm-global-count.md`: the valuation of `m̃` at a supersingular
-index.**  Let `d₁, d₂ ≡ 0, 1 (mod 4)`, and let `x̃` be a supersingular index for
-`(d₁, d₂, ℓ)`, with `μ = v_ℓ(m̃)`.  Then one of three cases holds: `ℓ` is inert in both
-fields and `μ` is odd; `ℓ` is inert in one field and ramified in the other, and `μ = 1`;
-`ℓ` is ramified in both fields and `μ ≥ 2`.  These are the arguments at which the factor
-`ellFactor` is evaluated in `intersectionTerm` and in (F4). -/
-theorem IsSupersingularIndex.primeVal_cases (h : IsSupersingularIndex d₁ d₂ ℓ x)
-    (hd₁ : d₁ % 4 = 0 ∨ d₁ % 4 = 1) (hd₂ : d₂ % 4 = 0 ∨ d₂ % 4 = 1)
-    (hx : x ∈ admissibleX (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ)) :
-    (localType d₁ ℓ = .vertex ∧ localType d₂ ℓ = .vertex ∧
-        primeVal ℓ (mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x) % 2 = 1) ∨
-      (((localType d₁ ℓ = .vertex ∧ localType d₂ ℓ = .edge) ∨
-          (localType d₁ ℓ = .edge ∧ localType d₂ ℓ = .vertex)) ∧
-        primeVal ℓ (mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x) = 1) ∨
-      (localType d₁ ℓ = .edge ∧ localType d₂ ℓ = .edge ∧
-        2 ≤ primeVal ℓ (mInvariant (maximalDisc d₁ ℓ) (maximalDisc d₂ ℓ) x)) := by
-  have hs := h.hilbertSym_eq_neg_one
-  obtain ⟨-, -, hl₁, hl₂⟩ := h
-  -- neither type is a line, so each is a vertex or an edge
-  have key : ∀ t : LocusType, t ≠ .line → t = .vertex ∨ t = .edge := fun t ht => by
-    cases t
-    · exact Or.inl rfl
-    · exact Or.inr rfl
-    · exact absurd rfl ht
-  rcases key _ hl₁ with t₁ | t₁ <;> rcases key _ hl₂ with t₂ | t₂
-  · exact Or.inl ⟨t₁, t₂, primeVal_mInvariant_odd_of_vertex hd₁ hd₂ hx hs (Or.inl t₁)⟩
-  · exact Or.inr (Or.inl ⟨Or.inl ⟨t₁, t₂⟩,
-      primeVal_mInvariant_eq_one hd₁ hd₂ hx hs (Or.inl ⟨t₁, t₂⟩)⟩)
-  · exact Or.inr (Or.inl ⟨Or.inr ⟨t₁, t₂⟩,
-      primeVal_mInvariant_eq_one hd₁ hd₂ hx hs (Or.inr ⟨t₁, t₂⟩)⟩)
-  · exact Or.inr (Or.inr ⟨t₁, t₂, two_le_primeVal_mInvariant hd₁ hd₂ hx hs t₁ t₂⟩)
-
-end Valuation
 
 end QuadraticOrder

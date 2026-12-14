@@ -2,7 +2,8 @@
 % inputs. Research layer; not in the thesis.
 % Prose twin: proofs/thm-global-count.md.
 %
-% Lean: QuadraticOrder/Extensions/{GlobalCount,TheoremF,SupersingularIndex}.lean
+% Lean: QuadraticOrder/Extensions/{GlobalCount,TheoremF,SupersingularIndex,
+%   SupersingularValuation}.lean
 % (namespace QuadraticOrder).
 
 Corollary~\ref{thm-tree-dictionary-invariants} counts the vertices at which two matrices
@@ -212,15 +213,19 @@ under which $s_i$, $\tilde d_i$ and the types $t_\ell(d_i)$ are defined
     QuadraticOrder.four_dvd_intCast_sub_one_iff,
     QuadraticOrder.hilbertSym_two_eq_one_of_odd,
     QuadraticOrder.hilbertSym_two_eq_one_of_two_mul,
+    QuadraticOrder.IsFundamentalAtInt.not_dvd,
     QuadraticOrder.IsFundamentalAtInt.isSquare_intCast,
     QuadraticOrder.hilbertSym_eq_one_of_line,
     QuadraticOrder.hilbertSym_eq_one_of_isSquare_of_four_mul,
+    QuadraticOrder.hilbertSym_eq_one_of_vertex_of_not_dvd,
     QuadraticOrder.hilbertSym_eq_one_of_not_dvd_of_four_mul,
     QuadraticOrder.ne_zero_of_maximalDisc_ne_zero,
     QuadraticOrder.hilbertSym_eq_one_of_localType_eq_line_left,
     QuadraticOrder.hilbertSym_eq_one_of_localType_eq_line_right,
     QuadraticOrder.hilbertSym_eq_one_of_not_dvd_mInvariant,
-    QuadraticOrder.isSupersingularIndex_iff_hilbertNegOnlyAt}
+    QuadraticOrder.isSupersingularIndex_iff_hilbertNegOnlyAt,
+    QuadraticOrder.hilbertNegOnlyAt_iff,
+    QuadraticOrder.isSupersingularIndex_iff_forall_prime}
   \leanok
   \uses{thm-global-count-inputs, thm-global-count-local, thm-global-count-count,
     thm-global-count-hilbert, thm-local-pair-def, thm-local-pair-criterion,
@@ -374,7 +379,11 @@ under which $s_i$, $\tilde d_i$ and the types $t_\ell(d_i)$ are defined
   Corollary~\ref{thm-global-count-valuation} do not assume $d_i \neq 0$: the functions
   computing $s_i$ and $\tilde d_i$ are defined for every integer, with value $0$ at
   $d = 0$, and $\tilde x \in \tilde X$ gives $\tilde d_1 \tilde d_2 > \tilde x^2 \geq 0$,
-  hence $d_i \neq 0$. The last sentence of Corollary~\ref{thm-global-count-valuation} is
+  hence $d_i \neq 0$. Part (3) of Proposition~\ref{thm-global-count-index} is formalized
+  twice: with the condition as the function of Definition~\ref{q-3-0-1-formula-def}
+  tests it, at the primes dividing $2 \tilde d_1 \tilde m$, and with the condition at
+  every prime; the two agree by Proposition~\ref{thm-global-count-hilbert} (3). The last
+  sentence of Corollary~\ref{thm-global-count-valuation} is
   formalized as the disjunction of the three cases; that they exclude each other is not
   part of the formal statement.
 \end{remark}
