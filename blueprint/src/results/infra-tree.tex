@@ -1,72 +1,68 @@
-% infra-tree — Metric geometry of trees; counting in a (p+1)-regular tree.
-% Infrastructure for Theorem q-3-0-1-closed (the count in the tree). Not in the thesis.
-% Prose twin: proofs/infra-tree.md.
-%
-% Lean: ForMathlib/Combinatorics/SimpleGraph/Tree/{Metric,Convex,Segment,Regular}.lean
-% (general trees, namespace SimpleGraph) and QuadraticOrder/Extensions/Tree/GateCount.lean
-% (the two statements that use the function sphere).
+% infra-tree: Metric geometry of trees and counting in a (p+1)-regular tree
 
-The count of Definition~\ref{q-3-0-1-def} takes place in a regular tree and uses nothing
-else about it. This section collects the geometry of trees that the count needs. Let $T$
-be a tree, that is, a connected graph without cycles, on a possibly infinite set of
-vertices. We write $x \sim y$ for adjacent vertices, $d(x, y)$ for the graph distance,
-and $d(v, A) = \min_{a \in A} d(v, a)$ for a nonempty set $A$ of vertices. Besides the
-triangle inequality we use one fact:
+The local factor of Definition~\ref{q-3-0-1-def} is purely a count of vertices in a
+$(p+1)$-regular tree, independent of quaternion algebras and quadratic orders. Here we
+develop the metric geometry of trees needed for that count. Let $T$ be a tree, meaning a
+connected acyclic graph on a possibly infinite vertex set, write $x \sim y$ for adjacent
+vertices, $d(x, y)$ for the graph distance, and $d(v, A) = \min_{a \in A} d(v, a)$ for a
+nonempty set $A$ of vertices. Beyond the triangle inequality, everything rests on one
+parity property:
 \begin{equation}\label{infra-tree-parity}
   \text{if } x \sim y \text{ then } d(z, x) = d(z, y) + 1 \text{ or } d(z, y) = d(z, x) + 1
-  \text{ for every vertex } z .
+  \text{ for every vertex } z.
 \end{equation}
-The two distances differ by at most $1$ in any connected graph, and if they were equal,
-two shortest paths and the edge would close a cycle of odd length.
+Indeed, $|d(z, x) - d(z, y)| \leq 1$ in any connected graph, and equality would allow two
+shortest paths from $z$ and the edge $x \sim y$ to close an odd cycle.
 
 \begin{lemma}[The neighbour towards a vertex]\label{infra-tree}
   \lean{SimpleGraph.Connected.exists_adj_dist_add_one_eq,
     SimpleGraph.IsTree.eq_of_adj_of_dist_add_one_eq}
   \leanok
-  For vertices $v \neq u$ of $T$ there is exactly one neighbour $w$ of $v$ with
-  $d(w, u) + 1 = d(v, u)$, the \emph{neighbour of $v$ towards $u$}.
+  For distinct vertices $v \neq u$ of $T$, there is a unique neighbour $w$ of $v$ with
+  $d(w, u) + 1 = d(v, u)$, called the \emph{neighbour of $v$ towards $u$}.
 \end{lemma}
 
 \begin{proof}
   \leanok
-  Existence holds in any connected graph: on a walk $v = x_0, x_1, \dots, x_n = u$ with
-  $n = d(v, u)$, the vertex $w = x_1$ has $d(w, u) \leq n - 1$, and
-  $d(v, u) \leq 1 + d(w, u)$. For uniqueness let $w, w'$ be two such neighbours and let
-  $Q$, $Q'$ be shortest paths from $w$, $w'$ to $u$. The edge $v\,w$ followed by $Q$ is a
-  walk of length $d(v, u)$, hence a path, and so is $v\,w'$ followed by $Q'$. A tree has
-  only one path from $v$ to $u$; so the second vertices $w$, $w'$ agree.
+  On any shortest walk $v = x_0, x_1, \dots, x_n = u$ ($n = d(v, u)$), $w = x_1$ satisfies
+  $d(w, u) \leq n - 1$, while $d(v, u) \leq 1 + d(w, u)$ by the triangle inequality. For
+  uniqueness, if $w$ and $w'$ are two such neighbours with shortest paths $Q$ and $Q'$ to
+  $u$, then $vwQ$ and $vw'Q'$ are walks of length $d(v, u)$, hence paths; because a tree
+  has a unique path from $v$ to $u$, we get $w = w'$.
 \end{proof}
+
+Removing any edge $c \sim u$ partitions the tree into two components: vertices closer to
+$u$ and vertices closer to $c$, with shortest paths between the two sides passing through
+the edge.
 
 \begin{lemma}[Separation]\label{infra-tree-separation}
   \lean{SimpleGraph.IsTree.dist_eq_of_adj_of_sides}
   \leanok
   \uses{infra-tree}
-  Let $c \sim u$. If $d(v, c) = d(v, u) + 1$ and $d(t, u) = d(t, c) + 1$, then
+  Let $c \sim u$ be an edge. If $d(v, c) = d(v, u) + 1$ and $d(t, u) = d(t, c) + 1$, then
   $d(v, t) = d(v, u) + 1 + d(c, t)$.
 \end{lemma}
 
 \begin{proof}
   \leanok
   \uses{infra-tree}
-  Call $x$ \emph{on the $u$-side} if $d(x, c) = d(x, u) + 1$ and \emph{on the $c$-side} if
-  $d(x, u) = d(x, c) + 1$. We show by induction on $k$ that a vertex $v$ on the $u$-side
-  with $d(v, u) = k$ has $d(v, t) = k + 1 + d(c, t)$ for every $t$ on the $c$-side. For
-  $k = 0$, $v = u$ and this is the hypothesis on $t$.
+  Call $x$ on the \emph{$u$-side} if $d(x, c) = d(x, u) + 1$ and on the \emph{$c$-side} if
+  $d(x, u) = d(x, c) + 1$. We induct on $k = d(v, u)$ to show $d(v, t) = k + 1 + d(c, t)$
+  for every $t$ on the $c$-side; the base case $k = 0$ ($v = u$) is the hypothesis on $t$.
 
-  Let $d(v, u) = k + 1$ and let $v'$ be the neighbour of $v$ towards $u$. By
-  \eqref{infra-tree-parity}, $d(v', c)$ is $k + 3$ or $k + 1$, and it is at most
-  $d(v', u) + 1 = k + 1$. So $v'$ is on the $u$-side and, by induction,
-  $d(v', t') = k + 1 + d(c, t')$ for every $t'$ on the $c$-side. We prove
-  $d(v, t) = k + 2 + j$ for $t$ on the $c$-side with $d(c, t) = j$ by induction on $j$.
-  For $j = 0$, $t = c$. Let $d(c, t) = j + 1$ and let $t'$ be the neighbour of $t$
-  towards $c$. As before $d(t', u) = j + 1$, so $t'$ is on the $c$-side and
-  $d(v, t') = k + 2 + j$. By \eqref{infra-tree-parity}, $d(v, t)$ is $k + j + 3$ or
-  $k + j + 1$. Suppose the latter, and let $q$ be the neighbour of $v$ towards $t$, so
-  $d(q, t) = k + j$. Then $d(q, t') \in \{k + j \pm 1\}$ because $t \sim t'$, and
-  $d(q, t') \in \{k + j + 2 \pm 1\}$ because $q \sim v$; so $d(q, t') = k + j + 1$ and
-  $q$ is the neighbour of $v$ towards $t'$. So is $v'$, since
-  $d(v', t') = k + 1 + j$. Hence $q = v'$ by Lemma~\ref{infra-tree}; but
-  $d(v', t) = k + j + 2 \neq k + j$.
+  For $d(v, u) = k + 1$, let $v'$ be the neighbour of $v$ towards $u$. By
+  \eqref{infra-tree-parity}, $d(v', c) \in \{k + 1, k + 3\}$, yet
+  $d(v', c) \leq d(v', u) + 1 = k + 1$, so $v'$ lies on the $u$-side and by induction
+  satisfies $d(v', t') = k + 1 + d(c, t')$ for every $t'$ on the $c$-side. We now induct
+  on $j = d(c, t)$ to prove $d(v, t) = k + 2 + j$, the case $j = 0$ ($t = c$) being the
+  definition of the $u$-side. For $d(c, t) = j + 1$, let $t'$ be the neighbour of $t$
+  towards $c$; similarly $t'$ lies on the $c$-side, so $d(v, t') = k + 2 + j$. By
+  \eqref{infra-tree-parity}, $d(v, t)$ is $k + j + 3$ or $k + j + 1$. If $d(v, t) = k + j + 1$,
+  let $q$ be the neighbour of $v$ towards $t$, so $d(q, t) = k + j$. Since $t \sim t'$ and
+  $q \sim v$, \eqref{infra-tree-parity} puts $d(q, t')$ in both $\{k + j \pm 1\}$ and
+  $\{k + j + 2 \pm 1\}$, forcing $d(q, t') = k + j + 1$. Both $q$ and $v'$ are therefore
+  neighbours of $v$ towards $t'$, forcing $q = v'$ by Lemma~\ref{infra-tree}, which
+  contradicts $d(v', t) = k + j + 2 \neq k + j = d(q, t)$.
 \end{proof}
 
 \begin{definition}[Convex sets]\label{infra-tree-convex}
@@ -74,8 +70,8 @@ two shortest paths and the edge would close a cycle of odd length.
     SimpleGraph.IsTree.mem_of_isConvex_of_adj}
   \leanok
   \uses{infra-tree}
-  A set $S$ of vertices is \emph{convex} if for all $c \neq t$ in $S$ the neighbour of
-  $c$ towards $t$ lies in $S$.
+  A set $S$ of vertices is \emph{convex} if whenever $c \neq t$ belong to $S$, the
+  neighbour of $c$ towards $t$ also belongs to $S$.
 \end{definition}
 
 \begin{lemma}[Betweenness]\label{infra-tree-between}
@@ -83,23 +79,25 @@ two shortest paths and the edge would close a cycle of odd length.
     SimpleGraph.IsTree.mem_of_isConvex_of_dist_add_dist_eq}
   \leanok
   \uses{infra-tree-convex}
-  Let $d(x, y) + d(y, t) = d(x, t)$.
+  Suppose $d(x, y) + d(y, t) = d(x, t)$.
   \begin{enumerate}
-    \item[(a)] If $x \neq y$, the neighbour of $x$ towards $y$ is the neighbour of $x$
-      towards $t$.
-    \item[(b)] A convex set that contains $x$ and $t$ contains $y$.
+    \item[(a)] If $x \neq y$, the neighbour of $x$ towards $y$ coincides with the neighbour
+      of $x$ towards $t$.
+    \item[(b)] Any convex set containing $x$ and $t$ also contains $y$.
   \end{enumerate}
 \end{lemma}
 
 \begin{proof}
   \leanok
   \uses{infra-tree}
-  (a) If $w \sim x$ and $d(w, y) + 1 = d(x, y)$, then
-  $d(w, t) \leq d(w, y) + d(y, t) = d(x, t) - 1$ and $d(x, t) \leq 1 + d(w, t)$.
-  (b) Induction on $d(x, y)$. If $x \neq y$, the neighbour $w$ of $x$ towards $y$ lies in
-  the set by (a) and convexity, and $d(w, y) + d(y, t) = d(w, t)$ with
-  $d(w, y) < d(x, y)$.
+  (a) A neighbour $w \sim x$ with $d(w, y) + 1 = d(x, y)$ satisfies
+  $d(w, t) \leq d(w, y) + d(y, t) = d(x, t) - 1$, while $d(x, t) \leq 1 + d(w, t)$.
+  (b) Induct on $d(x, y)$: if $x \neq y$, the neighbour $w$ of $x$ towards $y$ lies in
+  the convex set by (a), and satisfies $d(w, y) + d(y, t) = d(w, t)$ with $d(w, y) < d(x, y)$.
 \end{proof}
+
+Because a tree has no cycles, every vertex outside a nonempty convex set projects onto a
+unique nearest point inside it, through which all geodesics into the convex set must pass.
 
 \begin{proposition}[Gates]\label{infra-tree-gate}
   \lean{SimpleGraph.IsTree.dist_eq_dist_add_one_of_isConvex,
@@ -109,14 +107,14 @@ two shortest paths and the edge would close a cycle of odd length.
     SimpleGraph.distTo_eq_dist_add_distTo_of_gate}
   \leanok
   \uses{infra-tree-convex, infra-tree-separation}
-  Let $S$ be convex.
+  Let $S$ be a convex set of vertices.
   \begin{enumerate}
-    \item[(a)] If $c \in S$, $u \notin S$ and $c \sim u$, then $d(s, u) = d(s, c) + 1$
+    \item[(a)] If $c \in S$, $u \notin S$, and $c \sim u$, then $d(s, u) = d(s, c) + 1$
       for every $s \in S$.
-    \item[(b)] If $S$ is nonempty, then for every vertex $v$ there is exactly one
-      $c \in S$, the \emph{gate} of $v$ in $S$, with $d(v, s) = d(v, c) + d(c, s)$ for
-      all $s \in S$.
-    \item[(c)] If $c$ is the gate of $v$, then $d(v, S) = d(v, c)$ and
+    \item[(b)] If $S$ is nonempty, then for every vertex $v$ there exists a unique
+      $c \in S$ (the \emph{gate} of $v$ in $S$) satisfying $d(v, s) = d(v, c) + d(c, s)$
+      for all $s \in S$.
+    \item[(c)] With $c$ the gate of $v$ in $S$, we have $d(v, S) = d(v, c)$ and
       $d(v, A) = d(v, c) + d(c, A)$ for every nonempty $A \subseteq S$.
   \end{enumerate}
 \end{proposition}
@@ -124,14 +122,14 @@ two shortest paths and the edge would close a cycle of odd length.
 \begin{proof}
   \leanok
   \uses{infra-tree, infra-tree-separation}
-  (a) Otherwise $d(s, c) = d(s, u) + 1$ by \eqref{infra-tree-parity}; then $u$ is the
-  neighbour of $c$ towards $s$ and lies in $S$.
-  (b) Choose $c \in S$ with $d(v, c)$ least. If $v \neq c$, the neighbour $u$ of $c$
-  towards $v$ is nearer to $v$, so $u \notin S$; by (a) every $s \in S$ is on the
-  $c$-side of the edge $c \sim u$, and $v$ is on the $u$-side. Lemma~\ref{infra-tree-separation}
-  gives $d(v, s) = d(v, u) + 1 + d(c, s) = d(v, c) + d(c, s)$. If $c$, $c'$ are two gates,
-  adding the two equations for $s = c'$ and $s = c$ gives $d(c, c') = 0$.
-  (c) Take the minimum of $d(v, a) = d(v, c) + d(c, a)$ over $a \in A$.
+  (a) Otherwise \eqref{infra-tree-parity} gives $d(s, c) = d(s, u) + 1$, making $u$ the
+  neighbour of $c$ towards $s \in S$, which contradicts $u \notin S$.
+  (b) Pick $c \in S$ minimizing $d(v, c)$. If $v \neq c$, the neighbour $u$ of $c$ towards
+  $v$ is closer to $v$, so $u \notin S$; by (a) every $s \in S$ lies on the $c$-side of
+  $c \sim u$, while $v$ lies on the $u$-side, and Lemma~\ref{infra-tree-separation} gives
+  $d(v, s) = d(v, u) + 1 + d(c, s) = d(v, c) + d(c, s)$. For uniqueness, summing the gate
+  equations for two gates $c, c'$ evaluated at one another gives $d(c, c') = 0$.
+  (c) Minimize $d(v, a) = d(v, c) + d(c, a)$ over $a \in A$.
 \end{proof}
 
 \begin{proposition}[Unions and examples of convex sets]\label{infra-tree-union}
@@ -142,11 +140,10 @@ two shortest paths and the edge would close a cycle of odd length.
   \leanok
   \uses{infra-tree-gate, infra-tree-between}
   \begin{enumerate}
-    \item[(a)] If $S_1$, $S_2$ are convex and have a common point, $S_1 \cup S_2$ is
-      convex.
-    \item[(b)] A single vertex is convex; so are the two ends of an edge.
-    \item[(c)] For vertices $a$, $b$ the segment
-      $[a, b] = \{x : d(a, x) + d(x, b) = d(a, b)\}$ is convex and finite, and contains
+    \item[(a)] If $S_1$ and $S_2$ are convex and intersect, then $S_1 \cup S_2$ is convex.
+    \item[(b)] Singletons $\{a\}$ and edges $\{a, b\}$ ($a \sim b$) are convex.
+    \item[(c)] For any vertices $a, b$, the segment
+      $[a, b] = \{x : d(a, x) + d(x, b) = d(a, b)\}$ is finite and convex, and contains
       $a$ and $b$.
   \end{enumerate}
 \end{proposition}
@@ -154,18 +151,17 @@ two shortest paths and the edge would close a cycle of odd length.
 \begin{proof}
   \leanok
   \uses{infra-tree-gate, infra-tree-between, infra-tree}
-  (a) Let $x_0 \in S_1 \cap S_2$, and let $c \in S_1$, $t \in S_2$, $c \neq t$; the other
-  cases are symmetric or follow from the convexity of one $S_i$. Let $g$ be the gate of
-  $t$ in $S_1$. If $c \neq g$, the neighbour of $c$ towards $g$ lies in $S_1$, and it is
-  the neighbour towards $t$ by Lemma~\ref{infra-tree-between}(a), since
-  $d(c, g) + d(g, t) = d(c, t)$. If $c = g$, then $d(x_0, g) + d(g, t) = d(x_0, t)$ puts
-  $g$ in $S_2$ by Lemma~\ref{infra-tree-between}(b), and $S_2$ is convex.
+  (a) Take $x_0 \in S_1 \cap S_2$ and distinct $c \in S_1$, $t \in S_2$ (the other cases
+  are immediate or symmetric). Let $g$ be the gate of $t$ in $S_1$. If $c \neq g$, the
+  neighbour of $c$ towards $g$ lies in $S_1$, and since $d(c, g) + d(g, t) = d(c, t)$ it
+  is also the neighbour towards $t$ by Lemma~\ref{infra-tree-between}(a). If $c = g$, then
+  $d(x_0, g) + d(g, t) = d(x_0, t)$ puts $g \in S_2$ by Lemma~\ref{infra-tree-between}(b),
+  so convexity of $S_2$ keeps the neighbour in $S_2$.
   (b) Immediate.
-  (c) Induction on $d(a, b)$; $[a, a] = \{a\}$. If $a \neq b$ let $a'$ be the neighbour
-  of $a$ towards $b$. Then $[a, b] = \{a\} \cup [a', b]$: for $x \in [a, b]$, $x \neq a$,
-  the neighbour of $a$ towards $x$ is $a'$ by Lemma~\ref{infra-tree-between}(a), which
-  gives $d(a', x) + d(x, b) = d(a', b)$; the other inclusion is the triangle inequality.
-  So $[a, b] = \{a, a'\} \cup [a', b]$ is finite, and convex by (a) and (b).
+  (c) Induct on $d(a, b)$, with $[a, a] = \{a\}$. For $a \neq b$, let $a'$ be the
+  neighbour of $a$ towards $b$. By Lemma~\ref{infra-tree-between}(a) and the triangle
+  inequality, $[a, b] = \{a\} \cup [a', b] = \{a, a'\} \cup [a', b]$, which is finite by
+  induction and convex by (a) and (b).
 \end{proof}
 
 \begin{lemma}[A segment is a path]\label{infra-tree-segment}
@@ -175,29 +171,29 @@ two shortest paths and the edge would close a cycle of odd length.
     SimpleGraph.IsTree.segment_subset_of_isConvex}
   \leanok
   \uses{infra-tree-union, infra-tree-between}
-  Let $a$, $b$ be vertices of $T$.
+  Let $a, b$ be vertices of $T$.
   \begin{enumerate}
-    \item[(a)] The segment $[a, b]$ has $d(a, b) + 1$ points, and for every
-      $k \leq d(a, b)$ exactly one of them is at distance $k$ from $a$.
-    \item[(b)] If $x, y \in [a, b]$ and $d(a, x) \leq d(a, y)$, then
+    \item[(a)] The segment $[a, b]$ has cardinality $d(a, b) + 1$, with a unique element at
+      distance $k$ from $a$ for each $0 \leq k \leq d(a, b)$.
+    \item[(b)] If $x, y \in [a, b]$ satisfy $d(a, x) \leq d(a, y)$, then
       $d(a, x) + d(x, y) = d(a, y)$.
-    \item[(c)] A convex set that contains $a$ and $b$ contains $[a, b]$.
+    \item[(c)] Every convex set containing $a$ and $b$ contains $[a, b]$.
   \end{enumerate}
 \end{lemma}
 
 \begin{proof}
   \leanok
   \uses{infra-tree-union, infra-tree-between}
-  (a) By induction, from the decomposition $[a, b] = \{a\} \cup [a', b]$ in the proof of
-  Proposition~\ref{infra-tree-union}(c): $a \notin [a', b]$, and
-  $d(a, x) = d(a', x) + 1$ for $x \in [a', b]$.
-  (c) is Lemma~\ref{infra-tree-between}(b).
-  (b) The point of $[a, y]$ at distance $d(a, x)$ from $a$ lies in $[a, b]$ by (c),
-  because $[a, b]$ is convex; by (a) it is $x$. So $x \in [a, y]$.
+  (a) Induct using $[a, b] = \{a\} \cup [a', b]$ from Proposition~\ref{infra-tree-union}(c),
+  noting $a \notin [a', b]$ and $d(a, x) = d(a', x) + 1$ for $x \in [a', b]$.
+  (c) This is Lemma~\ref{infra-tree-between}(b).
+  (b) The vertex in $[a, y]$ at distance $d(a, x)$ from $a$ belongs to $[a, b]$ by (c)
+  (since $[a, b]$ is convex), hence equals $x$ by (a).
 \end{proof}
 
-From now on every vertex of $T$ has exactly $p + 1$ neighbours, for an integer
-$p \geq 0$.
+Assume from now on that every vertex of $T$ has degree $p + 1$, for a fixed integer
+$p \geq 0$. Walking away from a convex set in a regular tree branches by a factor of $p$
+at every step past the first.
 
 \begin{lemma}[Branches]\label{infra-tree-branch}
   \lean{SimpleGraph.IsTree.ncard_setOf_adj_dist_eq_add_one,
@@ -205,24 +201,23 @@ $p \geq 0$.
   \leanok
   \uses{infra-tree}
   \begin{enumerate}
-    \item[(a)] For $v \neq c$, exactly $p$ neighbours $w$ of $v$ have
+    \item[(a)] For $v \neq c$, exactly $p$ neighbours $w$ of $v$ satisfy
       $d(w, c) = d(v, c) + 1$.
-    \item[(b)] For an edge $c \sim u$ and $k \geq 0$, the set
-      $B_k = \{v : d(v, u) = k,\ d(v, c) = k + 1\}$ is finite and has $p^k$ elements.
+    \item[(b)] For an edge $c \sim u$ and any $k \geq 0$, the set
+      $B_k = \{v : d(v, u) = k,\ d(v, c) = k + 1\}$ is finite of cardinality $p^k$.
   \end{enumerate}
 \end{lemma}
 
 \begin{proof}
   \leanok
   \uses{infra-tree}
-  (a) By \eqref{infra-tree-parity} every neighbour has $d(w, c) = d(v, c) \pm 1$, and
-  exactly one has the minus sign (Lemma~\ref{infra-tree}).
-  (b) $B_0 = \{u\}$. The set $B_{k+1}$ is the disjoint union over $v' \in B_k$ of the
-  sets $\{v \sim v' : d(v, c) = d(v', c) + 1\}$ of (a). Indeed such a $v$ has
-  $d(v, c) = k + 2$ and then $d(v, u) = k + 1$; conversely for $v \in B_{k+1}$ the
-  neighbour $v'$ of $v$ towards $u$ lies in $B_k$, as in the proof of
-  Lemma~\ref{infra-tree-separation}; and $v'$ is determined by $v$, being its neighbour
-  towards $c$.
+  (a) By \eqref{infra-tree-parity}, each neighbour $w$ satisfies $d(w, c) = d(v, c) \pm 1$,
+  and Lemma~\ref{infra-tree} singles out the unique neighbour with the minus sign.
+  (b) Clearly $B_0 = \{u\}$. For $k \geq 0$, $B_{k+1}$ is the disjoint union over
+  $v' \in B_k$ of the sets $\{v \sim v' : d(v, c) = d(v', c) + 1\}$ from (a): forward
+  inclusion uses the triangle inequality for $d(v, u)$, while the backward map sends
+  $v \in B_{k+1}$ to its neighbour towards $u$ (determined uniquely by $v$ as its neighbour
+  towards $c$).
 \end{proof}
 
 \begin{proposition}[Fibres of the gate map]\label{infra-tree-fibre}
@@ -230,34 +225,33 @@ $p \geq 0$.
     SimpleGraph.IsTree.ncard_gateFibre_succ, QuadraticOrder.ncard_gateFibre}
   \leanok
   \uses{infra-tree-gate, infra-tree-branch, infra-tree-separation, q-3-0-1-closed-def}
-  Let $S$ be convex, $c \in S$, and let $k$ be the number of neighbours of $c$ in $S$.
-  For $h \geq 0$ the set of vertices $v$ with gate $c$ in $S$ and $d(v, c) = h$ is finite
-  and has $\sigma_k(h)$ elements, where $\sigma_k(0) = 1$ and
-  $\sigma_k(h) = (p + 1 - k)p^{h-1}$ for $h \geq 1$.
+  Let $S$ be convex, let $c \in S$, and let $k$ be the number of neighbours of $c$ lying
+  in $S$. For each $h \geq 0$, the set of vertices $v$ whose gate in $S$ is $c$ and whose
+  distance to $c$ is $h$ is finite of cardinality $\sigma_k(h)$, where $\sigma_k(0) = 1$
+  and $\sigma_k(h) = (p + 1 - k)p^{h-1}$ for $h \geq 1$.
 \end{proposition}
 
 \begin{proof}
   \leanok
   \uses{infra-tree-gate, infra-tree-branch, infra-tree-separation}
-  For $h = 0$ the set is $\{c\}$. For $h \geq 1$ it is the disjoint union, over the
-  $p + 1 - k$ neighbours $u \notin S$ of $c$, of the sets
-  $\{v : d(v, u) = h - 1,\ d(v, c) = h\}$ of Lemma~\ref{infra-tree-branch}. Indeed, if
-  $v$ has gate $c$, the neighbour $u$ of $c$ towards $v$ is not in $S$, because the gate
-  equation would give $d(v, u) = d(v, c) + 1$. Conversely, for $u \notin S$ and $v$ in
-  the set of $u$, Proposition~\ref{infra-tree-gate}(a) and
-  Lemma~\ref{infra-tree-separation} give $d(v, s) = d(v, c) + d(c, s)$ for $s \in S$. The
-  vertex $u$ is determined by $v$.
+  At $h = 0$ the fibre is $\{c\}$. For $h \geq 1$, the fibre decomposes disjointly over the
+  $p + 1 - k$ neighbours $u \notin S$ of $c$ into the branches
+  $\{v : d(v, u) = h - 1,\ d(v, c) = h\}$ of Lemma~\ref{infra-tree-branch}: if $v$ has gate
+  $c$, the neighbour $u$ of $c$ towards $v$ must lie outside $S$ (else the gate equation
+  would give $d(v, u) = d(v, c) + 1$), and conversely for any $u \notin S$ and $v$ in its
+  branch, Proposition~\ref{infra-tree-gate}(a) and Lemma~\ref{infra-tree-separation} confirm
+  that $c$ is the gate of $v$ in $S$.
 \end{proof}
 
 \begin{theorem}[The counting formula]\label{infra-tree-count}
   \lean{QuadraticOrder.finite_setOf_distTo_eq, QuadraticOrder.ncard_setOf_distTo_eq_sum}
   \leanok
   \uses{infra-tree-fibre, infra-tree-gate}
-  Let $S$ be convex, $A_1, A_2 \subseteq S$ nonempty and $w_1, w_2 \geq 0$. For
-  $c \in S$ let $a_i(c) = d(c, A_i)$, let $k(c)$ be the number of neighbours of $c$ in
-  $S$, and call $c$ \emph{contributing} if $a_1(c) \leq w_1$, $a_2(c) \leq w_2$ and
-  $w_1 - a_1(c) = w_2 - a_2(c)$. If $C \subseteq S$ is finite and contains every
-  contributing point, then the set on the left below is finite and
+  Let $S$ be convex, let $A_1, A_2 \subseteq S$ be nonempty, and let $w_1, w_2 \geq 0$.
+  For $c \in S$, write $a_i(c) = d(c, A_i)$ and $k(c)$ for the number of neighbours of $c$
+  in $S$, and call $c$ \emph{contributing} if $a_1(c) \leq w_1$, $a_2(c) \leq w_2$, and
+  $w_1 - a_1(c) = w_2 - a_2(c)$. Whenever a finite subset $C \subseteq S$ contains all
+  contributing points, the left-hand set below is finite and
   \[
     \#\{v : d(v, A_1) = w_1,\ d(v, A_2) = w_2\}
     = \sum_{c \in C \text{ contributing}} \sigma_{k(c)}\bigl(w_1 - a_1(c)\bigr).
@@ -267,9 +261,9 @@ $p \geq 0$.
 \begin{proof}
   \leanok
   \uses{infra-tree-fibre, infra-tree-gate}
-  Let $c$ be the gate of $v$ in $S$. By Proposition~\ref{infra-tree-gate}(c),
-  $d(v, A_i) = d(v, c) + a_i(c)$. So $v$ is counted on the left exactly when $c$ is
-  contributing and $d(v, c) = w_1 - a_1(c)$. The left-hand set is therefore the disjoint
-  union, over the contributing $c$, of the fibres of Proposition~\ref{infra-tree-fibre}
-  at height $w_1 - a_1(c)$, which are finite.
+  If $c \in S$ is the gate of $v$, Proposition~\ref{infra-tree-gate}(c) gives
+  $d(v, A_i) = d(v, c) + a_i(c)$. Thus $d(v, A_1) = w_1$ and $d(v, A_2) = w_2$ hold if and
+  only if $c$ is contributing and $d(v, c) = w_1 - a_1(c)$. Grouping vertices by their
+  unique gate decomposes the set into the finite disjoint fibres of
+  Proposition~\ref{infra-tree-fibre}.
 \end{proof}
