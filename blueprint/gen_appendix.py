@@ -31,10 +31,8 @@ ENV_LABELS = {
 
 CHAPTER_RE = re.compile(r"\\chapter\{([^}]*)\}")
 INPUT_RE = re.compile(r"\\input\{results/([^}]+)\}")
-ENV_RE = re.compile(
+ENV_START_RE = re.compile(
     r"\\begin\{(theorem|proposition|lemma|corollary|definition|remark)\}"
-    r"(?:\[([^\]]*)\])?(.*?)\\end\{\1\}",
-    re.S,
 )
 
 
@@ -59,12 +57,60 @@ def parse_chapters() -> list[tuple[str, list[str]]]:
     return chapters
 
 
+def _extract_opt_title(text: str, pos: int) -> tuple[str, int]:
+    """Read an optional [...] argument at pos, respecting balanced {...}."""
+    n = len(text)
+    i = pos
+    while i < n and text[i].isspace():
+        i += 1
+    if i >= n or text[i] != "[":
+        return "", pos
+    i += 1
+    start = i
+    depth = 0
+    while i < n:
+        ch = text[i]
+        if ch == "\\" and i + 1 < n:
+            i += 2
+            continue
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+        elif ch == "]" and depth == 0:
+            title = re.sub(r"\s+", " ", text[start:i]).strip()
+            if title.startswith("{") and title.endswith("}"):
+                # Only unwrap if the outer braces match each other
+                d = 0
+                outer = True
+                for k, c in enumerate(title):
+                    if c == "\\" and k + 1 < len(title):
+                        continue
+                    if c == "{":
+                        d += 1
+                    elif c == "}":
+                        d -= 1
+                        if d == 0 and k < len(title) - 1:
+                            outer = False
+                            break
+                if outer:
+                    title = title[1:-1].strip()
+            return title, i + 1
+        i += 1
+    return "", pos
+
+
 def collect_entries(filename: str) -> list[dict[str, object]]:
     path = RESULTS / filename
     clean = re.sub(r"(?<!\\)%[^\n]*", "", path.read_text(encoding="utf-8"))
     entries: list[dict[str, object]] = []
-    for em in ENV_RE.finditer(clean):
-        kind, title, body = em.group(1), re.sub(r"\s+", " ", (em.group(2) or "")).strip(), em.group(3)
+    for em in ENV_START_RE.finditer(clean):
+        kind = em.group(1)
+        title, body_start = _extract_opt_title(clean, em.end())
+        end_m = re.search(rf"\\end\{{{kind}\}}", clean[body_start:])
+        if not end_m:
+            continue
+        body = clean[body_start : body_start + end_m.start()]
         lbl_m = re.search(r"\\label\{([^}]+)\}", body)
         if not lbl_m:
             continue
@@ -121,16 +167,16 @@ def main() -> int:
             if title:
                 heading += f" ({title})"
             badge = (
-                r"\textcolor{leanok}{\checkmark~Lean-verified}"
+                r"\textcolor{leanok}{$\checkmark$~Lean-verified}"
                 if leanok
                 else r"\textcolor{leanpending}{$\circ$~Lean~proof~pending}"
             )
-            lines.append(rf"  \item[{heading}.] {badge}.")
+            lines.append(rf"  \item[{{{heading}.}}] {badge}.")
             if decls:
                 rendered = ", ".join(rf"\LeanDecl{{{d}}}" for d in decls)
-                lines.append(rf"  \par\noindent\raggedright\small {rendered}")
+                lines.append(rf"  {{\par\noindent\raggedright\small {rendered}\par}}")
             else:
-                lines.append(r"  \par\noindent\small No separate declaration listed.")
+                lines.append(r"  {\par\noindent\small No separate declaration listed.\par}")
         lines.append(r"\end{description}")
         lines.append("")
 
