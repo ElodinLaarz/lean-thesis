@@ -42,7 +42,7 @@ We now assemble the prime-power counts of Proposition~\ref{prop-3-1-1}, Theorem~
 
 \begin{proof}
   \uses{infra-index-split, infra-invertibility-witness, infra-glue-primary-total}
-  The unit ideal $\mathcal{O}$ is invertible, proving~(U$^\times$). For~(I), Proposition~\ref{infra-index-split} factors $\mathfrak{a} = (\mathfrak{a} + n_1\mathcal{O})(\mathfrak{a} + n_2\mathcal{O})$, and in an integral domain a product of two ideals is invertible if and only if both factors are (Proposition~\ref{infra-invertibility-witness}(d)). Thus the bijection of Proposition~\ref{infra-index-split} restricts to invertible ideals, giving~(M$^\times$), and induction on the number of prime divisors of $n$ gives the product formula.
+  The unit ideal $\mathcal{O}$ is invertible, proving~(U$^\times$). For~(I), Proposition~\ref{infra-index-split} factors $\mathfrak{a} = (\mathfrak{a} + n_1\mathcal{O})(\mathfrak{a} + n_2\mathcal{O})$, and in an integral domain a product of two ideals is invertible if and only if both factors are (Proposition~\ref{infra-invertibility-witness}(d)). Thus the bijection of Proposition~\ref{infra-index-split} restricts to invertible ideals, giving~(M$^\times$), and induction on the prime divisors of $n$ gives the product formula.
 \end{proof}
 
 \begin{proposition}[Primary-component bijection for ideal counts]
@@ -51,11 +51,11 @@ We now assemble the prime-power counts of Proposition~\ref{prop-3-1-1}, Theorem~
   \leanok
   \uses{notation, infra-index, infra-glue-primary-total, infra-glue-primary-inv}
   Let $d$ be an imaginary quadratic discriminant and $n \ge 1$. Sending an ideal to its $p$-primary components induces a bijection
-  \begin{multline*}
-    \{\mathfrak{a} \subseteq \mathcal{O}_d : [\mathcal{O}_d : \mathfrak{a}] = n\} \\
+  \[
+    \{\mathfrak{a} \subseteq \mathcal{O}_d : [\mathcal{O}_d : \mathfrak{a}] = n\}
     \longleftrightarrow
     \prod_{p \mid n} \{\mathfrak{b} \subseteq \mathcal{O}_d : [\mathcal{O}_d : \mathfrak{b}] = p^{v_p(n)}\},
-  \end{multline*}
+  \]
   under which $\mathfrak{a}$ is invertible if and only if every component is invertible. Hence
   \[
     r_d(n) = \prod_{p \mid n} r_d\bigl(p^{v_p(n)}\bigr),
@@ -129,7 +129,7 @@ Away from the conductor, a linear change of variables matches the roots of $g_d$
 
 \begin{proof}
   \uses{infra-glue-coprime, infra-invertibility-coprime}
-  Every ideal of index coprime to the conductor is invertible by Theorem~\ref{infra-invertibility-coprime} (applied to $\mathcal{O}_d$ and $\mathcal{O}_D$), and Theorem~\ref{infra-glue-coprime} gives $r_d(n) = r_D(n)$.
+  Every ideal of index coprime to $f$ is invertible by Theorem~\ref{infra-invertibility-coprime} (for both $\mathcal{O}_d$ and $\mathcal{O}_D$), and Theorem~\ref{infra-glue-coprime} gives $r_d(n) = r_D(n)$.
 \end{proof}
 
 \begin{remark}[Extension and contraction away from the conductor]
@@ -164,12 +164,12 @@ Away from the conductor, a linear change of variables matches the roots of $g_d$
   \[
     u_p(m) =
     \begin{cases}
-      p^{m/2} & \text{if } m < 2w \text{ and } m \text{ is even},\\
-      0 & \text{if } m < 2w \text{ and } m \text{ is odd},\\
-      p^w & \text{if } m \ge 2w \text{ and } p \mid D,\\
-      p^w + p^{w-1} & \text{if } m \ge 2w,\ p \text{ is inert, and } m \text{ is even},\\
-      0 & \text{if } m \ge 2w,\ p \text{ is inert, and } m \text{ is odd},\\
-      (p^w - p^{w-1})(m + 1 - 2w) & \text{if } m \ge 2w \text{ and } p \text{ splits.}
+      p^{m/2} & \text{if } m < 2w,\ m \text{ even},\\
+      0 & \text{if } m < 2w,\ m \text{ odd},\\
+      p^w & \text{if } m \ge 2w,\ p \mid D,\\
+      p^w + p^{w-1} & \text{if } m \ge 2w,\ p \text{ inert},\ m \text{ even},\\
+      0 & \text{if } m \ge 2w,\ p \text{ inert},\ m \text{ odd},\\
+      (p^w - p^{w-1})(m + 1 - 2w) & \text{if } m \ge 2w,\ p \text{ split.}
     \end{cases}
   \]
   Then for every integer $n \ge 1$,

@@ -6,9 +6,15 @@
 % blueprint/gen_appendix.py) renders the hyperlinked declaration list using
 % \LeanDecl and macros/leandecls.tex.
 
+\usepackage[expansion=false]{microtype}
+\usepackage{array}
 \usepackage{xcolor}
 \definecolor{leanok}{RGB}{27,122,62}
 \definecolor{leanpending}{RGB}{176,93,0}
+
+% Give tables extra vertical breathing room below \hline and between rows
+% containing tall fractions such as Legendre symbols, without affecting arrays.
+\AddToHook{env/tabular/begin}{\setlength{\extrarowheight}{3pt}}
 
 \input{macros/leandecls.tex}
 

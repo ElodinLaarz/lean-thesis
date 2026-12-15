@@ -107,9 +107,8 @@ Write $N(A_1, w_1; A_2, w_2) := \#\{v : d(v, A_1) = w_1,\ d(v, A_2) = w_2\}$ and
     QuadraticOrder.ncard_setOf_distTo_of_forall_dist_le}
   \leanok
   \uses{thm-tree-count-locus-facts, thm-tree-count-skeleton, thm-tree-count-glue}
-  In a $(p+1)$-regular tree, let $A_1, A_2$ be loci of types $t_1, t_2$, and choose $a_i \in A_i$ with $D := d(a_1, a_2) \ge 1$ minimal among all distances $d(b_1, b_2)$ ($b_i \in A_i$). Then
+  In a $(p+1)$-regular tree, let $A_1, A_2$ be loci of types $t_1, t_2$, and choose $a_i \in A_i$ with $D := d(a_1, a_2) \ge 1$ minimal among all distances $d(b_1, b_2)$ ($b_i \in A_i$). Then $N(A_1, w_1; A_2, w_2)$ equals
   \[
-    N(A_1, w_1; A_2, w_2) =
     \begin{cases}
       \sigma_{a_1 + 1}(w_1) & w_2 = w_1 + D,\\
       \pi_{t_1}(w_2 - w_1 - D)\,\sigma_{a_1}(w_1) & w_2 > w_1 + D,\\
@@ -134,9 +133,8 @@ Write $N(A_1, w_1; A_2, w_2) := \#\{v : d(v, A_1) = w_1,\ d(v, A_2) = w_2\}$ and
   \lean{QuadraticOrder.meetCount, QuadraticOrder.ncard_setOf_distTo_of_inter_finite}
   \leanok
   \uses{thm-tree-count-locus-facts, thm-tree-count-skeleton, thm-tree-count-glue}
-  In a $(p+1)$-regular tree, let $A_1, A_2$ be loci of types $t_1, t_2$ whose intersection $I = A_1 \cap A_2$ is finite of size $m + 1 \ge 1$. Put $\pi^{(m)}_t = \pi_t$ when $m = 0$ or $t = \mathsf{L}$, and $\pi^{(m)}_t = 0$ otherwise. Then
+  In a $(p+1)$-regular tree, let $A_1, A_2$ be loci of types $t_1, t_2$ whose intersection $I = A_1 \cap A_2$ is finite of size $m + 1 \ge 1$. Put $\pi^{(m)}_t = \pi_t$ when $m = 0$ or $t = \mathsf{L}$, and $\pi^{(m)}_t = 0$ otherwise. Then $N(A_1, w_1; A_2, w_2)$ equals
   \[
-    N(A_1, w_1; A_2, w_2) =
     \begin{cases}
       \sigma_{a_1 + a_2}(w_1) & w_1 = w_2,\ m = 0,\\
       2\,\sigma_{a_1 + a_2 - 1}(w_1) + (m - 1)\,\sigma_{a_1 + a_2 - 2}(w_1) & w_1 = w_2,\ m \ge 1,\\

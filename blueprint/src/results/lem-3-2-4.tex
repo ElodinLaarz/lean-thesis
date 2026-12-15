@@ -149,11 +149,13 @@ Throughout this section, $d$ is any discriminant ($d \equiv 0$ or $1 \pmod 4$, o
   \leanok
   \uses{lem-3-2-4-def, lem-3-2-4-index, lem-3-2-4-minpow, lem-3-2-4-exists, lem-3-2-4-inj, infra-index, infra-index-primary}
   For every rational prime $p$ and every integer $m \ge 0$, the map $(k, [A]) \mapsto \mathfrak{a}_{k,A}$ is a bijection
-  \begin{multline*}
-    \bigl\{\, (k, [A]) : \lceil m/2 \rceil \le k \le m,\ [A] \in \mathbb{Z}/p^{2k - m}\mathbb{Z},\ g(A) \equiv 0 \bmod p^{2k - m} \,\bigr\} \\
-    \xrightarrow{\ \sim\ }
-    \bigl\{\, \mathfrak{a} \subseteq \mathcal{O} : [\mathcal{O} : \mathfrak{a}] = p^m \,\bigr\},
-  \end{multline*}
+  \[
+    \begin{aligned}
+      &\bigl\{\,(k, [A]) : \lceil m/2 \rceil \le k \le m,\ [A] \in \mathbb{Z}/p^{2k - m}\mathbb{Z},\ g(A) \equiv 0 \pmod{p^{2k - m}}\,\bigr\} \\
+      &\qquad \xrightarrow{\sim}
+      \bigl\{\,\mathfrak{a} \subseteq \mathcal{O} : [\mathcal{O} : \mathfrak{a}] = p^m\,\bigr\},
+    \end{aligned}
+  \]
   under which $k = \min\{j \ge 0 : p^j \in \mathfrak{a}_{k,A}\}$. Consequently,
   \[
     r_d(p^m) = \sum_{k = \lceil m/2 \rceil}^{m} \rho_d\bigl(p^{2k - m}\bigr).

@@ -23,7 +23,7 @@
 
 \begin{proof}
   \uses{notation}
-  Since $g(x) = x^2 - dx + q$ is monic of degree~$2$, $(1, \tau)$ is a $\mathbb{Z}$-basis of $\mathcal{O}_d \cong \mathbb{Z}[x]/(g)$, giving existence and uniqueness of coordinates. Expanding $(x + y\tau)(x' + y'\tau)$ with $\tau^2 = d\tau - q$ produces the multiplication formula. Comparing coordinates in $n(a + b\tau) = na + nb\,\tau$ gives the divisibility criterion.
+  Since $g(x) = x^2 - dx + q$ is monic of degree~$2$, $(1, \tau)$ is a $\mathbb{Z}$-basis of $\mathcal{O}_d \cong \mathbb{Z}[x]/(g)$, giving existence and uniqueness of coordinates. Expanding $(x + y\tau)(x' + y'\tau)$ with $\tau^2 = d\tau - q$ produces the multiplication formula. Comparing coordinates in $n(a + b\tau) = na + nb\,\tau$ yields the criterion.
 \end{proof}
 
 \begin{lemma}[Conjugation]\label{infra-units-conj}
@@ -54,9 +54,10 @@
 \begin{proof}
   \uses{notation}
   Since $d \equiv 0$ or $1 \pmod 4$, the constant $q = \frac{d^2 - d}{4}$ satisfies $4q = d^2 - d$, so
-  \[
-    4N(x + y\tau) = 4x^2 + 4d\,xy + (d^2 - d)\,y^2 = (2x + dy)^2 - d\,y^2 = (2x + dy)^2 + |d|\,y^2.
-  \]
+  \begin{align*}
+    4N(x + y\tau) &= 4x^2 + 4d\,xy + (d^2 - d)\,y^2 \\
+                  &= (2x + dy)^2 - d\,y^2 = (2x + dy)^2 + |d|\,y^2.
+  \end{align*}
   Both summands are nonnegative, so $N(\alpha) \ge 0$. If $N(x + y\tau) = 0$, then $|d|\,y^2 = 0$ and $(2x + dy)^2 = 0$; since $|d| \ge 3$, this forces $y = 0$ and then $x = 0$, so $x + y\tau = 0$.
 \end{proof}
 

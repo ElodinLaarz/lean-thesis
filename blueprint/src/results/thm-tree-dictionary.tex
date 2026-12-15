@@ -19,7 +19,7 @@ Theorem~\ref{thm-tree-count} turns into a count of maximal orders once ``optimal
 
 \begin{proof}
   \leanok
-  The common optimal vertices form $\{v : d(v, A_1) = w_1,\ d(v, A_2) = w_2\}$. Since $T_p$ is $(p+1)$-regular by Proposition~\ref{infra-lattice-tree}, Theorem~\ref{thm-tree-count} applies.
+  The common optimal vertices form $\{v : d(v, A_1) = w_1,\ d(v, A_2) = w_2\}$. Since $T_p$ is $(p+1)$-regular (Proposition~\ref{infra-lattice-tree}), Theorem~\ref{thm-tree-count} applies.
 \end{proof}
 
 To prove that any pair of non-commuting matrices has loci in the position determined by $v_p(\det(\tau_1\tau_2 - \tau_2\tau_1))$ (Theorem~\ref{thm-tree-dictionary-final}), we attach to each $\tau$ an integer height function $h_\tau(v)$ measuring how close $\tau$ is to a scalar on a basis of $L(v)$, relate its change across an edge to roots of a binary quadratic form modulo $p$, and show that optimal embedding corresponds to $h_\tau(v) = 0$. Throughout, divisibility takes place in $\mathbb{Z}_p$, $\operatorname{adj}(g)$ denotes the adjugate matrix, a matrix over $\mathbb{Z}_p$ is \emph{unimodular} if its determinant is a unit, and $\tilde a \in \{0, \dots, p^n - 1\}$ denotes the canonical representative of $a \bmod p^n$.
@@ -35,7 +35,7 @@ To prove that any pair of non-commuting matrices has loci in the position determ
     \qquad
     g_v = \begin{pmatrix} 1 & 0 \\ p\tilde b & p^n \end{pmatrix} \quad (v = \mathrm{inf}_n(b)).
   \]
-  A \emph{direction} is a point $P \in \mathbb{P}^1(\mathbb{F}_p) = \mathbb{F}_p \cup \{\infty\}$, with transition matrix $E_\xi = \begin{pmatrix} 1 & 0 \\ \tilde\xi & p \end{pmatrix}$ ($\xi \in \mathbb{F}_p$) and $E_\infty = \begin{pmatrix} p & 0 \\ 0 & 1 \end{pmatrix}$. The \emph{neighbor of $v$ in direction $P$} is $\nu_P(v)$, given by $\nu_\xi(\mathrm{fin}_n(a)) = \mathrm{fin}_{n+1}(\tilde a + p^n \tilde\xi)$, $\nu_\xi(\mathrm{inf}_n(b)) = \mathrm{inf}_{n+1}(\tilde b + p^{n-1} \tilde\xi)$, $\nu_\infty(v) = \pi(v)$ ($v \neq r$), and $\nu_\infty(r) = \mathrm{inf}_1(0)$.
+  A \emph{direction} is a point $P \in \mathbb{P}^1(\mathbb{F}_p) = \mathbb{F}_p \cup \{\infty\}$, with transition matrix $E_\xi = \bigl(\begin{smallmatrix} 1 & 0 \\[1pt] \tilde\xi & p \end{smallmatrix}\bigr)$ ($\xi \in \mathbb{F}_p$) and $E_\infty = \bigl(\begin{smallmatrix} p & 0 \\ 0 & 1 \end{smallmatrix}\bigr)$. The \emph{neighbor of $v$ in direction $P$} is $\nu_P(v)$, given by $\nu_\xi(\mathrm{fin}_n(a)) = \mathrm{fin}_{n+1}(\tilde a + p^n \tilde\xi)$, $\nu_\xi(\mathrm{inf}_n(b)) = \mathrm{inf}_{n+1}(\tilde b + p^{n-1} \tilde\xi)$, $\nu_\infty(v) = \pi(v)$ ($v \neq r$), and $\nu_\infty(r) = \mathrm{inf}_1(0)$.
 \end{definition}
 
 \begin{lemma}[Bases and neighbors]\label{thm-tree-dictionary-basis}
@@ -59,7 +59,7 @@ To prove that any pair of non-commuting matrices has loci in the position determ
 
 \begin{proof}
   \leanok
-  For~(1), evaluating $g_v(u_0, u_1)$ produces $(\tilde a u_0 + p^n u_1, u_0)$ or $(u_0, p\tilde b u_0 + p^n u_1)$, matching the defining congruences of $L(v)$. For~(2), each $\nu_\xi(v)$ is a child of $v$ while $\nu_\infty(v)$ is $\pi(v)$ (or $\mathrm{inf}_1(0)$ at $r$); these $p + 1$ vertices are distinct and exhaust the neighbors of $v$ by Proposition~\ref{infra-lattice-tree}. For~(3), multiplication gives $g_v E_\xi = g_{\nu_\xi(v)}$ ($e = 0$, $U = I$). At $v = r$ and $P = \infty$, $g_r E_\infty = g_{\mathrm{inf}_1(0)} \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$; for $v \neq r$, factoring $g_v = g_{\pi(v)} \begin{pmatrix} 1 & 0 \\ \xi & p \end{pmatrix}$ via the last base-$p$ digit $\xi$ of $v$'s label gives $g_v E_\infty = p\,g_{\pi(v)} \begin{pmatrix} 1 & 0 \\ \xi & 1 \end{pmatrix}$ ($e = 1$). For~(4), given $k = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$, take $P = \infty$ and $k' = \begin{pmatrix} a & b/p \\ pc & d \end{pmatrix}$ when $p \mid b$, or $\xi \equiv d/b \pmod p$ and $k' = \begin{pmatrix} pa & b \\ c - \tilde\xi a & (d - \tilde\xi b)/p \end{pmatrix}$ when $p \nmid b$, then apply~(3).
+  For~(1), evaluating $g_v(u_0, u_1)$ produces $(\tilde a u_0 + p^n u_1, u_0)$ or $(u_0, p\tilde b u_0 + p^n u_1)$, matching the defining congruences of $L(v)$. For~(2), each $\nu_\xi(v)$ is a child of $v$ while $\nu_\infty(v)$ is $\pi(v)$ (or $\mathrm{inf}_1(0)$ at $r$); these $p + 1$ vertices are distinct and exhaust the neighbors of $v$ by Proposition~\ref{infra-lattice-tree}. For~(3), multiplication gives $g_v E_\xi = g_{\nu_\xi(v)}$ ($e = 0$, $U = I$). At $v = r$ and $P = \infty$, $g_r E_\infty = g_{\mathrm{inf}_1(0)} \bigl(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\bigr)$; for $v \neq r$, factoring $g_v = g_{\pi(v)} \bigl(\begin{smallmatrix} 1 & 0 \\ \xi & p \end{smallmatrix}\bigr)$ via the last base-$p$ digit $\xi$ of $v$'s label gives $g_v E_\infty = p\,g_{\pi(v)} \bigl(\begin{smallmatrix} 1 & 0 \\ \xi & 1 \end{smallmatrix}\bigr)$ ($e = 1$). For~(4), given $k = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr)$, take $P = \infty$ and $k' = \bigl(\begin{smallmatrix} a & b/p \\ pc & d \end{smallmatrix}\bigr)$ when $p \mid b$, or $\xi \equiv d/b \pmod p$ and $k' = \bigl(\begin{smallmatrix} pa & b \\[1pt] c - \tilde\xi a & (d - \tilde\xi b)/p \end{smallmatrix}\bigr)$ when $p \nmid b$, then apply~(3).
 \end{proof}
 
 \begin{definition}[Forms, content, and height]\label{thm-tree-dictionary-height-def}
@@ -80,8 +80,9 @@ To prove that any pair of non-commuting matrices has loci in the position determ
     QuadraticOrder.dirDer_sq_sub, QuadraticOrder.dvd_of_dvd_dir}
   \leanok
   \uses{thm-tree-dictionary-height-def, thm-tree-dictionary-basis}
+  \leavevmode
   \begin{enumerate}
-    \item For $g = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$, the form of $\operatorname{adj}(g)Ng$ is $q_N \circ g$, with coefficients $\bigl(q_N(a, c),\ 2abA + (ad + bc)B + 2cdC,\ q_N(b, d)\bigr)$. Hence if $N$ is scalar modulo $p^k$, so is $\operatorname{adj}(g)Ng$ (and conversely when $g$ is unimodular); $p^j N$ is scalar modulo $p^{k+j}$ if and only if $N$ is scalar modulo $p^k$; and $\operatorname{disc}(\operatorname{adj}(g)Ng) = (\det g)^2 \operatorname{disc} N$.
+    \item For $g = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr)$, the form of $\operatorname{adj}(g)Ng$ is $q_N \circ g$, with coefficients $\bigl(q_N(a, c),\ 2abA + (ad + bc)B + 2cdC,\ q_N(b, d)\bigr)$. Hence if $N$ is scalar modulo $p^k$, so is $\operatorname{adj}(g)Ng$ (and conversely when $g$ is unimodular); $p^j N$ is scalar modulo $p^{k+j}$ if and only if $N$ is scalar modulo $p^k$; and $\operatorname{disc}(\operatorname{adj}(g)Ng) = (\det g)^2 \operatorname{disc} N$.
     \item If $\tau$ is non-scalar, no $N_v$ is scalar; whenever $B = p^e g_v k$ with $k$ unimodular, $h_\tau(v) = \operatorname{cont}(\operatorname{adj}(B)\tau B) - (\ell(v) + 2e)$.
     \item The primitive form $(A, B, C)$ of $\tau$ at $v$ has discriminant $\Delta_v = B^2 - 4AC$ satisfying $p^{2\operatorname{cont}(N_v)} \Delta_v = p^{2\ell(v)} \operatorname{disc}\tau$.
     \item For every direction $P$, $\mathrm{der}_P^2 - 4\,\mathrm{val}_P\,\mathrm{thd}_P = B^2 - 4AC$, and if $p$ divides $\mathrm{val}_P, \mathrm{der}_P, \mathrm{thd}_P$, then $p$ divides $A, B, C$.
@@ -90,7 +91,7 @@ To prove that any pair of non-commuting matrices has loci in the position determ
 
 \begin{proof}
   \leanok
-  Part~(1) follows by direct expansion, with the unimodular converse obtained by applying the forward statement to $\operatorname{adj}(g)$ via $g(\operatorname{adj}(g)Ng)\operatorname{adj}(g) = (\det g)^2 N$. Part~(2) follows from $g_v N_v \operatorname{adj}(g_v) = p^{2\ell(v)}\tau$ and $\operatorname{adj}(B)\tau B = p^{2e}\operatorname{adj}(k)N_v k$ via~(1), and~(3) follows from $\operatorname{disc} N_v = (\det g_v)^2 \operatorname{disc}\tau$. Part~(4) follows from $B = f'(\tilde\xi) - 2C\tilde\xi$ and $A = f(\tilde\xi) - B\tilde\xi - C\tilde\xi^2$.
+  Part~(1) follows by direct expansion; the unimodular converse follows by applying the forward direction to $\operatorname{adj}(g)$, since $g(\operatorname{adj}(g)Ng)\operatorname{adj}(g) = (\det g)^2 N$. Part~(2) follows from $g_v N_v \operatorname{adj}(g_v) = p^{2\ell(v)}\tau$ and $\operatorname{adj}(B)\tau B = p^{2e}\operatorname{adj}(k)N_v k$ by~(1), and~(3) follows from $\operatorname{disc} N_v = (\det g_v)^2 \operatorname{disc}\tau$. Part~(4) follows from $B = f'(\tilde\xi) - 2C\tilde\xi$ and $A = f(\tilde\xi) - B\tilde\xi - C\tilde\xi^2$.
 \end{proof}
 
 \begin{proposition}[The step formula]\label{thm-tree-dictionary-step}
@@ -176,6 +177,7 @@ Proposition~\ref{thm-tree-dictionary-step} and Lemma~\ref{thm-tree-dictionary-ro
     QuadraticOrder.not_isOptimalAt_smul_one}
   \leanok
   \uses{thm-tree-dictionary-height-def, thm-tree-dictionary-basis, thm-tree-dictionary-def}
+  \leavevmode
   \begin{enumerate}
     \item Let $\det g = d \neq 0$, let $\sigma \in M_2(\mathbb{Z}_p)$, and let $c \in \mathbb{Z}_p$. Then $\sigma\,g\mathbb{Z}_p^2 \subseteq c\,g\mathbb{Z}_p^2$ if and only if $cd$ divides every entry of $\operatorname{adj}(g)\sigma g$.
     \item For every vertex $v$ and every $\tau \in M_2(\mathbb{Z}_p)$, $p^{\ell(v)}$ divides both entries of the first row of $\operatorname{adj}(g_v)\tau g_v$.
@@ -215,7 +217,7 @@ To determine the relative position of the loci $A_1, A_2$ of two matrices $\tau_
   \lean{QuadraticOrder.formRes}
   \leanok
   \uses{thm-tree-dictionary-height-def}
-  For binary forms $q_1 = (A_1, B_1, C_1)$ and $q_2 = (A_2, B_2, C_2)$ over a commutative ring, their \emph{resultant} is
+  For two binary forms $q_1 = (A_1, B_1, C_1)$ and $q_2 = (A_2, B_2, C_2)$ over a commutative ring, their \emph{resultant} is
   \[
     R(q_1, q_2) := (A_1 C_2 - A_2 C_1)^2 - (A_1 B_2 - A_2 B_1)(B_1 C_2 - B_2 C_1).
   \]
@@ -232,6 +234,7 @@ To determine the relative position of the loci $A_1, A_2$ of two matrices $\tau_
     QuadraticOrder.dvd_formRes_sub_sq, QuadraticOrder.sq_dvd_formRes}
   \leanok
   \uses{thm-tree-dictionary-res-def, thm-tree-dictionary-conj}
+  \leavevmode
   \begin{enumerate}
     \item For matrices $N_1, N_2$, $\det(N_1 N_2 - N_2 N_1) = -R(q_{N_1}, q_{N_2})$; under $N_i' = \operatorname{adj}(g) N_i g$, $\det(N_1' N_2' - N_2' N_1') = (\det g)^4 \det(N_1 N_2 - N_2 N_1)$.
     \item $R(q_2, q_1) = R(q_1, q_2)$ and $R(\lambda q_1, \mu q_2) = \lambda^2 \mu^2 R(q_1, q_2)$.
@@ -264,7 +267,11 @@ To determine the relative position of the loci $A_1, A_2$ of two matrices $\tau_
 
 \begin{proof}
   \leanok
-  Moving $P$ to the origin via Lemma~\ref{thm-tree-dictionary-res}(3), parts~(1) and~(3) follow from Lemma~\ref{thm-tree-dictionary-res}(4) with $d = p$, while~(2) uses $R(q_1, q_2) \equiv (\mathrm{val}_P(q_1)\,\mathrm{thd}_P(q_2))^2 \pmod p$ (with $\mathrm{thd}_P(q_2)$ a unit by primitivity). For~(4), a form of fundamental type-$\mathsf{V}$ discriminant has no roots modulo $p$ and hence takes unit values on all primitive pairs $(x, y) \in \mathbb{Z}_p^2$; applying Lemma~\ref{thm-tree-dictionary-res}(4) at a root $P$ of $q_2$ gives $R(q_1, q_2) \equiv \mathrm{val}_P(q_1)\,q_1^P(\mathrm{thd}_P(q_2), -\mathrm{der}_P(q_2)) \pmod p$, a product of two units. For~(5), $p \mid \operatorname{disc}(q_1)$ supplies a double root by Lemma~\ref{thm-tree-dictionary-roots}(2), (4), and~(2) applies with $q_1$ and $q_2$ swapped.
+  Moving $P$ to the origin via Lemma~\ref{thm-tree-dictionary-res}(3), parts~(1) and~(3) follow from Lemma~\ref{thm-tree-dictionary-res}(4) with $d = p$, while part~(2) uses the congruence $R(q_1, q_2) \equiv (\mathrm{val}_P(q_1)\,\mathrm{thd}_P(q_2))^2 \pmod p$ (with $\mathrm{thd}_P(q_2)$ a unit by primitivity). For~(4), a form of fundamental type-$\mathsf{V}$ discriminant has no roots modulo $p$ and hence takes unit values on all primitive pairs $(x, y) \in \mathbb{Z}_p^2$; applying Lemma~\ref{thm-tree-dictionary-res}(4) at a root $P$ of $q_2$ gives
+  \[
+    R(q_1, q_2) \equiv \mathrm{val}_P(q_1)\,q_1^P\bigl(\mathrm{thd}_P(q_2), -\mathrm{der}_P(q_2)\bigr) \pmod p,
+  \]
+  a product of two units. For~(5), $p \mid \operatorname{disc}(q_1)$ supplies a double root by Lemma~\ref{thm-tree-dictionary-roots}(2), (4), and~(2) applies with $q_1$ and $q_2$ swapped.
 \end{proof}
 
 \begin{proposition}[The key identity]\label{thm-tree-dictionary-key}
@@ -331,7 +338,7 @@ To determine the relative position of the loci $A_1, A_2$ of two matrices $\tau_
   \leanok
   \uses{thm-tree-dictionary-top, thm-tree-dictionary-res-roots, thm-tree-count-locus-facts,
     infra-tree-convex}
-  In the setting of Proposition~\ref{thm-tree-dictionary-disjoint}, let $D_i$ have type $t_i$, suppose $v \in A_1 \cap A_2$, and put $n := \mu - 2(w_1 + w_2)$. Then:
+  Assume the hypotheses of Proposition~\ref{thm-tree-dictionary-disjoint}, let $D_i$ have type $t_i$, suppose $v \in A_1 \cap A_2$, and put $n := \mu - 2(w_1 + w_2)$. Then:
   \begin{enumerate}
     \item $n \ge 0$, and $A_1 \cap A_2 = \{v\}$ when $n = 0$;
     \item if $n > 0$ and $t_1 = \mathsf{V}$, then $t_2 = \mathsf{V}$;
@@ -342,7 +349,7 @@ To determine the relative position of the loci $A_1, A_2$ of two matrices $\tau_
 
 \begin{proof}
   \leanok
-  Let $Q_1, Q_2$ be the primitive forms at $v$, so $n = v_p(R(Q_1, Q_2)) \ge 0$ by Lemma~\ref{thm-tree-dictionary-top}(3). For~(1), any second vertex $v' \in A_1 \cap A_2$ puts the neighbor $\nu_P(v)$ toward $v'$ in both loci by convexity, making $P$ a common root and forcing $p \mid R(Q_1, Q_2)$ by Lemma~\ref{thm-tree-dictionary-res-roots}(1). Part~(2) follows from Lemma~\ref{thm-tree-dictionary-res-roots}(4) and Lemma~\ref{thm-tree-dictionary-roots}(6). For~(3), Lemma~\ref{thm-tree-dictionary-res-roots}(5) gives a double root $P$ of $Q_1$ that is also a root of $Q_2$, placing both vertices of $A_1$ in $A_2$. For~(4), $P$ is double for both $Q_1$ and $Q_2$, so $p^2 \mid R(Q_1, Q_2)$ by Lemma~\ref{thm-tree-dictionary-res-roots}(3).
+  Let $Q_1, Q_2$ be the primitive forms at $v$, so $n = v_p(R(Q_1, Q_2)) \ge 0$ by Lemma~\ref{thm-tree-dictionary-top}(3). For~(1), any second vertex $v' \in A_1 \cap A_2$ puts the neighbor $\nu_P(v)$ toward $v'$ in both loci by convexity, making $P$ a common root and forcing $p \mid R(Q_1, Q_2)$ by Lemma~\ref{thm-tree-dictionary-res-roots}(1). Part~(2) follows from Lemma~\ref{thm-tree-dictionary-res-roots}(4) and Lemma~\ref{thm-tree-dictionary-roots}(6). For~(3), Lemma~\ref{thm-tree-dictionary-res-roots}(5) gives a double root $P$ of $Q_1$ that is also a root of $Q_2$, placing both vertices of $A_1$ in $A_2$. For~(4), $P$ is double for both, so $p^2 \mid R(Q_1, Q_2)$ by Lemma~\ref{thm-tree-dictionary-res-roots}(3).
 \end{proof}
 
 \begin{proposition}[Two intersecting lines]\label{thm-tree-dictionary-lines}
@@ -358,11 +365,11 @@ To determine the relative position of the loci $A_1, A_2$ of two matrices $\tau_
 
 \begin{proof}
   \leanok
-  Set $S := \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ and $\Delta_j := \begin{pmatrix} p^j & 0 \\ 0 & 1 \end{pmatrix}$ ($j \ge 0$), so $\Delta_{j+1} = \Delta_j E_\infty$. Call $G$ a \emph{basis at $u$ of exponent $n$} if $G = p^e g_u U$ with $U$ unimodular and $n = \ell(u) + 2e$. By Lemma~\ref{thm-tree-dictionary-basis}(4) and Lemma~\ref{thm-tree-dictionary-conj}(2), any such $G$ generates a ray $r_0 = u, r_1, r_2, \dots$ ($r_j \sim r_{j+1}$) with $G\Delta_j$ a basis at $r_j$ of exponent $n + j$; if $\operatorname{adj}(G)\tau G$ has form $p^c(A, B, C)$ with $(A, B, C)$ primitive, then $\operatorname{adj}(G\Delta_j)\tau G\Delta_j$ has form $p^c(p^{2j}A, p^j B, C)$ and $\operatorname{adj}(GS)\tau GS$ has form $p^c(C, B, A)$. It follows that: (1)~if $p \nmid B^2 - 4AC$ and $i = \min(j, v_p(C))$, then $h_\tau(r_j) = c - n - (j - i)$; (2)~if $A = B = 0$, $h_\tau(r_j) = c - n - j$; and (3)~if $B = C = 0$, $h_\tau(r_j) = c - n + j$.
+  Set $S := \bigl(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\bigr)$ and $\Delta_j := \bigl(\begin{smallmatrix} p^j & 0 \\ 0 & 1 \end{smallmatrix}\bigr)$ ($j \ge 0$), so $\Delta_{j+1} = \Delta_j E_\infty$. Call $G$ a \emph{basis at $u$ of exponent $n$} if $G = p^e g_u U$ with $U$ unimodular and $n = \ell(u) + 2e$. By Lemma~\ref{thm-tree-dictionary-basis}(4) and Lemma~\ref{thm-tree-dictionary-conj}(2), any such $G$ generates a ray $r_0 = u, r_1, r_2, \dots$ ($r_j \sim r_{j+1}$) with $G\Delta_j$ a basis at $r_j$ of exponent $n + j$; if $\operatorname{adj}(G)\tau G$ has form $p^c(A, B, C)$ with $(A, B, C)$ primitive, then $\operatorname{adj}(G\Delta_j)\tau G\Delta_j$ has form $p^c(p^{2j}A, p^j B, C)$ and $\operatorname{adj}(GS)\tau GS$ has form $p^c(C, B, A)$. It follows that: (1)~if $p \nmid B^2 - 4AC$ and $i = \min(j, v_p(C))$, then $h_\tau(r_j) = c - n - (j - i)$; (2)~if $A = B = 0$, $h_\tau(r_j) = c - n - j$; and (3)~if $B = C = 0$, $h_\tau(r_j) = c - n + j$.
 
   At $v \in A_1 \cap A_2$ of level $n$, the matrix $N_1 = \operatorname{adj}(g_v)\tau_1 g_v$ has content $c_1 = n + w_1$ and discriminant $p^{2c_1} D_1$ of type $\mathsf{L}$. Its primitive form has two simple roots modulo $p$ (Lemma~\ref{thm-tree-dictionary-roots}(6)), which lift by Hensel's lemma to null vectors $z_1, z_2 \in \mathbb{Z}_p^2$ forming a unimodular matrix $\kappa$ such that $\operatorname{adj}(\kappa) N_1 \kappa$ has form $p^{c_1}(0, \beta, 0)$ with $\beta \in \mathbb{Z}_p^\times$. Put $G := g_v \kappa$, $M_i := \operatorname{adj}(G)\tau_i G$, and write $p^{c_2}(A, B, C)$ ($c_2 = n + w_2$) for the form of $M_2$. Expanding $\det(M_1 M_2 - M_2 M_1)$ gives $(\det\kappa)^4 m = -p^{2(w_1 + w_2)}\beta^2 A C$, so $A, C \neq 0$ and $v_p(m) = 2(w_1 + w_2) + v_p(A) + v_p(C)$.
 
-  Join a ray $(r_j)$ for $G$ and a ray $(r'_j)$ for $GS$ as $z_j = r_j$ and $z_{-j} = r'_j$ ($j \ge 0$). By~(1), every $z_j$ lies in $A_1$, and the vertices $z_j$ are pairwise distinct because the test matrix $\sigma := G \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \operatorname{adj}(G)$ has $h_\sigma(z_j) = n - j$ by~(2) and~(3). Lemma~\ref{infra-tree-potential-fill} therefore yields $A_1 = \{z_j : j \in \mathbb{Z}\}$. Applying~(1) to $\tau_2$ in $G$ and $GS$ shows $z_j \in A_2 \iff -v_p(A) \le j \le v_p(C)$, giving $\#(A_1 \cap A_2) = v_p(A) + v_p(C) + 1 = v_p(m) - 2(w_1 + w_2) + 1$.
+  Join a ray $(r_j)$ for $G$ and a ray $(r'_j)$ for $GS$ as $z_j = r_j$ and $z_{-j} = r'_j$ ($j \ge 0$). By~(1), every $z_j$ lies in $A_1$, and the vertices $z_j$ are pairwise distinct because the test matrix $\sigma := G \bigl(\begin{smallmatrix} 0 & 1 \\ 0 & 0 \end{smallmatrix}\bigr) \operatorname{adj}(G)$ has $h_\sigma(z_j) = n - j$ by~(2) and~(3). Lemma~\ref{infra-tree-potential-fill} therefore yields $A_1 = \{z_j : j \in \mathbb{Z}\}$. Applying~(1) to $\tau_2$ in $G$ and $GS$ shows $z_j \in A_2 \iff -v_p(A) \le j \le v_p(C)$, giving $\#(A_1 \cap A_2) = v_p(A) + v_p(C) + 1 = v_p(m) - 2(w_1 + w_2) + 1$.
 \end{proof}
 
 \begin{theorem}[Relative position of the two loci]\label{thm-tree-dictionary-position}
@@ -385,10 +392,10 @@ To determine the relative position of the loci $A_1, A_2$ of two matrices $\tau_
   \uses{thm-tree-dictionary-position, thm-tree-dictionary-lines, thm-tree-dictionary-locus,
     thm-tree-dictionary-count}
   Let $p$ be prime, let $\tau_1, \tau_2 \in M_2(\mathbb{Z}_p)$ have discriminants $p^{2w_i} D_i$ with $D_i$ fundamental at $p$ of type $t_i$, and assume $m := \det(\tau_1\tau_2 - \tau_2\tau_1) \neq 0$. Then $A_i = \{v : h_{\tau_i}(v) = w_i\}$ are loci of types $t_1, t_2$, $\tau_i$ is optimally embedded at $v$ if and only if $d(v, A_i) = w_i$, $A_1$ and $A_2$ stand in the position prescribed by $v_p(m)$, and
-  \[
-    \#\{v \in T_p : \tau_1 \text{ and } \tau_2 \text{ are optimally embedded at } v\}
-    = N_p(t_1, w_1;\, t_2, w_2;\, v_p(m)).
-  \]
+  \begin{align*}
+    &\#\{v \in T_p : \tau_1 \text{ and } \tau_2 \text{ are optimally embedded at } v\} \\
+    &\qquad = N_p(t_1, w_1;\, t_2, w_2;\, v_p(m)).
+  \end{align*}
 \end{theorem}
 
 \begin{proof}

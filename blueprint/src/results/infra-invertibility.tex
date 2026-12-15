@@ -116,7 +116,11 @@ For an integral domain $R$ with fraction field $F$ and a prime ideal $\mathfrak{
 
 \begin{proof}
   \uses{notation}
-  From $\tau - f\omega = \frac{Df^2 + f\sqrt D}{2} - \frac{fD + f\sqrt D}{2} = \frac{Df(f - 1)}{2} \in \mathbb{Z}$, we obtain $f\omega \in \mathcal{O}_d$ and $\tau \in \mathcal{O}_K$, so $f\mathcal{O}_K = f\mathbb{Z} + f\omega\mathbb{Z} \subseteq \mathcal{O}_d \subseteq \mathcal{O}_K$. Being an ideal of $\mathcal{O}_K$, the lattice $f\mathcal{O}_K$ is closed under multiplication by the subring $\mathcal{O}_d$. Finally, $\mathcal{O}_d = \mathbb{Z} + \tau\mathbb{Z} \subseteq \mathbb{Z} + f\mathcal{O}_K \subseteq \mathcal{O}_d$.
+  From
+  \[
+    \tau - f\omega = \frac{Df^2 + f\sqrt D}{2} - \frac{fD + f\sqrt D}{2} = \frac{Df(f - 1)}{2} \in \mathbb{Z},
+  \]
+  we obtain $f\omega \in \mathcal{O}_d$ and $\tau \in \mathcal{O}_K$, so $f\mathcal{O}_K = f\mathbb{Z} + f\omega\mathbb{Z} \subseteq \mathcal{O}_d \subseteq \mathcal{O}_K$. Being an ideal of $\mathcal{O}_K$, the lattice $f\mathcal{O}_K$ is closed under multiplication by the subring $\mathcal{O}_d$. Finally, $\mathcal{O}_d = \mathbb{Z} + \tau\mathbb{Z} \subseteq \mathbb{Z} + f\mathcal{O}_K \subseteq \mathcal{O}_d$.
 \end{proof}
 
 \begin{lemma}[Discrete valuation ring away from the conductor]\label{infra-invertibility-dvr}
@@ -212,11 +216,10 @@ We use Definition~\ref{infra-invertibility-def} verbatim for $\mathcal{O}_d$, no
   using~\eqref{eq:tau-norm-factor} for $\pi_4$. Every generator is a multiple of $p^k$, so $\mathfrak{a}\mathfrak{b} \subseteq p^k\mathcal{O}$. Moreover, $\mathfrak{a}\mathfrak{b}$ contains $\pi_1 = p^k p^s$, $\pi_2 + \pi_3 = p^k(d - 2A)$, and $\pi_4 = p^k c$. If $p \nmid 2A - d$, choosing $u, v \in \mathbb{Z}$ with $up^s + v(d - 2A) = 1$ gives $p^k = u\pi_1 + v(\pi_2 + \pi_3) \in \mathfrak{a}\mathfrak{b}$. Otherwise $p \nmid c$, and choosing $u, v \in \mathbb{Z}$ with $up^s + vc = 1$ gives $p^k = u\pi_1 + v\pi_4 \in \mathfrak{a}\mathfrak{b}$. Thus $\mathfrak{a}\mathfrak{b} = p^k\mathcal{O}$, and Proposition~\ref{infra-invertibility-witness}(b) gives invertibility.
 
   For~(c), write $d - 2A = pe$ and $g(A) = p^{s+1}c'$. We first show that for every $\alpha \in \mathfrak{a}$, there exists $\alpha' \in \mathfrak{a}$ with $(\tau - A)\alpha = p\alpha'$. Since the set of elements with this property is an ideal, it suffices to check the generators:
-  \[
-    (\tau - A)\gamma_1 = p\cdot(p^{s-1}\gamma_2),
-    \qquad
-    (\tau - A)\gamma_2 = (d - 2A)\gamma_2 - p^{m-k}g(A) = p\,(e\gamma_2 - c'\gamma_1),
-  \]
+  \begin{align*}
+    (\tau - A)\gamma_1 &= p\cdot(p^{s-1}\gamma_2), \\
+    (\tau - A)\gamma_2 &= (d - 2A)\gamma_2 - p^{m-k}g(A) = p\,(e\gamma_2 - c'\gamma_1),
+  \end{align*}
   using $(\tau - A)^2 = (d - 2A)(\tau - A) - g(A)$ from~\eqref{eq:tau-norm-factor}. By linearity, the same property transfers to every element $\zeta = \sum_i \alpha_i \beta_i$ of any product $\mathfrak{a}\mathfrak{j}$: $(\tau - A)\zeta = p\zeta'$ with $\zeta' = \sum_i \alpha_i' \beta_i \in \mathfrak{a}\mathfrak{j}$. If $\mathfrak{a}\mathfrak{j} = x\mathcal{O}$ with $x \neq 0$, then $(\tau - A)x = p\,xy$ for some $y \in \mathcal{O}$; cancelling $x$ in the domain $\mathcal{O}_d$ gives $\tau - A = py$, whose $\tau$-coordinate yields $1 = pb$ for an integer $b$ (Lemma~\ref{infra-units-coords}), contradicting primality of $p$.
 
   When $d$ is an imaginary quadratic discriminant, $\mathcal{O}_d$ is an integral domain (Lemma~\ref{infra-units-domain}), combining~(b) and~(c) into the equivalence. If moreover $p \mid d$ and $s \ge 1$, then $p \mid g(A)$, and $(2A - d)^2 = 4g(A) + d$ (Lemma~\ref{prop-3-1-1-identities}) forces $p \mid 2A - d$.

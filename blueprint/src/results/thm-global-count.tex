@@ -3,11 +3,10 @@
 We next extract the local parameters $(w_p(d), t_p(d))$ directly from an integer discriminant $d \equiv 0$ or $1 \pmod 4$, characterize the supersingular indices in the sum of Theorem~\ref{q-3-0-1-ell}, and assemble the global valuation formula from its four arithmetic-geometric inputs.
 
 For a nonzero integer $d \equiv 0$ or $1 \pmod 4$ and a prime $p$, put as in Definition~\ref{q-3-0-1-formula-def}:
-\[
-  w_p(d) := \max\{k \ge 0 : p^{2k} \mid d,\ d/p^{2k} \equiv 0 \text{ or } 1 \pmod 4\},
-  \qquad
-  d^{(p)} := d/p^{2 w_p(d)},
-\]
+\begin{align*}
+  w_p(d) &:= \max\{k \ge 0 : p^{2k} \mid d,\ d/p^{2k} \equiv 0 \text{ or } 1 \pmod 4\}, \\
+  d^{(p)} &:= d/p^{2 w_p(d)},
+\end{align*}
 and let $t_p(d)$ be $\mathsf{V}$, $\mathsf{E}$, or $\mathsf{L}$ according as $\chi_p(d^{(p)}) = -1, 0, 1$.
 
 \begin{proposition}[Local data of a discriminant]\label{thm-global-count-local}
@@ -41,7 +40,7 @@ and let $t_p(d)$ be $\mathsf{V}$, $\mathsf{E}$, or $\mathsf{L}$ according as $\c
     QuadraticOrder.localFactor_zero}
   \leanok
   \uses{q-3-0-1-closed-def}
-  For the closed form $N_p(t_1, w_1;\, t_2, w_2;\, \mu) = N^{\mathrm{cl}}_p$ of Definition~\ref{q-3-0-1-closed-def},
+  For the closed form $N_p = N^{\mathrm{cl}}_p$ of Definition~\ref{q-3-0-1-closed-def},
   \[
     N_p(t_1, w_1;\, t_2, w_2;\, 0) = 1
   \]
@@ -63,7 +62,7 @@ and let $t_p(d)$ be $\mathsf{V}$, $\mathsf{E}$, or $\mathsf{L}$ according as $\c
   \leanok
   \uses{thm-global-count-local, thm-global-count-zero, thm-tree-dictionary-invariants,
     q-3-0-1-formula-def}
-  Let $d_1, d_2 \equiv 0$ or $1 \pmod 4$, and let $x \in \mathbb{Z}$ satisfy $x^2 < d_1 d_2$ and $x \equiv d_1 d_2 \pmod 2$, so that $m := (d_1 d_2 - x^2)/4$ is a positive integer. For any prime $p$ and any pair $\tau_1, \tau_2 \in M_2(\mathbb{Z}_p)$ with $\operatorname{disc}\tau_i = d_i$ and $x(\tau_1, \tau_2) = x$, the number of common optimal vertices in $T_p$ equals
+  Let $d_1, d_2$ be integers congruent to $0$ or $1 \pmod 4$, and let $x \in \mathbb{Z}$ satisfy $x^2 < d_1 d_2$ and $x \equiv d_1 d_2 \pmod 2$, so that $m := (d_1 d_2 - x^2)/4$ is a positive integer. For any prime $p$ and any pair $\tau_1, \tau_2 \in M_2(\mathbb{Z}_p)$ with $\operatorname{disc}\tau_i = d_i$ and $x(\tau_1, \tau_2) = x$, the number of common optimal vertices in $T_p$ equals
   \[
     N_p\bigl(t_p(d_1), w_p(d_1);\, t_p(d_2), w_p(d_2);\, v_p(m)\bigr).
   \]
@@ -226,7 +225,7 @@ In Proposition~\ref{thm-global-count-index} and Corollaries~\ref{thm-global-coun
   \[
     \nu = H + \sum_{\tilde x} I_\ell\bigl(\delta_1, s_1;\, \delta_2, s_2;\, v_\ell(\tilde m)\bigr) \prod_{p \mid \tilde m,\ p \neq \ell} N_p(m),
   \]
-  summed over supersingular indices $\tilde x$, where $N_p(m)$ is the local factor of $(d_1, d_2, x)$. In the notation of Definition~\ref{q-3-0-1-formula-def}, $\nu = V_\ell(d_1, d_2)$ and $W(d_1) W(d_2)\,\nu = \widehat V_\ell(d_1, d_2)$.
+  summed over supersingular indices $\tilde x$, where $N_p(m)$ is the local factor of $(d_1, d_2, x)$. In the notation of Definition~\ref{q-3-0-1-formula-def}, we have $\nu = V_\ell(d_1, d_2)$ and $\widehat V_\ell(d_1, d_2) = W(d_1) W(d_2)\,\nu$.
 \end{theorem}
 
 \begin{proof}
