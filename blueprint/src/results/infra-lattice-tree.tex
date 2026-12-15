@@ -41,16 +41,16 @@ Sublattices $L \subseteq \mathbb{Z}_p^2$ with $\mathbb{Z}_p^2/L \cong \mathbb{Z}
            \{\mathrm{inf}_n(b) : b \in \mathbb{Z}/p^{n-1}\mathbb{Z}\},
   \]
   with the second summand empty for $n = 0$. Put $V := \bigsqcup_{n \ge 0} V_n$ with level $n$ on $V_n$, root $r := \mathrm{fin}_0(0)$, and parent map given by reduction:
-  \[
-    \pi(\mathrm{fin}_{n+1}(a)) = \mathrm{fin}_n(a \bmod p^n), \qquad
-    \pi(\mathrm{inf}_{n+2}(b)) = \mathrm{inf}_{n+1}(b \bmod p^n), \qquad
-    \pi(\mathrm{inf}_1(b)) = r.
-  \]
+  \begin{align*}
+    \pi(\mathrm{fin}_{n+1}(a)) &= \mathrm{fin}_n(a \bmod p^n), \\
+    \pi(\mathrm{inf}_{n+2}(b)) &= \mathrm{inf}_{n+1}(b \bmod p^n), \\
+    \pi(\mathrm{inf}_1(b)) &= r.
+  \end{align*}
   The \emph{lattice tree} $T_p$ is the graph of Lemma~\ref{infra-lattice-tree-rooted} on $(V, \ell, \pi)$. Each vertex $v$ carries the sublattice $L(v) \subseteq \mathbb{Z}_p^2$ defined by
-  \[
-    L(\mathrm{fin}_n(a)) := \{(x, y) \in \mathbb{Z}_p^2 : x \equiv a\,y \bmod p^n\}, \qquad
-    L(\mathrm{inf}_n(b)) := \{(x, y) \in \mathbb{Z}_p^2 : y \equiv p\,b\,x \bmod p^n\}.
-  \]
+  \begin{align*}
+    L(\mathrm{fin}_n(a)) &:= \{(x, y) \in \mathbb{Z}_p^2 : x \equiv a\,y \pmod{p^n}\}, \\
+    L(\mathrm{inf}_n(b)) &:= \{(x, y) \in \mathbb{Z}_p^2 : y \equiv p\,b\,x \pmod{p^n}\}.
+  \end{align*}
 \end{definition}
 
 \begin{proposition}[The lattice tree is a regular tree]\label{infra-lattice-tree}
@@ -113,7 +113,11 @@ Sublattices $L \subseteq \mathbb{Z}_p^2$ with $\mathbb{Z}_p^2/L \cong \mathbb{Z}
     QuadraticOrder.LatticeVertex.adj_axis, QuadraticOrder.isLocus_range_axis}
   \leanok
   \uses{infra-lattice-tree, thm-tree-count, thm-tree-count-locus, q-3-0-1-closed-def}
-  For every $w \ge 0$, the number of vertices of $T_p$ at distance $w$ from $r$ is $N^{\mathrm{cl}}_p(\mathsf{V}, w; \mathsf{V}, w; 4w) = \sigma_0(w)$, equal to $(p + 1)p^{w-1} = \#V_w$ for $w \ge 1$. Moreover, $\gamma(i) := \mathrm{fin}_i(0)$ ($i \ge 0$) and $\gamma(-i) := \mathrm{inf}_i(0)$ ($i \ge 1$) define a line in $T_p$.
+  For every $w \ge 0$, the number of vertices of $T_p$ at distance $w$ from $r$ equals
+  \[
+    N^{\mathrm{cl}}_p(\mathsf{V}, w;\, \mathsf{V}, w;\, 4w) = \sigma_0(w),
+  \]
+  which is $(p + 1)p^{w-1} = \#V_w$ for $w \ge 1$. Moreover, $\gamma(i) := \mathrm{fin}_i(0)$ ($i \ge 0$) and $\gamma(-i) := \mathrm{inf}_i(0)$ ($i \ge 1$) define a line in $T_p$.
 \end{corollary}
 
 \begin{proof}

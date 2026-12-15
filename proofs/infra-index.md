@@ -29,7 +29,7 @@ We work with an imaginary quadratic order $\mathcal{O} = \mathcal{O}_d = \mathbb
 > **Theorem 5 (Prime-power factorization of the ideal count).** Let $n \ge 1$ and write $m_p := v_p(n)$ for each prime $p \mid n$. The map
 > $$\mathfrak{a} \longmapsto \bigl(\mathfrak{a} + p^{m_p}\mathcal{O}\bigr)_{p \mid n}$$
 > is a bijection
-> $$\{\mathfrak{a} \subseteq \mathcal{O} : [\mathcal{O} : \mathfrak{a}] = n\} \xrightarrow{\ \sim\ } \prod_{p \mid n} \{\mathfrak{b} \subseteq \mathcal{O} : [\mathcal{O} : \mathfrak{b}] = p^{m_p}\},$$
+> $$\{\mathfrak{a} \subseteq \mathcal{O} : [\mathcal{O} : \mathfrak{a}] = n\} \xrightarrow{\sim} \prod_{p \mid n} \{\mathfrak{b} \subseteq \mathcal{O} : [\mathcal{O} : \mathfrak{b}] = p^{m_p}\},$$
 > with inverse $(\mathfrak{b}_p)_p \mapsto \prod_p \mathfrak{b}_p = \bigcap_p \mathfrak{b}_p$. Consequently,
 > $$r_d(n) = \prod_{p \mid n} r_d\bigl(p^{v_p(n)}\bigr),$$
 > and $r_d(n_1 n_2) = r_d(n_1)\,r_d(n_2)$ whenever $\gcd(n_1, n_2) = 1$.

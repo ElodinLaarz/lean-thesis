@@ -155,7 +155,6 @@ def main() -> int:
         if not ch_entries:
             continue
         lines.append(rf"\section{{{ch_title}}}")
-        lines.append(r"\begin{description}")
         for ent in ch_entries:
             total += 1
             kind = ent["kind"]
@@ -171,13 +170,13 @@ def main() -> int:
                 if leanok
                 else r"\textcolor{leanpending}{$\circ$~Lean~proof~pending}"
             )
-            lines.append(rf"  \item[{{{heading}.}}] {badge}.")
+            lines.append(rf"\par\medskip{{\raggedright\noindent\textbf{{{heading}.}} {badge}.\par}}")
+            lines.append(r"\nopagebreak\smallskip")
             if decls:
                 rendered = ", ".join(rf"\LeanDecl{{{d}}}" for d in decls)
-                lines.append(rf"  {{\par\noindent\raggedright\small {rendered}\par}}")
+                lines.append(rf"{{\raggedright\leftskip=1.5em\noindent\small {rendered}\par}}")
             else:
-                lines.append(r"  {\par\noindent\small No separate declaration listed.\par}")
-        lines.append(r"\end{description}")
+                lines.append(r"{\raggedright\leftskip=1.5em\noindent\small No separate declaration listed.\par}")
         lines.append("")
 
     OUT.write_text("\n".join(lines), encoding="utf-8")

@@ -181,15 +181,16 @@ We now handle the prime $\ell$ itself when $\ell$ may divide both conductors. Th
   \[
     \alpha_\ell(0, a_2, a_3) =
     \begin{cases}
-      \displaystyle\sum_{i < k}(a_2 + a_3 - 4i)\ell^i + \tfrac{1}{2}(a_3 - a_2 + 1)\ell^k & \text{if } a_2 = 2k,\\[2ex]
+      \displaystyle\sum_{i < k}(a_2 + a_3 - 4i)\ell^i + \tfrac{1}{2}(a_3 - a_2 + 1)\ell^k & \text{if } a_2 = 2k,\\[2.8ex]
       \displaystyle\sum_{i \le k}(a_2 + a_3 - 4i)\ell^i & \text{if } a_2 = 2k + 1.
     \end{cases}
   \]
   For $\delta_1, \delta_2 \in \{0, 1\}$, $c_1, c_2 \ge 0$, and $\mu \ge 1$, put $T(c_1, c_2) := \alpha_\ell(0, a_2, \mu + 2c_1 + 2c_2 - a_2)$ with $a_2 = \min(2c_1 + \delta_1, 2c_2 + \delta_2)$, and set $T(c_1, c_2) = 0$ if $c_1 < 0$ or $c_2 < 0$. The factor at $\ell$ is the second difference
-  \[
+  \begin{align*}
     I_\ell(\delta_1, s_1;\, \delta_2, s_2;\, \mu)
-      := T(s_1, s_2) - T(s_1 - 1, s_2) - T(s_1, s_2 - 1) + T(s_1 - 1, s_2 - 1).
-  \]
+      := {}& T(s_1, s_2) - T(s_1 - 1, s_2) \\
+           &- T(s_1, s_2 - 1) + T(s_1 - 1, s_2 - 1).
+  \end{align*}
   On the admissible values of $\mu$ ($\mu$ odd when $\delta_1 = \delta_2 = 0$; $\mu = 1$ when $\delta_1 \neq \delta_2$; $\mu \ge 2$ when $\delta_1 = \delta_2 = 1$), writing $N_i := 2s_i + \delta_i$, this simplifies to $I_\ell = \deg(\delta_i, s_i)$ for the index with smaller $N_i$ when $N_1 \neq N_2$; $I_\ell = \mu \ell^s$ when $N_1 = N_2$ is odd; and $I_\ell = \frac{1}{2}(\mu + 1)\deg(0, s) + \ell^{s-1}[s \ge 1]$ when $N_1 = N_2$ is even ($s = s_1 = s_2$).
 \end{definition}
 
@@ -202,7 +203,7 @@ We now handle the prime $\ell$ itself when $\ell$ may divide both conductors. Th
       = H + \sum_{\tilde x} I_\ell\bigl(\delta_1, s_1;\, \delta_2, s_2;\, v_\ell(\tilde m)\bigr)
         \prod_{p \mid \tilde m,\ p \neq \ell} N_p(m),
   \]
-  summed over those $\tilde x$ for which $\ell$ is the unique finite prime $p$ with $(d_1, -\tilde m)_p = -1$. Here $I_\ell$ is given by Definition~\ref{q-3-0-1-ell-def}, and $H = \frac{4}{W(d)}\#\operatorname{Pic}(\mathcal{O}_d)$ for the one of $d_1, d_2$ with smaller absolute value when $d_1/d_2 = \ell^{2k}$ ($k \neq 0$), and $H = 0$ otherwise. When $s_1 = 0$, this specializes to Theorem~\ref{q-3-0-1-main}.
+  where the sum runs over those $\tilde x$ for which $\ell$ is the unique finite prime $p$ with $(d_1, -\tilde m)_p = -1$. Here $I_\ell$ is given by Definition~\ref{q-3-0-1-ell-def}, and $H = \frac{4}{W(d)}\#\operatorname{Pic}(\mathcal{O}_d)$ with $d \in \{d_1, d_2\}$ of smaller absolute value when $d_1/d_2 = \ell^{2k}$ ($k \neq 0$), and $H = 0$ otherwise. When $s_1 = 0$, this specializes to Theorem~\ref{q-3-0-1-main}.
 \end{theorem}
 
 \begin{proof}
@@ -227,9 +228,8 @@ We conclude by packaging the right-hand side of Theorem~\ref{q-3-0-1-ell} as an 
   \begin{enumerate}
     \item \emph{Local data.} For a discriminant $d$ and prime $p$, let $w(p)$ be the largest $k \ge 0$ with $p^{2k} \mid d$ and $d\,p^{-2k} \equiv 0$ or $1 \pmod 4$, put $\tilde d = d\,p^{-2w(p)}$, and let $t(p)$ be $\mathsf{L}$, $\mathsf{V}$, or $\mathsf{E}$ according as $\chi_p(\tilde d) = 1, -1, 0$. Write $w_i(p), t_i(p)$ for $d = d_i$.
     \item \emph{Hilbert symbol.} For nonzero integers $a = p^\alpha u$ and $b = p^\beta v$ with $p \nmid uv$, put $(a, b)_p = (-1)^{\alpha\beta(p-1)/2}\legendre{u}{p}^\beta \legendre{v}{p}^\alpha$ for odd $p$, and $(a, b)_2 = (-1)^{\epsilon(u)\epsilon(v) + \alpha\omega(v) + \beta\omega(u)}$ with $\epsilon(u) = (u - 1)/2$ and $\omega(u) = (u^2 - 1)/8$.
-    \item \emph{Local factor.} For $x \in \mathbb{Z}$ with $x^2 < d_1 d_2$ and $x \equiv d_1 d_2 \pmod 2$, put $m_x = (d_1 d_2 - x^2)/4$, and define
+    \item \emph{Local factor.} For $x \in \mathbb{Z}$ with $x^2 < d_1 d_2$ and $x \equiv d_1 d_2 \pmod 2$, put $m_x = (d_1 d_2 - x^2)/4$, and define $N_p(m_x)$ to be
       \[
-        N_p(m_x) =
         \begin{cases}
           N^{\mathrm{cl}}_p\bigl(t_1(p), w_1(p);\, t_2(p), w_2(p);\, v_p(m_x)\bigr) & \text{if } (d_1, -m_x)_p = 1,\\
           0 & \text{if } (d_1, -m_x)_p = -1.
@@ -238,12 +238,11 @@ We conclude by packaging the right-hand side of Theorem~\ref{q-3-0-1-ell} as an 
     \item \emph{Intersection sum.} Set $s_i = w_i(\ell)$, $\tilde d_i = d_i \ell^{-2 s_i}$, and $\delta_i = [t_i(\ell) = \mathsf{E}]$. If $t_1(\ell) = \mathsf{L}$ or $t_2(\ell) = \mathsf{L}$, put $S = 0$; otherwise set
       \[
         S = \sum_{\tilde x} I_\ell\bigl(\delta_1, s_1;\, \delta_2, s_2;\, v_\ell(\tilde m)\bigr) \prod_{p \mid \tilde m,\ p \neq \ell} N_p\bigl(m_{\ell^{s_1 + s_2}\tilde x}\bigr),
-        \qquad \tilde m = (\tilde d_1 \tilde d_2 - \tilde x^2)/4,
       \]
-      summed over integers $\tilde x$ with $\tilde x^2 < \tilde d_1 \tilde d_2$ and $\tilde x \equiv \tilde d_1 \tilde d_2 \pmod 2$ such that $\ell \mid \tilde m$ and $\ell$ is the unique prime $p$ with $(\tilde d_1, -\tilde m)_p = -1$.
+      where $\tilde m = (\tilde d_1 \tilde d_2 - \tilde x^2)/4$, summed over integers $\tilde x$ with $\tilde x^2 < \tilde d_1 \tilde d_2$ and $\tilde x \equiv \tilde d_1 \tilde d_2 \pmod 2$ such that $\ell \mid \tilde m$ and $\ell$ is the unique prime $p$ with $(\tilde d_1, -\tilde m)_p = -1$.
     \item \emph{The term $H$.} Let $W(d)$ be $6, 4,$ or $2$ for $d = -3$, $d = -4$, or $d < -4$, and let $h(d)$ be the number of reduced primitive positive definite binary quadratic forms of discriminant $d$. If $d_1/d_2 = \ell^{2k}$ for some $k \neq 0$, put $H = 4h(d)/W(d)$ for the discriminant of smaller absolute value; otherwise $H = 0$.
   \end{enumerate}
-  Set $V_\ell(d_1, d_2) := H + S \in \frac{1}{3}\mathbb{Z}$ and $\widehat V_\ell(d_1, d_2) := W(d_1) W(d_2)(H + S) \in \mathbb{N}$ (when $H \neq 0$, with $d$ of smaller absolute value and $d'$ the other, $W(d_1) W(d_2) H = 4 W(d') h(d)$).
+  Set $V_\ell(d_1, d_2) := H + S \in \frac{1}{3}\mathbb{Z}$ and $\widehat V_\ell(d_1, d_2) := W(d_1) W(d_2)(H + S) \in \mathbb{N}$ (when $H \neq 0$, writing $d$ for the discriminant of smaller absolute value and $d'$ for the other gives $W(d_1) W(d_2) H = 4 W(d') h(d)$).
 \end{definition}
 
 \begin{proposition}[Computability and numerical verification]
@@ -270,5 +269,5 @@ We conclude by packaging the right-hand side of Theorem~\ref{q-3-0-1-ell} as an 
   \label{q-3-0-1-formula-table-source}
   By Proposition~\ref{q-3-0-1-formula-table}(1), Theorem~\ref{q-3-0-1-ell} asserts that $8\,v_\ell(J(d_1, d_2)) = \widehat V_\ell(d_1, d_2)$ for all $d_1 \neq d_2$ and every prime $\ell$. In the test suite, each triple $(d_1, d_2, \ell)$ is compared against $8v$, where $v$ is the $\ell$-adic valuation of the resultant of the Hilbert class polynomials of $d_1$ and $d_2$ computed independently in PARI/GP.
 
-  The $227$ test triples comprise $53$ triples from $17$ ordered pairs of class-number-one discriminants (covering every prime dividing $J$, including $|J(-3, -4)| = 2^6 3^3$, $|J(-3, -12)| = 2^4 3^3 5^3$, and Gross--Zagier's example $|J(-67, -163)| = 2^{15} 3^7 5^3 7^2 \cdot 13 \cdot 139 \cdot 331$), together with one representative from each of $174$ regime classes indexed by $\ell = 2, 3,$ or $\ell \ge 5$, conductor divisibility by $\ell$, local types and conductor exponents (up to $2$), whether $H \neq 0$, and nontrivial conductors away from $\ell$. Across these $227$ triples, $\ell$ divides neither conductor in $96$ cases, one conductor in $78$, and both in $53$; $82$ have $\ell = 2$ (with $18$ ramified in both fields), and $40$ have $H \neq 0$. The formula matches the PARI/GP valuation on all $227$ triples.
+  The $227$ test triples comprise $53$ triples from $17$ ordered pairs of class-number-one discriminants covering every prime dividing $J$ (for instance, $|J(-3, -4)| = 2^6 3^3$, $|J(-3, -12)| = 2^4 3^3 5^3$, and Gross--Zagier's example $|J(-67, -163)| = 2^{15} 3^7 5^3 7^2 \cdot 13 \cdot 139 \cdot 331$), together with one representative from each of $174$ regime classes indexed by $\ell = 2, 3,$ or $\ell \ge 5$, conductor divisibility by $\ell$, local types and conductor exponents (up to $2$), whether $H \neq 0$, and nontrivial conductors away from $\ell$. Across these $227$ triples, $\ell$ divides neither conductor in $96$ cases, one conductor in $78$, and both in $53$; $82$ have $\ell = 2$ (with $18$ ramified in both fields), and $40$ have $H \neq 0$. The formula matches the PARI/GP valuation on all $227$ triples.
 \end{remark}

@@ -35,6 +35,7 @@ Corollary~\ref{thm-tree-dictionary-invariants} counts the common optimal vertice
   \lean{QuadraticOrder.isSquare_of_isSquare_toZMod,
     QuadraticOrder.isSquare_of_eight_dvd_sub_one}
   \leanok
+  \leavevmode
   \begin{enumerate}
     \item For odd $p$, every $u \in \mathbb{Z}_p$ whose residue modulo $p$ is a nonzero square is a square in $\mathbb{Z}_p$.
     \item Every $u \in \mathbb{Z}_2$ satisfying $u \equiv 1 \pmod 8$ is a square in $\mathbb{Z}_2$.
@@ -110,7 +111,7 @@ For matrices, the invariants $(d_1, d_2, x)$ depend on three entry combinations 
     QuadraticOrder.ExistsPair.of_isUnit_mul, QuadraticOrder.sq_eq_of_entries}
   \leanok
   \uses{thm-local-pair-def}
-  For $\tau_1 = \begin{pmatrix} A & B \\ C & D \end{pmatrix}$ and $\tau_2 = \begin{pmatrix} a & b \\ c & e \end{pmatrix}$, put $h := A - D$ and $h' := a - e$.
+  For $\tau_1 = \bigl(\begin{smallmatrix} A & B \\ C & D \end{smallmatrix}\bigr)$ and $\tau_2 = \bigl(\begin{smallmatrix} a & b \\ c & e \end{smallmatrix}\bigr)$, put $h := A - D$ and $h' := a - e$.
   \begin{enumerate}
     \item $\operatorname{disc}\tau_1 = h^2 + 4BC$ and $x(\tau_1, \tau_2) = hh' + 2(Bc + Cb)$. Thus a pair with invariants $(d_1, d_2, x)$ exists if and only if $h^2 + 4BC = d_1$, $h'^2 + 4bc = d_2$, and $hh' + 2(Bc + Cb) = x$ have a solution in $\mathbb{Z}_p$. Simultaneous transposition preserves the invariants, swapping the matrices swaps $d_1$ and $d_2$, and dividing $(h, B, C)$ by a unit $s$ converts $(s^2 d_1, d_2, sx)$ to $(d_1, d_2, x)$.
     \item Whenever the pair has invariants $(d_1, d_2, x)$ and $4m = d_1 d_2 - x^2$,
@@ -149,7 +150,13 @@ For the converse, we first construct an auxiliary matrix pair whose invariants a
 
 \begin{proof}
   \leanok
-  First solve $r^2 - d_1 s^2 = 4m d_1 c^2$ with $c \neq 0$: take $(2d_1 X, 2Z, Y)$ if $Y \neq 0$, and $(Z^2(1 + m), XZ(m - 1), XZ)$ if $Y = 0$ (where $Z^2 = d_1 X^2 \neq 0$). By Lemma~\ref{thm-local-pair-entries}(1), $\tau_1 = \begin{pmatrix} 0 & d_1 \\ 1 & 0 \end{pmatrix}$ and $\tau_2 = \begin{pmatrix} r & d_1(cx - s) \\ cx + s & -r \end{pmatrix}$ have invariants $(4d_1, (2c d_1)^2 d_2, 4c d_1 x)$.
+  First solve $r^2 - d_1 s^2 = 4m d_1 c^2$ with $c \neq 0$: take $(2d_1 X, 2Z, Y)$ if $Y \neq 0$, and $(Z^2(1 + m), XZ(m - 1), XZ)$ if $Y = 0$ (where $Z^2 = d_1 X^2 \neq 0$). By Lemma~\ref{thm-local-pair-entries}(1), the matrices
+  \[
+    \tau_1 = \begin{pmatrix} 0 & d_1 \\ 1 & 0 \end{pmatrix},
+    \qquad
+    \tau_2 = \begin{pmatrix} r & d_1(cx - s) \\ cx + s & -r \end{pmatrix}
+  \]
+  have invariants $(4d_1, (2c d_1)^2 d_2, 4c d_1 x)$.
 \end{proof}
 
 \begin{proposition}[The descent step]\label{thm-local-pair-descent}
@@ -167,7 +174,7 @@ For the converse, we first construct an auxiliary matrix pair whose invariants a
   \begin{itemize}
     \item If $p \mid B$ and $p \mid C$, then $p \mid h$, and $(h/p, B/p, C/p)$, $(h', b, c)$ have invariants $(d, d_2, x)$.
     \item If $C \in \mathbb{Z}_p^\times$, choose $\rho \in \{0, 1\}$ with $4 \mid \rho^2 - d$, and solve $2C\mu = h + p\rho$, $4Ck = \rho^2 - d$, and $2w = x + \rho h'$ in $\mathbb{Z}_p$ (when $p = 2$, $2 \mid h$ and $d \equiv \rho \pmod 2$ give $x + \rho h' \equiv \rho h'(h' + 1) \equiv 0 \pmod 2$). Then $B = C\mu^2 - h\mu - p^2 k$; setting $G := C^{-1}(w - c\rho\mu + cpk)$ yields $pG = b + h'\mu - c\mu^2$, and the triples $(-\rho, -k, C)$, $(h' - 2\mu c, G, pc)$ have invariants $(d, d_2, x)$.
-    \item If $B \in \mathbb{Z}_p^\times$, swap $(B, b)$ with $(C, c)$, apply the previous case, and swap back.
+    \item If $B \in \mathbb{Z}_p^\times$, swap $(B, b)$ with $(C, c)$, apply the previous case, and swap back.\qedhere
   \end{itemize}
 \end{proof}
 

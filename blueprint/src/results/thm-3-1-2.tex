@@ -61,6 +61,7 @@ Since $2 \mid f$ implies $4 \mid d$, $q$ is an integer with $v = v_p(q) \ge 0$ i
   Write $f = p^w f'$ with $p \nmid f'$. Exactly one of the following five cases holds, with $q = p^v u$ and $p \nmid u$:
   \begin{center}
   \small
+  \setlength{\tabcolsep}{4pt}
   \begin{tabular}{llllll}
    & case & splitting in $\mathcal{O}_K$ & $v$ & $u$ & property of $u$\\ \hline
   (E1) & $p$ odd, $p \nmid D$ & split or inert & $2w$ & $D f'^2$ & $\legendre{u}{p} = \legendre{D}{p}$\\
@@ -87,7 +88,7 @@ Evaluating $\rho_d(p^i) = \eta_{p^i}(p^v u)$ via Lemma~\ref{lem-3-2-6} against t
   \lean{QuadraticOrder.rootCountMod_prime_pow_of_le_valD4, QuadraticOrder.rootCountMod_prime_pow_eq_zero_of_odd_valD4, QuadraticOrder.rootCountMod_prime_pow_eq_zero_of_ne_two_of_inert, QuadraticOrder.rootCountMod_prime_pow_of_ne_two_of_split, QuadraticOrder.rootCountMod_two_pow_valD4_add_one_of_four_mod_eight, QuadraticOrder.rootCountMod_two_pow_eq_zero_of_four_mod_eight, QuadraticOrder.rootCountMod_two_pow_valD4_add_one_of_odd, QuadraticOrder.rootCountMod_two_pow_valD4_add_two_of_odd, QuadraticOrder.rootCountMod_two_pow_eq_zero_of_five_mod_eight, QuadraticOrder.rootCountMod_two_pow_of_one_mod_eight}
   \leanok
   \uses{thm-3-1-2-complete-square, thm-3-1-2-unit-part, lem-3-2-6}
-  For every $i \ge 0$ and each case of Lemma~\ref{thm-3-1-2-unit-part}, $\rho_d(p^i)$ equals the matching entry below:
+  For every $i \ge 0$, the root count $\rho_d(p^i)$ in each case of Lemma~\ref{thm-3-1-2-unit-part} equals the corresponding entry below:
   \begin{center}
   \begin{tabular}{llll}
   line & range of $i$ & case & $\rho_d(p^i)$\\ \hline
@@ -156,9 +157,9 @@ Modulo $p^i$ for $i \le 2w$, the terms divisible by $f$ and $f^2$ drop out once 
         r_d(p^m) =
         \begin{cases}
           \displaystyle\sum_{i=0}^{w} p^i = \frac{p^{w+1} - 1}{p - 1}
-            & \text{if } p \text{ ramifies in } \mathcal{O}_K \ (p \mid D),\\[2ex]
+            & \text{if } p \text{ ramifies in } \mathcal{O}_K \ (p \mid D),\\[2.8ex]
           \displaystyle\sum_{i=0}^{w - \varepsilon} p^i = \frac{p^{w + 1 - \varepsilon} - 1}{p - 1}
-            & \text{if } p \text{ is inert in } \mathcal{O}_K,\\[2ex]
+            & \text{if } p \text{ is inert in } \mathcal{O}_K,\\[2.8ex]
           \displaystyle\sum_{i=0}^{w - \varepsilon} p^i + p^w\,(m - 2w + \varepsilon)
             & \text{if } p \text{ splits in } \mathcal{O}_K.
         \end{cases}

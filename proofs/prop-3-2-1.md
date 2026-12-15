@@ -14,7 +14,7 @@ Throughout this document, $d = D f^2$ is a non-square discriminant ($D$ fundamen
 Because $\mathcal{O} = \mathbb{Z}[X]/(g)$ is monogenic, reducing modulo $p$ turns ideal-theoretic questions about $p\mathcal{O}$ into polynomial arithmetic over $\mathbb{F}_p$.
 
 > **Lemma 2 (Quotient presentation of $\mathcal{O}/p\mathcal{O}$).** For every rational prime $p$, there is a ring isomorphism
-> $$\Phi \colon \mathcal{O}/p\mathcal{O} \xrightarrow{\ \sim\ } \mathbb{F}_p[X]/(\bar g)$$
+> $$\Phi \colon \mathcal{O}/p\mathcal{O} \xrightarrow{\sim} \mathbb{F}_p[X]/(\bar g)$$
 > sending $\tau \bmod p\mathcal{O}$ to $X \bmod (\bar g)$ and each integer $n \bmod p\mathcal{O}$ to $\bar n \bmod (\bar g)$.
 
 > **Proposition 3 (Primes of $\mathcal{O}_d$ above $p$).** Let $p$ be a rational prime, and factor $\bar g = \prod_{i=1}^{r} \bar g_i^{\,e_i}$ into powers of pairwise distinct monic irreducible polynomials $\bar g_i \in \mathbb{F}_p[X]$. Choose an integer polynomial lift $g_i \in \mathbb{Z}[X]$ for each $\bar g_i$. Then the prime ideals of $\mathcal{O}$ containing $p$ are

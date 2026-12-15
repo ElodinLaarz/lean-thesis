@@ -26,7 +26,7 @@ Counting ideals of index $p^m$ reduces via Theorem~\ref{lem-3-2-4} to counting r
       \[
         \eta_{p^s}\bigl(p^{2r} u\bigr) =
         \begin{cases}
-          2p^r & \text{if } \left(\frac{u}{p}\right) = 1,\\
+          2p^r & \text{if } \left(\frac{u}{p}\right) = 1,\\[2pt]
           0 & \text{if } \left(\frac{u}{p}\right) = -1,
         \end{cases}
       \]
@@ -60,7 +60,7 @@ Counting ideals of index $p^m$ reduces via Theorem~\ref{lem-3-2-4} to counting r
   \begin{itemize}
     \item For $t = 1$, $u \equiv 1 \pmod 2$ has the unique square root $y = 1$, so $\eta_2(u) = 1$.
     \item For $t = 2$, $(\mathbb{Z}/4\mathbb{Z})^\times = \{1, 3\}$ satisfies $1^2 = 3^2 = 1$, so $\eta_4(u) = 2$ if $u \equiv 1 \pmod 4$ and $0$ otherwise.
-    \item For $t \ge 3$, an odd lift $\tilde y$ of $y \in \ker\sigma$ satisfies $2^t \mid (\tilde y - 1)(\tilde y + 1)$. Of two consecutive even integers, one is $\equiv 2 \pmod 4$, forcing the other to be divisible by $2^{t-1}$; thus $y \in \{\pm 1, 2^{t-1} \pm 1\}$. Expanding $(\pm 1 + c\,2^{t-1})^2 \equiv 1 \pmod{2^t}$ for $c \in \{0, 1\}$ (using $2t - 2 \ge t$) confirms that all four residues lie in $\ker\sigma$, and they are distinct for $t \ge 3$. Hence $|\ker\sigma| = 4$ and $|\sigma(G)| = 2^{t-1}/4 = 2^{t-3}$. Every odd square satisfies $(2z + 1)^2 = 4z(z + 1) + 1 \equiv 1 \pmod 8$, so $\sigma(G)$ is contained in $H := \{u \in G : u \equiv 1 \bmod 8\}$. Since $|H| = 2^t/8 = 2^{t-3} = |\sigma(G)|$, we get $\sigma(G) = H$, yielding $\eta_{2^t}(u) = 4$ if $u \equiv 1 \pmod 8$ and $0$ otherwise.
+    \item For $t \ge 3$, an odd lift $\tilde y$ of $y \in \ker\sigma$ satisfies $2^t \mid (\tilde y - 1)(\tilde y + 1)$. Of two consecutive even integers, one is $\equiv 2 \pmod 4$, forcing the other to be divisible by $2^{t-1}$; thus $y \in \{\pm 1, 2^{t-1} \pm 1\}$. Expanding $(\pm 1 + c\,2^{t-1})^2 \equiv 1 \pmod{2^t}$ for $c \in \{0, 1\}$ (using $2t - 2 \ge t$) confirms that all four residues lie in $\ker\sigma$, and they are distinct for $t \ge 3$. Hence $|\ker\sigma| = 4$ and $|\sigma(G)| = 2^{t-1}/4 = 2^{t-3}$. Every odd square satisfies $(2z + 1)^2 = 4z(z + 1) + 1 \equiv 1 \pmod 8$, so $\sigma(G)$ is contained in $H := \{u \in G : u \equiv 1 \pmod 8\}$. Since $|H| = 2^t/8 = 2^{t-3} = |\sigma(G)|$, we get $\sigma(G) = H$, yielding $\eta_{2^t}(u) = 4$ if $u \equiv 1 \pmod 8$ and $0$ otherwise.
   \end{itemize}
   Combining these counts with~\eqref{eq:sqrt-reduction} at $t = s - 2r$ gives the $p = 2$ formula of~(i).
 

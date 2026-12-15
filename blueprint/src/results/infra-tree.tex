@@ -1,9 +1,8 @@
 % infra-tree: metric geometry of trees and vertex counting in a (p+1)-regular tree.
 
-The local factor of Definition~\ref{q-3-0-1-def} is a count of vertices in a $(p+1)$-regular tree. We first develop the metric geometry of trees needed to evaluate it. Let $T$ be a tree (a connected acyclic graph on a possibly infinite vertex set), write $x \sim y$ for adjacent vertices, $d(x, y)$ for the graph distance, and $d(v, A) = \min_{a \in A} d(v, a)$ for a nonempty set $A$ of vertices. Beyond the triangle inequality, every step uses the bipartite parity property:
+The local factor of Definition~\ref{q-3-0-1-def} is a count of vertices in a $(p+1)$-regular tree. We first develop the metric geometry of trees needed to evaluate it. Let $T$ be a tree (a connected acyclic graph on a possibly infinite vertex set), write $x \sim y$ for adjacent vertices, $d(x, y)$ for the graph distance, and $d(v, A) = \min_{a \in A} d(v, a)$ for a nonempty set $A$ of vertices. Beyond the triangle inequality, every step uses the bipartite parity property: for every edge $x \sim y$ and every vertex $z$,
 \begin{equation}\label{infra-tree-parity}
-  \text{if } x \sim y, \text{ then } d(z, x) = d(z, y) + 1 \text{ or } d(z, y) = d(z, x) + 1
-  \text{ for every vertex } z.
+  d(z, x) = d(z, y) + 1 \qquad\text{or}\qquad d(z, y) = d(z, x) + 1.
 \end{equation}
 In any connected graph, $|d(z, x) - d(z, y)| \le 1$, and equality would combine two shortest paths from $z$ with the edge $x \sim y$ to form an odd cycle.
 
@@ -93,6 +92,7 @@ Every vertex outside a nonempty convex set projects onto a unique nearest vertex
     SimpleGraph.right_mem_segment}
   \leanok
   \uses{infra-tree-gate, infra-tree-between}
+  \leavevmode
   \begin{enumerate}
     \item[(a)] If $S_1$ and $S_2$ are convex sets with $S_1 \cap S_2 \neq \emptyset$, then $S_1 \cup S_2$ is convex.
     \item[(b)] Singletons $\{a\}$ and edges $\{a, b\}$ ($a \sim b$) are convex.
@@ -136,6 +136,7 @@ Assume from now on that every vertex of $T$ has degree $p + 1$, for a fixed inte
     SimpleGraph.IsTree.finite_branch, SimpleGraph.IsTree.ncard_branch}
   \leanok
   \uses{infra-tree}
+  \leavevmode
   \begin{enumerate}
     \item[(a)] For $v \neq c$, exactly $p$ neighbors $w$ of $v$ satisfy $d(w, c) = d(v, c) + 1$.
     \item[(b)] For an edge $c \sim u$ and any $k \ge 0$, the set $B_k := \{v : d(v, u) = k,\ d(v, c) = k + 1\}$ is finite of cardinality $p^k$.
