@@ -1,73 +1,44 @@
-% thm-tree-dictionary: Optimal embeddings of two quadratic orders in the lattice tree
+% thm-tree-dictionary: optimal embeddings of quadratic orders in the lattice tree T_p.
 
-Theorem~\ref{thm-tree-count} turns into a count of maximal orders once ``optimally
-embedded with conductor $p^w$'' becomes ``lying at distance $w$ from a locus''. This
-section establishes that dictionary in the lattice tree $T_p$ of
-Definition~\ref{infra-lattice-tree-def} for pairs of $2 \times 2$ matrices over $\Z_p$.
+Theorem~\ref{thm-tree-count} turns into a count of maximal orders once ``optimally embedded with conductor $p^w$'' becomes ``lying at distance $w$ from a locus.'' We establish that dictionary in the lattice tree $T_p$ of Definition~\ref{infra-lattice-tree-def} for pairs of matrices in $M_2(\mathbb{Z}_p)$.
 
-\begin{definition}[Optimal embedding; discriminant and type]\label{thm-tree-dictionary-def}
+\begin{definition}[Optimal embedding, discriminant, and type]\label{thm-tree-dictionary-def}
   \lean{QuadraticOrder.IsOptimalAt, QuadraticOrder.matrixDisc,
     QuadraticOrder.IsFundamentalAt, QuadraticOrder.HasLocus}
   \leanok
   \uses{infra-lattice-tree-def}
-  A matrix $\tau \in M_2(\Z_p)$ is \emph{optimally embedded at} a vertex $v$ of $T_p$ if
-  $\tau L(v) \subseteq L(v)$ and no $s \in \Z_p$ satisfies $(\tau - s) L(v) \subseteq p L(v)$.
-  For non-scalar $\tau$, this means $\operatorname{End}(L(v)) \cap \Q_p[\tau] = \Z_p[\tau]$;
-  a scalar matrix is optimally embedded at no vertex. The \emph{discriminant} of $\tau$ is
-  $(\operatorname{tr} \tau)^2 - 4 \det \tau$. An element $D \in \Z_p$ is
-  \emph{fundamental at $p$ of type} $\mathsf{V}$, $\mathsf{L}$, or $\mathsf{E}$ if, for odd
-  $p$, it is a non-square unit, a square unit, or has valuation $1$; and, for $p = 2$, if
-  $D \equiv 5 \pmod 8$, $D \equiv 1 \pmod 8$, or $D \equiv 8, 12 \pmod{16}$. We say $\tau$
-  \emph{has the locus $A$, of type $t$, at distance $w$} if $A$ is a locus of type $t$ in
-  $T_p$ and $\tau$ is optimally embedded at $v$ precisely when $d(v, A) = w$.
+  A matrix $\tau \in M_2(\mathbb{Z}_p)$ is \emph{optimally embedded at} a vertex $v$ of $T_p$ if $\tau L(v) \subseteq L(v)$ and no $s \in \mathbb{Z}_p$ satisfies $(\tau - s)L(v) \subseteq p L(v)$. For non-scalar $\tau$, this condition means $\operatorname{End}(L(v)) \cap \mathbb{Q}_p[\tau] = \mathbb{Z}_p[\tau]$; a scalar matrix is optimal at no vertex. The \emph{discriminant} of $\tau$ is $\operatorname{disc}\tau := (\operatorname{tr}\tau)^2 - 4\det\tau$. An element $D \in \mathbb{Z}_p$ is \emph{fundamental at $p$ of type} $\mathsf{V}$, $\mathsf{L}$, or $\mathsf{E}$ if, for odd $p$, it is a non-square unit, a square unit, or has valuation~$1$; and for $p = 2$, if $D \equiv 5 \pmod 8$, $D \equiv 1 \pmod 8$, or $D \equiv 8, 12 \pmod{16}$. We say $\tau$ \emph{has locus $A$ of type $t$ at distance $w$} if $A$ is a locus of type $t$ in $T_p$ and $\tau$ is optimally embedded at $v$ if and only if $d(v, A) = w$.
 \end{definition}
 
-\begin{theorem}[The count, given the loci]\label{thm-tree-dictionary-count}
+\begin{theorem}[The count given the loci]\label{thm-tree-dictionary-count}
   \lean{QuadraticOrder.ncard_setOf_isOptimalAt_eq_localFactor_of_inPosition}
   \leanok
   \uses{thm-tree-dictionary-def, thm-tree-count, infra-lattice-tree}
-  Let $\tau_1, \tau_2 \in M_2(\Z_p)$ have loci $A_1, A_2$ of types $t_1, t_2$ at distances
-  $w_1, w_2$, and assume $A_1, A_2$ lie in the position prescribed by $\mu$. Then the
-  number of vertices at which both $\tau_1$ and $\tau_2$ are optimally embedded equals
-  $N_p(t_1, w_1;\, t_2, w_2;\, \mu)$.
+  Let $\tau_1, \tau_2 \in M_2(\mathbb{Z}_p)$ have loci $A_1, A_2$ of types $t_1, t_2$ at distances $w_1, w_2$, and assume $A_1, A_2$ stand in the position prescribed by $\mu$. Then the number of vertices at which both $\tau_1$ and $\tau_2$ are optimally embedded equals $N_p(t_1, w_1;\, t_2, w_2;\, \mu)$.
 \end{theorem}
 
 \begin{proof}
   \leanok
-  The vertices in question form $\{v : d(v, A_1) = w_1,\ d(v, A_2) = w_2\}$, and $T_p$ is
-  a $(p+1)$-regular tree by Proposition~\ref{infra-lattice-tree}, so
-  Theorem~\ref{thm-tree-count} applies.
+  The common optimal vertices form $\{v : d(v, A_1) = w_1,\ d(v, A_2) = w_2\}$. Since $T_p$ is $(p+1)$-regular by Proposition~\ref{infra-lattice-tree}, Theorem~\ref{thm-tree-count} applies.
 \end{proof}
 
-To prove that any pair of non-commuting matrices admits such loci in the position dictated
-by $v_p(\det(\tau_1\tau_2 - \tau_2\tau_1))$ (Theorem~\ref{thm-tree-dictionary-final}), we
-attach to a single matrix $\tau$ an integer height function $h_\tau(v)$ measuring how scalar
-$\tau$ looks modulo powers of $p$ on a basis of $L(v)$, relate its change across an edge
-to the roots of a binary quadratic form modulo $p$, and show that optimal embedding occurs
-precisely at height $0$. Throughout, divisibility means divisibility in $\Z_p$,
-$\operatorname{adj}(g)$ denotes the adjugate matrix, a matrix over $\Z_p$ is
-\emph{unimodular} if its determinant is a unit, and $\tilde a \in \{0, \dots, p^n - 1\}$
-denotes the canonical representative of $a \bmod p^n$.
+To prove that any pair of non-commuting matrices has loci in the position determined by $v_p(\det(\tau_1\tau_2 - \tau_2\tau_1))$ (Theorem~\ref{thm-tree-dictionary-final}), we attach to each $\tau$ an integer height function $h_\tau(v)$ measuring how close $\tau$ is to a scalar on a basis of $L(v)$, relate its change across an edge to roots of a binary quadratic form modulo $p$, and show that optimal embedding corresponds to $h_\tau(v) = 0$. Throughout, divisibility takes place in $\mathbb{Z}_p$, $\operatorname{adj}(g)$ denotes the adjugate matrix, a matrix over $\mathbb{Z}_p$ is \emph{unimodular} if its determinant is a unit, and $\tilde a \in \{0, \dots, p^n - 1\}$ denotes the canonical representative of $a \bmod p^n$.
 
-\begin{definition}[Bases, directions, neighbours]\label{thm-tree-dictionary-basis-def}
+\begin{definition}[Bases, directions, and neighbors]\label{thm-tree-dictionary-basis-def}
   \lean{QuadraticOrder.LatticeVertex.basis, QuadraticOrder.dirMatrix,
     QuadraticOrder.LatticeVertex.child, QuadraticOrder.LatticeVertex.nbr}
   \leanok
   \uses{infra-lattice-tree-def}
-  To a vertex $v$ of level $n$ attach the matrix
-  $g_v = \begin{pmatrix} \tilde a & p^n \\ 1 & 0 \end{pmatrix}$ for
-  $v = \mathrm{fin}_n(a)$ and
-  $g_v = \begin{pmatrix} 1 & 0 \\ p \tilde b & p^n \end{pmatrix}$ for
-  $v = \mathrm{inf}_n(b)$. A \emph{direction} is a point $P \in \mathbb{P}^1(\mathbb{F}_p) = \mathbb{F}_p \cup \{\infty\}$,
-  with transition matrix $E_\xi = \begin{pmatrix} 1 & 0 \\ \tilde\xi & p \end{pmatrix}$
-  ($\xi \in \mathbb{F}_p$) and $E_\infty = \begin{pmatrix} p & 0 \\ 0 & 1 \end{pmatrix}$.
-  The \emph{neighbour of $v$ in direction $P$} is $\nu_P(v)$, given by
-  $\nu_\xi(\mathrm{fin}_n(a)) = \mathrm{fin}_{n+1}(\tilde a + p^n \tilde\xi)$,
-  $\nu_\xi(\mathrm{inf}_n(b)) = \mathrm{inf}_{n+1}(\tilde b + p^{n-1} \tilde\xi)$,
-  $\nu_\infty(v) = \pi(v)$ ($v \neq r$), and $\nu_\infty(r) = \mathrm{inf}_1(0)$.
+  To a vertex $v$ of level $n$, attach the basis matrix
+  \[
+    g_v = \begin{pmatrix} \tilde a & p^n \\ 1 & 0 \end{pmatrix} \quad (v = \mathrm{fin}_n(a)),
+    \qquad
+    g_v = \begin{pmatrix} 1 & 0 \\ p\tilde b & p^n \end{pmatrix} \quad (v = \mathrm{inf}_n(b)).
+  \]
+  A \emph{direction} is a point $P \in \mathbb{P}^1(\mathbb{F}_p) = \mathbb{F}_p \cup \{\infty\}$, with transition matrix $E_\xi = \begin{pmatrix} 1 & 0 \\ \tilde\xi & p \end{pmatrix}$ ($\xi \in \mathbb{F}_p$) and $E_\infty = \begin{pmatrix} p & 0 \\ 0 & 1 \end{pmatrix}$. The \emph{neighbor of $v$ in direction $P$} is $\nu_P(v)$, given by $\nu_\xi(\mathrm{fin}_n(a)) = \mathrm{fin}_{n+1}(\tilde a + p^n \tilde\xi)$, $\nu_\xi(\mathrm{inf}_n(b)) = \mathrm{inf}_{n+1}(\tilde b + p^{n-1} \tilde\xi)$, $\nu_\infty(v) = \pi(v)$ ($v \neq r$), and $\nu_\infty(r) = \mathrm{inf}_1(0)$.
 \end{definition}
 
-\begin{lemma}[Bases and neighbours]\label{thm-tree-dictionary-basis}
+\begin{lemma}[Bases and neighbors]\label{thm-tree-dictionary-basis}
   \lean{QuadraticOrder.LatticeVertex.mem_lattice_iff,
     QuadraticOrder.LatticeVertex.exists_det_basis,
     QuadraticOrder.LatticeVertex.adj_nbr, QuadraticOrder.LatticeVertex.nbr_injective,
@@ -79,52 +50,25 @@ denotes the canonical representative of $a \bmod p^n$.
   \uses{thm-tree-dictionary-basis-def, infra-lattice-tree}
   Let $v$ be a vertex of $T_p$.
   \begin{enumerate}
-    \item $L(v) = g_v \Z_p^2$ and $\det g_v = \pm p^{\ell(v)}$.
-    \item $P \mapsto \nu_P(v)$ bijects the directions onto the neighbours of $v$.
-    \item For every direction $P$, there exist $e \in \{0, 1\}$ and a unimodular matrix $U$
-      such that $g_v E_P = p^e g_{\nu_P(v)} U$ and $\ell(\nu_P(v)) + 2e = \ell(v) + 1$.
-    \item For any unimodular matrix $k$, there exist a direction $P$ and a unimodular matrix
-      $k'$ with $k E_\infty = E_P k'$. Hence whenever $B = p^e g_v k$, we have
-      $B E_\infty = p^{e'} g_u k''$ for a neighbour $u$ of $v$, a unimodular $k''$, and
-      $\ell(u) + 2e' = \ell(v) + 2e + 1$.
+    \item $L(v) = g_v \mathbb{Z}_p^2$ and $\det g_v = \pm p^{\ell(v)}$.
+    \item $P \mapsto \nu_P(v)$ bijects the directions onto the neighbors of $v$.
+    \item For every direction $P$, there exist $e \in \{0, 1\}$ and a unimodular matrix $U$ such that $g_v E_P = p^e g_{\nu_P(v)} U$ and $\ell(\nu_P(v)) + 2e = \ell(v) + 1$.
+    \item For any unimodular matrix $k$, there exist a direction $P$ and a unimodular matrix $k'$ with $k E_\infty = E_P k'$. Consequently, whenever $B = p^e g_v k$, we have $B E_\infty = p^{e'} g_u k''$ for a neighbor $u$ of $v$, a unimodular $k''$, and $\ell(u) + 2e' = \ell(v) + 2e + 1$.
   \end{enumerate}
 \end{lemma}
 
 \begin{proof}
   \leanok
-  (1) Evaluating $g_v(u_0, u_1)$ produces $(\tilde a u_0 + p^n u_1, u_0)$ or
-  $(u_0, p\tilde b u_0 + p^n u_1)$, matching the defining congruences of $L(v)$.
-  (2) Each $\nu_\xi(v)$ is a child of $v$, while $\nu_\infty(v)$ is $\pi(v)$ (or
-  $\mathrm{inf}_1(0)$ at $r$); all $p + 1$ vertices are distinct, exhausting the $p + 1$
-  neighbours of $v$ from Proposition~\ref{infra-lattice-tree}.
-  (3) For $P = \xi$, direct multiplication gives $g_v E_\xi = g_{\nu_\xi(v)}$ ($e = 0$,
-  $U = I$). At $v = r$ and $P = \infty$, $g_r E_\infty = g_{\mathrm{inf}_1(0)} \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$;
-  for $v \neq r$, factoring $g_v = g_{\pi(v)} \begin{pmatrix} 1 & 0 \\ \xi & p \end{pmatrix}$
-  from the last base-$p$ digit $\xi$ of $v$'s label gives
-  $g_v E_\infty = p\,g_{\pi(v)} \begin{pmatrix} 1 & 0 \\ \xi & 1 \end{pmatrix}$ ($e = 1$).
-  (4) For $k = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$, take $P = \infty$ and
-  $k' = \begin{pmatrix} a & b/p \\ pc & d \end{pmatrix}$ if $p \mid b$, or $\xi \equiv d/b \pmod p$
-  and $k' = \begin{pmatrix} pa & b \\ c - \tilde\xi a & (d - \tilde\xi b)/p \end{pmatrix}$
-  otherwise, then apply (3).
+  For~(1), evaluating $g_v(u_0, u_1)$ produces $(\tilde a u_0 + p^n u_1, u_0)$ or $(u_0, p\tilde b u_0 + p^n u_1)$, matching the defining congruences of $L(v)$. For~(2), each $\nu_\xi(v)$ is a child of $v$ while $\nu_\infty(v)$ is $\pi(v)$ (or $\mathrm{inf}_1(0)$ at $r$); these $p + 1$ vertices are distinct and exhaust the neighbors of $v$ by Proposition~\ref{infra-lattice-tree}. For~(3), multiplication gives $g_v E_\xi = g_{\nu_\xi(v)}$ ($e = 0$, $U = I$). At $v = r$ and $P = \infty$, $g_r E_\infty = g_{\mathrm{inf}_1(0)} \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$; for $v \neq r$, factoring $g_v = g_{\pi(v)} \begin{pmatrix} 1 & 0 \\ \xi & p \end{pmatrix}$ via the last base-$p$ digit $\xi$ of $v$'s label gives $g_v E_\infty = p\,g_{\pi(v)} \begin{pmatrix} 1 & 0 \\ \xi & 1 \end{pmatrix}$ ($e = 1$). For~(4), given $k = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$, take $P = \infty$ and $k' = \begin{pmatrix} a & b/p \\ pc & d \end{pmatrix}$ when $p \mid b$, or $\xi \equiv d/b \pmod p$ and $k' = \begin{pmatrix} pa & b \\ c - \tilde\xi a & (d - \tilde\xi b)/p \end{pmatrix}$ when $p \nmid b$, then apply~(3).
 \end{proof}
 
-\begin{definition}[Forms, content, height]\label{thm-tree-dictionary-height-def}
+\begin{definition}[Forms, content, and height]\label{thm-tree-dictionary-height-def}
   \lean{QuadraticOrder.IsScalarMod, QuadraticOrder.content, QuadraticOrder.localMatrix,
     QuadraticOrder.height, QuadraticOrder.HasForm, QuadraticOrder.dirVal,
     QuadraticOrder.dirDer, QuadraticOrder.dirThd}
   \leanok
   \uses{thm-tree-dictionary-basis-def}
-  The \emph{form} of $N \in M_2(\Z_p)$ is
-  $q_N(x, y) = \det(z \mid Nz) = Ax^2 + Bxy + Cy^2$ ($z = (x, y)$), with coefficients
-  $(A, B, C) = (N_{10},\, N_{11} - N_{00},\, -N_{01})$. We say $N$ is \emph{scalar modulo
-  $p^k$} if $p^k$ divides $A, B, C$ (equivalently $N \in \Z_p + p^k M_2(\Z_p)$); for
-  non-scalar $N$, its \emph{content} $\operatorname{cont}(N)$ is the largest such $k$. For
-  non-scalar $\tau$ and a vertex $v$, set $N_v = \operatorname{adj}(g_v)\,\tau\,g_v$; the
-  \emph{height} of $\tau$ at $v$ is $h_\tau(v) = \operatorname{cont}(N_v) - \ell(v)$, and
-  the \emph{primitive form of $\tau$ at $v$} is $(A, B, C)$ with
-  $q_{N_v} = p^{\operatorname{cont}(N_v)}(A, B, C)$. For a form $(A, B, C)$, put
-  $f(x) = A + Bx + Cx^2$ and define $(\mathrm{val}_P, \mathrm{der}_P, \mathrm{thd}_P)$ to
-  be $(f(\tilde\xi), f'(\tilde\xi), C)$ for $P = \xi$ and $(C, B, A)$ for $P = \infty$.
+  The \emph{form} of $N \in M_2(\mathbb{Z}_p)$ is $q_N(x, y) := \det(z \mid Nz) = Ax^2 + Bxy + Cy^2$ ($z = (x, y)$), with coefficients $(A, B, C) = (N_{10},\, N_{11} - N_{00},\, -N_{01})$. A matrix $N$ is \emph{scalar modulo $p^k$} if $p^k$ divides $A, B, C$ (equivalently, $N \in \mathbb{Z}_p + p^k M_2(\mathbb{Z}_p)$); for non-scalar $N$, its \emph{content} $\operatorname{cont}(N)$ is the largest such $k$. For non-scalar $\tau$ and a vertex $v$, set $N_v := \operatorname{adj}(g_v)\,\tau\,g_v$; the \emph{height} of $\tau$ at $v$ is $h_\tau(v) := \operatorname{cont}(N_v) - \ell(v)$, and the \emph{primitive form of $\tau$ at $v$} is $(A, B, C)$ satisfying $q_{N_v} = p^{\operatorname{cont}(N_v)}(A, B, C)$. For a form $(A, B, C)$, put $f(x) := A + Bx + Cx^2$ and define $(\mathrm{val}_P, \mathrm{der}_P, \mathrm{thd}_P)$ to be $(f(\tilde\xi), f'(\tilde\xi), C)$ for $P = \xi$ and $(C, B, A)$ for $P = \infty$.
 \end{definition}
 
 \begin{lemma}[Change of basis]\label{thm-tree-dictionary-conj}
@@ -137,32 +81,16 @@ denotes the canonical representative of $a \bmod p^n$.
   \leanok
   \uses{thm-tree-dictionary-height-def, thm-tree-dictionary-basis}
   \begin{enumerate}
-    \item For $g = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$, the form of
-      $\operatorname{adj}(g) N g$ is $q_N \circ g$, with coefficients
-      $\bigl(q_N(a, c),\ 2abA + (ad + bc)B + 2cdC,\ q_N(b, d)\bigr)$. Consequently, if $N$
-      is scalar modulo $p^k$ then so is $\operatorname{adj}(g) N g$ (and conversely when
-      $g$ is unimodular), $p^j N$ is scalar modulo $p^{k+j}$ iff $N$ is scalar modulo
-      $p^k$, and $\operatorname{disc}(\operatorname{adj}(g) N g) = (\det g)^2 \operatorname{disc} N$.
-    \item If $\tau$ is non-scalar, no $N_v$ is scalar; if $B = p^e g_v k$ with $k$
-      unimodular, then $h_\tau(v) = \operatorname{cont}(\operatorname{adj}(B)\tau B) - (\ell(v) + 2e)$.
-    \item The primitive form $(A, B, C)$ of $\tau$ at $v$ has discriminant
-      $\Delta_v = B^2 - 4AC$ satisfying
-      $p^{2\operatorname{cont}(N_v)} \Delta_v = p^{2\ell(v)} \operatorname{disc} \tau$.
-    \item For every direction $P$, $\mathrm{der}_P^2 - 4\,\mathrm{val}_P\,\mathrm{thd}_P = B^2 - 4AC$,
-      and if $p$ divides $\mathrm{val}_P, \mathrm{der}_P, \mathrm{thd}_P$, then $p$ divides
-      $A, B, C$.
+    \item For $g = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$, the form of $\operatorname{adj}(g)Ng$ is $q_N \circ g$, with coefficients $\bigl(q_N(a, c),\ 2abA + (ad + bc)B + 2cdC,\ q_N(b, d)\bigr)$. Hence if $N$ is scalar modulo $p^k$, so is $\operatorname{adj}(g)Ng$ (and conversely when $g$ is unimodular); $p^j N$ is scalar modulo $p^{k+j}$ if and only if $N$ is scalar modulo $p^k$; and $\operatorname{disc}(\operatorname{adj}(g)Ng) = (\det g)^2 \operatorname{disc} N$.
+    \item If $\tau$ is non-scalar, no $N_v$ is scalar; whenever $B = p^e g_v k$ with $k$ unimodular, $h_\tau(v) = \operatorname{cont}(\operatorname{adj}(B)\tau B) - (\ell(v) + 2e)$.
+    \item The primitive form $(A, B, C)$ of $\tau$ at $v$ has discriminant $\Delta_v = B^2 - 4AC$ satisfying $p^{2\operatorname{cont}(N_v)} \Delta_v = p^{2\ell(v)} \operatorname{disc}\tau$.
+    \item For every direction $P$, $\mathrm{der}_P^2 - 4\,\mathrm{val}_P\,\mathrm{thd}_P = B^2 - 4AC$, and if $p$ divides $\mathrm{val}_P, \mathrm{der}_P, \mathrm{thd}_P$, then $p$ divides $A, B, C$.
   \end{enumerate}
 \end{lemma}
 
 \begin{proof}
   \leanok
-  (1) Direct expansion; the unimodular converse applies the forward statement to
-  $\operatorname{adj}(g)$ via $g(\operatorname{adj}(g)Ng)\operatorname{adj}(g) = (\det g)^2 N$.
-  (2) Follows from $g_v N_v \operatorname{adj}(g_v) = p^{2\ell(v)}\tau$ and
-  $\operatorname{adj}(B)\tau B = p^{2e}\operatorname{adj}(k)N_v k$ via (1).
-  (3) Follows from $\operatorname{disc} N_v = (\det g_v)^2 \operatorname{disc} \tau$ in (1).
-  (4) Direct check, using $B = f'(\tilde\xi) - 2C\tilde\xi$ and
-  $A = f(\tilde\xi) - B\tilde\xi - C\tilde\xi^2$.
+  Part~(1) follows by direct expansion, with the unimodular converse obtained by applying the forward statement to $\operatorname{adj}(g)$ via $g(\operatorname{adj}(g)Ng)\operatorname{adj}(g) = (\det g)^2 N$. Part~(2) follows from $g_v N_v \operatorname{adj}(g_v) = p^{2\ell(v)}\tau$ and $\operatorname{adj}(B)\tau B = p^{2e}\operatorname{adj}(k)N_v k$ via~(1), and~(3) follows from $\operatorname{disc} N_v = (\det g_v)^2 \operatorname{disc}\tau$. Part~(4) follows from $B = f'(\tilde\xi) - 2C\tilde\xi$ and $A = f(\tilde\xi) - B\tilde\xi - C\tilde\xi^2$.
 \end{proof}
 
 \begin{proposition}[The step formula]\label{thm-tree-dictionary-step}
@@ -171,33 +99,22 @@ denotes the canonical representative of $a \bmod p^n$.
     QuadraticOrder.height_nbr_of_sq_dvd}
   \leanok
   \uses{thm-tree-dictionary-conj}
-  Let $\tau$ be non-scalar, $v$ a vertex, $(A, B, C)$ the primitive form of $\tau$ at $v$,
-  and $P$ a direction. Set $e_P = 0$ if $p \nmid \mathrm{val}_P$, $e_P = 2$ if
-  $p^2 \mid \mathrm{val}_P$ and $p \mid \mathrm{der}_P$, and $e_P = 1$ otherwise. Then
-  \[ h_\tau(\nu_P(v)) = h_\tau(v) + e_P - 1. \]
+  Let $\tau$ be non-scalar, $v$ a vertex, $(A, B, C)$ the primitive form of $\tau$ at $v$, and $P$ a direction. Set $e_P = 0$ if $p \nmid \mathrm{val}_P$, $e_P = 2$ if $p^2 \mid \mathrm{val}_P$ and $p \mid \mathrm{der}_P$, and $e_P = 1$ otherwise. Then
+  \[
+    h_\tau(\nu_P(v)) = h_\tau(v) + e_P - 1.
+  \]
 \end{proposition}
 
 \begin{proof}
   \leanok
-  Put $k = \operatorname{cont}(N_v)$. By Lemma~\ref{thm-tree-dictionary-conj}(1),
-  $\operatorname{adj}(E_P) N_v E_P$ has form $q_{N_v} \circ E_P$ with coefficients
-  $p^k(\mathrm{val}_P,\, p\,\mathrm{der}_P,\, p^2\,\mathrm{thd}_P)$, whose maximal
-  common $p$-power factor past $p^k$ is $p^{e_P}$ (since $p$ cannot divide all three by
-  Lemma~\ref{thm-tree-dictionary-conj}(4)), giving
-  $\operatorname{cont}(\operatorname{adj}(E_P) N_v E_P) = k + e_P$. Matching this with
-  $\operatorname{adj}(E_P) N_v E_P = p^{2e}\operatorname{adj}(U) N_u U$ at $u = \nu_P(v)$
-  (Lemma~\ref{thm-tree-dictionary-basis}(3)) yields
-  $h_\tau(u) = k + e_P - 2e - \ell(u) = h_\tau(v) + e_P - 1$.
+  Set $k := \operatorname{cont}(N_v)$. By Lemma~\ref{thm-tree-dictionary-conj}(1), $\operatorname{adj}(E_P)N_v E_P$ has form $q_{N_v} \circ E_P$ with coefficients $p^k(\mathrm{val}_P,\, p\,\mathrm{der}_P,\, p^2\,\mathrm{thd}_P)$, whose largest common $p$-power factor beyond $p^k$ is $p^{e_P}$ (since $p$ cannot divide all three entries by Lemma~\ref{thm-tree-dictionary-conj}(4)). Thus $\operatorname{cont}(\operatorname{adj}(E_P)N_v E_P) = k + e_P$. Matching this with $\operatorname{adj}(E_P)N_v E_P = p^{2e}\operatorname{adj}(U)N_u U$ at $u = \nu_P(v)$ (Lemma~\ref{thm-tree-dictionary-basis}(3)) yields $h_\tau(u) = k + e_P - 2e - \ell(u) = h_\tau(v) + e_P - 1$.
 \end{proof}
 
-\begin{definition}[Roots; discriminants at $p$]\label{thm-tree-dictionary-root-def}
+\begin{definition}[Roots and local discriminants]\label{thm-tree-dictionary-root-def}
   \lean{QuadraticOrder.resVal, QuadraticOrder.resDer, QuadraticOrder.IsDiscAt}
   \leanok
   \uses{thm-tree-dictionary-height-def}
-  Let $(A, B, C)$ be a form over $\Z_p$. A direction $P$ is a \emph{root} modulo $p$ if
-  $p \mid \mathrm{val}_P$, and a \emph{double root} if in addition $p \mid \mathrm{der}_P$
-  (properties depending only on the form modulo $p$). An element $x \in \Z_p$ is a
-  \emph{discriminant at $p$} if $p$ is odd, or if $p = 2$ and $x \equiv 0, 1 \pmod 4$.
+  Let $(A, B, C)$ be a form over $\mathbb{Z}_p$. A direction $P$ is a \emph{root} modulo $p$ if $p \mid \mathrm{val}_P$, and a \emph{double root} if in addition $p \mid \mathrm{der}_P$. An element $x \in \mathbb{Z}_p$ is a \emph{discriminant at $p$} if $p$ is odd, or if $p = 2$ and $x \equiv 0$ or $1 \pmod 4$.
 \end{definition}
 
 \begin{lemma}[Roots of a primitive form]\label{thm-tree-dictionary-roots}
@@ -211,85 +128,44 @@ denotes the canonical representative of $a \bmod p^n$.
     QuadraticOrder.exists_pair_resVal_two, QuadraticOrder.ncard_setOf_dvd_dirVal}
   \leanok
   \uses{thm-tree-dictionary-root-def, thm-tree-dictionary-conj, thm-tree-dictionary-def}
-  Let $(A, B, C)$ be a primitive form over $\Z_p$ with discriminant $\Delta = B^2 - 4AC$.
+  Let $(A, B, C)$ be a primitive form over $\mathbb{Z}_p$ with discriminant $\Delta = B^2 - 4AC$.
   \begin{enumerate}
-    \item $\Delta$ is a discriminant at $p$, as is $p^{2i}x$ whenever $x$ is. Every
-      fundamental element $D$ is a discriminant at $p$ not of the form $p^2 x$ for any
-      discriminant $x$ at $p$.
-    \item When $p \mid \Delta$, every root is a double root; when $p \nmid \Delta$, no root is.
+    \item $\Delta$ is a discriminant at $p$, and $p^{2i}x$ is a discriminant at $p$ whenever $x$ is. Every fundamental element $D$ is a discriminant at $p$ not of the form $p^2 x$ for any discriminant $x$ at $p$.
+    \item When $p \mid \Delta$, every root is a double root; when $p \nmid \Delta$, no root is double.
     \item Any double root is the unique root.
     \item Whenever $p \mid \Delta$, at least one root exists.
-    \item If $p^2 \mid \mathrm{val}_P$ and $p \mid \mathrm{der}_P$, then $\Delta = p^2 x$
-      for a discriminant $x$ at $p$; conversely, if $\Delta = p^2 x$ for a discriminant $x$
-      at $p$, then $p^2 \mid \mathrm{val}_P$ at every root $P$.
-    \item If $\Delta$ is fundamental at $p$ of type $\mathsf{V}$, $\mathsf{E}$, or
-      $\mathsf{L}$, the form has $0$, $1$, or $2$ roots respectively.
+    \item If $p^2 \mid \mathrm{val}_P$ and $p \mid \mathrm{der}_P$, then $\Delta = p^2 x$ for a discriminant $x$ at $p$; conversely, if $\Delta = p^2 x$ for a discriminant $x$ at $p$, then $p^2 \mid \mathrm{val}_P$ at every root $P$.
+    \item If $\Delta$ is fundamental at $p$ of type $\mathsf{V}$, $\mathsf{E}$, or $\mathsf{L}$, the form has $0$, $1$, or $2$ roots respectively.
   \end{enumerate}
 \end{lemma}
 
 \begin{proof}
   \leanok
-  (1) Squares in $\Z_2$ satisfy $\equiv 0, 1 \pmod 4$; for $D$ fundamental, odd $p$ means
-  $p^2 \nmid D$, while $p = 2$ means $D$ is odd (types $\mathsf{V}, \mathsf{L}$) or
-  $D \equiv 8, 12 \pmod{16}$ (type $\mathsf{E}$).
-  (2) By Lemma~\ref{thm-tree-dictionary-conj}(4), $\mathrm{der}_P^2 \equiv \Delta \pmod p$
-  at any root.
-  (3) Modulo $p$, if a double root $\xi$ coexists with another root $\xi'$ or $\infty$, then
-  $\bar f(\xi') - \bar f(\xi) - (\xi' - \xi)\bar f'(\xi) = \bar C(\xi' - \xi)^2$ vanishes,
-  forcing $\bar C = \bar B = \bar A = 0$, contradicting primitivity; if $\infty$ is double
-  then $\bar C = \bar B = 0$, forcing $\bar A = 0$ from any finite root.
-  (4) If $p \mid C$ then $\infty$ is a root; otherwise, for odd $p$ take
-  $\xi = -\bar B/(2\bar C)$ (using $4\bar C \bar f(\xi) = \bar f'(\xi)^2 - \bar\Delta$),
-  and for $p = 2$, $B$ is even so either $0$ or $1$ is a root depending on the parity of $A$.
-  (5) Writing $\mathrm{der}_P = p\beta$, $\mathrm{val}_P = p^2 c$ gives
-  $\Delta = p^2(\beta^2 - 4c\,\mathrm{thd}_P)$. Conversely, if $\Delta = p^2 x$ and $P$ is
-  a root, (2) makes $P$ double so $\mathrm{thd}_P$ is a unit; for odd $p$ this gives
-  $p^2 \mid 4\,\mathrm{val}_P\,\mathrm{thd}_P$, while for $p = 2$,
-  $\mathrm{val}_P\,\mathrm{thd}_P = \beta^2 - x$ is even and $\equiv 0, 1, 3 \pmod 4$, hence
-  divisible by $4$.
-  (6) For type $\mathsf{V}$, any root forces $\Delta$ to be a square modulo $p$ (odd $p$) or
-  $\Delta \equiv 1 \pmod 8$ ($p = 2$). Type $\mathsf{E}$ combines (4), (2), and (3). For
-  type $\mathsf{L}$, odd $p$ gives two roots via $(-\bar B \pm s)/(2\bar C)$ when $p \nmid C$
-  (with $\bar\Delta = s^2 \neq 0$) or $\{\infty, -\bar A/\bar B\}$ when $p \mid C$; for
-  $p = 2$, $B$ is odd and $4AC \equiv 0 \pmod 8$, so among $C, A, A + B + C$ precisely two
-  are even, giving two roots among $\infty, 0, 1$.
+  For~(1), squares in $\mathbb{Z}_2$ are congruent to $0$ or $1 \pmod 4$; if $D$ is fundamental, then $p^2 \nmid D$ for odd $p$, while for $p = 2$ either $D$ is odd (types $\mathsf{V}, \mathsf{L}$) or $D \equiv 8, 12 \pmod{16}$ (type $\mathsf{E}$). For~(2), Lemma~\ref{thm-tree-dictionary-conj}(4) gives $\mathrm{der}_P^2 \equiv \Delta \pmod p$ at any root $P$. For~(3), if a double root $\xi$ coexisted with a second root $\xi'$ or $\infty$, then $\bar f(\xi') - \bar f(\xi) - (\xi' - \xi)\bar f'(\xi) = \bar C(\xi' - \xi)^2$ would vanish, forcing $\bar C = \bar B = \bar A = 0$ contrary to primitivity; if $\infty$ is double, then $\bar C = \bar B = 0$, and any finite root forces $\bar A = 0$.
+
+  For~(4), if $p \mid C$ then $\infty$ is a root; otherwise, for odd $p$ take $\xi = -\bar B/(2\bar C)$ (using $4\bar C \bar f(\xi) = \bar f'(\xi)^2 - \bar\Delta$), and for $p = 2$, $B$ is even so either $0$ or $1$ is a root according to the parity of $A$. For~(5), writing $\mathrm{der}_P = p\beta$ and $\mathrm{val}_P = p^2 c$ yields $\Delta = p^2(\beta^2 - 4c\,\mathrm{thd}_P)$. Conversely, if $\Delta = p^2 x$ and $P$ is a root, (2) makes $P$ double so $\mathrm{thd}_P$ is a unit; for odd $p$ this gives $p^2 \mid 4\,\mathrm{val}_P\,\mathrm{thd}_P$, while for $p = 2$ we get $\mathrm{val}_P\,\mathrm{thd}_P = \beta^2 - x$ both even and congruent to $0, 1,$ or $3 \pmod 4$, hence divisible by~$4$.
+
+  For~(6), in type $\mathsf{V}$ any root would make $\Delta$ a square modulo $p$ (odd $p$) or $\Delta \equiv 1 \pmod 8$ ($p = 2$). Type $\mathsf{E}$ combines~(4), (2), and~(3). In type $\mathsf{L}$, odd $p$ gives two roots via $(-\bar B \pm s)/(2\bar C)$ when $p \nmid C$ (with $\bar\Delta = s^2 \neq 0$) or $\{\infty, -\bar A/\bar B\}$ when $p \mid C$; for $p = 2$, $B$ is odd and $4AC \equiv 0 \pmod 8$, so two of $C, A, A + B + C$ are even, giving two roots among $\infty, 0, 1$.
 \end{proof}
 
-Proposition~\ref{thm-tree-dictionary-step} and Lemma~\ref{thm-tree-dictionary-roots} now
-feed directly into the three ascent hypotheses required by the potential lemma.
+Proposition~\ref{thm-tree-dictionary-step} and Lemma~\ref{thm-tree-dictionary-roots} verify the three ascent hypotheses of the potential lemma.
 
-\begin{theorem}[The three local properties of the height]\label{thm-tree-dictionary-local}
+\begin{theorem}[Local properties of the height]\label{thm-tree-dictionary-local}
   \lean{QuadraticOrder.height_le, QuadraticOrder.exists_adj_height_eq_add_one,
     QuadraticOrder.exists_setOf_adj_height_eq}
   \leanok
   \uses{thm-tree-dictionary-step, thm-tree-dictionary-roots, thm-tree-dictionary-basis}
-  Let $\tau \in M_2(\Z_p)$ have discriminant $p^{2w} D$ with $D$ fundamental at $p$ of type
-  $t$. Then:
+  Let $\tau \in M_2(\mathbb{Z}_p)$ have discriminant $p^{2w} D$ with $D$ fundamental at $p$ of type $t$. Then:
   \begin{enumerate}
-    \item $h_\tau(v) \leq w$ for every vertex $v$;
-    \item if $h_\tau(v) < w$, exactly one neighbour of $v$ has height $h_\tau(v) + 1$, and
-      all others have height $h_\tau(v) - 1$;
-    \item if $h_\tau(v) = w$, exactly $0$, $1$, or $2$ neighbours of $v$ have height $w$
-      for $t = \mathsf{V}, \mathsf{E}, \mathsf{L}$ respectively, and all others have height
-      $w - 1$.
+    \item $h_\tau(v) \le w$ for every vertex $v$;
+    \item if $h_\tau(v) < w$, one neighbor of $v$ has height $h_\tau(v) + 1$, and all others have height $h_\tau(v) - 1$;
+    \item if $h_\tau(v) = w$, then $0$, $1$, or $2$ neighbors of $v$ have height $w$ according as $t = \mathsf{V}, \mathsf{E}, \mathsf{L}$, and all others have height $w - 1$.
   \end{enumerate}
 \end{theorem}
 
 \begin{proof}
   \leanok
-  Write $h = h_\tau(v)$ and let $\Delta$ be the discriminant of the primitive form of $\tau$
-  at $v$, so $p^{2h}\Delta = p^{2w} D$ by Lemma~\ref{thm-tree-dictionary-conj}(3). By
-  Proposition~\ref{thm-tree-dictionary-step} and Lemma~\ref{thm-tree-dictionary-basis}(2),
-  the neighbours $\nu_P(v)$ have height $h - 1$ outside the roots, $h + 1$ at double roots
-  with $p^2 \mid \mathrm{val}_P$, and $h$ at remaining roots.
-  (1) $h > w$ would yield $D = p^2 \cdot p^{2(h - w - 1)}\Delta$, violating
-  Lemma~\ref{thm-tree-dictionary-roots}(1).
-  (2) If $h < w$, then $\Delta = p^2 x$ with $x = p^{2(w - h - 1)} D$; parts (4), (2), (3),
-  and (5) of Lemma~\ref{thm-tree-dictionary-roots} guarantee a unique root $P_0$, which is
-  double with $p^2 \mid \mathrm{val}_{P_0}$.
-  (3) If $h = w$, then $\Delta = D$, so Lemma~\ref{thm-tree-dictionary-roots}(5) and (1)
-  preclude any height-$w+1$ neighbour, leaving Lemma~\ref{thm-tree-dictionary-roots}(6) to
-  count the roots.
+  Set $h := h_\tau(v)$ and let $\Delta$ be the discriminant of the primitive form of $\tau$ at $v$, so $p^{2h}\Delta = p^{2w} D$ by Lemma~\ref{thm-tree-dictionary-conj}(3). By Proposition~\ref{thm-tree-dictionary-step} and Lemma~\ref{thm-tree-dictionary-basis}(2), the neighbor $\nu_P(v)$ has height $h - 1$ when $P$ is not a root, $h + 1$ when $P$ is a double root with $p^2 \mid \mathrm{val}_P$, and $h$ at remaining roots. If $h > w$, then $D = p^2 \cdot p^{2(h - w - 1)}\Delta$, violating Lemma~\ref{thm-tree-dictionary-roots}(1), proving~(1). If $h < w$, then $\Delta = p^2 x$ with $x = p^{2(w - h - 1)} D$; Lemma~\ref{thm-tree-dictionary-roots}(2)--(5) yield a unique root $P_0$, which is double with $p^2 \mid \mathrm{val}_{P_0}$, proving~(2). If $h = w$, then $\Delta = D$, so Lemma~\ref{thm-tree-dictionary-roots}(1) and~(5) rule out any neighbor of height $w + 1$, and Lemma~\ref{thm-tree-dictionary-roots}(6) counts the roots, proving~(3).
 \end{proof}
 
 \begin{proposition}[Optimal embedding is height zero]\label{thm-tree-dictionary-optimal}
@@ -301,33 +177,17 @@ feed directly into the three ascent hypotheses required by the potential lemma.
   \leanok
   \uses{thm-tree-dictionary-height-def, thm-tree-dictionary-basis, thm-tree-dictionary-def}
   \begin{enumerate}
-    \item Let $g$ satisfy $\det g = d \neq 0$, let $\sigma$ be a $2 \times 2$ matrix, and
-      let $c \in \Z_p$. Then $\sigma\,g\Z_p^2 \subseteq c\,g\Z_p^2$ if and only if $cd$
-      divides every entry of $\operatorname{adj}(g)\sigma g$.
-    \item For every vertex $v$ and every matrix $\tau$, $p^{\ell(v)}$ divides both entries of
-      the first row of $\operatorname{adj}(g_v)\tau g_v$.
-    \item A non-scalar matrix $\tau$ is optimally embedded at $v$ if and only if
-      $h_\tau(v) = 0$; a scalar matrix is optimally embedded at no vertex.
+    \item Let $\det g = d \neq 0$, let $\sigma \in M_2(\mathbb{Z}_p)$, and let $c \in \mathbb{Z}_p$. Then $\sigma\,g\mathbb{Z}_p^2 \subseteq c\,g\mathbb{Z}_p^2$ if and only if $cd$ divides every entry of $\operatorname{adj}(g)\sigma g$.
+    \item For every vertex $v$ and every $\tau \in M_2(\mathbb{Z}_p)$, $p^{\ell(v)}$ divides both entries of the first row of $\operatorname{adj}(g_v)\tau g_v$.
+    \item A non-scalar matrix $\tau$ is optimally embedded at $v$ if and only if $h_\tau(v) = 0$; a scalar matrix is optimal at no vertex.
   \end{enumerate}
 \end{proposition}
 
 \begin{proof}
   \leanok
-  (1) Multiplying $\sigma g = c g M$ on the left by $\operatorname{adj}(g)$ gives
-  $\operatorname{adj}(g)\sigma g = c d M$, and conversely multiplying on the left by $g$
-  cancels $d \neq 0$.
-  (2) The first row of $\operatorname{adj}(g_v)$ is $(0, -p^{\ell(v)})$ or
-  $(p^{\ell(v)}, 0)$.
-  (3) With $n = \ell(v)$, $N = N_v$, and $\det g_v = \varepsilon p^n$ ($\varepsilon = \pm 1$),
-  part (1) says $\tau L(v) \subseteq L(v)$ iff $p^n \mid N$, and $(\tau - s)L(v) \subseteq p L(v)$
-  iff $p^{n+1} \mid (N - s\varepsilon p^n)$. Meanwhile $h_\tau(v) = 0$ says $N$ is scalar
-  modulo $p^n$ but not modulo $p^{n+1}$. If $\tau$ is optimal at $v$, then $p^n \mid N$,
-  so $N$ is scalar modulo $p^n$; if it were scalar modulo $p^{n+1}$, setting
-  $N_{00} = p^n c_0$ and $s = \varepsilon c_0$ would make $p^{n+1} \mid (N - s\varepsilon p^n)$,
-  contradiction. Conversely, if $N$ is scalar modulo $p^n$ and not modulo $p^{n+1}$, then
-  (2) ensures $p^n \mid N_{00}, N_{01}$ so $p^n \mid N$, while any $s$ with
-  $p^{n+1} \mid (N - s\varepsilon p^n)$ would force $N$ scalar modulo $p^{n+1}$. For
-  $\tau = c$, take $s = c$.
+  For~(1), multiplying $\sigma g = c g M$ on the left by $\operatorname{adj}(g)$ gives $\operatorname{adj}(g)\sigma g = cd M$, and multiplying back by $g$ cancels $d \neq 0$. For~(2), the first row of $\operatorname{adj}(g_v)$ is $(0, -p^{\ell(v)})$ or $(p^{\ell(v)}, 0)$.
+
+  For~(3), set $n := \ell(v)$, $N := N_v$, and $\det g_v = \lambda p^n$ with $\lambda = \pm 1$. By~(1), $\tau L(v) \subseteq L(v)$ holds if and only if $p^n \mid N$, and $(\tau - s)L(v) \subseteq p L(v)$ holds if and only if $p^{n+1} \mid (N - s\lambda p^n)$. Meanwhile $h_\tau(v) = 0$ states that $N$ is scalar modulo $p^n$ and not modulo $p^{n+1}$. If $\tau$ is optimal at $v$, then $p^n \mid N$, so $N$ is scalar modulo $p^n$; if $N$ were scalar modulo $p^{n+1}$, writing $N_{00} = p^n c_0$ and setting $s = \lambda c_0$ would give $p^{n+1} \mid (N - s\lambda p^n)$, contradicting optimality. Conversely, if $N$ is scalar modulo $p^n$ and not modulo $p^{n+1}$, then~(2) gives $p^n \mid N_{00}, N_{01}$ and hence $p^n \mid N$, while any $s$ with $p^{n+1} \mid (N - s\lambda p^n)$ would make $N$ scalar modulo $p^{n+1}$. For scalar $\tau = c$, taking $s = c$ rules out optimality.
 \end{proof}
 
 \begin{theorem}[The locus of a matrix]\label{thm-tree-dictionary-locus}
@@ -337,31 +197,28 @@ feed directly into the three ascent hypotheses required by the potential lemma.
   \leanok
   \uses{thm-tree-dictionary-local, thm-tree-dictionary-optimal, infra-tree-potential,
     infra-lattice-tree}
-  Let $\tau \in M_2(\Z_p)$ have discriminant $p^{2w} D$ with $D$ fundamental at $p$ of type
-  $t$, and set $A_\tau = \{v : h_\tau(v) = w\}$. Then $A_\tau$ is a locus of type $t$ in
-  $T_p$ (a vertex, an edge, or a line), and
-  $$h_\tau(v) = w - d(v, A_\tau) \qquad \text{for every vertex } v.$$
+  Let $\tau \in M_2(\mathbb{Z}_p)$ have discriminant $p^{2w} D$ with $D$ fundamental at $p$ of type $t$, and set $A_\tau := \{v : h_\tau(v) = w\}$. Then $A_\tau$ is a locus of type $t$ in $T_p$, and
+  \[
+    h_\tau(v) = w - d(v, A_\tau) \qquad \text{for every vertex } v.
+  \]
   In particular, $\tau$ is optimally embedded at $v$ if and only if $d(v, A_\tau) = w$.
 \end{theorem}
 
 \begin{proof}
   \leanok
-  Apply Theorem~\ref{infra-tree-potential} to $h_\tau$ on $T_p$ using
-  Theorem~\ref{thm-tree-dictionary-local} and Proposition~\ref{infra-lattice-tree}; the
-  final claim is Proposition~\ref{thm-tree-dictionary-optimal}(3).
+  Apply Theorem~\ref{infra-tree-potential} to $h_\tau$ on $T_p$ using Theorem~\ref{thm-tree-dictionary-local} and Proposition~\ref{infra-lattice-tree}; Proposition~\ref{thm-tree-dictionary-optimal}(3) gives the final equivalence.
 \end{proof}
 
-To determine the relative position of the loci $A_1, A_2$ of two matrices $\tau_1, \tau_2$,
-we relate the commutator $\det(\tau_1\tau_2 - \tau_2\tau_1)$ at any vertex $v$ to the
-resultant of their primitive forms $Q_1, Q_2$.
+To determine the relative position of the loci $A_1, A_2$ of two matrices $\tau_1, \tau_2$, we express $\det(\tau_1\tau_2 - \tau_2\tau_1)$ at any vertex $v$ through the resultant of their primitive forms $Q_1, Q_2$.
 
-\begin{definition}[The resultant of two forms]\label{thm-tree-dictionary-res-def}
+\begin{definition}[Resultant of two forms]\label{thm-tree-dictionary-res-def}
   \lean{QuadraticOrder.formRes}
   \leanok
   \uses{thm-tree-dictionary-height-def}
-  For binary forms $q_1 = (A_1, B_1, C_1)$ and $q_2 = (A_2, B_2, C_2)$ over a commutative
-  ring, define their \emph{resultant} by
-  $$R(q_1, q_2) = (A_1 C_2 - A_2 C_1)^2 - (A_1 B_2 - A_2 B_1)(B_1 C_2 - B_2 C_1).$$
+  For binary forms $q_1 = (A_1, B_1, C_1)$ and $q_2 = (A_2, B_2, C_2)$ over a commutative ring, their \emph{resultant} is
+  \[
+    R(q_1, q_2) := (A_1 C_2 - A_2 C_1)^2 - (A_1 B_2 - A_2 B_1)(B_1 C_2 - B_2 C_1).
+  \]
 \end{definition}
 
 \begin{lemma}[Identities for the resultant]\label{thm-tree-dictionary-res}
@@ -376,59 +233,38 @@ resultant of their primitive forms $Q_1, Q_2$.
   \leanok
   \uses{thm-tree-dictionary-res-def, thm-tree-dictionary-conj}
   \begin{enumerate}
-    \item For matrices $N_1, N_2$, $\det(N_1 N_2 - N_2 N_1) = -R(q_{N_1}, q_{N_2})$; under
-      $N_i' = \operatorname{adj}(g) N_i g$, $\det(N_1' N_2' - N_2' N_1') = (\det g)^4 \det(N_1 N_2 - N_2 N_1)$.
+    \item For matrices $N_1, N_2$, $\det(N_1 N_2 - N_2 N_1) = -R(q_{N_1}, q_{N_2})$; under $N_i' = \operatorname{adj}(g) N_i g$, $\det(N_1' N_2' - N_2' N_1') = (\det g)^4 \det(N_1 N_2 - N_2 N_1)$.
     \item $R(q_2, q_1) = R(q_1, q_2)$ and $R(\lambda q_1, \mu q_2) = \lambda^2 \mu^2 R(q_1, q_2)$.
-    \item Over $\Z_p$, for any direction $P$, $R(q_1^P, q_2^P) = R(q_1, q_2)$, where $q^P$
-      is the form $(\mathrm{val}_P, \mathrm{der}_P, \mathrm{thd}_P)$.
-    \item For any ring element $d$: $d \mid A_1, A_2 \implies d \mid R(q_1, q_2)$;
-      $d \mid A_2 \implies R(q_1, q_2) \equiv A_1 q_1(C_2, -B_2) \pmod d$;
-      $d \mid A_2, B_2 \implies R(q_1, q_2) \equiv (A_1 C_2)^2 \pmod d$; and
-      $d \mid A_1, A_2, B_1, B_2 \implies d^2 \mid R(q_1, q_2)$.
+    \item Over $\mathbb{Z}_p$, for any direction $P$, $R(q_1^P, q_2^P) = R(q_1, q_2)$, where $q^P := (\mathrm{val}_P, \mathrm{der}_P, \mathrm{thd}_P)$.
+    \item For any ring element $d$: $d \mid A_1, A_2 \implies d \mid R(q_1, q_2)$; $d \mid A_2 \implies R(q_1, q_2) \equiv A_1 q_1(C_2, -B_2) \pmod d$; $d \mid A_2, B_2 \implies R(q_1, q_2) \equiv (A_1 C_2)^2 \pmod d$; and $d \mid A_1, A_2, B_1, B_2 \implies d^2 \mid R(q_1, q_2)$.
   \end{enumerate}
 \end{lemma}
 
 \begin{proof}
   \leanok
-  Each identity holds by direct polynomial expansion: for (1),
-  $N_1' N_2' - N_2' N_1' = \det g \cdot \operatorname{adj}(g)(N_1 N_2 - N_2 N_1)g$ since
-  $g\operatorname{adj}(g) = \det g$; for (3), $P = \infty$ swaps $A_i, C_i$ and $P = \xi$
-  substitutes $(x, y) \mapsto (x, \tilde\xi x + y)$; and for (4), expand
-  $R(q_1, q_2) = A_1 q_1(C_2, -B_2) + A_2 K = (A_1 C_2)^2 + A_2 K + B_2 A_1(B_2 C_1 - B_1 C_2)$
-  with $K = A_2 C_1^2 - 2A_1 C_1 C_2 + B_1^2 C_2 - B_1 B_2 C_1$.
+  Each identity holds by polynomial expansion: in~(1), $N_1' N_2' - N_2' N_1' = \det g \cdot \operatorname{adj}(g)(N_1 N_2 - N_2 N_1)g$ since $g\operatorname{adj}(g) = \det g$; in~(3), $P = \infty$ swaps $A_i$ and $C_i$, while $P = \xi$ substitutes $(x, y) \mapsto (x, \tilde\xi x + y)$; and in~(4), expand $R(q_1, q_2) = A_1 q_1(C_2, -B_2) + A_2 K = (A_1 C_2)^2 + A_2 K + B_2 A_1(B_2 C_1 - B_1 C_2)$ with $K = A_2 C_1^2 - 2A_1 C_1 C_2 + B_1^2 C_2 - B_1 B_2 C_1$.
 \end{proof}
 
-\begin{lemma}[The resultant and the roots]\label{thm-tree-dictionary-res-roots}
+\begin{lemma}[The resultant and common roots]\label{thm-tree-dictionary-res-roots}
   \lean{QuadraticOrder.dvd_formRes_of_dvd_dirVal, QuadraticOrder.dvd_dirVal_of_dvd_formRes,
     QuadraticOrder.sq_dvd_formRes_of_dvd_dir, QuadraticOrder.not_dvd_eval_of_vertex,
     QuadraticOrder.not_dvd_formRes_of_vertex, QuadraticOrder.IsFundamentalAt.dvd_of_edge,
     QuadraticOrder.exists_dvd_dirVal_of_ne_vertex, QuadraticOrder.exists_dvd_dir_of_edge}
   \leanok
   \uses{thm-tree-dictionary-res, thm-tree-dictionary-roots}
-  Let $q_1, q_2$ be primitive forms over $\Z_p$ and $P$ a direction.
+  Let $q_1, q_2$ be primitive forms over $\mathbb{Z}_p$ and $P$ a direction.
   \begin{enumerate}
     \item If $P$ is a common root of $q_1$ and $q_2$, then $p \mid R(q_1, q_2)$.
     \item If $P$ is a double root of $q_2$ and $p \mid R(q_1, q_2)$, then $P$ is a root of $q_1$.
     \item If $P$ is a double root of both $q_1$ and $q_2$, then $p^2 \mid R(q_1, q_2)$.
-    \item If $\operatorname{disc}(q_1)$ is fundamental at $p$ of type $\mathsf{V}$ and $q_2$
-      has a root, then $p \nmid R(q_1, q_2)$.
-    \item If $\operatorname{disc}(q_1)$ is fundamental at $p$ of type $\mathsf{E}$ and
-      $p \mid R(q_1, q_2)$, then $q_1$ has a double root that is also a root of $q_2$.
+    \item If $\operatorname{disc}(q_1)$ is fundamental at $p$ of type $\mathsf{V}$ and $q_2$ has a root, then $p \nmid R(q_1, q_2)$.
+    \item If $\operatorname{disc}(q_1)$ is fundamental at $p$ of type $\mathsf{E}$ and $p \mid R(q_1, q_2)$, then $q_1$ has a double root that is also a root of $q_2$.
   \end{enumerate}
 \end{lemma}
 
 \begin{proof}
   \leanok
-  Moving $P$ to the origin via Lemma~\ref{thm-tree-dictionary-res}(3), (1) and (3) follow from
-  Lemma~\ref{thm-tree-dictionary-res}(4) with $d = p$, while (2) uses
-  $R(q_1, q_2) \equiv (\mathrm{val}_P(q_1)\,\mathrm{thd}_P(q_2))^2 \pmod p$ (since
-  primitivity makes $\mathrm{thd}_P(q_2)$ a unit). For (4), a form of fundamental
-  type-$\mathsf{V}$ discriminant has no roots modulo $p$ and hence takes unit values at all
-  primitive pairs $(x, y) \in \Z_p^2$; evaluating Lemma~\ref{thm-tree-dictionary-res}(4) at
-  a root $P$ of $q_2$ gives
-  $R(q_1, q_2) \equiv \mathrm{val}_P(q_1)\,q_1^P(\mathrm{thd}_P(q_2), -\mathrm{der}_P(q_2)) \pmod p$,
-  a product of two units. For (5), $p \mid \operatorname{disc}(q_1)$ gives a double root by
-  Lemma~\ref{thm-tree-dictionary-roots}(2), (4), and (2) above applies with $q_1, q_2$ swapped.
+  Moving $P$ to the origin via Lemma~\ref{thm-tree-dictionary-res}(3), parts~(1) and~(3) follow from Lemma~\ref{thm-tree-dictionary-res}(4) with $d = p$, while~(2) uses $R(q_1, q_2) \equiv (\mathrm{val}_P(q_1)\,\mathrm{thd}_P(q_2))^2 \pmod p$ (with $\mathrm{thd}_P(q_2)$ a unit by primitivity). For~(4), a form of fundamental type-$\mathsf{V}$ discriminant has no roots modulo $p$ and hence takes unit values on all primitive pairs $(x, y) \in \mathbb{Z}_p^2$; applying Lemma~\ref{thm-tree-dictionary-res}(4) at a root $P$ of $q_2$ gives $R(q_1, q_2) \equiv \mathrm{val}_P(q_1)\,q_1^P(\mathrm{thd}_P(q_2), -\mathrm{der}_P(q_2)) \pmod p$, a product of two units. For~(5), $p \mid \operatorname{disc}(q_1)$ supplies a double root by Lemma~\ref{thm-tree-dictionary-roots}(2), (4), and~(2) applies with $q_1$ and $q_2$ swapped.
 \end{proof}
 
 \begin{proposition}[The key identity]\label{thm-tree-dictionary-key}
@@ -437,72 +273,55 @@ resultant of their primitive forms $Q_1, Q_2$.
     QuadraticOrder.valuation_det_comm, QuadraticOrder.pow_dvd_formRes_iff}
   \leanok
   \uses{thm-tree-dictionary-res, thm-tree-dictionary-basis}
-  Let $\tau_1, \tau_2$ be non-scalar with $m = \det(\tau_1 \tau_2 - \tau_2 \tau_1)$. At a
-  vertex $v$, let $k_i$ and $Q_i$ be the content and primitive form of $\tau_i$. Then
-  $$m \cdot p^{4\ell(v)} = -p^{2(k_1 + k_2)} R(Q_1, Q_2).$$
+  Let $\tau_1, \tau_2$ be non-scalar with $m := \det(\tau_1\tau_2 - \tau_2\tau_1)$. At a vertex $v$, let $k_i$ and $Q_i$ be the content and primitive form of $\tau_i$. Then
+  \[
+    m\,p^{4\ell(v)} = -p^{2(k_1 + k_2)} R(Q_1, Q_2).
+  \]
   Whenever $m \neq 0$, we have $R(Q_1, Q_2) \neq 0$ and
-  $$v_p(m) = 2\bigl(h_{\tau_1}(v) + h_{\tau_2}(v)\bigr) + v_p\bigl(R(Q_1, Q_2)\bigr);$$
-  thus $p^j \mid R(Q_1, Q_2)$ if and only if $2(h_{\tau_1}(v) + h_{\tau_2}(v)) + j \leq v_p(m)$.
+  \[
+    v_p(m) = 2\bigl(h_{\tau_1}(v) + h_{\tau_2}(v)\bigr) + v_p\bigl(R(Q_1, Q_2)\bigr),
+  \]
+  so $p^j \mid R(Q_1, Q_2)$ if and only if $2(h_{\tau_1}(v) + h_{\tau_2}(v)) + j \le v_p(m)$.
 \end{proposition}
 
 \begin{proof}
   \leanok
-  Apply Lemma~\ref{thm-tree-dictionary-res}(1), (2) with $g = g_v$
-  ($\det g_v = \pm p^{\ell(v)}$) and recall $h_{\tau_i}(v) = k_i - \ell(v)$.
+  Apply Lemma~\ref{thm-tree-dictionary-res}(1)--(2) with $g = g_v$ ($\det g_v = \pm p^{\ell(v)}$) and substitute $h_{\tau_i}(v) = k_i - \ell(v)$.
 \end{proof}
 
-\begin{lemma}[The neighbours of a vertex of the locus]\label{thm-tree-dictionary-top}
+\begin{lemma}[Neighbors of a vertex of the locus]\label{thm-tree-dictionary-top}
   \lean{QuadraticOrder.HasForm.dvd_dir_of_height_nbr,
     QuadraticOrder.HasForm.disc_eq_of_mem_heightLocus,
     QuadraticOrder.HasForm.nbr_mem_heightLocus_iff,
     QuadraticOrder.exists_forms_of_mem_inter}
   \leanok
   \uses{thm-tree-dictionary-local, thm-tree-dictionary-locus, thm-tree-dictionary-key}
-  Let $\tau$ have discriminant $p^{2w} D$ ($D$ fundamental at $p$) and locus
-  $A_\tau = \{v : h_\tau(v) = w\}$.
+  Let $\tau$ have discriminant $p^{2w} D$ ($D$ fundamental at $p$) and locus $A_\tau = \{v : h_\tau(v) = w\}$.
   \begin{enumerate}
-    \item If $h_\tau(\nu_P(v)) = h_\tau(v) + 1$, then $P$ is a double root of the
-      primitive form of $\tau$ at $v$.
-    \item If $v \in A_\tau$ with primitive form $Q$, then $\operatorname{disc}(Q) = D$,
-      and $\nu_P(v) \in A_\tau$ iff $P$ is a root of $Q$.
-    \item For two such matrices $\tau_1, \tau_2$ with
-      $m = \det(\tau_1\tau_2 - \tau_2\tau_1) \neq 0$, at any $v \in A_1 \cap A_2$ with
-      primitive forms $Q_1, Q_2$, $p^j \mid R(Q_1, Q_2)$ iff $2(w_1 + w_2) + j \leq v_p(m)$.
+    \item If $h_\tau(\nu_P(v)) = h_\tau(v) + 1$, then $P$ is a double root of the primitive form of $\tau$ at $v$.
+    \item If $v \in A_\tau$ with primitive form $Q$, then $\operatorname{disc}(Q) = D$, and $\nu_P(v) \in A_\tau$ if and only if $P$ is a root of $Q$.
+    \item For two such matrices $\tau_1, \tau_2$ with $m = \det(\tau_1\tau_2 - \tau_2\tau_1) \neq 0$, at any $v \in A_1 \cap A_2$ with primitive forms $Q_1, Q_2$, we have $p^j \mid R(Q_1, Q_2)$ if and only if $2(w_1 + w_2) + j \le v_p(m)$.
   \end{enumerate}
 \end{lemma}
 
 \begin{proof}
   \leanok
-  Parts (1) and (2) read directly off Proposition~\ref{thm-tree-dictionary-step} and
-  Theorem~\ref{thm-tree-dictionary-local}(3); part (3) sets $h_{\tau_i}(v) = w_i$ in
-  Proposition~\ref{thm-tree-dictionary-key}.
+  Parts~(1) and~(2) follow from Proposition~\ref{thm-tree-dictionary-step} and Theorem~\ref{thm-tree-dictionary-local}(3); part~(3) sets $h_{\tau_i}(v) = w_i$ in Proposition~\ref{thm-tree-dictionary-key}.
 \end{proof}
 
 \begin{proposition}[Disjoint loci]\label{thm-tree-dictionary-disjoint}
   \lean{QuadraticOrder.position_of_disjoint}
   \leanok
   \uses{thm-tree-dictionary-top, thm-tree-dictionary-res-roots, infra-tree}
-  Let $\tau_i$ ($i = 1, 2$) have discriminant $p^{2 w_i} D_i$ ($D_i$ fundamental at $p$)
-  and locus $A_i = \{v : h_{\tau_i}(v) = w_i\}$, and put
-  $m = \det(\tau_1\tau_2 - \tau_2\tau_1) \neq 0$, $\mu = v_p(m)$. If
-  $A_1 \cap A_2 = \emptyset$, then $\mu$ is even, $\mu < 2(w_1 + w_2)$, and the minimum
-  distance between $A_1$ and $A_2$ is $w_1 + w_2 - \mu/2$.
+  Let $\tau_i$ ($i = 1, 2$) have discriminant $p^{2w_i} D_i$ ($D_i$ fundamental at $p$) and locus $A_i = \{v : h_{\tau_i}(v) = w_i\}$, and put $m := \det(\tau_1\tau_2 - \tau_2\tau_1) \neq 0$, $\mu := v_p(m)$. If $A_1 \cap A_2 = \emptyset$, then $\mu$ is even, $\mu < 2(w_1 + w_2)$, and the minimum distance between $A_1$ and $A_2$ is $w_1 + w_2 - \mu/2$.
 \end{proposition}
 
 \begin{proof}
   \leanok
-  Pick closest vertices $a_i \in A_i$ at distance $\beta = d(a_1, a_2) \geq 1$, let
-  $u = \nu_P(a_1)$ be the neighbour of $a_1$ towards $a_2$, and let $Q_1, Q_2$ be the
-  primitive forms at $a_1$. Since $d(a_1, A_2) = \beta$ and $d(u, A_2) = \beta - 1$,
-  Theorem~\ref{thm-tree-dictionary-locus} gives $h_{\tau_2}(u) = h_{\tau_2}(a_1) + 1$, so $P$
-  is a double root of $Q_2$ by Lemma~\ref{thm-tree-dictionary-top}(1). Meanwhile
-  $u \notin A_1$ (as $d(u, a_2) < \beta$), so $P$ is not a root of $Q_1$ by
-  Lemma~\ref{thm-tree-dictionary-top}(2). By Lemma~\ref{thm-tree-dictionary-res-roots}(2),
-  $p \nmid R(Q_1, Q_2)$, and Proposition~\ref{thm-tree-dictionary-key} at $a_1$ yields
-  $\mu = 2(w_1 + w_2 - \beta)$.
+  Choose closest vertices $a_i \in A_i$ at distance $\beta = d(a_1, a_2) \ge 1$, let $u = \nu_P(a_1)$ be the neighbor of $a_1$ toward $a_2$, and let $Q_1, Q_2$ be the primitive forms at $a_1$. Since $d(a_1, A_2) = \beta$ and $d(u, A_2) = \beta - 1$, Theorem~\ref{thm-tree-dictionary-locus} gives $h_{\tau_2}(u) = h_{\tau_2}(a_1) + 1$, making $P$ a double root of $Q_2$ by Lemma~\ref{thm-tree-dictionary-top}(1). Since $d(u, a_2) < \beta$, we have $u \notin A_1$, so $P$ is not a root of $Q_1$ by Lemma~\ref{thm-tree-dictionary-top}(2). Lemma~\ref{thm-tree-dictionary-res-roots}(2) therefore gives $p \nmid R(Q_1, Q_2)$, and Proposition~\ref{thm-tree-dictionary-key} at $a_1$ yields $\mu = 2(w_1 + w_2 - \beta)$.
 \end{proof}
 
-\begin{proposition}[Loci with a common vertex]\label{thm-tree-dictionary-meet}
+\begin{proposition}[Loci sharing a vertex]\label{thm-tree-dictionary-meet}
   \lean{QuadraticOrder.two_mul_le_valuation_of_mem_inter,
     QuadraticOrder.inter_eq_singleton_of_valuation_eq,
     QuadraticOrder.false_of_vertex_of_ne_vertex,
@@ -512,110 +331,60 @@ resultant of their primitive forms $Q_1, Q_2$.
   \leanok
   \uses{thm-tree-dictionary-top, thm-tree-dictionary-res-roots, thm-tree-count-locus-facts,
     infra-tree-convex}
-  In the setting of Proposition~\ref{thm-tree-dictionary-disjoint}, let $D_i$ have type
-  $t_i$, suppose $v \in A_1 \cap A_2$, and put $n = \mu - 2(w_1 + w_2)$. Then:
+  In the setting of Proposition~\ref{thm-tree-dictionary-disjoint}, let $D_i$ have type $t_i$, suppose $v \in A_1 \cap A_2$, and put $n := \mu - 2(w_1 + w_2)$. Then:
   \begin{enumerate}
-    \item $n \geq 0$, and $A_1 \cap A_2 = \{v\}$ when $n = 0$;
+    \item $n \ge 0$, and $A_1 \cap A_2 = \{v\}$ when $n = 0$;
     \item if $n > 0$ and $t_1 = \mathsf{V}$, then $t_2 = \mathsf{V}$;
     \item if $n > 0$ and $t_1 = \mathsf{E}$, then $A_1 \subseteq A_2$;
-    \item if $n > 0$ and $t_1 = t_2 = \mathsf{E}$, then $n \geq 2$.
+    \item if $n > 0$ and $t_1 = t_2 = \mathsf{E}$, then $n \ge 2$.
   \end{enumerate}
 \end{proposition}
 
 \begin{proof}
   \leanok
-  Let $Q_1, Q_2$ be the primitive forms at $v$, so $n = v_p(R(Q_1, Q_2)) \geq 0$ by
-  Lemma~\ref{thm-tree-dictionary-top}(3).
-  (1) Any second point $v' \in A_1 \cap A_2$ puts the neighbour $\nu_P(v)$ towards $v'$ in
-  both loci by convexity, making $P$ a common root and forcing $p \mid R(Q_1, Q_2)$ by
-  Lemma~\ref{thm-tree-dictionary-res-roots}(1).
-  (2) Follows from Lemma~\ref{thm-tree-dictionary-res-roots}(4) and
-  Lemma~\ref{thm-tree-dictionary-roots}(6).
-  (3) By Lemma~\ref{thm-tree-dictionary-res-roots}(5), $Q_1$ has a double root $P$ that is
-  also a root of $Q_2$, so $\nu_P(v) \in A_1 \cap A_2$, covering all two vertices of $A_1$.
-  (4) The root $P$ is also double for $Q_2$, so $p^2 \mid R(Q_1, Q_2)$ by
-  Lemma~\ref{thm-tree-dictionary-res-roots}(3).
+  Let $Q_1, Q_2$ be the primitive forms at $v$, so $n = v_p(R(Q_1, Q_2)) \ge 0$ by Lemma~\ref{thm-tree-dictionary-top}(3). For~(1), any second vertex $v' \in A_1 \cap A_2$ puts the neighbor $\nu_P(v)$ toward $v'$ in both loci by convexity, making $P$ a common root and forcing $p \mid R(Q_1, Q_2)$ by Lemma~\ref{thm-tree-dictionary-res-roots}(1). Part~(2) follows from Lemma~\ref{thm-tree-dictionary-res-roots}(4) and Lemma~\ref{thm-tree-dictionary-roots}(6). For~(3), Lemma~\ref{thm-tree-dictionary-res-roots}(5) gives a double root $P$ of $Q_1$ that is also a root of $Q_2$, placing both vertices of $A_1$ in $A_2$. For~(4), $P$ is double for both $Q_1$ and $Q_2$, so $p^2 \mid R(Q_1, Q_2)$ by Lemma~\ref{thm-tree-dictionary-res-roots}(3).
 \end{proof}
 
-\begin{proposition}[Two lines that meet]\label{thm-tree-dictionary-lines}
+\begin{proposition}[Two intersecting lines]\label{thm-tree-dictionary-lines}
   \lean{QuadraticOrder.ncard_heightLocus_inter_of_line_line}
   \leanok
   \uses{thm-tree-dictionary-locus, thm-tree-dictionary-conj, thm-tree-dictionary-basis,
     thm-tree-dictionary-roots, infra-tree-potential-fill}
-  Let $\tau_1, \tau_2 \in M_2(\Z_p)$ have discriminants $p^{2 w_i} D_i$ with $D_i$
-  fundamental at $p$ of type $\mathsf{L}$, put $m = \det(\tau_1\tau_2 - \tau_2\tau_1) \neq 0$,
-  and let $A_i = \{v : h_{\tau_i}(v) = w_i\}$. Whenever $A_1 \cap A_2 \neq \emptyset$,
-  we have $v_p(m) \geq 2(w_1 + w_2)$ and
-  \[ \#(A_1 \cap A_2) = v_p(m) - 2(w_1 + w_2) + 1. \]
+  Let $\tau_1, \tau_2 \in M_2(\mathbb{Z}_p)$ have discriminants $p^{2w_i} D_i$ with $D_i$ fundamental at $p$ of type $\mathsf{L}$, put $m := \det(\tau_1\tau_2 - \tau_2\tau_1) \neq 0$, and let $A_i = \{v : h_{\tau_i}(v) = w_i\}$. Whenever $A_1 \cap A_2 \neq \emptyset$, we have $v_p(m) \ge 2(w_1 + w_2)$ and
+  \[
+    \#(A_1 \cap A_2) = v_p(m) - 2(w_1 + w_2) + 1.
+  \]
 \end{proposition}
 
 \begin{proof}
   \leanok
-  Set $S = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ and
-  $\Delta_j = \begin{pmatrix} p^j & 0 \\ 0 & 1 \end{pmatrix}$ ($j \geq 0$), so
-  $\Delta_{j+1} = \Delta_j E_\infty$. Call $G$ a \emph{basis at $u$ of exponent $n$} if
-  $G = p^e g_u U$ with $U$ unimodular and $n = \ell(u) + 2e$. By
-  Lemma~\ref{thm-tree-dictionary-basis}(4) and Lemma~\ref{thm-tree-dictionary-conj}(2), any
-  such $G$ determines a ray $r_0 = u, r_1, r_2, \dots$ ($r_j \sim r_{j+1}$) with
-  $G\Delta_j$ a basis at $r_j$ of exponent $n + j$; if $\operatorname{adj}(G)\tau G$ has
-  form $p^c(A, B, C)$ with $(A, B, C)$ primitive, then $\operatorname{adj}(G\Delta_j)\tau G\Delta_j$
-  has form $p^c(p^{2j}A, p^j B, C)$ and $\operatorname{adj}(GS)\tau GS$ has form
-  $p^c(C, B, A)$. Consequently: (1) if $p \nmid B^2 - 4AC$ and $i = \min(j, v_p(C))$, then
-  $h_\tau(r_j) = c - n - (j - i)$; (2) if $A = B = 0$, $h_\tau(r_j) = c - n - j$; and
-  (3) if $B = C = 0$, $h_\tau(r_j) = c - n + j$.
+  Set $S := \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ and $\Delta_j := \begin{pmatrix} p^j & 0 \\ 0 & 1 \end{pmatrix}$ ($j \ge 0$), so $\Delta_{j+1} = \Delta_j E_\infty$. Call $G$ a \emph{basis at $u$ of exponent $n$} if $G = p^e g_u U$ with $U$ unimodular and $n = \ell(u) + 2e$. By Lemma~\ref{thm-tree-dictionary-basis}(4) and Lemma~\ref{thm-tree-dictionary-conj}(2), any such $G$ generates a ray $r_0 = u, r_1, r_2, \dots$ ($r_j \sim r_{j+1}$) with $G\Delta_j$ a basis at $r_j$ of exponent $n + j$; if $\operatorname{adj}(G)\tau G$ has form $p^c(A, B, C)$ with $(A, B, C)$ primitive, then $\operatorname{adj}(G\Delta_j)\tau G\Delta_j$ has form $p^c(p^{2j}A, p^j B, C)$ and $\operatorname{adj}(GS)\tau GS$ has form $p^c(C, B, A)$. It follows that: (1)~if $p \nmid B^2 - 4AC$ and $i = \min(j, v_p(C))$, then $h_\tau(r_j) = c - n - (j - i)$; (2)~if $A = B = 0$, $h_\tau(r_j) = c - n - j$; and (3)~if $B = C = 0$, $h_\tau(r_j) = c - n + j$.
 
-  Next, at $v \in A_1 \cap A_2$ of level $n$, the matrix $N_1 = \operatorname{adj}(g_v)\tau_1 g_v$
-  has content $c_1 = n + w_1$ and discriminant $p^{2c_1}D_1$ of type $\mathsf{L}$. Its
-  primitive form has two simple roots modulo $p$ (Lemma~\ref{thm-tree-dictionary-roots}(6)),
-  which lift by Hensel's lemma to null vectors $z_1, z_2$ in $\Z_p^2$ forming a unimodular
-  matrix $\kappa$ such that $\operatorname{adj}(\kappa) N_1 \kappa$ has form
-  $p^{c_1}(0, \beta, 0)$ with $\beta$ a unit. Putting $G = g_v \kappa$,
-  $M_i = \operatorname{adj}(G)\tau_i G$, and $p^{c_2}(A, B, C)$ ($c_2 = n + w_2$) for the
-  form of $M_2$, expanding $\det(M_1 M_2 - M_2 M_1)$ gives
-  $(\det\kappa)^4 m = -p^{2(w_1 + w_2)}\beta^2 A C$, so $A, C \neq 0$ and
-  $v_p(m) = 2(w_1 + w_2) + v_p(A) + v_p(C)$.
+  At $v \in A_1 \cap A_2$ of level $n$, the matrix $N_1 = \operatorname{adj}(g_v)\tau_1 g_v$ has content $c_1 = n + w_1$ and discriminant $p^{2c_1} D_1$ of type $\mathsf{L}$. Its primitive form has two simple roots modulo $p$ (Lemma~\ref{thm-tree-dictionary-roots}(6)), which lift by Hensel's lemma to null vectors $z_1, z_2 \in \mathbb{Z}_p^2$ forming a unimodular matrix $\kappa$ such that $\operatorname{adj}(\kappa) N_1 \kappa$ has form $p^{c_1}(0, \beta, 0)$ with $\beta \in \mathbb{Z}_p^\times$. Put $G := g_v \kappa$, $M_i := \operatorname{adj}(G)\tau_i G$, and write $p^{c_2}(A, B, C)$ ($c_2 = n + w_2$) for the form of $M_2$. Expanding $\det(M_1 M_2 - M_2 M_1)$ gives $(\det\kappa)^4 m = -p^{2(w_1 + w_2)}\beta^2 A C$, so $A, C \neq 0$ and $v_p(m) = 2(w_1 + w_2) + v_p(A) + v_p(C)$.
 
-  Finally, joining a ray $(r_j)$ for $G$ and a ray $(r'_j)$ for $GS$ as $z_j = r_j$ and
-  $z_{-j} = r'_j$ ($j \geq 0$) traces a walk in $A_1$ (by (1) above since
-  $\tau_1$ has form $p^{c_1}(0, \beta, 0)$ in both $G$ and $GS$), whose vertices are pairwise
-  distinct because the test matrix $\sigma = G \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \operatorname{adj}(G)$
-  has $h_\sigma(z_j) = n - j$ by (2) and (3). Thus $A_1 = \{z_j : j \in \Z\}$ by
-  Lemma~\ref{infra-tree-potential-fill}. Evaluating (1) for $\tau_2$ in $G$ and $GS$ shows
-  $z_j \in A_2$ iff $-v_p(A) \leq j \leq v_p(C)$, giving
-  $\#(A_1 \cap A_2) = v_p(A) + v_p(C) + 1 = v_p(m) - 2(w_1 + w_2) + 1$.
+  Join a ray $(r_j)$ for $G$ and a ray $(r'_j)$ for $GS$ as $z_j = r_j$ and $z_{-j} = r'_j$ ($j \ge 0$). By~(1), every $z_j$ lies in $A_1$, and the vertices $z_j$ are pairwise distinct because the test matrix $\sigma := G \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \operatorname{adj}(G)$ has $h_\sigma(z_j) = n - j$ by~(2) and~(3). Lemma~\ref{infra-tree-potential-fill} therefore yields $A_1 = \{z_j : j \in \mathbb{Z}\}$. Applying~(1) to $\tau_2$ in $G$ and $GS$ shows $z_j \in A_2 \iff -v_p(A) \le j \le v_p(C)$, giving $\#(A_1 \cap A_2) = v_p(A) + v_p(C) + 1 = v_p(m) - 2(w_1 + w_2) + 1$.
 \end{proof}
 
-\begin{theorem}[The position of the two loci]\label{thm-tree-dictionary-position}
+\begin{theorem}[Relative position of the two loci]\label{thm-tree-dictionary-position}
   \lean{QuadraticOrder.inPosition_heightLocus}
   \leanok
   \uses{thm-tree-dictionary-disjoint, thm-tree-dictionary-meet, thm-tree-count-locus,
     thm-tree-dictionary-locus}
-  Let $\tau_i$ ($i = 1, 2$) have discriminant $p^{2 w_i} D_i$ ($D_i$ fundamental at $p$ of
-  type $t_i$), loci $A_i = \{v : h_{\tau_i}(v) = w_i\}$, and
-  $m = \det(\tau_1\tau_2 - \tau_2\tau_1) \neq 0$, $\mu = v_p(m)$. Assuming that two
-  intersecting lines ($t_1 = t_2 = \mathsf{L}$) share $\mu - 2(w_1 + w_2) + 1$ vertices,
-  $A_1$ and $A_2$ stand in the position prescribed by $\mu$ (Definition~\ref{thm-tree-count-locus}).
+  Let $\tau_i$ ($i = 1, 2$) have discriminant $p^{2w_i} D_i$ ($D_i$ fundamental at $p$ of type $t_i$), loci $A_i = \{v : h_{\tau_i}(v) = w_i\}$, and $m = \det(\tau_1\tau_2 - \tau_2\tau_1) \neq 0$, $\mu = v_p(m)$. Assuming that two intersecting lines ($t_1 = t_2 = \mathsf{L}$) share $\mu - 2(w_1 + w_2) + 1$ vertices, $A_1$ and $A_2$ stand in the position prescribed by $\mu$ (Definition~\ref{thm-tree-count-locus}).
 \end{theorem}
 
 \begin{proof}
   \leanok
-  Set $n = \mu - 2(w_1 + w_2)$. Proposition~\ref{thm-tree-dictionary-meet}(1) and
-  Proposition~\ref{thm-tree-dictionary-disjoint} handle $n < 0$ and $n = 0$. When $n > 0$,
-  $A_1 \cap A_2 \neq \emptyset$, and Proposition~\ref{thm-tree-dictionary-meet}(2)--(4)
-  together with the $\mathsf{L}/\mathsf{L}$ hypothesis cover every type pair.
+  Put $n := \mu - 2(w_1 + w_2)$. Propositions~\ref{thm-tree-dictionary-meet}(1) and~\ref{thm-tree-dictionary-disjoint} cover $n < 0$ and $n = 0$. When $n > 0$, we have $A_1 \cap A_2 \neq \emptyset$, and Proposition~\ref{thm-tree-dictionary-meet}(2)--(4) together with the $\mathsf{L}/\mathsf{L}$ overlap count cover every pair of types.
 \end{proof}
 
-\begin{theorem}[The dictionary, and the count]\label{thm-tree-dictionary-final}
+\begin{theorem}[The tree dictionary and common optimal count]\label{thm-tree-dictionary-final}
   \lean{QuadraticOrder.inPosition_heightLocus_valuation, QuadraticOrder.treeDictionary,
     QuadraticOrder.ncard_setOf_isOptimalAt_eq_localFactor}
   \leanok
   \uses{thm-tree-dictionary-position, thm-tree-dictionary-lines, thm-tree-dictionary-locus,
     thm-tree-dictionary-count}
-  Let $p$ be prime, let $\tau_1, \tau_2 \in M_2(\Z_p)$ have discriminants $p^{2 w_i} D_i$
-  with $D_i$ fundamental at $p$ of type $t_i$, and assume
-  $m := \det(\tau_1\tau_2 - \tau_2\tau_1) \neq 0$. Then $A_i = \{v : h_{\tau_i}(v) = w_i\}$
-  are loci of types $t_1, t_2$, $\tau_i$ is optimally embedded at $v$ iff $d(v, A_i) = w_i$,
-  $A_1$ and $A_2$ are in the position prescribed by $v_p(m)$, and consequently
+  Let $p$ be prime, let $\tau_1, \tau_2 \in M_2(\mathbb{Z}_p)$ have discriminants $p^{2w_i} D_i$ with $D_i$ fundamental at $p$ of type $t_i$, and assume $m := \det(\tau_1\tau_2 - \tau_2\tau_1) \neq 0$. Then $A_i = \{v : h_{\tau_i}(v) = w_i\}$ are loci of types $t_1, t_2$, $\tau_i$ is optimally embedded at $v$ if and only if $d(v, A_i) = w_i$, $A_1$ and $A_2$ stand in the position prescribed by $v_p(m)$, and
   \[
     \#\{v \in T_p : \tau_1 \text{ and } \tau_2 \text{ are optimally embedded at } v\}
     = N_p(t_1, w_1;\, t_2, w_2;\, v_p(m)).
@@ -624,14 +393,10 @@ resultant of their primitive forms $Q_1, Q_2$.
 
 \begin{proof}
   \leanok
-  Combine Theorem~\ref{thm-tree-dictionary-locus}, Proposition~\ref{thm-tree-dictionary-lines},
-  Theorem~\ref{thm-tree-dictionary-position}, and Theorem~\ref{thm-tree-dictionary-count}.
+  Combine Theorem~\ref{thm-tree-dictionary-locus}, Proposition~\ref{thm-tree-dictionary-lines}, Theorem~\ref{thm-tree-dictionary-position}, and Theorem~\ref{thm-tree-dictionary-count}.
 \end{proof}
 
-In global arithmetic, a pair of embeddings is specified not directly by a commutator
-determinant, but by the two discriminants $d_1, d_2$ and trace invariant $x$, with
-$m = (d_1 d_2 - x^2)/4$. The final corollary translates Theorem~\ref{thm-tree-dictionary-final}
-into these integer invariants.
+In global arithmetic, a pair of embeddings is specified by its discriminants $d_1, d_2$ and trace invariant $x$, with $m = (d_1 d_2 - x^2)/4$. The next corollary translates Theorem~\ref{thm-tree-dictionary-final} into these integer invariants.
 
 \begin{corollary}[The count in terms of $(d_1, d_2, x)$]\label{thm-tree-dictionary-invariants}
   \lean{QuadraticOrder.pairInvariant, QuadraticOrder.pairInvariant_comm,
@@ -650,41 +415,18 @@ into these integer invariants.
   \leanok
   \uses{thm-tree-dictionary-final, thm-tree-dictionary-res, thm-tree-dictionary-def,
     notation}
-  For $2 \times 2$ matrices $\tau_1, \tau_2$ over a commutative ring, put
-  $x(\tau_1, \tau_2) = 2\operatorname{tr}(\tau_1 \tau_2) - \operatorname{tr}\tau_1 \operatorname{tr}\tau_2$
-  and $\operatorname{disc} \tau = (\operatorname{tr}\tau)^2 - 4\det \tau$.
+  For $2 \times 2$ matrices $\tau_1, \tau_2$ over a commutative ring, define $x(\tau_1, \tau_2) := 2\operatorname{tr}(\tau_1\tau_2) - \operatorname{tr}\tau_1 \operatorname{tr}\tau_2$ and $\operatorname{disc}\tau := (\operatorname{tr}\tau)^2 - 4\det\tau$.
   \begin{enumerate}
-    \item Writing $e_i = 2\tau_i - \operatorname{tr}\tau_i$, we have
-      $e_i^2 = \operatorname{disc}\tau_i$, $e_1 e_2 + e_2 e_1 = 2 x(\tau_1, \tau_2)$, and
-      \[ 4\det(\tau_1\tau_2 - \tau_2\tau_1)
-        = \operatorname{disc}\tau_1\,\operatorname{disc}\tau_2 - x(\tau_1, \tau_2)^2. \]
-    \item Call an integer $D$ \emph{of type} $\mathsf{V}$, $\mathsf{L}$, or $\mathsf{E}$
-      \emph{at $p$} if, for odd $p$, $\legendre{D}{p} = -1$, $\legendre{D}{p} = 1$, or
-      $p \mid D$ with $p^2 \nmid D$; and for $p = 2$, $D \equiv 5 \pmod 8$, $D \equiv 1 \pmod 8$,
-      or $D \equiv 8, 12 \pmod{16}$. Then $D$ is fundamental at $p$ of type $t$ in $\Z_p$
-      (Definition~\ref{thm-tree-dictionary-def}) iff it has type $t$ at $p$; in terms of
-      $\chi_p(D)$ from Definition~\ref{notation}, types $\mathsf{V}$ and $\mathsf{L}$ are
-      $\chi_p(D) = -1$ and $1$, and an integer having a type at $p$ has type $\mathsf{E}$
-      iff $\chi_p(D) = 0$. Every fundamental discriminant has a type at every prime.
-    \item Let $d_1, d_2, x, m \in \Z$ satisfy $4m = d_1 d_2 - x^2$ with $m \neq 0$, write
-      $d_i = p^{2 w_i} D_i$ with $D_i$ of type $t_i$ at $p$, and let
-      $\tau_1, \tau_2 \in M_2(\Z_p)$ have $\operatorname{disc}\tau_i = d_i$ and
-      $x(\tau_1, \tau_2) = x$. Then $\det(\tau_1\tau_2 - \tau_2\tau_1) = m$, and the
-      number of common optimal vertices in $T_p$ is $N_p(t_1, w_1;\, t_2, w_2;\, v_p(m))$.
+    \item Putting $e_i := 2\tau_i - \operatorname{tr}\tau_i$, we have $e_i^2 = \operatorname{disc}\tau_i$, $e_1 e_2 + e_2 e_1 = 2x(\tau_1, \tau_2)$, and
+      \[
+        4\det(\tau_1\tau_2 - \tau_2\tau_1) = \operatorname{disc}\tau_1\,\operatorname{disc}\tau_2 - x(\tau_1, \tau_2)^2.
+      \]
+    \item Call an integer $D$ \emph{of type} $\mathsf{V}$, $\mathsf{L}$, or $\mathsf{E}$ \emph{at $p$} if, for odd $p$, $\legendre{D}{p} = -1$, $\legendre{D}{p} = 1$, or $p \mid D$ with $p^2 \nmid D$; and for $p = 2$, $D \equiv 5 \pmod 8$, $D \equiv 1 \pmod 8$, or $D \equiv 8, 12 \pmod{16}$. Then $D$ is fundamental at $p$ of type $t$ in $\mathbb{Z}_p$ (Definition~\ref{thm-tree-dictionary-def}) if and only if $D$ has type $t$ at $p$; in terms of $\chi_p(D)$ from Definition~\ref{notation}, types $\mathsf{V}$, $\mathsf{L}$, and $\mathsf{E}$ correspond to $\chi_p(D) = -1, 1, 0$. Every fundamental discriminant has a type at every prime.
+    \item Let $d_1, d_2, x, m \in \mathbb{Z}$ satisfy $4m = d_1 d_2 - x^2$ with $m \neq 0$, write $d_i = p^{2w_i} D_i$ with $D_i$ of type $t_i$ at $p$, and let $\tau_1, \tau_2 \in M_2(\mathbb{Z}_p)$ have $\operatorname{disc}\tau_i = d_i$ and $x(\tau_1, \tau_2) = x$. Then $\det(\tau_1\tau_2 - \tau_2\tau_1) = m$, and the number of common optimal vertices in $T_p$ equals $N_p(t_1, w_1;\, t_2, w_2;\, v_p(m))$.
   \end{enumerate}
 \end{corollary}
 
 \begin{proof}
   \leanok
-  (1) Cayley--Hamilton yields $e_i^2 = \operatorname{disc}\tau_i$; two trace-zero matrices
-  satisfy $ab + ba = \operatorname{tr}(ab)$, giving $e_1 e_2 + e_2 e_1 = 2x(\tau_1, \tau_2)$;
-  and expanding both sides of $-4R(q_1, q_2) = \operatorname{disc}\tau_1 \operatorname{disc}\tau_2 - x(\tau_1, \tau_2)^2$
-  matches Lemma~\ref{thm-tree-dictionary-res}(1).
-  (2) Divisibility of integers by $p^n$ agrees in $\Z$ and $\Z_p$, translating the
-  congruences and Legendre conditions directly into $\chi_p(D)$, while squarefreeness of
-  odd fundamental discriminants (and the mod-$4$/mod-$16$ cases at $p = 2$) guarantees a
-  valid type at every prime.
-  (3) Cancelling $4$ in $\Z_p$ gives $\det(\tau_1\tau_2 - \tau_2\tau_1) = m \neq 0$ with
-  valuation equal to the $p$-adic valuation of the integer $m$, so (2) and
-  Theorem~\ref{thm-tree-dictionary-final} apply.
+  For~(1), Cayley--Hamilton gives $e_i^2 = \operatorname{disc}\tau_i$; two trace-zero matrices satisfy $ab + ba = \operatorname{tr}(ab)$, giving $e_1 e_2 + e_2 e_1 = 2x(\tau_1, \tau_2)$; and expanding $-4R(q_1, q_2) = \operatorname{disc}\tau_1 \operatorname{disc}\tau_2 - x(\tau_1, \tau_2)^2$ matches Lemma~\ref{thm-tree-dictionary-res}(1). For~(2), divisibility of integers by $p^n$ agrees in $\mathbb{Z}$ and $\mathbb{Z}_p$, matching the local types with $\chi_p(D)$, and fundamentality of $D$ guarantees a type at every prime. For~(3), cancelling $4$ in $\mathbb{Z}_p$ gives $\det(\tau_1\tau_2 - \tau_2\tau_1) = m \neq 0$ with $p$-adic valuation $v_p(m)$, so~(2) and Theorem~\ref{thm-tree-dictionary-final} apply.
 \end{proof}

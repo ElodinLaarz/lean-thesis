@@ -4,7 +4,7 @@
 
 Corollary (integer invariants) of `proofs/thm-tree-dictionary.md` expresses the count of
 common optimal vertices of two matrices over $\mathbb{Z}_p$ once their discriminants are
-factored as $d_i = p^{2w_i}D_i$. Here we extract $w_p(d)$ and the local type $t_p(d)$
+factored as $d_i = p^{2w_i}D_i$. We extract $w_p(d)$ and the local type $t_p(d)$
 directly from any nonzero discriminant $d \equiv 0, 1 \pmod 4$, prove the arithmetic
 properties of the explicit Hilbert symbol formula, verify that the single Hilbert condition
 in Theorem F implies the remaining three conditions of a supersingular index, and derive
@@ -50,8 +50,8 @@ For nonzero integers $a = p^\alpha u$ and $b = p^\beta v$ with $p \nmid uv$, rec
 explicit formulas for $(a, b)_p$:
 $$(a, b)_p := (-1)^{\alpha\beta(p-1)/2}\Bigl(\frac{u}{p}\Bigr)^{\beta}\Bigl(\frac{v}{p}\Bigr)^{\alpha}
   \quad (p \text{ odd}), \qquad
-  (a, b)_2 := (-1)^{\varepsilon(u)\varepsilon(v) + \alpha\,\omega(v) + \beta\,\omega(u)},$$
-with $\varepsilon(u) = (u - 1)/2$ and $\omega(u) = (u^2 - 1)/8$.
+  (a, b)_2 := (-1)^{\epsilon(u)\epsilon(v) + \alpha\,\omega(v) + \beta\,\omega(u)},$$
+with $\epsilon(u) = (u - 1)/2$ and $\omega(u) = (u^2 - 1)/8$.
 
 > **Proposition 4 (algebraic properties of the Hilbert symbol formula).** For nonzero
 > integers $a, b, c$:
@@ -61,8 +61,9 @@ with $\varepsilon(u) = (u - 1)/2$ and $\omega(u) = (u^2 - 1)/8$.
 > 3. $(a, b)_p = 1$ whenever $p$ is odd and $p \nmid ab$.
 
 **Theorem F and its cited inputs.** Let $d_1, d_2 < 0$ be discriminants of imaginary
-quadratic orders and $\ell$ a prime. Set $s_i = w_\ell(d_i)$,
-$\tilde d_i = d_i \ell^{-2s_i}$, and $\delta_i = [t_\ell(d_i) = \mathsf{E}]$. Let
+quadratic orders and $\ell$ a prime. Write $W(d) := \#\mathcal{O}_d^\times$ for the unit
+count, and set $s_i = w_\ell(d_i)$, $\tilde d_i = d_i \ell^{-2s_i}$, and
+$\delta_i = [t_\ell(d_i) = \mathsf{E}]$. Let
 $\tilde X$ be the finite set of integers $\tilde x$ with $\tilde x^2 < \tilde d_1 \tilde d_2$
 and $\tilde x \equiv \tilde d_1 \tilde d_2 \pmod 2$; for $\tilde x \in \tilde X$, set
 $\tilde m = (\tilde d_1 \tilde d_2 - \tilde x^2)/4$, $x = \ell^{s_1 + s_2}\tilde x$, and
@@ -91,7 +92,7 @@ terms in Theorem F of `proofs/q-3-0-1.md`, and $N_p(m_x)$ for the factor of Defi
 > $$\nu = H + \sum_{\tilde x}
 >   I_\ell\bigl(\delta_1, s_1;\, \delta_2, s_2;\, v_\ell(\tilde m)\bigr)
 >   \prod_{p \mid \tilde m,\ p \neq \ell} N_p(m),$$
-> summed over supersingular indices $\tilde x$, and $W_1 W_2\,\nu$ is a natural number.
+> summed over supersingular indices $\tilde x$, and $W(d_1) W(d_2)\,\nu$ is a natural number.
 >
 > **Proposition 6 (the index condition).** Let $d_1, d_2 \neq 0$ satisfy
 > $d_i \equiv 0, 1 \pmod 4$, let $\ell$ be prime, and let $\tilde x \in \tilde X$ with
@@ -120,24 +121,23 @@ terms in Theorem F of `proofs/q-3-0-1.md`, and $N_p(m_x)$ for the factor of Defi
 
 ## Role in the development
 
-Theorem 5 is how Theorem F enters the formal library: because singular moduli and class
-polynomials are absent from Lean, the geometric assertions of Part 7 in `proofs/q-3-0-1.md`
-(which identify $\nu = v_\ell(J(d_1, d_2)^{8/(W_1 W_2)})$, maximal-order counts $n(\tilde x)$,
-and quasi-canonical intersection numbers $\iota(\tilde x)$) are captured in `(F1)`–`(F4)`,
-and Theorem 5 verifies all remaining arithmetic connecting them to `valuationFormulaRat`.
-Propositions 1, 3, and 4 and Theorem 2 handle the prime-by-prime data and the scaling
-between $(\tilde d_1, \tilde d_2, \tilde x)$ and $(d_1, d_2, x)$, while Proposition 6 and
-Corollaries 7–8 reconcile the index condition and $\mu$-ranges directly from the ternary
-equation and Hilbert symbol without mentioning quaternion algebras. Note that Propositions
-1, 3, 4 and Theorems 2, 5 use only the explicit formulas for $(a, b)_p$, whereas
-Proposition 6 and Corollaries 7–8 also invoke the ternary criterion (`proofs/thm-local-pair.md`,
-Theorem 1 and Theorem 3).
+Theorem 5 isolates the arithmetic and combinatorial assembly of Theorem F in
+`proofs/q-3-0-1.md` from its four geometric inputs `(F1)`–`(F4)`, where $\nu$ represents
+$v_\ell(J(d_1, d_2)^{8/(W(d_1) W(d_2))})$, $n(\tilde x)$ counts maximal orders in a
+definite quaternion algebra, and $\iota(\tilde x)$ is the intersection multiplicity of two
+divisors of quasi-canonical liftings. Propositions 1, 3, and 4 and Theorem 2 handle the
+prime-by-prime data and the scaling between $(\tilde d_1, \tilde d_2, \tilde x)$ and
+$(d_1, d_2, x)$, while Proposition 6 and Corollaries 7–8 reconcile the index condition and
+$\mu$-ranges directly from the ternary equation and Hilbert symbol without invoking
+quaternion algebras. Propositions 1, 3, 4 and Theorems 2, 5 use only the explicit formulas
+for $(a, b)_p$, whereas Proposition 6 and Corollaries 7–8 also invoke the ternary
+criterion (`proofs/thm-local-pair.md`, Theorems 1 and 3).
 
 ## Proof
 
 ### Proposition 1
 
-Part (1) is immediate from the definition of $w$. Maximality of $w$ yields **(1.1)**: if
+Part (1) follows from the definition of $w$. Maximality of $w$ yields **(1.1)**: if
 $\tilde d = p^2 e$ for an integer $e$, then $e \not\equiv 0, 1 \pmod 4$ (else $w + 1$ would
 lie in the defining set). For (2), if $p$ is odd and $p \nmid \tilde d$ then
 $\chi_p(\tilde d) = \pm 1$ matches $\mathsf{L}, \mathsf{V}$, whereas if $p \mid \tilde d$
@@ -176,7 +176,7 @@ Write $a = p^\alpha u$, $b = p^\beta v$, $c = p^\gamma c'$ with $p \nmid uvc'$. 
 and (3) read directly from the definitions. For (2), by symmetry inspect $(ac^2, b)_p$:
 replacing $\alpha$ by $\alpha + 2\gamma$ keeps $\alpha \bmod 2$ unchanged, while replacing
 $u$ by $u c'^2$ leaves $\bigl(\frac{u}{p}\bigr)$ unchanged for odd $p$ and preserves
-$u \bmod 8$ (hence the parities of $\varepsilon(u)$ and $\omega(u)$) for $p = 2$. $\square$
+$u \bmod 8$ (hence the parities of $\epsilon(u)$ and $\omega(u)$) for $p = 2$. $\square$
 
 ### Theorem 5
 
@@ -191,8 +191,9 @@ matrices of `(F3)` evaluates each $c_p$ as $N_p(t_p(d_1), w_p(d_1); t_p(d_2), w_
 $p \neq \ell$. For each such prime, Proposition 4(2) gives
 $(d_1, -m)_p = (\tilde d_1, -\tilde m)_p$, which cannot be $-1$ (since $\tilde x$ is
 supersingular) and hence equals $1$ by Proposition 4(1), identifying $c_p$ with $N_p(m)$.
-Combining with `(F4)` and multiplying by $W_1 W_2$ proves Theorem 5 (checking that
-$W_1 W_2 H$ is $0$ or $4 W' \#\operatorname{Pic}(\mathcal{O}_d) \in \mathbb{N}$).
+Combining with `(F4)` and multiplying by $W(d_1) W(d_2)$ proves Theorem 5 (checking that
+$W(d_1) W(d_2) H$ is $0$ or $4 W(d')\,\#\operatorname{Pic}(\mathcal{O}_d) \in \mathbb{N}$,
+where $d$ has smaller absolute value and $d'$ is the other discriminant).
 $\square$
 
 ### Proposition 6
@@ -241,7 +242,7 @@ $(\tilde d_1, -\tilde m)_\ell = (\tilde d_1, -m')_\ell = 1$ via Proposition 4(2)
 $\ell$ is odd ($\ell \nmid \tilde d_1$) and LP (4.1) when $\ell = 2$ ($\tilde d_1 \equiv 5 \pmod 8$).
 For (2) and (3) at odd $\ell$: $\ell \mid \tilde d_1 \tilde d_2$ and $\ell \mid \tilde m$
 force $\ell \mid \tilde x$ in (6.1) and thus $\ell^2 \mid \tilde x^2$ (phrased via
-divisibility so $\tilde x = 0$ works effortlessly, as for $d_1 = -27$, $d_2 = -4$,
+divisibility so $\tilde x = 0$ works without separate treatment, as for $d_1 = -27$, $d_2 = -4$,
 $\ell = 3$); since $\ell \parallel \tilde d_i$ in type $\mathsf{E}$ and
 $\ell \nmid \tilde d_i$ in type $\mathsf{V}$, (2) gives $\ell^2 \nmid \tilde m$ ($\mu = 1$)
 and (3) gives $\ell^2 \mid \tilde m$ ($\mu \ge 2$). Finally at $\ell = 2$, type $\mathsf{E}$
@@ -254,10 +255,9 @@ the three cases are mutually exclusive. $\square$
 
 ## Remarks
 
-**Scope of Theorem 5.** Theorem 5 is purely an arithmetic deduction from `(F1)`–`(F4)`.
-Neither `(F1)`–`(F4)` themselves nor the geometric quantities attached to $J(d_1, d_2)$ are
-constructed in Lean; consistency of `(F1)`–`(F4)` is shown in
-`proofs/thm-local-pair.md` (via Corollary 4(2) and Proposition 4(2)), without bearing on
+**Scope of Theorem 5.** Theorem 5 is an arithmetic deduction from `(F1)`–`(F4)`. Mutual
+consistency of `(F1)`–`(F4)` for arbitrary discriminants is shown in
+`proofs/thm-local-pair.md` (via Corollary 4(2) and Proposition 4(2)), independently of
 $J(d_1, d_2)$.
 
 **The two descriptions of supersingular indices.** Theorem F sums over
@@ -272,7 +272,7 @@ Corollary 8 recovers the $\mu$-ranges required by $I_\ell$ directly from the sym
 line discriminant needs to be a square; odd-$\ell$ Proposition 6(2) holds for any nonzero
 $\tilde d_1$ with (6.1) and $\ell \nmid \tilde m$. For $\ell = 2$, $\tilde d_2 \equiv 0, 1 \pmod 4$
 is essential (e.g., $D_1 = 12, D_2 = 3, x = 4$ gives $m = 5$ with $(12, -5)_2 = -1$),
-while maximality of $\tilde d_1$ at $2$ can actually be dropped by sliding powers of $4$
+while maximality of $\tilde d_1$ at $2$ can be dropped by sliding powers of $4$
 between $\tilde d_1$ and $\tilde d_2$ (verified across all $867{,}600$ triples with
 $|D_i| \le 120$ and odd $m$). Corollary 8(1) uses only one type-$\mathsf{V}$ discriminant,
 and the $\ell^2$-divisibility implications in (2)–(3) hold whenever $\ell \mid \tilde m$.
@@ -283,8 +283,7 @@ $\ell^{s_i} \in \mathbb{Z}_p^\times$ preserves optimal embeddings.
 
 ## Evidence
 
-Concrete instances verified in Lean (`example`s in `Extensions/GlobalCount.lean` and
-`Extensions/TheoremF.lean`):
+Concrete worked instances illustrating Theorems 2 and 5:
 
 - Theorem 2 for $\tau_1 = \begin{pmatrix} 0 & -9 \\ -8 & 0 \end{pmatrix}$,
   $\tau_2 = \begin{pmatrix} 0 & -1 \\ 0 & 1 \end{pmatrix}$ ($d_1 = 288$, $d_2 = 1$,
@@ -294,7 +293,7 @@ Concrete instances verified in Lean (`example`s in `Extensions/GlobalCount.lean`
 - Theorem 5 at $d_1 = -27$, $d_2 = -4$, $\ell = 3$: $s_1 = 1$, $\tilde d_1 = -3$,
   $s_2 = 0$, $\tilde X = \{-2, 0, 2\}$, single supersingular index $\tilde x = 0$,
   yielding $\nu = 1$, matching $J(-27, -4) = -2^6 \cdot 3 \cdot 11^2 \cdot 23^2$ and
-  $W_1 W_2 = 8$.
+  $W(-27) W(-4) = 8$.
 
 ## Appendix: Lean correspondence
 
@@ -303,6 +302,11 @@ All declarations lie in `QuadraticOrder`; files are under
 `SupersingularIndex.lean` (`(6.2)` through Corollary 7), `SupersingularAtTwo.lean`
 (Proposition 6(2) at $\ell = 2$), `SupersingularValuation.lean` (Corollary 8),
 `TheoremF.lean` (Theorem 5 and examples), and `LocalCount.lean` (`TheoremFInputs.nonempty`).
+Because singular moduli and class polynomials are absent from Lean, neither `(F1)`–`(F4)`
+themselves nor the geometric quantities attached to $J(d_1, d_2)$ are constructed in Lean;
+Theorem 5 connects `(F1)`–`(F4)` directly to `valuationFormulaRat`, and the two worked
+instances in the Evidence section are checked as `example`s in `Extensions/GlobalCount.lean`
+and `Extensions/TheoremF.lean`.
 In Lean, $\tilde X$ is `admissibleX d̃₁ d̃₂`, `(F1)`–`(F4)` are structure fields of
 `TheoremFInputs`, the product in `(F3)` is `finprod` over `Nat.Primes`, `localFactor`
 evaluates $\mu = 0$ via its first branch $\mu < 2(w_1 + w_2) + e_1 + e_2$, and

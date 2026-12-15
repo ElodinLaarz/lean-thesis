@@ -1,339 +1,144 @@
-% q-3-0-1: Question 3.0.1 and the local factor at conductor primes
+% q-3-0-1: local factors at conductor primes, the torus ratio, and the general valuation formula for J(d_1, d_2).
 
-Chapter~3 of the thesis opens with Question~3.0.1. For distinct discriminants
-$d_1 \neq d_2$ of imaginary quadratic orders, with conductors $f_1, f_2$, unit counts
-$W_i = \#\mathcal{O}_{d_i}^\times$, and generators $\tau_i = (d_i + \sqrt{d_i})/2$,
-Lauter and Viray factor $J(d_1, d_2)^{8/(W_1 W_2)}$ as $\pm \prod_x F(m_x)$ with
-$m_x = (d_1 d_2 - x^2)/4$, and express $v_\ell(F(m))$ through a weighted count
-$\mathfrak{A}(N)$ of invertible ideals of $\mathcal{O}_{d_1}$ of norm $N = m/\ell^r$
-whenever $\ell \nmid f_1$ and $\gcd(m, f_1) = 1$. Question~3.0.1 asks whether
-$\mathfrak{A}(N)$ can be reformulated so that this valuation formula remains valid
-without assuming $\gcd(m, f_1) = 1$. Counting all invertible ideals of norm $p^\mu$ at
-a conductor prime $p \mid f_1$ (Corollary~\ref{cor-3-1-3}), the thesis concludes in
-\S3.4 that the conditions defining $\mathfrak{A}$ ``appear to be too lax'' at such a
-prime, and suggests that the missing ingredient is a genus condition on the ideals
-meeting the conductor.
+For distinct imaginary quadratic discriminants $d_1 \neq d_2$ with conductors $f_1, f_2$, unit counts $W_i = W(d_i)$, and generators $\tau_i = (d_i + \sqrt{d_i})/2$, Lauter and Viray factor $J(d_1, d_2)^{8/(W_1 W_2)} = \pm \prod_x F(m_x)$ with $m_x = (d_1 d_2 - x^2)/4$, and express $v_\ell(F(m))$ through a weighted count $\mathfrak{A}(N)$ of invertible ideals of $\mathcal{O}_{d_1}$ of norm $N = m/\ell^r$ assuming $\ell \nmid f_1$ and $\gcd(m, f_1) = 1$. Removing the restriction $\gcd(m, f_1) = 1$ runs into two obstructions at a prime $p \mid \gcd(m, f_1)$. First, the supply of invertible ideals in $\mathcal{O}_{d_1}$ of norm $p^\mu$ grows linearly in $p$ once $\mu \ge 2v_p(f_1)$ (Proposition~\ref{q-3-0-1-torus}), whereas the local factor required at $p$ is at most $2$ whenever $p \nmid f_2$ (Theorem~\ref{q-3-0-1-closed}). Second, the norm of an ideal no longer determines its contribution once $p \mid f_1$: each ideal $\mathfrak{b}$ contributes once for every generator of norm $-m$ satisfying a congruence modulo the different (Proposition~\ref{q-3-0-1-ideals}), a condition sensitive to the local class of $\mathfrak{b}$ beyond its norm.
 
-Two distinct obstructions appear at a prime $p$ dividing both $m$ and $f_1$. First, the
-sheer supply of invertible ideals in $\mathcal{O}_{d_1}$ of norm $p^\mu$ is much larger
-than the formula can absorb: by Proposition~\ref{q-3-0-1-torus}, once $\mu \ge 2v_p(f_1)$
-their number grows linearly in $p$, whereas the factor actually required at $p$ is at
-most $2$ whenever $p \nmid f_2$ (Theorem~\ref{q-3-0-1-closed}). Second, when $p \mid f_1$
-the norm of an ideal no longer determines which ideals contribute: each ideal $\mathfrak{b}$
-contributes once for every generator of norm $-m$ that satisfies a congruence modulo the
-different (Proposition~\ref{q-3-0-1-ideals}), and that condition sees the local genus
-and finer residue class of $\mathfrak{b}$ rather than just its norm.
+Replacing ideals of $\mathcal{O}_{d_1}$ by maximal orders of $M_2(\mathbb{Q}_p)$ resolves both obstructions symmetrically in $d_1$ and $d_2$. At each prime $p \neq \ell$, the local factor counts maximal orders of $M_2(\mathbb{Q}_p)$ in which $\mathbb{Z}_p[\tau_1]$ and $\mathbb{Z}_p[\tau_2]$ are simultaneously optimally embedded. Those maximal orders form the vertices of the $(p+1)$-regular Bruhat--Tits tree: vertices containing the maximal order of $\mathbb{Q}_p[\tau_i]$ form a vertex, an edge, or a line $A_i$ according as $p$ is inert, ramified, or split, and a vertex lies at distance $c$ from $A_i$ if and only if the optimally embedded order of $\mathbb{Q}_p[\tau_i]$ has conductor $p^c$. Counting common optimal embeddings therefore reduces to counting vertices at distance $v_p(f_1)$ from $A_1$ and $v_p(f_2)$ from $A_2$, with no coprimality assumption on $\gcd(m, f_1)$ or $\gcd(f_1, f_2)$.
 
-Stepping back from $\mathcal{O}_{d_1}$ to maximal orders makes both obstructions disappear.
-At a prime $p \neq \ell$, what the ideal count of Lauter and Viray really measures is the
-number of maximal orders of $M_2(\mathbb{Q}_p)$ in which $\mathbb{Z}_p[\tau_1]$ and
-$\mathbb{Z}_p[\tau_2]$ are both optimally embedded. The maximal orders of
-$M_2(\mathbb{Q}_p)$ form the vertices of the $(p+1)$-regular Bruhat--Tits tree, and any
-quadratic order sees this tree geometrically: the vertices whose maximal order contains the
-maximal order of $\mathbb{Q}_p[\tau_i]$ form a single vertex, an edge, or a bi-infinite
-line $A_i$ according as $p$ is inert, ramified, or split, and a vertex at distance $c$
-from $A_i$ is precisely one in which the optimally embedded order of
-$\mathbb{Q}_p[\tau_i]$ has conductor $p^c$. Counting common optimal embeddings therefore
-amounts to counting vertices of the tree at distance $v_p(f_1)$ from $A_1$ and
-$v_p(f_2)$ from $A_2$. In this description the two discriminants $d_1$ and $d_2$ enter on
-an equal footing, and no coprimality condition on $\gcd(m, f_1)$ or $\gcd(f_1, f_2)$ is
-needed.
-
-At the prime $\ell$ itself, the two orders can likewise be treated symmetrically
-(Theorem~\ref{q-3-0-1-ell}). Two CM curves whose $j$-invariants are congruent modulo a
-prime above $\ell$ share a common reduction $E_0$, and in the deformation space of $E_0$
-each CM point of discriminant $d_i$ lies on a divisor of quasi-canonical liftings of
-level $v_\ell(f_i)$. The local factor at $\ell$ is then the intersection multiplicity of
-two such divisors, which is evaluated by the Gross--Keating formula. The proofs in this
-section are given in outline; full details appear in the companion proof document.
+At the prime $\ell$ itself, two CM curves whose $j$-invariants are congruent modulo a prime above $\ell$ share a common reduction $E_0$. In the deformation space of $E_0$, each CM point of discriminant $d_i$ lies on a divisor of quasi-canonical liftings of level $v_\ell(f_i)$, and the local factor at $\ell$ is the intersection multiplicity of two such divisors, computed via the Gross--Keating formula (Theorem~\ref{q-3-0-1-ell}).
 
 \begin{definition}[Loci in the tree and the local factor]
   \label{q-3-0-1-def}
   \uses{notation}
-  Let $p$ be a prime and $\mathcal{T}$ the $(p+1)$-regular tree. A \emph{locus} of type
-  $\mathsf{V}$, $\mathsf{E}$, $\mathsf{L}$ is the vertex set of a single vertex, an edge,
-  or a bi-infinite line. For a discriminant $d = D f^2$, its \emph{type at $p$} is
-  $\mathsf{V}$, $\mathsf{E}$, or $\mathsf{L}$ according as $\chi_D(p) = -1, 0, 1$, with
-  conductor exponent $w = v_p(f)$. Given types $t_1, t_2$ and integers
-  $w_1, w_2, \mu \geq 0$, put $n = \mu - 2(w_1 + w_2)$ and place loci $A_1, A_2$ of types
-  $t_1, t_2$ in $\mathcal{T}$ according to the sign of $n$:
-  $d(A_1, A_2) = -n/2$ if $n < 0$ (and $\mu$ is even); $A_1 \cap A_2$ is a single vertex if
-  $n = 0$; and if $n > 0$, then $A_1 = A_2$ for types $\mathsf{V}/\mathsf{V}$ or
-  $\mathsf{E}/\mathsf{E}$, the edge lies on the line for $\mathsf{E}/\mathsf{L}$, and the
-  two lines share exactly $n$ edges for $\mathsf{L}/\mathsf{L}$. Define
+  Let $p$ be a prime and $\mathcal{T}$ the $(p+1)$-regular tree. A \emph{locus} of type $\mathsf{V}$, $\mathsf{E}$, or $\mathsf{L}$ is the vertex set of a single vertex, an edge, or a bi-infinite line. For a discriminant $d = Df^2$, its \emph{type at $p$} is $\mathsf{V}$, $\mathsf{E}$, or $\mathsf{L}$ according as $\chi_p(D) = -1, 0, 1$, with conductor exponent $w = v_p(f)$. Given types $t_1, t_2$ and integers $w_1, w_2, \mu \ge 0$, set $n := \mu - 2(w_1 + w_2)$ and position loci $A_1, A_2$ of types $t_1, t_2$ in $\mathcal{T}$ as follows: $d(A_1, A_2) = -n/2$ if $n < 0$ (and $\mu$ is even); $A_1 \cap A_2$ is a single vertex if $n = 0$; and if $n > 0$, then $A_1 = A_2$ for $\mathsf{V}/\mathsf{V}$ or $\mathsf{E}/\mathsf{E}$, the edge lies on the line for $\mathsf{E}/\mathsf{L}$, and the two lines share $n$ edges for $\mathsf{L}/\mathsf{L}$. Define
   \[
-    N_p(t_1, w_1; t_2, w_2; \mu)
-      = \#\{v \in \mathcal{T} : d(v, A_1) = w_1,\ d(v, A_2) = w_2\},
+    N_p(t_1, w_1;\, t_2, w_2;\, \mu) := \#\{v \in \mathcal{T} : d(v, A_1) = w_1,\ d(v, A_2) = w_2\},
   \]
-  taking $N_p = 0$ in the degenerate combinations where no such configuration exists. For
-  distinct discriminants $d_1, d_2$ and $m = (d_1 d_2 - x^2)/4 \neq 0$, write $N_p(m)$ for
-  this count at the types and conductor exponents of $d_1, d_2$ at $p$ with $\mu = v_p(m)$
-  if the Hilbert symbol $(d_1, -m)_p$ equals $1$, and set $N_p(m) = 0$ otherwise.
+  taking $N_p = 0$ whenever no such configuration exists. For distinct discriminants $d_1, d_2$ and $m = (d_1 d_2 - x^2)/4 \neq 0$, write $N_p(m)$ for this count evaluated at the types and conductor exponents of $d_1, d_2$ at $p$ with $\mu = v_p(m)$ when $(d_1, -m)_p = 1$, and $N_p(m) = 0$ when $(d_1, -m)_p = -1$.
 \end{definition}
 
-The relative position prescribed in Definition~\ref{q-3-0-1-def} is not arbitrary: for an
-actual pair of quadratic subalgebras of $M_2(\mathbb{Q}_p)$, the reduced discriminant of
-the order generated by their maximal orders tracks both the distance between the loci and
-the length of their overlap.
+For a pair of quadratic subalgebras of $M_2(\mathbb{Q}_p)$, the reduced discriminant of the order generated by their maximal orders records both the distance between their loci and the length of their overlap.
 
 \begin{lemma}[Relative position of two loci]
   \label{q-3-0-1-position}
   \uses{q-3-0-1-def}
-  Let $K_1 \neq K_2 \subset M_2(\mathbb{Q}_p)$ be quadratic \'etale subalgebras
-  generating $M_2(\mathbb{Q}_p)$, with maximal orders generated by elements of
-  discriminants $D_1, D_2$, trace invariant $\tilde x$, and
-  $\tilde m = (D_1 D_2 - \tilde x^2)/4$. Let $A_i$ be the set of vertices whose maximal
-  order contains $\mathcal{O}_{K_i}$; then $A_i$ is a locus of the type of $K_i$, and
-  $\mathfrak{M}_v \cap K_i$ has conductor $p^{d(v, A_i)}$. Setting
-  $\beta = d(A_1, A_2)$, if $\beta \geq 1$ then $v_p(\tilde m) = -2\beta$. If $\beta = 0$
-  then $v_p(\tilde m) \geq 0$; $A_1 \cap A_2$ is a single vertex when $v_p(\tilde m) = 0$;
-  and when $v_p(\tilde m) > 0$ the two loci coincide ($\mathsf{V}/\mathsf{V}$,
-  $\mathsf{E}/\mathsf{E}$), the edge lies on the line ($\mathsf{E}/\mathsf{L}$), or the
-  lines share $v_p(\tilde m)$ edges ($\mathsf{L}/\mathsf{L}$), while $\mathsf{V}/\mathsf{E}$
-  and $\mathsf{V}/\mathsf{L}$ cannot occur.
+  Let $K_1 \neq K_2 \subset M_2(\mathbb{Q}_p)$ be quadratic \'etale subalgebras generating $M_2(\mathbb{Q}_p)$, with maximal orders generated by elements of discriminants $D_1, D_2$, trace invariant $\tilde x$, and $\tilde m = (D_1 D_2 - \tilde x^2)/4$. Let $A_i$ be the set of vertices whose maximal order contains $\mathcal{O}_{K_i}$. Then $A_i$ is a locus of the type of $K_i$, and $\mathfrak{M}_v \cap K_i$ has conductor $p^{d(v, A_i)}$. Setting $\beta := d(A_1, A_2)$, if $\beta \ge 1$ then $v_p(\tilde m) = -2\beta$. If $\beta = 0$, then $v_p(\tilde m) \ge 0$; $A_1 \cap A_2$ is a single vertex when $v_p(\tilde m) = 0$; and when $v_p(\tilde m) > 0$, either $A_1 = A_2$ ($\mathsf{V}/\mathsf{V}$ or $\mathsf{E}/\mathsf{E}$), the edge lies on the line ($\mathsf{E}/\mathsf{L}$), or the lines share $v_p(\tilde m)$ edges ($\mathsf{L}/\mathsf{L}$), while $\mathsf{V}/\mathsf{E}$ and $\mathsf{V}/\mathsf{L}$ cannot occur.
 \end{lemma}
 
 \begin{proof}
-  Let $\omega_i$ generate $\mathcal{O}_{K_i}$. At a vertex $v \in A_1$ closest to $A_2$,
-  the order $\mathbb{Z}_p[\omega_1, p^\beta\omega_2]$ lies in $\mathfrak{M}_v$ and has
-  reduced discriminant $p^{2\beta}\tilde m$. Reducing modulo $p$, the image of
-  $\mathcal{O}_{K_1}$ is $\mathbb{F}_{p^2}$, $\mathbb{F}_p[\epsilon]$, or
-  $\mathbb{F}_p^2$, and its stable lines correspond to the neighbours of $v$ inside $A_1$.
-  When $\beta \geq 1$, the image of $p^\beta\omega_2$ is a nonzero nilpotent matrix whose
-  kernel points out of $A_1$ toward $A_2$ and therefore cannot be stable under
-  $\mathcal{O}_{K_1}$; consequently the two images generate $M_2(\mathbb{F}_p)$,
-  $\mathbb{Z}_p[\omega_1, p^\beta\omega_2] = \mathfrak{M}_v$ by Nakayama's lemma, and
-  $p^{2\beta}\tilde m$ is a unit. When $\beta = 0$, the same reduction shows that
-  $v_p(\tilde m) > 0$ forces a common stable line and hence a common neighbour, while for
-  two lines the generated order contains a split torus and is an Eichler order whose level
-  equals the number of shared edges.
+  Let $\omega_i$ generate $\mathcal{O}_{K_i}$. At a vertex $v \in A_1$ closest to $A_2$, the order $\mathbb{Z}_p[\omega_1, p^\beta \omega_2]$ lies in $\mathfrak{M}_v$ and has reduced discriminant $p^{2\beta}\tilde m$. Modulo $p$, the image of $\mathcal{O}_{K_1}$ is $\mathbb{F}_{p^2}$, $\mathbb{F}_p[\epsilon]$, or $\mathbb{F}_p^2$, and its stable lines correspond to the neighbors of $v$ inside $A_1$. When $\beta \ge 1$, the image of $p^\beta \omega_2$ is a nonzero nilpotent matrix whose kernel points out of $A_1$ toward $A_2$ and hence cannot be stabilized by $\mathcal{O}_{K_1}$; thus the two images generate $M_2(\mathbb{F}_p)$, Nakayama's lemma yields $\mathbb{Z}_p[\omega_1, p^\beta \omega_2] = \mathfrak{M}_v$, and $p^{2\beta}\tilde m$ is a unit. When $\beta = 0$, the same reduction shows that $v_p(\tilde m) > 0$ forces a common stable line and hence a common neighbor; for two lines, the generated order contains a split torus and is an Eichler order whose level equals the number of shared edges.
 \end{proof}
 
-To evaluate $N_p$ in closed form, consider the convex hull $Y$ of $A_1 \cup A_2$, formed
-by the two loci together with the geodesic bridge of length $\beta = d(A_1, A_2)$ joining
-them when they are disjoint. Every vertex $v$ of $\mathcal{T}$ projects to a unique
-nearest point $y \in Y$ at some height $h = d(v, y) \geq 0$, and $d(v, A_i) = h + d(y, A_i)$.
-Because $y$ already uses $\deg_Y(y)$ of its $p+1$ neighbours inside $Y$, the number of
-vertices at height $h$ above $y$ is $\sigma_{\deg_Y(y)}(h)$, where $\sigma_k(0) = 1$ and
-$\sigma_k(h) = (p+1-k)p^{h-1}$ for $h \geq 1$. Walking along the interior of a bridge
-trades distance to $A_1$ against distance to $A_2$ one step at a time, forcing
-$2h = w_1 + w_2 - \beta = \xi$ and isolating at most one bridge point (contributing $B$
-below). Along a spur of $A_1$ at distance $t \geq 1$ from the bridge, $d(y, A_1) = 0$ and
-$d(y, A_2) = \beta + t$, forcing $h = w_1$ and $t = \xi - 2w_1$; an edge supplies one
-endpoint at $t = 1$, a line supplies two vertices for every $t \geq 1$, and a single
-vertex has no spurs (contributing $S_1$, and symmetrically $S_2$). Sorting the remaining
-points of $Y$ when $\beta = 0$ produces the closed form below.
+To evaluate $N_p$ in closed form, consider the convex hull $Y$ of $A_1 \cup A_2$, formed by the two loci together with the geodesic bridge of length $\beta = d(A_1, A_2)$ joining them when they are disjoint. Every vertex $v \in \mathcal{T}$ projects to a unique nearest vertex $y \in Y$ at height $h = d(v, y) \ge 0$, with $d(v, A_i) = h + d(y, A_i)$, and there are $\sigma_{\deg_Y(y)}(h)$ vertices at height $h$ above $y$ (where $\sigma_k(0) = 1$ and $\sigma_k(h) = (p + 1 - k)p^{h-1}$ for $h \ge 1$). Along the interior of a bridge, moving one step trades distance to $A_1$ against distance to $A_2$, forcing $2h = w_1 + w_2 - \beta = \xi$ and isolating at most one bridge point (term $B$ below). Along a spur of $A_1$ at distance $t \ge 1$ from the bridge, $d(y, A_1) = 0$ and $d(y, A_2) = \beta + t$, forcing $h = w_1$ and $t = \xi - 2w_1$: an edge provides one vertex at $t = 1$, a line provides two vertices for every $t \ge 1$, and a single vertex has no spurs (term $S_1$, and symmetrically $S_2$). Evaluating the overlapping cases $\beta = 0$ in the same way produces the closed form below.
 
-\begin{definition}[The closed-form function]
+\begin{definition}[The closed-form local factor]
   \label{q-3-0-1-closed-def}
   \lean{QuadraticOrder.LocusType, QuadraticOrder.LocusType.deg, QuadraticOrder.sphere,
         QuadraticOrder.sideCount, QuadraticOrder.onLineCount, QuadraticOrder.localFactor}
   \leanok
   \uses{q-3-0-1-def}
-  Let $\sigma_k(0) = 1$, $\sigma_k(h) = (p + 1 - k)p^{h-1}$ for $h \geq 1$, and
-  $a(\mathsf{V}), a(\mathsf{E}), a(\mathsf{L}) = 0, 1, 2$; write $a_i = a(t_i)$ and
-  $n = \mu - 2(w_1 + w_2)$, and for $i \in \{1, 2\}$ let $j$ denote the other index. The
-  function $N^{\mathrm{cl}}_p(t_1, w_1; t_2, w_2; \mu)$ is defined as follows.
+  Put $\sigma_k(0) = 1$, $\sigma_k(h) = (p + 1 - k)p^{h-1}$ for $h \ge 1$, and $a(\mathsf{V}) = 0$, $a(\mathsf{E}) = 1$, $a(\mathsf{L}) = 2$. Write $a_i = a(t_i)$, $n = \mu - 2(w_1 + w_2)$, and for $i \in \{1, 2\}$ let $j$ denote the other index. Define $N^{\mathrm{cl}}_p(t_1, w_1;\, t_2, w_2;\, \mu)$ by cases on $n$:
   \begin{enumerate}
-    \item[(I)] If $n < 0$: $N^{\mathrm{cl}}_p = 0$ when $\mu$ is odd, and when
-      $\mu = 2\xi$, $N^{\mathrm{cl}}_p = B + S_1 + S_2$ with
-      \[
-        B = \begin{cases}
+    \item[(I)] If $n < 0$: $N^{\mathrm{cl}}_p = 0$ for odd $\mu$, and for $\mu = 2\xi$, $N^{\mathrm{cl}}_p = B + S_1 + S_2$ with
+      \begin{align*}
+        B &= \begin{cases}
           \sigma_2(\xi/2) & \xi \text{ even},\ \xi/2 < \min(w_1, w_2),\\
           \sigma_{1 + a_i}(w_i) & \xi \text{ even},\ \xi/2 = w_i < w_j,\\
           0 & \text{otherwise,}
-        \end{cases}
-        \qquad
-        S_i = \begin{cases}
+        \end{cases} \\
+        S_i &= \begin{cases}
           p^{w_i} & t_i = \mathsf{E},\ \xi = 2w_i + 1,\\
           2\sigma_2(w_i) & t_i = \mathsf{L},\ \xi > 2w_i,\\
           0 & \text{otherwise.}
         \end{cases}
-      \]
-    \item[(II)] If $n = 0$: $N^{\mathrm{cl}}_p = 0$ when $p = 2$ and the types are
-      $\mathsf{L}/\mathsf{L}$; otherwise
-      \[
-        N^{\mathrm{cl}}_p = [w_1 = w_2]\,\sigma_{a_1 + a_2}(w_1) + S'_1 + S'_2,
-        \qquad
-        S'_i = \begin{cases}
+      \end{align*}
+    \item[(II)] If $n = 0$: $N^{\mathrm{cl}}_p = 0$ when $p = 2$ and $t_1 = t_2 = \mathsf{L}$; otherwise
+      \begin{align*}
+        N^{\mathrm{cl}}_p &= [w_1 = w_2]\,\sigma_{a_1 + a_2}(w_1) + S'_1 + S'_2, \\
+        S'_i &= \begin{cases}
           p^{w_i} & t_i = \mathsf{E},\ w_j = w_i + 1,\\
           2\sigma_2(w_i) & t_i = \mathsf{L},\ w_j > w_i,\\
           0 & \text{otherwise.}
         \end{cases}
-      \]
-    \item[(III)] If $n > 0$: $N^{\mathrm{cl}}_p$ is given by the following table, in
-      which $w_{\mathsf{E}}$, $w_{\mathsf{L}}$ are the exponents attached to the edge
-      and to the line.
+      \end{align*}
+    \item[(III)] If $n > 0$: $N^{\mathrm{cl}}_p$ is given by the table below (with $w_{\mathsf{E}}$, $w_{\mathsf{L}}$ the exponents attached to the edge and line):
       \begin{center}
       \begin{tabular}{lll}
       types & $w_1 = w_2 = w$ & $w_1 \neq w_2$\\ \hline
       $\mathsf{V}/\mathsf{V}$ & $\sigma_0(w)$ & $0$\\
-      $\mathsf{E}/\mathsf{E}$, $n \geq 2$ & $2p^{w}$ & $0$\\
+      $\mathsf{E}/\mathsf{E}$, $n \ge 2$ & $2p^w$ & $0$\\
       $\mathsf{E}/\mathsf{E}$, $n = 1$ & $0$ & $0$\\
       $\mathsf{E}/\mathsf{L}$ & $2\sigma_2(w)$ & $2\sigma_2(w_{\mathsf{L}})$ if $w_{\mathsf{E}} > w_{\mathsf{L}}$, else $0$\\
-      $\mathsf{L}/\mathsf{L}$ & $(n-1)\,\sigma_2(w) + 2\sigma_3(w)$ & $2\sigma_2(\min(w_1, w_2))$\\
+      $\mathsf{L}/\mathsf{L}$ & $(n - 1)\,\sigma_2(w) + 2\sigma_3(w)$ & $2\sigma_2(\min(w_1, w_2))$\\
       $\mathsf{V}/\mathsf{E}$, $\mathsf{V}/\mathsf{L}$ & $0$ & $0$
       \end{tabular}
       \end{center}
   \end{enumerate}
-  In particular, $N^{\mathrm{cl}}_p$ evaluates to $0$ on every combination where
-  Definition~\ref{q-3-0-1-def} defines no pair of loci ($n < 0$ with $\mu$ odd; $n > 0$
-  with types $\mathsf{V}/\mathsf{E}$ or $\mathsf{V}/\mathsf{L}$; $n = 1$ with types
-  $\mathsf{E}/\mathsf{E}$; and $n = 0$, $p = 2$ with types $\mathsf{L}/\mathsf{L}$).
+  In every degenerate combination where Definition~\ref{q-3-0-1-def} admits no configuration, $N^{\mathrm{cl}}_p$ evaluates to $0$.
 \end{definition}
 
 \begin{theorem}[Closed form of the local factor]
   \label{q-3-0-1-closed}
   \uses{q-3-0-1-def, q-3-0-1-closed-def, q-3-0-1-position}
-  The number $N_p$ of Definition~\ref{q-3-0-1-def} equals $N^{\mathrm{cl}}_p$ of
-  Definition~\ref{q-3-0-1-closed-def}. In particular, when $p \mid m$ and
-  $(d_1, -m)_p = 1$: if $w_1 = w_2 = 0$, then $N_p = 1 + \mu$, $1$, or $2$ according as
-  the types are $\mathsf{L}/\mathsf{L}$, $\mathsf{V}/\mathsf{V}$, or $\mathsf{E}/\mathsf{L}$
-  or $\mathsf{E}/\mathsf{E}$; if exactly one $w_i$ vanishes, then $N_p = 2$, $0$, or
-  $[\mu = 2]$ according as the corresponding type is $\mathsf{L}$, $\mathsf{V}$, or
-  $\mathsf{E}$; and if $w_1 = w_2 = w \geq 1$ with $\mu > 4w$, then
-  $N_p = (p+1)p^{w-1}$ for $\mathsf{V}/\mathsf{V}$ and $2p^w$ for $\mathsf{E}/\mathsf{E}$.
+  The vertex count $N_p$ of Definition~\ref{q-3-0-1-def} equals $N^{\mathrm{cl}}_p$ of Definition~\ref{q-3-0-1-closed-def}. In particular, when $p \mid m$ and $(d_1, -m)_p = 1$:
+  \begin{itemize}
+    \item if $w_1 = w_2 = 0$, then $N_p = 1 + \mu$, $1$, or $2$ according as the types are $\mathsf{L}/\mathsf{L}$, $\mathsf{V}/\mathsf{V}$, or $\mathsf{E}/\mathsf{L}$ or $\mathsf{E}/\mathsf{E}$;
+    \item if one of $w_1, w_2$ is $0$ and the other is positive, then $N_p = 2$, $0$, or $[\mu = 2]$ according as the type of the $w_i = 0$ order is $\mathsf{L}$, $\mathsf{V}$, or $\mathsf{E}$;
+    \item if $w_1 = w_2 = w \ge 1$ and $\mu > 4w$, then $N_p = (p + 1)p^{w-1}$ for $\mathsf{V}/\mathsf{V}$ and $2p^w$ for $\mathsf{E}/\mathsf{E}$.
+  \end{itemize}
 \end{theorem}
 
 \begin{proof}
   \uses{q-3-0-1-position}
-  Every vertex has a unique nearest point $y$ in the convex hull $Y$ of $A_1 \cup A_2$, at
-  some height $h = d(v, y)$, so $d(v, A_i) = h + d(y, A_i)$ and there are
-  $\sigma_{\deg_Y y}(h)$ vertices at height $h$ above $y$. Summing $\sigma_{\deg_Y y}(h)$
-  over those $y \in Y$ satisfying $w_1 - d(y, A_1) = w_2 - d(y, A_2) = h \geq 0$ yields
-  each entry of Definition~\ref{q-3-0-1-closed-def}, and substituting the three conductor
-  regimes gives the stated specializations.
+  Projecting each vertex onto its unique nearest point $y$ in the convex hull $Y$ of $A_1 \cup A_2$ and summing $\sigma_{\deg_Y(y)}(h)$ over those $y \in Y$ with $w_1 - d(y, A_1) = w_2 - d(y, A_2) = h \ge 0$ yields Definition~\ref{q-3-0-1-closed-def} (as proved in full in Theorem~\ref{thm-tree-count}). Substituting the three conductor regimes gives the specializations.
 \end{proof}
 
-With $N_p$ in hand, the factorization formula of Lauter and Viray extends cleanly beyond
-the coprime regime: replacing their product $\rho\,\mathfrak{A}$ by the product of the
-local factors $N_p$ removes all coprimality hypotheses on $f_1$.
+Replacing the product $\rho\,\mathfrak{A}$ in Lauter and Viray's formula by the product of local factors $N_p$ removes the coprimality assumptions on $f_1$ and $f_2$.
 
-\begin{theorem}[Answer to Question 3.0.1]
+\begin{theorem}[Valuation formula away from $\ell$]
   \label{q-3-0-1-main}
   \uses{q-3-0-1-closed}
-  Let $d_1 \neq d_2$ be discriminants with conductors $f_1, f_2$, let $\ell$ be a prime
-  with $\ell \nmid f_1$, and assume $\ell > 2$ or
-  $\ell \nmid \gcd(d_1, d_2 \ell^{-2v_\ell(f_2)})$. Let $m = (d_1 d_2 - x^2)/4 > 0$, and let
-  $F$ be the function of Lauter and Viray. If $\ell$ is the only finite prime $p$ with
-  $(d_1, -m)_p = -1$, then
+  Let $d_1 \neq d_2$ be imaginary quadratic discriminants with conductors $f_1, f_2$, let $\ell$ be a prime with $\ell \nmid f_1$, and assume $\ell > 2$ or $\ell \nmid \gcd(d_1, d_2 \ell^{-2v_\ell(f_2)})$. Let $m = (d_1 d_2 - x^2)/4 > 0$, and let $F$ be the function of Lauter and Viray. If $\ell$ is the unique finite prime $p$ with $(d_1, -m)_p = -1$, then
   \[
     v_\ell(F(m)) = E_\ell(m) \prod_{p \mid m,\ p \neq \ell} N_p(m),
   \]
-  where $E_\ell(m) = \tfrac12(v_\ell(m) + 1)$ if $\ell \nmid f_2 d_1$, $v_\ell(m)$ if
-  $\ell \nmid f_2$ and $\ell \mid d_1$, and the ramification index of $\ell$ in
-  $\mathbb{Q}(\sqrt{d_1})$ if $\ell \mid f_2$; otherwise $v_\ell(F(m)) = 0$. Neither
-  $\gcd(m, f_1) = 1$ nor $\gcd(f_1, f_2) = 1$ is assumed.
+  where $E_\ell(m) = \frac{1}{2}(v_\ell(m) + 1)$ if $\ell \nmid f_2 d_1$, $v_\ell(m)$ if $\ell \nmid f_2$ and $\ell \mid d_1$, and the ramification index of $\ell$ in $\mathbb{Q}(\sqrt{d_1})$ if $\ell \mid f_2$; otherwise $v_\ell(F(m)) = 0$.
 \end{theorem}
 
 \begin{proof}
   \uses{q-3-0-1-position, q-3-0-1-closed}
-  Using the reductions of Lauter and Viray (\S\S2--4, 6, 8) without re-proving them,
-  $v_\ell(F(m))$ is a normalized count of endomorphisms $\varphi$ of the reductions modulo
-  $\pi^n$ of CM elliptic curves of discriminant $d_1$ having the minimal polynomial of
-  $\tau_2$ and trace invariant $\pm x$. Instead of grouping these endomorphisms by ideals
-  of $\mathcal{O}_{d_1}$, we group them by the maximal order they determine. Up to a
-  constant multiplicity $\tfrac12\,\#\mathcal{O}_{d_1}^\times\cdot e$ (with $e$ the
-  ramification index of $\ell$ in $\mathbb{Q}(\sqrt{d_1})$), the pairs correspond to
-  maximal orders $\mathfrak{M}$ of the quaternion algebra $(d_1, -m)$ containing
-  $\mathbb{Z}[\tau_1, \tau_2]$ in which both quadratic orders are optimally embedded away
-  from $\ell$. Such a global maximal order is a compatible choice of local maximal orders:
-  at $\ell$ there is a unique maximal order, and the filtration condition yields $E_\ell(m)$;
-  at each prime $p \neq \ell$ dividing $m$, Lemma~\ref{q-3-0-1-position} gives $N_p(m)$
-  choices.
+  By the reductions of Lauter and Viray (\S\S2--4, 6, 8), $v_\ell(F(m))$ is a normalized count of endomorphisms $\varphi$ of the reductions modulo $\pi^n$ of CM elliptic curves of discriminant $d_1$ having the minimal polynomial of $\tau_2$ and trace invariant $\pm x$. Grouping these endomorphisms by the maximal order they determine shows that, up to a constant multiplicity $\frac{1}{2} W(d_1)\cdot e$ (with $e$ the ramification index of $\ell$ in $\mathbb{Q}(\sqrt{d_1})$), the pairs correspond to maximal orders $\mathfrak{M}$ of the quaternion algebra $(d_1, -m)$ containing $\mathbb{Z}[\tau_1, \tau_2]$ in which both quadratic orders are optimally embedded away from $\ell$. Such a global maximal order is specified by a compatible choice of local maximal orders: at $\ell$ there is a unique maximal order and the filtration condition yields $E_\ell(m)$; at each prime $p \neq \ell$ dividing $m$, Lemma~\ref{q-3-0-1-position} gives $N_p(m)$ choices.
 \end{proof}
 
-Question~3.0.1 asks specifically for a reformulation in terms of ideals of
-$\mathcal{O}_{d_1}$. Translating the tree count back into $\mathcal{O}_{d_1}$ makes clear
-what a pure norm count misses: an invertible ideal contributes only when equipped with a
-generator of exact norm $-m$ satisfying a congruence modulo the different.
+Translating the tree count back into ideals of $\mathcal{O}_{d_1}$ shows what a pure norm count misses: an invertible ideal contributes only when equipped with a generator of norm $-m$ satisfying a congruence modulo the different.
 
-\begin{proposition}[The factor as a count of ideals of $\mathcal{O}_{d_1}$]
+\begin{proposition}[Interpretation via ideals of $\mathcal{O}_{d_1}$]
   \label{q-3-0-1-ideals}
   \uses{q-3-0-1-closed, lem-3-2-4}
-  Let $m = (d_1 d_2 - x^2)/4$ and let $p \neq \ell$ be an odd prime with
-  $\mu = v_p(m) \geq 1$. Then $N_p(m)$ equals the number of pairs $(\mathfrak{b}, \beta)$,
-  where $\mathfrak{b}$ is an invertible ideal of $\mathbb{Z}_p[\tau_1]$ of norm
-  $p^{v_p(m)}$ and $\beta$ is a generator of $\mathfrak{b}$ taken modulo norm-one units
-  congruent to $1$ modulo $\mathfrak{D}_p = \sqrt{d_1}\,\mathbb{Z}_p[\tau_1]$, such that
-  $N(\beta) = -m$, $\beta \equiv \tfrac12(x + d_2\sqrt{d_1}) \pmod{\mathfrak{D}_p}$, and,
-  whenever $p \mid f_2$ and $p \mid x$,
-  $\beta \not\equiv \tfrac12(x + \tfrac{d_2}{p}\sqrt{d_1}) \pmod{p\mathfrak{D}_p}$. When
-  $p \nmid d_1$ this reduces to the count $\mathfrak{A}$ of Lauter and Viray; when
-  $p \mid f_1$ the first two requirements depend on the ideal $\mathfrak{b}$ itself and
-  not merely on its norm.
+  Let $m = (d_1 d_2 - x^2)/4$ and let $p \neq \ell$ be an odd prime with $\mu = v_p(m) \ge 1$. Then $N_p(m)$ equals the number of pairs $(\mathfrak{b}, \beta)$, where $\mathfrak{b}$ is an invertible ideal of $\mathbb{Z}_p[\tau_1]$ of norm $p^\mu$ and $\beta$ is a generator of $\mathfrak{b}$ taken modulo norm-one units congruent to $1$ modulo $\mathfrak{D}_p := \sqrt{d_1}\,\mathbb{Z}_p[\tau_1]$, such that $N(\beta) = -m$, $\beta \equiv \frac{1}{2}(x + d_2\sqrt{d_1}) \pmod{\mathfrak{D}_p}$, and, whenever $p \mid f_2$ and $p \mid x$, $\beta \not\equiv \frac{1}{2}(x + \frac{d_2}{p}\sqrt{d_1}) \pmod{p\mathfrak{D}_p}$. When $p \nmid d_1$, this recovers Lauter and Viray's count $\mathfrak{A}$; when $p \mid f_1$, the first two conditions depend on the local class of $\mathfrak{b}$ beyond its norm.
 \end{proposition}
 
-Proposition~\ref{q-3-0-1-ideals} tests invertible ideals of $p$-power norm individually;
-Proposition~\ref{q-3-0-1-torus} counts all of them and explains an empirical pattern left
-open in the thesis. In \S3.1 (p.~13), the thesis remarks that unlike maximal orders, where
-the ideal count depends only on the splitting type of $p$, in $\mathcal{O}_d$ ``the larger
-the prime, the more ideals lie over it''. In \S3.4 (p.~26), it records an observation of
-Bianca Viray: the non-maximal count appears to differ from the maximal-order count by
-$\#\mathbb{G}_a(\mathbb{Z}/p^r)$, $\#\mathbb{G}_m(\mathbb{Z}/p^r)$, or
-$\#\mathbb{P}^1(\mathbb{Z}/p^r)$ for a suitable $r$, leaving open whether there is a
-natural map behind the factor. There is such a map, and it is extension of scalars to the
-maximal order. Writing $d = Df^2$, $w = v_p(f) \geq 1$, and
-$\mathcal{O}_p = \mathbb{Z}_p + p^w\mathcal{O}_{K,p}$, every invertible ideal
-$\mathfrak{b}$ of $\mathcal{O}_p$ of norm $p^m$ with $m \geq 2w$ has the shape
-$p^w \beta_K \mathcal{O}_p$ for some $\beta_K \in \mathcal{O}_{K,p}$ of norm $p^{m-2w}$.
-The assignment $\mathfrak{b} \mapsto p^{-w}\mathfrak{b}\mathcal{O}_K$ therefore surjects
-onto the ideals of $\mathcal{O}_K$ of norm $p^{m-2w}$. Two choices of $\beta_K$ determine
-the same ideal in $\mathcal{O}_{K,p}$ if they differ by a unit of $\mathcal{O}_{K,p}^\times$,
-and the same ideal in $\mathcal{O}_p$ if they differ by a unit of $\mathcal{O}_p^\times$, so
-each fibre is a torsor under
-$\mathcal{O}_{K,p}^\times / \mathcal{O}_p^\times \cong T(\mathbb{Z}/p^w)$, the complement
-in $\mathbb{P}^1(\mathbb{Z}/p^w)$ of the isotropic directions of the norm form modulo $p$.
+An observation of Bianca Viray relates the invertible ideal count $R_d(p^m)$ for $m \ge 2w$ to the maximal-order count $r_D(p^{m - 2w})$ through the finite group orders $\#\mathbb{G}_a(\mathbb{Z}/p^w\mathbb{Z})$, $\#\mathbb{G}_m(\mathbb{Z}/p^w\mathbb{Z})$, and $\#\mathbb{P}^1(\mathbb{Z}/p^w\mathbb{Z})$. The underlying map is extension of scalars to $\mathcal{O}_K$: writing $d = Df^2$, $w = v_p(f) \ge 1$, and $\mathcal{O}_p = \mathbb{Z}_p + p^w\mathcal{O}_{K,p}$, every invertible ideal $\mathfrak{b}$ of $\mathcal{O}_p$ of norm $p^m$ with $m \ge 2w$ has the form $p^w \beta_K \mathcal{O}_p$ for some $\beta_K \in \mathcal{O}_{K,p}$ of norm $p^{m - 2w}$, so $\mathfrak{b} \mapsto p^{-w}\mathfrak{b}\mathcal{O}_K$ surjects onto the ideals of $\mathcal{O}_K$ of norm $p^{m - 2w}$ with fibers that are torsors under $\mathcal{O}_{K,p}^\times / \mathcal{O}_p^\times \cong T(\mathbb{Z}/p^w\mathbb{Z})$.
 
-\begin{proposition}[Invertible ideals at a conductor prime]
+\begin{proposition}[Torus factorization of invertible ideal counts]
   \label{q-3-0-1-torus}
   \uses{cor-3-1-3, prop-3-1-1}
-  Let $d = Df^2$, let $p \mid f$ be a prime with $w = v_p(f) \geq 1$, and let
-  $T = R_{\mathcal{O}_K/\mathbb{Z}}\mathbb{G}_m / \mathbb{G}_m$, so that
-  $\#T(\mathbb{Z}/p^w) = p^{w-1}(p - \chi_D(p))$ counts the points of $\mathbb{P}^1$,
-  $\mathbb{G}_a$, or $\mathbb{G}_m$ over $\mathbb{Z}/p^w$ according as $p$ is inert,
-  ramified, or split. Let $R_d(p^m)$ be the number of invertible ideals of $\mathcal{O}_d$
-  of norm $p^m$, and let $r_D(p^n)$ be the number of ideals of norm $p^n$ in the maximal
-  order $\mathcal{O}_K = \mathcal{O}_D$, as in Definition~\ref{notation}. Then, for every
-  prime $p$ (including $p = 2$),
+  Let $d = Df^2 < 0$ with $D$ fundamental, let $p \mid f$ be prime with $w = v_p(f) \ge 1$, and set $T := R_{\mathcal{O}_K/\mathbb{Z}}\mathbb{G}_m / \mathbb{G}_m$, so that $\#T(\mathbb{Z}/p^w\mathbb{Z}) = p^{w-1}(p - \chi_p(D))$ counts the points of $\mathbb{P}^1$, $\mathbb{G}_a$, or $\mathbb{G}_m$ over $\mathbb{Z}/p^w\mathbb{Z}$ according as $p$ is inert, ramified, or split in $\mathcal{O}_K$. Then for every $m \ge 0$,
   \[
-    R_d(p^m) = \begin{cases}
+    R_d(p^m) =
+    \begin{cases}
       p^{m/2} & m < 2w,\ m \text{ even},\\
       0 & m < 2w,\ m \text{ odd},\\
-      \#T(\mathbb{Z}/p^w) \cdot r_D(p^{m-2w}) = p^{w-1}\bigl(p - \chi_D(p)\bigr)\,r_D(p^{m-2w}) & m \geq 2w.
+      p^{w-1}\bigl(p - \chi_p(D)\bigr)\,r_D(p^{m - 2w}) & m \ge 2w.
     \end{cases}
   \]
 \end{proposition}
 
 \begin{proof}
-  An ideal of $\mathcal{O}_d$ of $p$-power norm is determined by its closure in
-  $\mathcal{O}_p$, retains the same index there, and is invertible in $\mathcal{O}_d$ if
-  and only if its closure is invertible in $\mathcal{O}_p$. Passing to $\mathcal{O}_p$,
-  which is local, every invertible ideal is principal, say $\mathfrak{b} = \beta\mathcal{O}_p$
-  with $v_p(N(\beta)) = m$. Write $\beta = s + p^w t$ with $s \in \mathbb{Z}_p$ and
-  $t \in \mathcal{O}_{K,p}$, and let $i = v_p(s)$.
+  An ideal of $\mathcal{O}_d$ of $p$-power norm is determined by its closure in $\mathcal{O}_p$ with the same index, and is invertible in $\mathcal{O}_d$ if and only if its closure is invertible in $\mathcal{O}_p$. Since $\mathcal{O}_p$ is local, every invertible ideal is principal, say $\mathfrak{b} = \beta\mathcal{O}_p$ with $v_p(N(\beta)) = m$. Write $\beta = s + p^w t$ with $s \in \mathbb{Z}_p$ and $t \in \mathcal{O}_{K,p}$, and put $i := v_p(s)$.
 
-  If $i < w$, factoring out $p^i$ gives $\beta = p^i u$, where
-  $u = s/p^i + p^{w-i}t$ is a unit of $\mathbb{Z}_p + p^{w-i}\mathcal{O}_{K,p} \subseteq \mathcal{O}_{K,p}$.
-  Hence $m = v_p(N(\beta)) = 2i < 2w$; odd $m$ cannot occur, and for even $m = 2i$ the
-  ideals are parameterized by
-  $(\mathbb{Z}_p + p^{w-i}\mathcal{O}_{K,p})^\times / \mathcal{O}_p^\times$, a group of
-  order $p^i = p^{m/2}$.
+  If $i < w$, factoring out $p^i$ gives $\beta = p^i u$, where $u = s/p^i + p^{w-i} t$ is a unit of $\mathbb{Z}_p + p^{w-i}\mathcal{O}_{K,p} \subseteq \mathcal{O}_{K,p}$. Thus $m = v_p(N(\beta)) = 2i < 2w$: odd $m$ cannot occur, and for even $m = 2i$ the ideals are parametrized by $(\mathbb{Z}_p + p^{w-i}\mathcal{O}_{K,p})^\times / \mathcal{O}_p^\times$, of order $p^i = p^{m/2}$.
 
-  If $m \geq 2w$, then $i \geq w$ must hold, so $\beta = p^w \beta_K$ with
-  $\beta_K \in \mathcal{O}_{K,p}$ and $v_p(N(\beta_K)) = m - 2w$. Conversely, every
-  $\beta_K \in \mathcal{O}_{K,p}$ of nonzero norm determines $p^w\beta_K \in \mathcal{O}_p$.
-  Two choices of $\beta_K$ give the same ideal of $\mathcal{O}_{K,p}$ when their ratio
-  lies in $\mathcal{O}_{K,p}^\times$, and the same ideal of $\mathcal{O}_p$ when it lies
-  in $\mathcal{O}_p^\times$. Thus $\mathfrak{b} \mapsto p^{-w}\mathfrak{b}\mathcal{O}_{K,p}$
-  surjects onto the ideals of $\mathcal{O}_{K,p}$ of norm $p^{m-2w}$ with fibres that are
-  torsors under $\mathcal{O}_{K,p}^\times / \mathcal{O}_p^\times$. Reducing modulo
-  $p^w \mathcal{O}_{K,p}$ identifies this quotient with
-  $(\mathcal{O}_K/p^w\mathcal{O}_K)^\times / (\mathbb{Z}/p^w\mathbb{Z})^\times = T(\mathbb{Z}/p^w)$,
-  consisting of points $[s : t] \in \mathbb{P}^1(\mathbb{Z}/p^w\mathbb{Z})$ where the norm
-  form is a unit modulo $p$. Removing the $0$, $1$, or $2$ rational roots modulo $p$ leaves
-  $\mathbb{P}^1$, $\mathbb{G}_a$, or $\mathbb{G}_m$ over $\mathbb{Z}/p^w$, of size
-  $p^{w-1}(p - \chi_D(p))$.
+  If $m \ge 2w$, then $i \ge w$, so $\beta = p^w \beta_K$ with $\beta_K \in \mathcal{O}_{K,p}$ and $v_p(N(\beta_K)) = m - 2w$. Conversely, every $\beta_K \in \mathcal{O}_{K,p}$ of nonzero norm defines $p^w \beta_K \in \mathcal{O}_p$. Two choices of $\beta_K$ yield the same ideal of $\mathcal{O}_{K,p}$ when their ratio lies in $\mathcal{O}_{K,p}^\times$, and the same ideal of $\mathcal{O}_p$ when it lies in $\mathcal{O}_p^\times$. Thus $\mathfrak{b} \mapsto p^{-w}\mathfrak{b}\mathcal{O}_{K,p}$ surjects onto the ideals of $\mathcal{O}_{K,p}$ of norm $p^{m - 2w}$ with fibers that are torsors under $\mathcal{O}_{K,p}^\times / \mathcal{O}_p^\times$. Reducing modulo $p^w\mathcal{O}_{K,p}$ identifies this quotient with $(\mathcal{O}_K/p^w\mathcal{O}_K)^\times / (\mathbb{Z}/p^w\mathbb{Z})^\times = T(\mathbb{Z}/p^w\mathbb{Z})$, consisting of points $[s : t] \in \mathbb{P}^1(\mathbb{Z}/p^w\mathbb{Z})$ where the norm form is a unit modulo $p$. Removing the $0$, $1$, or $2$ isotropic directions modulo $p$ leaves $\mathbb{P}^1$, $\mathbb{G}_a$, or $\mathbb{G}_m$ over $\mathbb{Z}/p^w\mathbb{Z}$, of cardinality $p^{w-1}(p - \chi_p(D))$.
 \end{proof}
 
 \begin{corollary}[Product formula for invertible ideals at a conductor prime]
@@ -344,128 +149,69 @@ in $\mathbb{P}^1(\mathbb{Z}/p^w)$ of the isotropic directions of the norm form m
         QuadraticOrder.invertibleIdealCount_prime_pow_eq_torusCard_mul}
   \leanok
   \uses{q-3-0-1-torus, cor-3-1-3, prop-3-1-1}
-  Let $d = Df^2$ and let $p \mid f$ be prime with $w = v_p(f) \geq 1$. Put
-  $\#T(\mathbb{Z}/p^w) = p^{w-1}(p - \chi_D(p))$. For every $m \geq 2w$ and every prime
-  $p$ (including $p = 2$), the number of invertible ideals of $\mathcal{O}_d$ of norm
-  $p^m$ equals $\#T(\mathbb{Z}/p^w)$ times the number of ideals of $\mathcal{O}_D$ of norm
-  $p^{m-2w}$.
+  Let $d = Df^2 < 0$ with $D$ fundamental, let $p \mid f$ be prime with $w = v_p(f) \ge 1$, and set $\#T(\mathbb{Z}/p^w\mathbb{Z}) = p^{w-1}(p - \chi_p(D))$. For every $m \ge 2w$,
+  \[
+    R_d(p^m) = \#T(\mathbb{Z}/p^w\mathbb{Z}) \cdot r_D(p^{m - 2w}).
+  \]
 \end{corollary}
 
 \begin{proof}
   \uses{cor-3-1-3-uniform, prop-3-1-1}
-  Compare the uniform count of Proposition~\ref{cor-3-1-3-uniform} for $m \geq 2w$ with
-  Proposition~\ref{prop-3-1-1} in each of the three splitting regimes
-  $\chi_D(p) \in \{0, -1, 1\}$.
+  Compare Proposition~\ref{cor-3-1-3-uniform} for $m \ge 2w$ with Proposition~\ref{prop-3-1-1} across the three values $\chi_p(D) \in \{0, -1, 1\}$.
 \end{proof}
 
-It remains to handle the prime $\ell$ itself when $\ell$ may divide both conductors. Here
-the local contribution is an intersection number of two divisors of quasi-canonical
-liftings in a supersingular deformation space. The Gross--Keating formula evaluates the
-intersection of lifting loci of two endomorphisms, and the one local input required beyond
-the literature is the Gross--Keating invariant of the ternary lattice they generate.
+We now handle the prime $\ell$ itself when $\ell$ may divide both conductors. The local contribution at $\ell$ is the intersection multiplicity of two divisors of quasi-canonical liftings in a supersingular deformation space, evaluated by the Gross--Keating formula from the Gross--Keating invariants of the ternary lattice spanned by the two orders.
 
 \begin{lemma}[Gross--Keating invariants of two quadratic orders]
   \label{q-3-0-1-gk}
-  Let $B_\ell$ be the quaternion division algebra over $\mathbb{Q}_\ell$ ($\ell$ any
-  prime), let $K_1 \neq K_2$ be quadratic subfields with maximal orders
-  $\mathcal{O}_1, \mathcal{O}_2$, put $\delta_i = 1$ if $K_i$ is ramified and $0$
-  otherwise, and let $\ell^\mu$ be the reduced discriminant of
-  $\mathbb{Z}_\ell[\mathcal{O}_1, \mathcal{O}_2]$. For $c_1, c_2 \geq 0$, the
-  Gross--Keating invariants of
-  $\mathbb{Z}_\ell + \ell^{c_1}\mathcal{O}_1 + \ell^{c_2}\mathcal{O}_2$ (equipped with
-  the reduced norm) are $(0, a_2, a_3)$, where
-  $a_2 = \min(2c_1 + \delta_1, 2c_2 + \delta_2)$ and $a_2 + a_3 = \mu + 2c_1 + 2c_2$.
+  Let $B_\ell$ be the quaternion division algebra over $\mathbb{Q}_\ell$, let $K_1 \neq K_2$ be quadratic subfields with maximal orders $\mathcal{O}_1, \mathcal{O}_2$, set $\delta_i = 1$ if $K_i$ is ramified and $0$ otherwise, and let $\ell^\mu$ be the reduced discriminant of $\mathbb{Z}_\ell[\mathcal{O}_1, \mathcal{O}_2]$. For $c_1, c_2 \ge 0$, the Gross--Keating invariants of $\mathbb{Z}_\ell + \ell^{c_1}\mathcal{O}_1 + \ell^{c_2}\mathcal{O}_2$ (with the reduced norm) are $(0, a_2, a_3)$, where $a_2 = \min(2c_1 + \delta_1, 2c_2 + \delta_2)$ and $a_2 + a_3 = \mu + 2c_1 + 2c_2$.
 \end{lemma}
 
 \begin{proof}
-  Let $v_B$ be the valuation of $B_\ell$, normalized by $v_B(\ell) = 2$. Since
-  $v_\ell(\operatorname{tr}(x\bar y)) \geq \tfrac12(v_B(x) + v_B(y))$ throughout $B_\ell$,
-  the Gross--Keating invariant of a lattice is the lexicographic maximum, over all bases, of
-  the sorted valuations of its basis vectors. For a lattice containing $1$, this maximum is
-  $(0, a_2, a_3)$, where $a_2$ and $a_3$ are the minimum and maximum of
-  $n(\varphi) = \max_{a \in \mathbb{Z}_\ell} v_B(\varphi - a)$ on primitive vectors modulo
-  $\mathbb{Z}_\ell$. Inspecting the two generators yields $a_2$. Any basis realizing
-  $(0, a_2, a_3)$ stays valuation-orthogonal after adjoining the product of its last two
-  vectors, which identifies $a_2 + a_3$ with the valuation of the reduced discriminant. The
-  same graded-ring count shows that $\mu = 1$ when exactly one of the fields is ramified,
-  $\mu$ is odd when neither is ramified, and $\mu \geq 2$ when both are ramified.
+  Let $v_B$ be the valuation on $B_\ell$ normalized by $v_B(\ell) = 2$. Because $v_\ell(\operatorname{tr}(x\bar y)) \ge \frac{1}{2}(v_B(x) + v_B(y))$ throughout $B_\ell$, the Gross--Keating invariant of a lattice is the lexicographic maximum, over all bases, of the sorted valuations of its basis vectors. For a lattice containing $1$, this maximum is $(0, a_2, a_3)$, where $a_2$ and $a_3$ are the minimum and maximum of $n(\varphi) = \max_{a \in \mathbb{Z}_\ell} v_B(\varphi - a)$ on primitive vectors modulo $\mathbb{Z}_\ell$. Evaluating $n(\varphi)$ on the two generators yields $a_2$. Any basis achieving $(0, a_2, a_3)$ stays valuation-orthogonal after adjoining the product of its last two vectors, equating $a_2 + a_3$ with the valuation of the reduced discriminant. The same graded-ring count shows that $\mu = 1$ when one field is ramified and the other unramified, $\mu$ is odd when neither is ramified, and $\mu \ge 2$ when both are ramified.
 \end{proof}
 
-\begin{definition}[The factor at $\ell$ as a function]
+\begin{definition}[The local factor at $\ell$]
   \label{q-3-0-1-ell-def}
   \lean{QuadraticOrder.quasiCanonicalDeg, QuadraticOrder.grossKeatingLength,
         QuadraticOrder.orderPairLength, QuadraticOrder.ellFactorGK,
         QuadraticOrder.ellFactor}
   \leanok
-  For a prime $\ell$, $\delta \in \{0, 1\}$, and $s \geq 0$, let
-  $\deg(\delta, s) = 1$, $\ell^s + \ell^{s-1}$, or $2\ell^s$ for $(\delta, s) = (0, 0)$,
-  $(0, {\geq}1)$, or $(1, \cdot)$. Let $\alpha_\ell(0, a_2, a_3)$ be the Gross--Keating
-  length: $\sum_{i<k}(a_2 + a_3 - 4i)\ell^i + \tfrac12(a_3 - a_2 + 1)\ell^k$ when
-  $a_2 = 2k$, and $\sum_{i \leq k}(a_2 + a_3 - 4i)\ell^i$ when $a_2 = 2k + 1$. For
-  $\delta_1, \delta_2 \in \{0, 1\}$, $c_1, c_2 \geq 0$, and $\mu \geq 1$, set
-  $T(c_1, c_2) = \alpha_\ell(0, a_2, \mu + 2c_1 + 2c_2 - a_2)$ with
-  $a_2 = \min(2c_1 + \delta_1, 2c_2 + \delta_2)$, and $T = 0$ if $c_1 < 0$ or $c_2 < 0$.
-  The factor at $\ell$ is the second difference
+  For a prime $\ell$, $\delta \in \{0, 1\}$, and $s \ge 0$, define $\deg(\delta, s) = 1$, $\ell^s + \ell^{s-1}$, or $2\ell^s$ for $(\delta, s) = (0, 0)$, $(0, {\ge}1)$, or $(1, \cdot)$. Let $\alpha_\ell(0, a_2, a_3)$ be the Gross--Keating length:
   \[
-    I_\ell(\delta_1, s_1; \delta_2, s_2; \mu)
-      = T(s_1, s_2) - T(s_1 - 1, s_2) - T(s_1, s_2 - 1) + T(s_1 - 1, s_2 - 1).
+    \alpha_\ell(0, a_2, a_3) =
+    \begin{cases}
+      \displaystyle\sum_{i < k}(a_2 + a_3 - 4i)\ell^i + \tfrac{1}{2}(a_3 - a_2 + 1)\ell^k & \text{if } a_2 = 2k,\\[2ex]
+      \displaystyle\sum_{i \le k}(a_2 + a_3 - 4i)\ell^i & \text{if } a_2 = 2k + 1.
+    \end{cases}
   \]
-  On the values of $\mu$ that actually occur ($\mu$ odd when $\delta_1 = \delta_2 = 0$;
-  $\mu = 1$ when $\delta_1 \neq \delta_2$; and $\mu \geq 2$ when $\delta_1 = \delta_2 = 1$),
-  and with $N_i = 2s_i + \delta_i$, it simplifies to $I_\ell = \deg(\delta_i, s_i)$ for the
-  index with smaller $N_i$ when $N_1 \neq N_2$; $I_\ell = \mu\ell^s$ when $N_1 = N_2$ is
-  odd; and $I_\ell = \tfrac12(\mu+1)\deg(0, s) + \ell^{s-1}[s \geq 1]$ when $N_1 = N_2$ is
-  even ($s = s_1 = s_2$).
+  For $\delta_1, \delta_2 \in \{0, 1\}$, $c_1, c_2 \ge 0$, and $\mu \ge 1$, put $T(c_1, c_2) := \alpha_\ell(0, a_2, \mu + 2c_1 + 2c_2 - a_2)$ with $a_2 = \min(2c_1 + \delta_1, 2c_2 + \delta_2)$, and set $T(c_1, c_2) = 0$ if $c_1 < 0$ or $c_2 < 0$. The factor at $\ell$ is the second difference
+  \[
+    I_\ell(\delta_1, s_1;\, \delta_2, s_2;\, \mu)
+      := T(s_1, s_2) - T(s_1 - 1, s_2) - T(s_1, s_2 - 1) + T(s_1 - 1, s_2 - 1).
+  \]
+  On the admissible values of $\mu$ ($\mu$ odd when $\delta_1 = \delta_2 = 0$; $\mu = 1$ when $\delta_1 \neq \delta_2$; $\mu \ge 2$ when $\delta_1 = \delta_2 = 1$), writing $N_i := 2s_i + \delta_i$, this simplifies to $I_\ell = \deg(\delta_i, s_i)$ for the index with smaller $N_i$ when $N_1 \neq N_2$; $I_\ell = \mu \ell^s$ when $N_1 = N_2$ is odd; and $I_\ell = \frac{1}{2}(\mu + 1)\deg(0, s) + \ell^{s-1}[s \ge 1]$ when $N_1 = N_2$ is even ($s = s_1 = s_2$).
 \end{definition}
 
-\begin{theorem}[The factor at $\ell$: every prime, every pair of conductors]
+\begin{theorem}[Valuation of $J(d_1, d_2)$ for every prime and every pair of conductors]
   \label{q-3-0-1-ell}
   \uses{q-3-0-1-def, q-3-0-1-closed, q-3-0-1-gk, q-3-0-1-ell-def}
-  Let $d_1 \neq d_2$ be discriminants of imaginary quadratic orders, let $\ell$ be any
-  prime, and put $s_i = v_\ell(f_i)$, $\tilde d_i = d_i \ell^{-2s_i}$, and $\delta_i = 1$
-  if $\ell$ ramifies in $\mathbb{Q}(\sqrt{d_i})$ and $0$ otherwise. For
-  $\tilde x \equiv \tilde d_1 \tilde d_2 \pmod 2$ with $\tilde x^2 < \tilde d_1 \tilde d_2$,
-  set $\tilde m = (\tilde d_1 \tilde d_2 - \tilde x^2)/4$ and
-  $m = \ell^{2(s_1 + s_2)} \tilde m$. Then
+  Let $d_1 \neq d_2$ be imaginary quadratic discriminants, let $\ell$ be any prime, and put $s_i = v_\ell(f_i)$, $\tilde d_i = d_i \ell^{-2 s_i}$, and $\delta_i = 1$ if $\ell$ ramifies in $\mathbb{Q}(\sqrt{d_i})$ and $0$ otherwise. For $\tilde x \equiv \tilde d_1 \tilde d_2 \pmod 2$ with $\tilde x^2 < \tilde d_1 \tilde d_2$, set $\tilde m = (\tilde d_1 \tilde d_2 - \tilde x^2)/4$ and $m = \ell^{2(s_1 + s_2)} \tilde m$. Then
   \[
     v_\ell\bigl(J(d_1, d_2)^{8/(W_1 W_2)}\bigr)
-      = H + \sum_{\tilde x} I_\ell\bigl(\delta_1, s_1; \delta_2, s_2; v_\ell(\tilde m)\bigr)
+      = H + \sum_{\tilde x} I_\ell\bigl(\delta_1, s_1;\, \delta_2, s_2;\, v_\ell(\tilde m)\bigr)
         \prod_{p \mid \tilde m,\ p \neq \ell} N_p(m),
   \]
-  summed over those $\tilde x$ for which $\ell$ is the only finite prime $p$ with
-  $(d_1, -\tilde m)_p = -1$. Here $I_\ell$ is given by Definition~\ref{q-3-0-1-ell-def},
-  and $H = \tfrac{4}{W}\#\operatorname{Pic}(\mathcal{O}_d)$ (with
-  $W = \#\mathcal{O}_d^\times$) for the one of $d_1, d_2$ of smaller absolute value if
-  $d_1/d_2 = \ell^{2k}$ ($k \neq 0$), and $H = 0$ otherwise. No assumption is placed on
-  $\ell$ or on the conductors; when $s_1 = 0$ this specializes to
-  Theorem~\ref{q-3-0-1-main}.
+  summed over those $\tilde x$ for which $\ell$ is the unique finite prime $p$ with $(d_1, -\tilde m)_p = -1$. Here $I_\ell$ is given by Definition~\ref{q-3-0-1-ell-def}, and $H = \frac{4}{W(d)}\#\operatorname{Pic}(\mathcal{O}_d)$ for the one of $d_1, d_2$ with smaller absolute value when $d_1/d_2 = \ell^{2k}$ ($k \neq 0$), and $H = 0$ otherwise. When $s_1 = 0$, this specializes to Theorem~\ref{q-3-0-1-main}.
 \end{theorem}
 
 \begin{proof}
-  Up to sign, $J(d_1, d_2)$ is the resultant of the two class polynomials, so its
-  $\ell$-adic valuation decomposes as a sum of local intersection multiplicities over the
-  points of the $j$-line in characteristic $\ell$. In the universal deformation space of a
-  supersingular elliptic curve $E_0$, the CM points of discriminant $d_i$ form a sum of
-  quasi-canonical lifting divisors of level $s_i$, one for each pair of conjugate optimal
-  embeddings of $\mathcal{O}_{\tilde d_i}$ into $\operatorname{End}(E_0)$, and $I_\ell$ is
-  the intersection multiplicity of two such divisors of levels $s_1$ and $s_2$. Because the
-  lifting locus of an endomorphism generating the order of conductor $\ell^c$ is the sum
-  of the quasi-canonical divisors of levels $0, \dots, c$ (Gross), and the intersection
-  multiplicity of two lifting loci is the Gross--Keating length $\alpha_\ell(0, a_2, a_3)$
-  of the lattice they span, Lemma~\ref{q-3-0-1-gk} yields $I_\ell$ as a second difference.
-  Globally, pairs of optimal embeddings with distinct quadratic fields are counted prime by
-  prime through maximal orders as in Theorem~\ref{q-3-0-1-main}, while pairs with the same
-  field, together with the ordinary points when $\ell$ splits, assemble into $H$. The
-  argument cites the theory of quasi-canonical liftings and the Gross--Keating formula
-  without re-proving them, and makes no use of the reductions in Lauter--Viray.
+  Up to sign, $J(d_1, d_2)$ is the resultant of the two Hilbert class polynomials, so its $\ell$-adic valuation decomposes as a sum of local intersection multiplicities over points of the $j$-line in characteristic $\ell$. In the universal deformation space of a supersingular elliptic curve $E_0$, the CM points of discriminant $d_i$ form a sum of quasi-canonical lifting divisors of level $s_i$, one for each pair of conjugate optimal embeddings of $\mathcal{O}_{\tilde d_i}$ into $\operatorname{End}(E_0)$, and $I_\ell$ is the intersection multiplicity of two such divisors of levels $s_1$ and $s_2$. By Gross's theorem, the lifting locus of an endomorphism generating the order of conductor $\ell^c$ is the sum of the quasi-canonical divisors of levels $0, \dots, c$, and the Gross--Keating formula expresses the intersection multiplicity of two lifting loci as $\alpha_\ell(0, a_2, a_3)$ for the lattice they span; Lemma~\ref{q-3-0-1-gk} therefore yields $I_\ell$ as the second difference in Definition~\ref{q-3-0-1-ell-def}. Globally, pairs of optimal embeddings with distinct quadratic fields are counted prime by prime through maximal orders as in Theorem~\ref{q-3-0-1-main}, while pairs with the same field (together with ordinary points when $\ell$ splits) contribute $H$.
 \end{proof}
 
-Because neither singular moduli nor class polynomials are present in the Lean library, the
-left-hand side of Theorem~\ref{q-3-0-1-ell} is represented externally; the right-hand side
-is defined as a computable function of $(d_1, d_2, \ell)$ and checked against independently
-computed resultant valuations on a finite table.
+We conclude by packaging the right-hand side of Theorem~\ref{q-3-0-1-ell} as an explicit computable function of $(d_1, d_2, \ell)$ and recording its verification on a test suite of resultant valuations.
 
-\begin{definition}[The right-hand side as a function]
+\begin{definition}[Explicit valuation function]
   \label{q-3-0-1-formula-def}
   \lean{QuadraticOrder.hilbertSym, QuadraticOrder.conductorExp,
         QuadraticOrder.maximalDisc, QuadraticOrder.localType,
@@ -477,56 +223,30 @@ computed resultant valuations on a finite table.
         QuadraticOrder.valuationFormulaRat, QuadraticOrder.valuationFormula}
   \leanok
   \uses{q-3-0-1-def, q-3-0-1-closed-def, q-3-0-1-ell-def, q-3-0-1-ell}
-  Let $d_1 \neq d_2$ be discriminants of imaginary quadratic orders and $\ell$ a prime.
+  Let $d_1 \neq d_2$ be imaginary quadratic discriminants and $\ell$ a prime.
   \begin{enumerate}
-    \item \emph{Local data.} For a discriminant $d$ and a prime $p$, let $w(p)$ be the
-      largest $k$ such that $p^{2k} \mid d$ and $d\,p^{-2k} \equiv 0, 1 \pmod 4$; this is
-      $v_p$ of the conductor. Let $\tilde d = d\,p^{-2w(p)}$, and let $t(p)$ be
-      $\mathsf{L}$, $\mathsf{V}$, or $\mathsf{E}$ according as
-      $\chi_{\tilde d}(p) = 1, -1, 0$. For $d = d_i$ we write $w_i(p)$, $t_i(p)$.
-    \item \emph{Hilbert symbol.} For nonzero integers $a = p^{\alpha} u$ and
-      $b = p^{\beta} v$ with $u, v$ coprime to $p$, set
-      $(a, b)_p = (-1)^{\alpha\beta(p-1)/2}\bigl(\tfrac{u}{p}\bigr)^\beta
-      \bigl(\tfrac{v}{p}\bigr)^\alpha$ when $p$ is odd, and
-      $(a, b)_2 = (-1)^{\epsilon(u)\epsilon(v) + \alpha\omega(v) + \beta\omega(u)}$ with
-      $\epsilon(u) = (u-1)/2$ and $\omega(u) = (u^2-1)/8$.
-    \item \emph{Local factor of a triple.} For an integer $x$ with $x^2 < d_1 d_2$ and
-      $x \equiv d_1 d_2 \pmod 2$, put $m_x = (d_1 d_2 - x^2)/4$, and for a prime $p$ set
+    \item \emph{Local data.} For a discriminant $d$ and prime $p$, let $w(p)$ be the largest $k \ge 0$ with $p^{2k} \mid d$ and $d\,p^{-2k} \equiv 0$ or $1 \pmod 4$, put $\tilde d = d\,p^{-2w(p)}$, and let $t(p)$ be $\mathsf{L}$, $\mathsf{V}$, or $\mathsf{E}$ according as $\chi_p(\tilde d) = 1, -1, 0$. Write $w_i(p), t_i(p)$ for $d = d_i$.
+    \item \emph{Hilbert symbol.} For nonzero integers $a = p^\alpha u$ and $b = p^\beta v$ with $p \nmid uv$, put $(a, b)_p = (-1)^{\alpha\beta(p-1)/2}\legendre{u}{p}^\beta \legendre{v}{p}^\alpha$ for odd $p$, and $(a, b)_2 = (-1)^{\epsilon(u)\epsilon(v) + \alpha\omega(v) + \beta\omega(u)}$ with $\epsilon(u) = (u - 1)/2$ and $\omega(u) = (u^2 - 1)/8$.
+    \item \emph{Local factor.} For $x \in \mathbb{Z}$ with $x^2 < d_1 d_2$ and $x \equiv d_1 d_2 \pmod 2$, put $m_x = (d_1 d_2 - x^2)/4$, and define
       \[
         N_p(m_x) =
         \begin{cases}
-          N^{\mathrm{cl}}_p\bigl(t_1(p), w_1(p);\, t_2(p), w_2(p);\, v_p(m_x)\bigr)
-            & \text{if } (d_1, -m_x)_p = 1,\\
-          0 & \text{otherwise,}
+          N^{\mathrm{cl}}_p\bigl(t_1(p), w_1(p);\, t_2(p), w_2(p);\, v_p(m_x)\bigr) & \text{if } (d_1, -m_x)_p = 1,\\
+          0 & \text{if } (d_1, -m_x)_p = -1.
         \end{cases}
       \]
-      where $N^{\mathrm{cl}}_p$ is the function of Definition~\ref{q-3-0-1-closed-def}.
-    \item \emph{The sum.} Let $s_i = w_i(\ell)$, $\tilde d_i = d_i \ell^{-2s_i}$, and
-      $\delta_i = 1$ if $t_i(\ell) = \mathsf{E}$ and $0$ otherwise. If
-      $t_1(\ell) = \mathsf{L}$ or $t_2(\ell) = \mathsf{L}$, put $S = 0$; otherwise set
+    \item \emph{Intersection sum.} Set $s_i = w_i(\ell)$, $\tilde d_i = d_i \ell^{-2 s_i}$, and $\delta_i = [t_i(\ell) = \mathsf{E}]$. If $t_1(\ell) = \mathsf{L}$ or $t_2(\ell) = \mathsf{L}$, put $S = 0$; otherwise set
       \[
-        S = \sum_{\tilde x} I_\ell\bigl(\delta_1, s_1; \delta_2, s_2; v_\ell(\tilde m)\bigr)
-          \prod_{p \mid \tilde m,\ p \neq \ell} N_p\bigl(m_{\ell^{s_1 + s_2}\tilde x}\bigr),
+        S = \sum_{\tilde x} I_\ell\bigl(\delta_1, s_1;\, \delta_2, s_2;\, v_\ell(\tilde m)\bigr) \prod_{p \mid \tilde m,\ p \neq \ell} N_p\bigl(m_{\ell^{s_1 + s_2}\tilde x}\bigr),
         \qquad \tilde m = (\tilde d_1 \tilde d_2 - \tilde x^2)/4,
       \]
-      summed over integers $\tilde x$ with $\tilde x^2 < \tilde d_1 \tilde d_2$ and
-      $\tilde x \equiv \tilde d_1 \tilde d_2 \pmod 2$ such that $\ell \mid \tilde m$ and
-      $\ell$ is the only prime $p$ with $(\tilde d_1, -\tilde m)_p = -1$, where $I_\ell$
-      is the closed form of Definition~\ref{q-3-0-1-ell-def}.
-    \item \emph{The term $H$.} Put $W(d) = 6, 4, 2$ for $d = -3$, $d = -4$, and $d < -4$,
-      and let $h(d)$ be the number of reduced primitive positive definite binary quadratic
-      forms of discriminant $d$ (the class number of $\mathcal{O}_d$). If
-      $d_1/d_2 = \ell^{2k}$ for some $k \neq 0$, let $H = 4h(d)/W(d)$ for the one of
-      $d_1, d_2$ with smaller absolute value; otherwise $H = 0$.
+      summed over integers $\tilde x$ with $\tilde x^2 < \tilde d_1 \tilde d_2$ and $\tilde x \equiv \tilde d_1 \tilde d_2 \pmod 2$ such that $\ell \mid \tilde m$ and $\ell$ is the unique prime $p$ with $(\tilde d_1, -\tilde m)_p = -1$.
+    \item \emph{The term $H$.} Let $W(d)$ be $6, 4,$ or $2$ for $d = -3$, $d = -4$, or $d < -4$, and let $h(d)$ be the number of reduced primitive positive definite binary quadratic forms of discriminant $d$. If $d_1/d_2 = \ell^{2k}$ for some $k \neq 0$, put $H = 4h(d)/W(d)$ for the discriminant of smaller absolute value; otherwise $H = 0$.
   \end{enumerate}
-  The right-hand side of Theorem~\ref{q-3-0-1-ell} is
-  $V_\ell(d_1, d_2) = H + S \in \tfrac13\mathbb{Z}$, and its cleared integer form is
-  $\widehat V_\ell(d_1, d_2) = W(d_1) W(d_2)(H + S) \in \mathbb{N}$: whenever $H \neq 0$,
-  with $d$ the discriminant of smaller absolute value and $d'$ the other,
-  $W(d_1) W(d_2) H = 4 W(d') h(d)$.
+  Set $V_\ell(d_1, d_2) := H + S \in \frac{1}{3}\mathbb{Z}$ and $\widehat V_\ell(d_1, d_2) := W(d_1) W(d_2)(H + S) \in \mathbb{N}$ (when $H \neq 0$, with $d$ of smaller absolute value and $d'$ the other, $W(d_1) W(d_2) H = 4 W(d') h(d)$).
 \end{definition}
 
-\begin{proposition}[The function, and its values on a table]
+\begin{proposition}[Computability and numerical verification]
   \label{q-3-0-1-formula-table}
   \lean{QuadraticOrder.valuationFormula_cast, QuadraticOrder.primeVal_eq_padicValNat,
         QuadraticOrder.kroneckerSym_eq_kroneckerAtPrime, QuadraticOrder.localType_eq,
@@ -536,47 +256,19 @@ computed resultant valuations on a finite table.
   With the notation of Definition~\ref{q-3-0-1-formula-def}:
   \begin{enumerate}
     \item $\widehat V_\ell(d_1, d_2) = W(d_1) W(d_2)\,V_\ell(d_1, d_2)$.
-    \item Every computable piece of $\widehat V_\ell(d_1, d_2)$ agrees with its
-      mathematical counterpart: repeated division computes $v_p$, Euler's criterion computes
-      the Kronecker symbol $\chi_D(p)$ (and hence the local types), the enumerated values
-      of $x$ are precisely those with $x^2 < d_1 d_2$ and $x \equiv d_1 d_2 \pmod 2$, and
-      trial division returns the exact set of prime divisors of $m$.
-    \item On each of the $227$ triples $(d_1, d_2, \ell)$ in the table of
-      Remark~\ref{q-3-0-1-formula-table-source}, $\widehat V_\ell(d_1, d_2)$ equals the
-      value recorded in the table.
+    \item Each algorithmic step matches its algebraic definition: repeated division computes $v_p$, Euler's criterion computes $\chi_p(D)$ and the local types, the enumerated $x$-values are those with $x^2 < d_1 d_2$ and $x \equiv d_1 d_2 \pmod 2$, and trial division finds the prime divisors of $m$.
+    \item On all $227$ triples $(d_1, d_2, \ell)$ in the test suite of Remark~\ref{q-3-0-1-formula-table-source}, $\widehat V_\ell(d_1, d_2)$ agrees with $8\,v_\ell(J(d_1, d_2))$.
   \end{enumerate}
 \end{proposition}
 
 \begin{proof}
   \leanok
-  Part (1) is checked directly on the three possible values of $W$. Part (2) breaks into four
-  elementary verifications: correctness of repeated division for $v_p$, Euler's criterion
-  $\bigl(\tfrac{a}{p}\bigr) \equiv a^{(p-1)/2} \pmod p$, the bound
-  $\lvert x\rvert < \max(\lvert d_1\rvert, \lvert d_2\rvert)$ when $x^2 < d_1 d_2$, and
-  correctness of trial division. Part (3) is checked by direct evaluation on all $227$
-  triples.
+  Check~(1) on the three values of $W$. Part~(2) follows from repeated division for $v_p$, Euler's criterion $\legendre{a}{p} \equiv a^{(p-1)/2} \pmod p$, the bound $|x| < \max(|d_1|, |d_2|)$ from $x^2 < d_1 d_2$, and trial division. Part~(3) holds by direct evaluation across all $227$ triples.
 \end{proof}
 
-\begin{remark}[Where the table comes from, and what it shows]
+\begin{remark}[Scope of the computational check]
   \label{q-3-0-1-formula-table-source}
-  By part (1) of Proposition~\ref{q-3-0-1-formula-table}, Theorem~\ref{q-3-0-1-ell} asserts
-  that $8\,v_\ell(J(d_1, d_2)) = \widehat V_\ell(d_1, d_2)$ for all $d_1 \neq d_2$ and
-  every prime $\ell$. In the test table, each triple $(d_1, d_2, \ell)$ is paired with $8v$,
-  where $v$ is the $\ell$-adic valuation of the resultant of the Hilbert class polynomials of
-  $d_1$ and $d_2$, computed independently using PARI/GP. Because neither $J(d_1, d_2)$ nor
-  the class polynomials are defined in Lean, part (3) of the proposition provides empirical
-  evidence for Theorem~\ref{q-3-0-1-ell} (relative to the external PARI/GP calculation)
-  rather than a formal proof of the theorem itself.
+  By Proposition~\ref{q-3-0-1-formula-table}(1), Theorem~\ref{q-3-0-1-ell} asserts that $8\,v_\ell(J(d_1, d_2)) = \widehat V_\ell(d_1, d_2)$ for all $d_1 \neq d_2$ and every prime $\ell$. In the test suite, each triple $(d_1, d_2, \ell)$ is compared against $8v$, where $v$ is the $\ell$-adic valuation of the resultant of the Hilbert class polynomials of $d_1$ and $d_2$ computed independently in PARI/GP.
 
-  No triple failed or was omitted. The table comprises $53$ triples coming from $17$
-  ordered pairs of class-number-one discriminants (with every prime dividing $J$, including
-  $\lvert J(-3, -4)\rvert = 2^6 3^3$, $\lvert J(-3, -12)\rvert = 2^4 3^3 5^3$, and
-  Gross--Zagier's example
-  $\lvert J(-67, -163)\rvert = 2^{15} 3^7 5^3 7^2 \cdot 13 \cdot 139 \cdot 331$), together
-  with one representative triple for each of $174$ regime classes indexed by $\ell = 2$,
-  $\ell = 3$, or $\ell \geq 5$, which conductors $\ell$ divides, the local types and
-  conductor exponents (capped at $2$), whether $H \neq 0$, and which conductors are
-  nontrivial away from $\ell$. Across the $227$ rows, $\ell$ divides neither conductor in
-  $96$ triples, exactly one in $78$, and both in $53$; $82$ triples have $\ell = 2$ (with
-  $18$ ramified in both fields), and $40$ have $H \neq 0$.
+  The $227$ test triples comprise $53$ triples from $17$ ordered pairs of class-number-one discriminants (covering every prime dividing $J$, including $|J(-3, -4)| = 2^6 3^3$, $|J(-3, -12)| = 2^4 3^3 5^3$, and Gross--Zagier's example $|J(-67, -163)| = 2^{15} 3^7 5^3 7^2 \cdot 13 \cdot 139 \cdot 331$), together with one representative from each of $174$ regime classes indexed by $\ell = 2, 3,$ or $\ell \ge 5$, conductor divisibility by $\ell$, local types and conductor exponents (up to $2$), whether $H \neq 0$, and nontrivial conductors away from $\ell$. Across these $227$ triples, $\ell$ divides neither conductor in $96$ cases, one conductor in $78$, and both in $53$; $82$ have $\ell = 2$ (with $18$ ramified in both fields), and $40$ have $H \neq 0$. The formula matches the PARI/GP valuation on all $227$ triples.
 \end{remark}

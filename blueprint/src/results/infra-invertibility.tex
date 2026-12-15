@@ -1,117 +1,52 @@
-% ---------------------------------------------------------------------------
-% infra-invertibility — Invertibility interface: invertible = locally principal
-% NOT in the thesis (used silently in §1.2 and §3.3). The definition below is
-% the working definition frozen for the Lean development.
-%
-% Route R3 of WORKPLAN.md: the counting theorems consume only the elementary
-% nodes infra-invertibility-witness (Proposition 9 of the prose twin),
-% infra-invertibility-criterion (Theorem 10), infra-invertibility-no-sq-root
-% (Lemma 11) and infra-invertibility-coprime (Theorem 6, first proof); these are
-% formalized (WP-G). Theorem 3 (= infra-invertibility) is formalized in the
-% form (i) <=> (ii), with Proposition 2(g) and the identity I (aR : I) = aR
-% (WP-D, D4); its corollaries and the DVR lemma are not formalized.
-% ---------------------------------------------------------------------------
+% infra-invertibility: invertible ideals, local principality, and normal-form invertibility criterion.
 
-Throughout, $d < 0$ is a discriminant ($d \equiv 0, 1 \pmod 4$), written
-$d = D f^2$ with $D$ the fundamental discriminant of $K := \mathbb{Q}(\sqrt d)$
-and $f \geq 1$ the conductor; $\sqrt d := f \sqrt D$. The maximal order is
-$O_K = \mathbb{Z}[\omega]$, $\omega := \tfrac{D + \sqrt D}{2}$, and
-$\mathcal{O} = \mathcal{O}_d := \mathbb{Z}[\tau]$, $\tau := \tfrac{d + \sqrt d}{2}$,
-is the order of discriminant $d$: a free $\mathbb{Z}$-module with basis
-$1, \tau$, with $g(x) = x^2 - dx + \tfrac{d^2 - d}{4}$ the minimal polynomial of
-$\tau$. Conjugation $\alpha \mapsto \bar\alpha$ preserves $\mathcal{O}$
-($\bar\tau = d - \tau$) and $N(\alpha) := \alpha \bar\alpha \in \mathbb{Z}$.
-For a nonzero ideal $\mathfrak{a} \subseteq \mathcal{O}$ the index
-$[\mathcal{O} : \mathfrak{a}] := \#(\mathcal{O}/\mathfrak{a})$ is finite and is
-the ideal norm of the development. For an integral domain $R$ with fraction
-field $F$ and a prime $\mathfrak{p} \subseteq R$ we realize the localization
-inside $F$, as $R_{\mathfrak{p}} := \{ a/s : a \in R, \ s \in R \setminus \mathfrak{p} \}$,
-and write $I R_{\mathfrak{p}}$ for the extension of an ideal $I \subseteq R$.
-A maximal ideal $\mathfrak{m}$ of $\mathcal{O}$ has residue characteristic $q$
-when $\mathfrak{m} \cap \mathbb{Z} = q\mathbb{Z}$ (such a $q$ always exists, by
-the index layer); we say $\mathfrak{m}$ lies over $q$.
-
-The thesis never isolates the following notion: its \S 1.2 speaks of ``locally
-principal (invertible) ideals'' and the proof of Corollary 3.1.3 in \S 3.3
-counts locally principal ideals while the statement counts invertible ones.
-This section is the bridge, stated over a general integral domain where
-possible.
+For an integral domain $R$ with fraction field $F$ and a prime ideal $\mathfrak{p} \subseteq R$, we realize the localization inside $F$ as $R_{\mathfrak{p}} := \{a/s : a \in R,\ s \in R \setminus \mathfrak{p}\}$ and write $IR_{\mathfrak{p}}$ for the extension of an ideal $I \subseteq R$. A maximal ideal $\mathfrak{m}$ of $\mathcal{O}_d$ lies over a rational prime $q$ (its residue characteristic) when $\mathfrak{m} \cap \mathbb{Z} = q\mathbb{Z}$; every nonzero ideal has finite index by Lemma~\ref{infra-index-basic}(2), so every maximal ideal lies over a unique rational prime.
 
 \begin{definition}[Invertible ideal]\label{infra-invertibility-def}
   \lean{QuadraticOrder.IsInvertibleIdeal}
   \leanok
   \uses{notation}
-  Let $R$ be an integral domain. An ideal $I \subseteq R$ is \emph{invertible}
-  if there exist an ideal $J \subseteq R$ and an element $x \in R$, $x \neq 0$,
-  such that
-  \[ I J = x R . \]
-  The Lean predicate \texttt{QuadraticOrder.IsInvertibleIdeal} is this
-  definition for $R = \mathcal{O}_d$. No nonzeroness or finiteness hypothesis
-  on $I$ is imposed; both are consequences
-  (Proposition~\ref{infra-invertibility-arith}).
+  Let $R$ be an integral domain. An ideal $I \subseteq R$ is \emph{invertible} if there exist an ideal $J \subseteq R$ and a nonzero element $x \in R$ such that
+  \[
+    IJ = xR.
+  \]
 \end{definition}
 
-\begin{remark}\label{infra-invertibility-def-remark}
+\begin{remark}[Fractional-ideal formulation]\label{infra-invertibility-def-remark}
   \uses{infra-invertibility-def}
-  For a nonzero integral ideal $I$ this agrees with the textbook definition
-  through fractional ideals (Neukirch I \S 12, Cox \S 7): if $I J = x\mathcal{O}$
-  then $I \cdot (x^{-1} J) = \mathcal{O}$; conversely if $I \mathfrak{b} = \mathcal{O}$
-  for a fractional ideal $\mathfrak{b}$, pick $0 \neq a \in I$ and set
-  $J := a \mathfrak{b} \subseteq I\mathfrak{b} = \mathcal{O}$, so that $I J = a \mathcal{O}$.
-  The inverse is unique and equals $(R :_F I)$. The definition is taken in
-  this integral form because Mathlib's fractional-ideal invertibility API is
-  essentially Dedekind-gated, and $\mathcal{O}_d$ is not Dedekind for $f > 1$.
+  For a nonzero integral ideal $I$, Definition~\ref{infra-invertibility-def} agrees with invertibility as a fractional ideal: if $IJ = xR$ then $I(x^{-1}J) = R$, and conversely if $I\mathfrak{b} = R$ for a fractional ideal $\mathfrak{b} \subseteq F$, picking any nonzero $a \in I$ puts $J := a\mathfrak{b} \subseteq I\mathfrak{b} = R$ with $IJ = aR$. The fractional inverse is unique and equals $(R :_F I) := \{\beta \in F : \beta I \subseteq R\}$.
 \end{remark}
 
 \begin{proposition}[Arithmetic of invertible ideals]\label{infra-invertibility-arith}
   \uses{infra-invertibility-def}
-  Let $R$ be an integral domain with fraction field $F$ and let
-  $I, J, A, B \subseteq R$ be ideals.
+  Let $R$ be an integral domain with fraction field $F$, and let $I, J, A, B \subseteq R$ be ideals.
   \begin{enumerate}
-    \item[(a)] If $I$ is invertible then $I \neq 0$.
-    \item[(b)] Every nonzero principal ideal is invertible; in particular $R$ is.
-    \item[(c)] If $I$ and $J$ are invertible, so is $IJ$.
-    \item[(d)] If $IJ$ is invertible, so are $I$ and $J$.
-    \item[(e)] If $I$ is invertible and $IA = IB$ then $A = B$.
-    \item[(f)] If $I$ is invertible then $I$ is finitely generated.
-    \item[(g)] If $R$ is local and $I$ is invertible, then $I$ is principal,
-      generated by an element of $I$.
+    \item[(a)] Every invertible ideal is nonzero.
+    \item[(b)] Every nonzero principal ideal is invertible; in particular $R$ is invertible.
+    \item[(c)] If $I$ and $J$ are invertible, then $IJ$ is invertible.
+    \item[(d)] If $IJ$ is invertible, then both $I$ and $J$ are invertible.
+    \item[(e)] If $I$ is invertible and $IA = IB$, then $A = B$.
+    \item[(f)] Every invertible ideal is finitely generated.
+    \item[(g)] If $R$ is local and $I$ is invertible, then $I$ is principal, generated by an element of $I$.
   \end{enumerate}
 \end{proposition}
 
 \begin{proof}
   \uses{infra-invertibility-def}
-  (a) If $I = 0$ then $IJ = 0 \neq xR$ for $x \neq 0$.
-  (b) $(aR) \cdot R = aR$.
-  (c) If $I J_1 = xR$ and $J J_2 = yR$ then
-  $(IJ)(J_1 J_2) = xyR$ and $xy \neq 0$ in the domain $R$.
-  (d) If $(IJ)L = xR$ then $I(JL) = xR$ and $J(IL) = xR$.
-  (e) With $IJ = xR$: from $IA = IB$, multiplying by $J$ gives $xA = xB$;
-  for $a \in A$ write $xa = xb$, $b \in B$, and cancel $x$ in the domain.
-  Hence $A \subseteq B$, and symmetrically.
+  Parts~(a)--(d) follow from the definition: $0 \cdot J = 0 \neq xR$ for $x \neq 0$; $(aR)\cdot R = aR$; if $IJ_1 = xR$ and $JJ_2 = yR$, then $(IJ)(J_1J_2) = xyR$ with $xy \neq 0$ in the domain $R$; and if $(IJ)L = xR$, then $I(JL) = xR$ and $J(IL) = xR$. For~(e), multiplying $IA = IB$ by $J$ (where $IJ = xR$, $x \neq 0$) yields $xA = xB$, and cancelling $x$ gives $A = B$.
 
-  (f) Let $IJ = xR$, $x \neq 0$. Since $x \in IJ$, write
-  $x = \sum_{i=1}^n a_i c_i$ with $a_i \in I$, $c_i \in J$, and set
-  $b_i := c_i / x \in F$. Then
-  \[ \sum_{i=1}^n a_i b_i = 1
-     \qquad\text{and}\qquad
-     b_i I = \tfrac{1}{x} c_i I \subseteq \tfrac{1}{x} J I = R
-     \quad (1 \leq i \leq n), \]
-  so every $a \in I$ is $a = \sum_i a_i (a b_i)$ with $a b_i \in R$, and
-  $I = (a_1, \dots, a_n)$.
+  For~(f), write $x = \sum_{i=1}^n a_i c_i$ with $a_i \in I$ and $c_i \in J$, and set $b_i := c_i/x \in F$. Then
+  \[
+    \sum_{i=1}^n a_i b_i = 1
+    \qquad\text{and}\qquad
+    b_i I = \frac{1}{x} c_i I \subseteq \frac{1}{x} JI = R \qquad (1 \le i \le n).
+  \]
+  Every $a \in I$ expands as $a = \sum_{i=1}^n a_i(a b_i)$ with $a b_i \in R$, so $I = (a_1, \dots, a_n)$.
 
-  (g) Let $\mathfrak{m}$ be the maximal ideal and $IJ = xR$ with $x \neq 0$.
-  In a local ring one of the products $ab$ ($a \in I$, $b \in J$) already
-  generates $xR$. Indeed, if all of them lay in the ideal $\mathfrak{m}x$, then
-  $xR = IJ \subseteq \mathfrak{m}x$, so $x = mx$ with $m \in \mathfrak{m}$ and
-  $(1 - m)x = 0$; as $1 - m$ is a unit, $x = 0$. Hence there are $a_0 \in I$,
-  $b_0 \in J$ with $a_0 b_0 = ux$ and $u \notin \mathfrak{m}$, a unit. Now
-  $b_0 \neq 0$, and for $a \in I$ we have $a b_0 \in IJ = xR$, say
-  $a b_0 = ex = e u^{-1} a_0 b_0$; cancelling $b_0$ in the domain gives
-  $a = e u^{-1} a_0$. Hence $I = a_0 R$ with $a_0 \in I$.
+  For~(g), let $\mathfrak{m}$ be the maximal ideal of $R$ and write $IJ = xR$ with $x \neq 0$. If every product $ab$ ($a \in I$, $b \in J$) lay in $\mathfrak{m}x$, then $xR = IJ \subseteq \mathfrak{m}x$ would give $x = mx$ for some $m \in \mathfrak{m}$, forcing $(1 - m)x = 0$ and hence $x = 0$ because $1 - m$ is a unit. Thus there exist $a_0 \in I$ and $b_0 \in J$ with $a_0 b_0 = ux$ for a unit $u \notin \mathfrak{m}$. In particular $b_0 \neq 0$. For any $a \in I$, we have $a b_0 \in IJ = xR$, say $a b_0 = ex = e u^{-1} a_0 b_0$; cancelling $b_0$ gives $a = e u^{-1} a_0$, so $I = a_0 R$.
 \end{proof}
 
-\begin{theorem}[Invertible iff locally principal]\label{infra-invertibility}
+\begin{theorem}[Invertible if and only if locally principal]\label{infra-invertibility}
   \lean{QuadraticOrder.IsLocallyPrincipal,
     QuadraticOrder.isInvertibleIdeal_iff_isLocallyPrincipal,
     Ideal.isPrincipal_of_mul_eq_span_singleton,
@@ -121,231 +56,98 @@ possible.
     Ideal.exists_mul_eq_span_singleton_iff_isPrincipal_map}
   \leanok
   \uses{infra-invertibility-def, notation, infra-index}
-  Let $R$ be an integral domain and $I \subseteq R$ a nonzero finitely
-  generated ideal. The following are equivalent:
+  Let $R$ be an integral domain and $I \subseteq R$ a nonzero finitely generated ideal. The following conditions are equivalent:
   \begin{enumerate}
     \item[(i)] $I$ is invertible;
-    \item[(ii)] $I R_{\mathfrak{p}}$ is principal for every prime ideal $\mathfrak{p}$;
-    \item[(iii)] $I R_{\mathfrak{m}}$ is principal for every maximal ideal $\mathfrak{m}$;
-    \item[(iv)] $I R_{\mathfrak{m}}$ is principal for every maximal ideal
-      $\mathfrak{m} \supseteq I$;
-    \item[(v)] $I R_{\mathfrak{m}}$ is an invertible ideal of $R_{\mathfrak{m}}$
-      for every maximal ideal $\mathfrak{m}$.
+    \item[(ii)] $IR_{\mathfrak{p}}$ is principal for every prime ideal $\mathfrak{p} \subseteq R$;
+    \item[(iii)] $IR_{\mathfrak{m}}$ is principal for every maximal ideal $\mathfrak{m} \subseteq R$;
+    \item[(iv)] $IR_{\mathfrak{m}}$ is principal for every maximal ideal $\mathfrak{m} \supseteq I$;
+    \item[(v)] $IR_{\mathfrak{m}}$ is an invertible ideal of $R_{\mathfrak{m}}$ for every maximal ideal $\mathfrak{m} \subseteq R$.
   \end{enumerate}
-  The implications (i) $\Rightarrow$ (ii), (iii), (iv), (v) hold without finite
-  generation. Moreover, when these conditions hold, then for every $a \in I$
-  the colon ideal $(aR : I) := \{ r \in R : rI \subseteq aR \}$ satisfies
+  The implications (i)~$\Rightarrow$~(ii), (iii), (iv), (v) hold without finite generation. Moreover, when these conditions hold, for every $a \in I$ the colon ideal $(aR : I) := \{r \in R : rI \subseteq aR\}$ satisfies
   \[
-    I \cdot (aR : I) = aR ,
+    I \cdot (aR : I) = aR,
   \]
-  so that $J := (aR : I)$ and $x := a$ exhibit the invertibility of $I$ as soon
-  as $a \neq 0$. In terms of
-  $I^{-1} := (R :_F I) = \{ \beta \in F : \beta I \subseteq R \}$ one has
-  $(aR : I) = a I^{-1}$ for $a \neq 0$, and the identity says
-  $I \, I^{-1} = R$.
-
-  In particular, invertibility is a local property, and since $\mathcal{O}_d$
-  is a Noetherian domain the equivalence applies to every nonzero ideal of
-  $\mathcal{O}_d$. The formal statements are the equivalence
-  (i) $\Leftrightarrow$ (ii), for a domain and for $\mathcal{O}_d$, and the
-  identity $I \cdot (aR : I) = aR$.
+  so $J := (aR : I)$ and $x := a$ witness the invertibility of $I$ whenever $a \neq 0$. In terms of $I^{-1} := (R :_F I)$, we have $(aR : I) = a I^{-1}$ for $a \neq 0$ and $I I^{-1} = R$. In particular, since $\mathcal{O}_d$ is a Noetherian domain, the equivalence applies to every nonzero ideal of $\mathcal{O}_d$.
 \end{theorem}
 
 \begin{proof}
   \uses{infra-invertibility-def, infra-invertibility-arith, infra-index}
-  We use the standard localization facts, all inside $F$: elements of
-  $I R_{\mathfrak{p}}$ have the form $a/s$ with $a \in I$, $s \notin \mathfrak{p}$
-  (clear denominators); $\mathfrak{p} R_{\mathfrak{p}} \cap R = \mathfrak{p}$;
-  $R_{\mathfrak{p}}$ is local with maximal ideal $\mathfrak{p} R_{\mathfrak{p}}$;
-  extension of ideals is multiplicative,
-  $(IJ) R_{\mathfrak{p}} = (I R_{\mathfrak{p}})(J R_{\mathfrak{p}})$; and
-  $I \neq 0$ implies $I R_{\mathfrak{p}} \neq 0$ (a domain injects into its
-  localizations). Three more facts are used for the last implication. For
-  $y \in R$ and an ideal $N$, $y \in N R_{\mathfrak{p}}$ if and only if
-  $ty \in N$ for some $t \notin \mathfrak{p}$. If $I$ is finitely generated and
-  every $y \in I$ has a $t_y \notin \mathfrak{p}$ with $t_y y \in N$, then a
-  single $t \notin \mathfrak{p}$ satisfies $tI \subseteq N$ (take $t = t_y$ for
-  $I = yR$, and the product of the two denominators for a sum of two ideals).
-  And an element $y$ lies in $N$ as soon as $y \in N R_{\mathfrak{m}}$ for every
-  maximal $\mathfrak{m}$, because the ideal $\{ t : ty \in N \}$ is then
-  contained in no maximal ideal.
+  We recall three standard localization facts for an ideal $N \subseteq R$: an element $y \in R$ lies in $NR_{\mathfrak{p}}$ if and only if $ty \in N$ for some $t \notin \mathfrak{p}$; if $I$ is finitely generated and every $y \in I$ has a multiplier $t_y \notin \mathfrak{p}$ with $t_y y \in N$, then multiplying the denominators of a finite generating set yields a single $t \notin \mathfrak{p}$ with $tI \subseteq N$; and $y \in N$ holds once $y \in NR_{\mathfrak{m}}$ for every maximal ideal $\mathfrak{m}$, since $\{t \in R : ty \in N\}$ then lies in no maximal ideal and must equal $R$.
 
-  (i) $\Rightarrow$ (v): from $IJ = xR$, extension gives
-  $(I R_{\mathfrak{m}})(J R_{\mathfrak{m}}) = x R_{\mathfrak{m}}$ with
-  $x \neq 0$.
-  (v) $\Rightarrow$ (iii): $R_{\mathfrak{m}}$ is a local domain, so
-  Proposition~\ref{infra-invertibility-arith}(g) applies.
-  (i) $\Rightarrow$ (ii): the same two steps verbatim at an arbitrary prime
-  $\mathfrak{p}$.
-  (ii) $\Rightarrow$ (iii) $\Rightarrow$ (iv): specialization.
-  (iv) $\Rightarrow$ (iii): if $I \not\subseteq \mathfrak{m}$, any
-  $s \in I \setminus \mathfrak{m}$ is a unit of $R_{\mathfrak{m}}$ lying in
-  $I R_{\mathfrak{m}}$, so $I R_{\mathfrak{m}} = R_{\mathfrak{m}}$ is principal.
+  From $IJ = xR$ ($x \neq 0$), extension gives $(IR_{\mathfrak{p}})(JR_{\mathfrak{p}}) = xR_{\mathfrak{p}}$, proving (i)~$\Rightarrow$~(v) and, via Proposition~\ref{infra-invertibility-arith}(g) in the local domain $R_{\mathfrak{p}}$, both (v)~$\Rightarrow$~(iii) and (i)~$\Rightarrow$~(ii). The implications (ii)~$\Rightarrow$~(iii)~$\Rightarrow$~(iv) are specializations. For (iv)~$\Rightarrow$~(iii), if $I \not\subseteq \mathfrak{m}$, any $s \in I \setminus \mathfrak{m}$ becomes a unit in $IR_{\mathfrak{m}}$, so $IR_{\mathfrak{m}} = R_{\mathfrak{m}}$ is principal.
 
-  (iii) $\Rightarrow$ (i): here $I$ is finitely generated. Fix $a \in I$ and
-  put $J := (aR : I)$. Then $IJ \subseteq aR$ by definition, and it remains to
-  show $a \in IJ$; taking $a \neq 0$ this proves (i) and the ``moreover''
-  clause. By the facts recalled above it suffices to find, for each maximal
-  ideal $\mathfrak{m}$, an element $s \notin \mathfrak{m}$ with $sa \in IJ$.
-  Fix $\mathfrak{m}$. By (iii) and clearing the denominator of a generator,
-  $I R_{\mathfrak{m}} = i_0 R_{\mathfrak{m}}$ for some $i_0 \in I$. So every
-  $y \in I$ has a $t_y \notin \mathfrak{m}$ with $t_y y \in i_0 R$, and since
-  $I$ is finitely generated there is a single $t \notin \mathfrak{m}$ with
-  $tI \subseteq i_0 R$. Write $ta = c\, i_0$ with $c \in R$. Then $tc \in J$:
-  for $y \in I$, writing $ty = e\, i_0$,
+  For (iii)~$\Rightarrow$~(i), assume $I$ is finitely generated, fix $a \in I$, and set $J := (aR : I)$. We have $IJ \subseteq aR$ by definition; showing $a \in IJ$ proves both the colon identity and, for $a \neq 0$, invertibility. By the local-to-global principle above, it suffices to produce for each maximal ideal $\mathfrak{m}$ an element $s \notin \mathfrak{m}$ with $sa \in IJ$. Fix $\mathfrak{m}$. Clearing the denominator of a generator of $IR_{\mathfrak{m}}$ gives $IR_{\mathfrak{m}} = i_0 R_{\mathfrak{m}}$ for some $i_0 \in I$. Since $I$ is finitely generated, there exists $t \notin \mathfrak{m}$ with $tI \subseteq i_0 R$. Write $ta = c\, i_0$ with $c \in R$. For every $y \in I$, writing $ty = e\, i_0$ gives
   \[
-    (tc)\, y = c\,(ty) = c\, e\, i_0 = e\,(c\, i_0) = e\, t\, a \in aR .
+    (tc)\, y = c\,(ty) = c e\, i_0 = e\,(c\, i_0) = e t a \in aR,
   \]
-  Hence $i_0 \cdot (tc) \in IJ$, and $i_0 \cdot tc = t\,(c\, i_0) = t^2 a$ with
-  $t^2 \notin \mathfrak{m}$. This implication uses no cancellation and holds in
-  every commutative ring.
-  (Under hypothesis (i), finite generation holds by
-  Proposition~\ref{infra-invertibility-arith}(f), so the ``moreover'' clause is
-  unconditional for invertible ideals.)
+  so $tc \in J$. Hence $t^2 a = t(c\, i_0) = i_0 (tc) \in IJ$ with $t^2 \notin \mathfrak{m}$. When~(i) is assumed, $I$ is finitely generated by Proposition~\ref{infra-invertibility-arith}(f), so the colon identity holds unconditionally for invertible ideals.
 \end{proof}
 
 \begin{lemma}[Triviality away from the index]\label{infra-invertibility-away}
   \uses{infra-invertibility-def, notation, infra-index}
-  Let $\mathfrak{a} \subseteq \mathcal{O}_d$ be an ideal of finite index
-  $n = [\mathcal{O} : \mathfrak{a}]$ and let $\mathfrak{m}$ be a maximal ideal
-  of residue characteristic $q$ with $q \nmid n$. Then
-  $\mathfrak{a} \not\subseteq \mathfrak{m}$ and
-  $\mathfrak{a} \, \mathcal{O}_{\mathfrak{m}} = \mathcal{O}_{\mathfrak{m}}$.
-  In particular:
+  Let $\mathfrak{a} \subseteq \mathcal{O}_d$ be an ideal of finite index $n = [\mathcal{O} : \mathfrak{a}]$, and let $\mathfrak{m}$ be a maximal ideal lying over a rational prime $q \nmid n$. Then $\mathfrak{a} \not\subseteq \mathfrak{m}$ and $\mathfrak{a}\,\mathcal{O}_{\mathfrak{m}} = \mathcal{O}_{\mathfrak{m}}$. In particular:
   \begin{enumerate}
-    \item[(a)] if $[\mathcal{O} : \mathfrak{a}] = p^m$ for a rational prime $p$
-      and $\mathfrak{q}$ lies over a rational prime $q \neq p$, then
-      $\mathfrak{a} \, \mathcal{O}_{\mathfrak{q}} = \mathcal{O}_{\mathfrak{q}}$
-      is the unit ideal;
-    \item[(b)] every maximal ideal containing $\mathfrak{a}$ has residue
-      characteristic dividing $n$; for $n = p^m$, $m \geq 1$, every maximal
-      ideal containing $\mathfrak{a}$ lies over $p$.
+    \item[(a)] if $[\mathcal{O} : \mathfrak{a}] = p^m$ for a prime $p$ and $\mathfrak{q}$ lies over a prime $q \neq p$, then $\mathfrak{a}\,\mathcal{O}_{\mathfrak{q}} = \mathcal{O}_{\mathfrak{q}}$;
+    \item[(b)] every maximal ideal containing $\mathfrak{a}$ lies over a prime dividing $n$; for $n = p^m$ with $m \ge 1$, every maximal ideal containing $\mathfrak{a}$ lies over $p$.
   \end{enumerate}
 \end{lemma}
 
 \begin{proof}
   \uses{infra-index}
-  By the index layer (Lagrange), $n \in n \mathcal{O} \subseteq \mathfrak{a}$.
-  If $n \in \mathfrak{m}$ then $n \in \mathfrak{m} \cap \mathbb{Z} = q\mathbb{Z}$,
-  i.e.\ $q \mid n$, contrary to hypothesis. So
-  $n \in \mathfrak{a} \setminus \mathfrak{m}$ is a unit of the local ring
-  $\mathcal{O}_{\mathfrak{m}}$ lying in
-  $\mathfrak{a}\,\mathcal{O}_{\mathfrak{m}}$, whence
-  $\mathfrak{a}\,\mathcal{O}_{\mathfrak{m}} = \mathcal{O}_{\mathfrak{m}}$.
-  (a) is the case $n = p^m$, $q \neq p$; (b) is the contrapositive, with
-  $q \mid p^m$ forcing $q = p$ when $m \geq 1$.
+  By Lemma~\ref{infra-index-basic}(3), $n \in \mathfrak{a}$. If $n \in \mathfrak{m}$, then $n \in \mathfrak{m} \cap \mathbb{Z} = q\mathbb{Z}$, contradicting $q \nmid n$. Hence $n \in \mathfrak{a} \setminus \mathfrak{m}$ is a unit in $\mathcal{O}_{\mathfrak{m}}$, forcing $\mathfrak{a}\,\mathcal{O}_{\mathfrak{m}} = \mathcal{O}_{\mathfrak{m}}$. Part~(a) specializes to $n = p^m$ and $q \neq p$, and~(b) is the contrapositive.
 \end{proof}
 
-\begin{corollary}[Invertibility of a $p$-power-index ideal is a condition at $p$]
+\begin{corollary}[Invertibility of a $p$-power-index ideal is local at $p$]
   \label{infra-invertibility-local-at-p}
   \uses{infra-invertibility, infra-invertibility-away, infra-index}
-  Let $p$ be a rational prime and let $\mathfrak{a} \subseteq \mathcal{O}_d$
-  have index $p^m$, $m \geq 0$. Then
-  $\mathfrak{a}$ is invertible if and only if
-  $\mathfrak{a}\,\mathcal{O}_{\mathfrak{p}}$ is principal for every maximal
-  ideal $\mathfrak{p}$ of $\mathcal{O}$ lying over $p$.
+  Let $p$ be a rational prime and let $\mathfrak{a} \subseteq \mathcal{O}_d$ have index $p^m$ ($m \ge 0$). Then $\mathfrak{a}$ is invertible if and only if $\mathfrak{a}\,\mathcal{O}_{\mathfrak{p}}$ is principal for every maximal ideal $\mathfrak{p}$ of $\mathcal{O}_d$ lying over $p$.
 \end{corollary}
 
 \begin{proof}
   \uses{infra-invertibility, infra-invertibility-away, infra-index}
-  Finite index gives $\mathfrak{a} \neq 0$, and $\mathcal{O}_d$ is Noetherian
-  (free of rank $2$ over $\mathbb{Z}$), so
-  Theorem~\ref{infra-invertibility} applies.
-  ($\Rightarrow$) is (i) $\Rightarrow$ (iii) restricted to the primes over $p$.
-  ($\Leftarrow$) verifies (iv): a maximal ideal containing $\mathfrak{a}$ lies
-  over $p$ by Lemma~\ref{infra-invertibility-away}(b) (for $m = 0$ there is
-  none), so its localization is principal by hypothesis; now apply
-  (iv) $\Rightarrow$ (i).
+  Since $\mathfrak{a}$ has finite index, $\mathfrak{a} \neq 0$, and $\mathcal{O}_d$ is Noetherian, so Theorem~\ref{infra-invertibility} applies. Necessity is (i)~$\Rightarrow$~(iii) restricted to primes over $p$. Conversely, Lemma~\ref{infra-invertibility-away}(b) ensures that every maximal ideal containing $\mathfrak{a}$ lies over $p$ (for $m = 0$, $\mathfrak{a} = \mathcal{O}_d$ lies in no maximal ideal), so condition~(iv) of Theorem~\ref{infra-invertibility} holds and $\mathfrak{a}$ is invertible.
 \end{proof}
 
 \begin{lemma}[The conductor ideal]\label{infra-invertibility-conductor}
   \uses{notation}
-  $f O_K \subseteq \mathcal{O}_d$, and $f O_K$ is simultaneously an ideal of
-  $O_K$ and of $\mathcal{O}_d$; moreover $\mathcal{O}_d = \mathbb{Z} + f O_K$.
+  The sublattice $f\mathcal{O}_K$ is contained in $\mathcal{O}_d$, forms an ideal in both $\mathcal{O}_K$ and $\mathcal{O}_d$, and satisfies $\mathcal{O}_d = \mathbb{Z} + f\mathcal{O}_K$.
 \end{lemma}
 
 \begin{proof}
   \uses{notation}
-  One computes
-  $\tau - f\omega = \tfrac{Df^2 + f\sqrt D}{2} - \tfrac{fD + f\sqrt D}{2}
-    = \tfrac{Df(f-1)}{2} \in \mathbb{Z}$
-  (as $f(f-1)$ is even), so $f\omega \in \mathcal{O}$ and
-  $f O_K = f\mathbb{Z} + f\omega\,\mathbb{Z} \subseteq \mathbb{Z} + \tau\mathbb{Z} = \mathcal{O}$
-  (also $\tau \in O_K$, so $\mathcal{O} \subseteq O_K$). Being an $O_K$-ideal,
-  $f O_K$ is a fortiori closed under multiplication by
-  $\mathcal{O} \subseteq O_K$, hence an $\mathcal{O}$-ideal. Finally
-  $\mathcal{O} = \mathbb{Z} + \tau \mathbb{Z} \subseteq \mathbb{Z} + f O_K
-    \subseteq \mathcal{O}$.
-  (Cf.\ Cox, Lemma 7.2.)
+  From $\tau - f\omega = \frac{Df^2 + f\sqrt D}{2} - \frac{fD + f\sqrt D}{2} = \frac{Df(f - 1)}{2} \in \mathbb{Z}$, we obtain $f\omega \in \mathcal{O}_d$ and $\tau \in \mathcal{O}_K$, so $f\mathcal{O}_K = f\mathbb{Z} + f\omega\mathbb{Z} \subseteq \mathcal{O}_d \subseteq \mathcal{O}_K$. Being an ideal of $\mathcal{O}_K$, the lattice $f\mathcal{O}_K$ is closed under multiplication by the subring $\mathcal{O}_d$. Finally, $\mathcal{O}_d = \mathbb{Z} + \tau\mathbb{Z} \subseteq \mathbb{Z} + f\mathcal{O}_K \subseteq \mathcal{O}_d$.
 \end{proof}
 
-\begin{lemma}[DVR away from the conductor]\label{infra-invertibility-dvr}
+\begin{lemma}[Discrete valuation ring away from the conductor]\label{infra-invertibility-dvr}
   \uses{notation, infra-index, infra-invertibility-conductor}
-  Let $\mathfrak{m}$ be a maximal ideal of $\mathcal{O}_d$ of residue
-  characteristic $q$ with $q \nmid f$. Then, inside $K$:
+  Let $\mathfrak{m}$ be a maximal ideal of $\mathcal{O}_d$ lying over a rational prime $q \nmid f$. Inside $K$:
   \begin{enumerate}
-    \item[(1)] $O_K \subseteq \mathcal{O}_{\mathfrak{m}}$;
-    \item[(2)] $\mathfrak{M} := \mathfrak{m}\mathcal{O}_{\mathfrak{m}} \cap O_K$
-      is a nonzero prime ideal of $O_K$ with
-      $\mathfrak{M} \cap \mathcal{O} = \mathfrak{m}$;
-    \item[(3)] $\mathcal{O}_{\mathfrak{m}} = (O_K)_{\mathfrak{M}}$;
-    \item[(4)] $\mathcal{O}_{\mathfrak{m}}$ is a discrete valuation ring; in
-      particular $\mathfrak{a}\,\mathcal{O}_{\mathfrak{m}}$ is principal for
-      every nonzero ideal $\mathfrak{a} \subseteq \mathcal{O}$.
+    \item[(1)] $\mathcal{O}_K \subseteq \mathcal{O}_{\mathfrak{m}}$;
+    \item[(2)] $\mathfrak{M} := \mathfrak{m}\mathcal{O}_{\mathfrak{m}} \cap \mathcal{O}_K$ is a nonzero prime ideal of $\mathcal{O}_K$ with $\mathfrak{M} \cap \mathcal{O}_d = \mathfrak{m}$;
+    \item[(3)] $\mathcal{O}_{\mathfrak{m}} = (\mathcal{O}_K)_{\mathfrak{M}}$;
+    \item[(4)] $\mathcal{O}_{\mathfrak{m}}$ is a discrete valuation ring; in particular, $\mathfrak{a}\,\mathcal{O}_{\mathfrak{m}}$ is principal for every nonzero ideal $\mathfrak{a} \subseteq \mathcal{O}_d$.
   \end{enumerate}
 \end{lemma}
 
 \begin{proof}
   \uses{infra-invertibility-conductor, infra-index}
-  (1) $f \notin \mathfrak{m}$, else
-  $f \in \mathfrak{m} \cap \mathbb{Z} = q\mathbb{Z}$; so $f$ is a unit of
-  $\mathcal{O}_{\mathfrak{m}}$. For $\beta \in O_K$,
-  $f\beta \in f O_K \subseteq \mathcal{O}$
-  (Lemma~\ref{infra-invertibility-conductor}), hence
-  $\beta = (f\beta)/f \in \mathcal{O}_{\mathfrak{m}}$.
+  Since $q \nmid f$, we have $f \notin \mathfrak{m} \cap \mathbb{Z} = q\mathbb{Z}$, so $f$ is a unit in $\mathcal{O}_{\mathfrak{m}}$. For any $\beta \in \mathcal{O}_K$, Lemma~\ref{infra-invertibility-conductor} gives $f\beta \in \mathcal{O}_d$, so $\beta = (f\beta)/f \in \mathcal{O}_{\mathfrak{m}}$, proving~(1).
 
-  (2) $\mathfrak{m}\mathcal{O}_{\mathfrak{m}}$ is the maximal ideal of the
-  local ring $\mathcal{O}_{\mathfrak{m}}$; its contraction $\mathfrak{M}$ to
-  the subring $O_K$ is prime, and
-  $\mathfrak{M} \cap \mathcal{O}
-    = \mathfrak{m}\mathcal{O}_{\mathfrak{m}} \cap \mathcal{O} = \mathfrak{m}$
-  by the standard contraction identity. It is nonzero since
-  $q \in \mathfrak{m} \cap O_K \subseteq \mathfrak{M}$.
+  For~(2), $\mathfrak{M}$ is the contraction of the maximal ideal $\mathfrak{m}\mathcal{O}_{\mathfrak{m}}$ to the subring $\mathcal{O}_K$, hence is prime, contains $q \neq 0$, and satisfies $\mathfrak{M} \cap \mathcal{O}_d = \mathfrak{m}\mathcal{O}_{\mathfrak{m}} \cap \mathcal{O}_d = \mathfrak{m}$.
 
-  (3) ($\subseteq$) An element $\alpha/s$ of $\mathcal{O}_{\mathfrak{m}}$
-  ($\alpha \in \mathcal{O}$, $s \in \mathcal{O} \setminus \mathfrak{m}$) has
-  $s \notin \mathfrak{M}$ — else $s \in \mathfrak{M} \cap \mathcal{O} = \mathfrak{m}$ —
-  so $\alpha/s \in (O_K)_{\mathfrak{M}}$.
-  ($\supseteq$) An element $\beta/t$ ($\beta \in O_K$,
-  $t \in O_K \setminus \mathfrak{M}$) has $\beta, t \in \mathcal{O}_{\mathfrak{m}}$
-  by (1) and $t \notin \mathfrak{m}\mathcal{O}_{\mathfrak{m}}$ by definition of
-  $\mathfrak{M}$; so $t$ is a unit of $\mathcal{O}_{\mathfrak{m}}$ and
-  $\beta/t \in \mathcal{O}_{\mathfrak{m}}$.
+  For~(3), if $\alpha/s \in \mathcal{O}_{\mathfrak{m}}$ with $\alpha \in \mathcal{O}_d$ and $s \in \mathcal{O}_d \setminus \mathfrak{m}$, then $s \notin \mathfrak{M}$ (since $\mathfrak{M} \cap \mathcal{O}_d = \mathfrak{m}$), so $\alpha/s \in (\mathcal{O}_K)_{\mathfrak{M}}$. Conversely, if $\beta/t \in (\mathcal{O}_K)_{\mathfrak{M}}$ with $\beta \in \mathcal{O}_K$ and $t \in \mathcal{O}_K \setminus \mathfrak{M}$, then $\beta, t \in \mathcal{O}_{\mathfrak{m}}$ by~(1) and $t \notin \mathfrak{m}\mathcal{O}_{\mathfrak{m}}$ by definition of $\mathfrak{M}$, making $t$ a unit of $\mathcal{O}_{\mathfrak{m}}$ and placing $\beta/t \in \mathcal{O}_{\mathfrak{m}}$.
 
-  (4) $O_K$ is Dedekind and $\mathfrak{M} \neq 0$ is prime, so
-  $(O_K)_{\mathfrak{M}}$ is a DVR (Neukirch I \S 11; Atiyah--Macdonald,
-  Thm.\ 9.3). Nonzero ideals of a DVR are powers of the maximal ideal, hence
-  principal, and $\mathfrak{a}\,\mathcal{O}_{\mathfrak{m}} \neq 0$.
+  For~(4), $\mathcal{O}_K$ is a Dedekind domain and $\mathfrak{M} \neq 0$ is prime, so $(\mathcal{O}_K)_{\mathfrak{M}}$ is a discrete valuation ring. Every nonzero ideal of a discrete valuation ring is a power of the maximal ideal, hence principal, and $\mathfrak{a}\,\mathcal{O}_{\mathfrak{m}} \neq 0$.
 \end{proof}
 
-\medskip
-\noindent\textbf{Generality convention for the remaining statements.}
-In the Lean development the ring $\mathcal{O}_d := \mathbb{Z}[x]/(g_d)$,
-$g_d(x) = x^2 - dx + \lfloor (d^2 - d)/4 \rfloor$, is defined for \emph{every}
-integer $d$, and Definition~\ref{infra-invertibility-def} is used verbatim for
-it; for some $d$ (e.g.\ $d = 1$, where $\mathcal{O}_1 \cong \mathbb{Z} \times
-\mathbb{Z}$) it is not an integral domain. The statements below say where the
-domain property is used; elsewhere $d$ is an arbitrary integer, $\tau$ is the
-class of $x$, $1, \tau$ is a $\mathbb{Z}$-basis, and $\bar\tau := d - \tau$, so
-that $\tau + \bar\tau = d$ and
-$\tau\bar\tau = q_0 := \lfloor (d^2 - d)/4 \rfloor$. In particular, for every
-integer $A$,
-\[
-  (\tau - A)(\bar\tau - A) = A^2 - dA + q_0 = g_d(A). \tag{N}
-\]
+For the remaining statements of this section, we allow $d$ to be an arbitrary integer and set $\mathcal{O}_d := \mathbb{Z}[x]/(g_d)$ with $g_d(x) := x^2 - dx + q_0$ and $q_0 := \lfloor (d^2 - d)/4 \rfloor$. Let $\tau$ denote the class of $x$ and set $\bar\tau := d - \tau$, so $(1, \tau)$ is a $\mathbb{Z}$-basis of $\mathcal{O}_d$ with $\tau + \bar\tau = d$ and $\tau\bar\tau = q_0$. For every integer $A$,
+\begin{equation}\label{eq:tau-norm-factor}
+  (\tau - A)(\bar\tau - A) = A^2 - dA + q_0 = g_d(A).
+\end{equation}
+We use Definition~\ref{infra-invertibility-def} verbatim for $\mathcal{O}_d$, noting where the integral-domain hypothesis is needed (for instance, $\mathcal{O}_1 \cong \mathbb{Z} \times \mathbb{Z}$ has zero divisors).
 
-\begin{proposition}[Invertibility without the domain hypothesis; integer witnesses]
-  \label{infra-invertibility-witness}
+\begin{proposition}[Invertibility with integer witnesses]\label{infra-invertibility-witness}
   \lean{QuadraticOrder.IsInvertibleIdeal.ne_bot,
     QuadraticOrder.isInvertibleIdeal_span_singleton,
     QuadraticOrder.isInvertibleIdeal_top,
@@ -357,39 +159,21 @@ integer $A$,
     QuadraticOrder.isInvertibleIdeal_mul_iff}
   \leanok
   \uses{infra-invertibility-def, infra-invertibility-arith, infra-units-coords}
-  Let $d$ be any integer and $\mathcal{O} = \mathcal{O}_d$. Say that an ideal $I$
-  \emph{divides a nonzero integer} if $IJ = N\mathcal{O}$ for some ideal $J$ and
-  some integer $N \geq 1$.
+  Let $d$ be any integer and $\mathcal{O} = \mathcal{O}_d$. Call an ideal $I \subseteq \mathcal{O}$ an \emph{integer divisor} if $IJ = N\mathcal{O}$ for some ideal $J$ and some integer $N \ge 1$.
   \begin{enumerate}
-    \item[(a)] Parts (a), (b), (d) of
-      Proposition~\ref{infra-invertibility-arith} hold in $\mathcal{O}$: an
-      invertible ideal is nonzero; $x\mathcal{O}$ is invertible for $x \neq 0$; if
-      $IJ$ is invertible then so are $I$ and $J$.
-    \item[(b)] An ideal that divides a nonzero integer is invertible.
-    \item[(c)] $\mathcal{O}$ divides $1$; and if $I$ and $I'$ divide nonzero
-      integers, so does $II'$.
-    \item[(d)] If $\mathcal{O}$ is an integral domain, the product of two
-      invertible ideals is invertible; hence $IJ$ is invertible if and only if
-      $I$ and $J$ are.
+    \item[(a)] Every invertible ideal is nonzero, $x\mathcal{O}$ is invertible for every $x \neq 0$, and if $IJ$ is invertible then both $I$ and $J$ are invertible.
+    \item[(b)] Every integer divisor is invertible.
+    \item[(c)] $\mathcal{O}$ is an integer divisor (with $N = 1$), and the product of two integer divisors is an integer divisor.
+    \item[(d)] When $\mathcal{O}$ is an integral domain, $IJ$ is invertible if and only if both $I$ and $J$ are invertible.
   \end{enumerate}
-  Part (c) of Proposition~\ref{infra-invertibility-arith} is false without the
-  domain hypothesis: in $\mathcal{O}_1 \cong \mathbb{Z} \times \mathbb{Z}$ the
-  ideals generated by $(1,0)$ and $(0,1)$ are invertible and their product is $0$.
 \end{proposition}
 
 \begin{proof}
   \uses{infra-invertibility-arith, infra-units-coords}
-  (a) The proofs of Proposition~\ref{infra-invertibility-arith}(a), (b), (d) never
-  cancel an element.
-  (b) $N = N \cdot 1 \neq 0$ in $\mathcal{O}$ because $1, \tau$ is a
-  $\mathbb{Z}$-basis; so $IJ = N\mathcal{O}$ exhibits $I$ as invertible.
-  (c) $\mathcal{O}\cdot\mathcal{O} = 1\cdot\mathcal{O}$; and if $IJ = N\mathcal{O}$,
-  $I'J' = N'\mathcal{O}$, then $(II')(JJ') = NN'\mathcal{O}$ with $NN' \geq 1$.
-  (d) The proof of Proposition~\ref{infra-invertibility-arith}(c); the converse is (a).
+  Parts~(a) and~(d) reuse the proofs of Proposition~\ref{infra-invertibility-arith}(a)--(d), which cancel elements only in~(c). For~(b), an integer $N \ge 1$ is nonzero in $\mathcal{O}$ because $(1, \tau)$ is a $\mathbb{Z}$-basis, so $IJ = N\mathcal{O}$ witnesses invertibility. For~(c), $\mathcal{O} \cdot \mathcal{O} = 1\cdot\mathcal{O}$, and multiplying $IJ = N\mathcal{O}$ with $I'J' = N'\mathcal{O}$ yields $(II')(JJ') = NN'\mathcal{O}$ with $NN' \ge 1$. Without the domain hypothesis, part~(d) can fail: in $\mathcal{O}_1 \cong \mathbb{Z} \times \mathbb{Z}$, the ideals generated by $(1, 0)$ and $(0, 1)$ are principal and invertible while their product is $0$.
 \end{proof}
 
-\begin{theorem}[Invertibility criterion for normal-form ideals]
-  \label{infra-invertibility-criterion}
+\begin{theorem}[Invertibility criterion for normal-form ideals]\label{infra-invertibility-criterion}
   \lean{QuadraticOrder.tau_sub_mul_tauConj_sub,
     QuadraticOrder.canonicalIdeal_eq_span_pow_of_eq_two_mul,
     QuadraticOrder.isInvertibleIdeal_canonicalIdeal_of_eq_two_mul,
@@ -402,74 +186,40 @@ integer $A$,
   \leanok
   \uses{infra-invertibility-def, infra-invertibility-witness, lem-3-2-4-def,
     infra-units-coords, infra-units-domain, prop-3-1-1-identities}
-  Let $d$ be any integer, $p$ a prime, $k \leq m \leq 2k$, $s := 2k - m$, and let
-  $A$ be an integer with $p^{s} \mid g_d(A)$. Let
-  $\mathfrak{a} := (p^k, p^{m-k}(\tau - A))$ be the normal-form ideal of
-  Definition~\ref{lem-3-2-4-def}.
+  Let $d$ be any integer, $p$ a prime, $k \le m \le 2k$, $s := 2k - m$, and $A \in \mathbb{Z}$ with $p^s \mid g_d(A)$. Set $\mathfrak{a} := (p^k, p^{m-k}(\tau - A))$ as in Definition~\ref{lem-3-2-4-def}.
   \begin{enumerate}
     \item[(a)] If $s = 0$, then $\mathfrak{a} = p^k\mathcal{O}$.
-    \item[(b)] If $s \geq 1$ and it is not the case that both $p \mid 2A - d$ and
-      $p^{s+1} \mid g_d(A)$, then
-      $\mathfrak{a}\cdot(p^{s}, \bar\tau - A) = p^k\mathcal{O}$; in particular
-      $\mathfrak{a}$ divides the nonzero integer $p^k$ and is invertible.
-    \item[(c)] If $s \geq 1$, $\mathcal{O}_d$ is an integral domain,
-      $p \mid 2A - d$ and $p^{s+1} \mid g_d(A)$, then $\mathfrak{a}$ is not
-      invertible.
+    \item[(b)] If $s \ge 1$ and either $p \nmid 2A - d$ or $p^{s+1} \nmid g_d(A)$, then
+      \[
+        \mathfrak{a} \cdot (p^s, \bar\tau - A) = p^k\mathcal{O},
+      \]
+      so $\mathfrak{a}$ is an integer divisor and hence invertible.
+    \item[(c)] If $s \ge 1$, $\mathcal{O}_d$ is an integral domain, $p \mid 2A - d$, and $p^{s+1} \mid g_d(A)$, then $\mathfrak{a}$ is not invertible.
   \end{enumerate}
-  Consequently, if $d$ is an imaginary quadratic discriminant and $s \geq 1$,
-  \[
-    \mathfrak{a} \text{ is invertible} \iff
-    \text{not } \bigl(p \mid 2A - d \ \text{ and } \ p^{s+1} \mid g_d(A)\bigr);
-  \]
-  and if moreover $p \mid d$, the first condition is automatic and
-  $\mathfrak{a}$ is invertible if and only if $p^{s+1} \nmid g_d(A)$, i.e.\
-  $v_p(g_d(A)) = s$.
+  Consequently, when $d$ is an imaginary quadratic discriminant and $s \ge 1$, $\mathfrak{a}$ is invertible if and only if $p \nmid 2A - d$ or $p^{s+1} \nmid g_d(A)$. When in addition $p \mid d$, the divisibility $p \mid 2A - d$ holds automatically, so $\mathfrak{a}$ is invertible if and only if $v_p(g_d(A)) = s$.
 \end{theorem}
 
 \begin{proof}
   \uses{infra-invertibility-witness, infra-units-coords, infra-units-domain,
     prop-3-1-1-identities}
-  Write $g = g_d$, $\gamma_1 := p^k$, $\gamma_2 := p^{m-k}(\tau - A)$; note
-  $k = (m - k) + s$.
+  Write $g = g_d$, $\gamma_1 := p^k$, and $\gamma_2 := p^{m-k}(\tau - A)$, noting that $k = (m - k) + s$. If $s = 0$, then $\gamma_2 = \gamma_1(\tau - A)$, giving $\mathfrak{a} = \gamma_1\mathcal{O}$ and proving~(a).
 
-  (a) If $s = 0$ then $\gamma_2 = \gamma_1(\tau - A)$, so
-  $\mathfrak{a} = \gamma_1\mathcal{O}$.
+  For~(b), write $g(A) = p^s c$ and $\mathfrak{b} := (p^s, \bar\tau - A)$. The product $\mathfrak{a}\mathfrak{b}$ is generated by
+  \begin{align*}
+    \pi_1 &= p^k p^s, & \pi_2 &= p^k(\bar\tau - A), \\
+    \pi_3 &= p^{m-k}(\tau - A)p^s = p^k(\tau - A), & \pi_4 &= p^k c,
+  \end{align*}
+  using~\eqref{eq:tau-norm-factor} for $\pi_4$. Every generator is a multiple of $p^k$, so $\mathfrak{a}\mathfrak{b} \subseteq p^k\mathcal{O}$. Moreover, $\mathfrak{a}\mathfrak{b}$ contains $\pi_1 = p^k p^s$, $\pi_2 + \pi_3 = p^k(d - 2A)$, and $\pi_4 = p^k c$. If $p \nmid 2A - d$, choosing $u, v \in \mathbb{Z}$ with $up^s + v(d - 2A) = 1$ gives $p^k = u\pi_1 + v(\pi_2 + \pi_3) \in \mathfrak{a}\mathfrak{b}$. Otherwise $p \nmid c$, and choosing $u, v \in \mathbb{Z}$ with $up^s + vc = 1$ gives $p^k = u\pi_1 + v\pi_4 \in \mathfrak{a}\mathfrak{b}$. Thus $\mathfrak{a}\mathfrak{b} = p^k\mathcal{O}$, and Proposition~\ref{infra-invertibility-witness}(b) gives invertibility.
 
-  (b) Write $g(A) = p^{s}c$ and $\mathfrak{b} := (p^{s}, \bar\tau - A)$. The
-  product $\mathfrak{a}\mathfrak{b}$ is generated by
+  For~(c), write $d - 2A = pe$ and $g(A) = p^{s+1}c'$. We first show that for every $\alpha \in \mathfrak{a}$, there exists $\alpha' \in \mathfrak{a}$ with $(\tau - A)\alpha = p\alpha'$. Since the set of elements with this property is an ideal, it suffices to check the generators:
   \[
-    \pi_1 = p^k p^{s},\quad \pi_2 = p^k(\bar\tau - A),\quad
-    \pi_3 = p^{m-k}(\tau - A)p^{s} = p^k(\tau - A),\quad
-    \pi_4 = p^{m-k}(\tau - A)(\bar\tau - A) = p^k c,
+    (\tau - A)\gamma_1 = p\cdot(p^{s-1}\gamma_2),
+    \qquad
+    (\tau - A)\gamma_2 = (d - 2A)\gamma_2 - p^{m-k}g(A) = p\,(e\gamma_2 - c'\gamma_1),
   \]
-  the last by (N). Each is a multiple of $p^k$, so
-  $\mathfrak{a}\mathfrak{b} \subseteq p^k\mathcal{O}$. Conversely
-  $\mathfrak{a}\mathfrak{b}$ contains $p^k p^{s}$, $\pi_2 + \pi_3 = p^k(d - 2A)$ and
-  $p^k c$. If $p \nmid 2A - d$, choose $u, v \in \mathbb{Z}$ with
-  $up^{s} + v(d - 2A) = 1$; then $p^k = u\pi_1 + v(\pi_2 + \pi_3)$. Otherwise
-  $p^{s+1} \nmid g(A)$, i.e.\ $p \nmid c$; choose $u, v$ with $up^{s} + vc = 1$; then
-  $p^k = u\pi_1 + v\pi_4$. So $\mathfrak{a}\mathfrak{b} = p^k\mathcal{O}$, and
-  Proposition~\ref{infra-invertibility-witness}(b) applies. No cancellation was used.
+  using $(\tau - A)^2 = (d - 2A)(\tau - A) - g(A)$ from~\eqref{eq:tau-norm-factor}. By linearity, the same property transfers to every element $\zeta = \sum_i \alpha_i \beta_i$ of any product $\mathfrak{a}\mathfrak{j}$: $(\tau - A)\zeta = p\zeta'$ with $\zeta' = \sum_i \alpha_i' \beta_i \in \mathfrak{a}\mathfrak{j}$. If $\mathfrak{a}\mathfrak{j} = x\mathcal{O}$ with $x \neq 0$, then $(\tau - A)x = p\,xy$ for some $y \in \mathcal{O}$; cancelling $x$ in the domain $\mathcal{O}_d$ gives $\tau - A = py$, whose $\tau$-coordinate yields $1 = pb$ for an integer $b$ (Lemma~\ref{infra-units-coords}), contradicting primality of $p$.
 
-  (c) Write $d - 2A = pe$ and $g(A) = p^{s+1}c'$.
-  \emph{Step 1: for every $\alpha \in \mathfrak{a}$ there is
-  $\alpha' \in \mathfrak{a}$ with $(\tau - A)\alpha = p\alpha'$.} The $\alpha$ with
-  this property form an ideal, so it suffices to treat the generators:
-  $(\tau - A)\gamma_1 = p^{s}\gamma_2 = p\cdot(p^{s-1}\gamma_2)$, and, since
-  $(\tau - A)^2 = (d - 2A)(\tau - A) - g(A)$ by (N),
-  $(\tau - A)\gamma_2 = pe\gamma_2 - p\cdot p^k c' = p\,(e\gamma_2 - c'\gamma_1)$.
-  \emph{Step 2: the same holds for every element $\zeta$ of a product
-  $\mathfrak{a}\mathfrak{j}$,} with $\zeta' \in \mathfrak{a}\mathfrak{j}$: write
-  $\zeta = \sum_i \alpha_i\beta_i$ and take $\zeta' = \sum_i \alpha_i'\beta_i$.
-  \emph{Step 3.} If $\mathfrak{a}\mathfrak{j} = x\mathcal{O}$ with $x \neq 0$, then
-  $(\tau - A)x = p\,xy$ for some $y$; cancelling $x$ in the domain gives
-  $\tau - A = py$, and comparing the coefficients of $\tau$ (Lemma~\ref{infra-units-coords})
-  gives $1 = pb$ for an integer $b$, which is impossible.
-
-  For an imaginary quadratic discriminant, $\mathcal{O}_d$ is a domain
-  (Lemma~\ref{infra-units-domain}), whence the equivalence. If $p \mid d$ and
-  $s \geq 1$, then $p \mid g(A)$ and $(2A - d)^2 = 4g(A) + d$
-  (Lemma~\ref{prop-3-1-1-identities}) give $p \mid 2A - d$.
+  When $d$ is an imaginary quadratic discriminant, $\mathcal{O}_d$ is an integral domain (Lemma~\ref{infra-units-domain}), combining~(b) and~(c) into the equivalence. If moreover $p \mid d$ and $s \ge 1$, then $p \mid g(A)$, and $(2A - d)^2 = 4g(A) + d$ (Lemma~\ref{prop-3-1-1-identities}) forces $p \mid 2A - d$.
 \end{proof}
 
 \begin{lemma}[No root modulo $q^2$ at a ramified prime away from the conductor]
@@ -477,25 +227,15 @@ integer $A$,
   \lean{QuadraticOrder.not_sq_dvd_normEval_of_not_dvd_conductor}
   \leanok
   \uses{notation, infra-glue-shift, prop-3-1-1-ramified}
-  Let $D$ be a fundamental discriminant (of either sign), $f \geq 1$, $d = Df^2$,
-  and let $q$ be a prime with $q \nmid f$ and $q \mid d$. Then
-  $q^2 \nmid g_d(A)$ for every integer $A$.
+  Let $D$ be a fundamental discriminant (of either sign), $f \ge 1$, $d = Df^2$, and $q$ a prime satisfying $q \nmid f$ and $q \mid d$. Then $q^2 \nmid g_d(A)$ for every integer $A$.
 \end{lemma}
 
 \begin{proof}
   \uses{infra-glue-shift, prop-3-1-1-ramified, prop-3-1-1-identities}
-  By Lemma~\ref{infra-glue-shift}, $g_d(fy + c_0) = f^2 g_D(y)$ for all integers
-  $y$, with $c_0 = Df(f-1)/2$. As $q \mid Df^2$ and $q \nmid f$, $q \mid D$.
-  Suppose $q^2 \mid g_d(A)$. Choose integers $u, v$ with $uf + vq^2 = 1$ and put
-  $y := u(A - c_0)$, $B := fy + c_0$; then
-  $B - A = -vq^2(A - c_0) \equiv 0 \pmod{q^2}$, and
-  $g_d(B) - g_d(A) = (B - A)(B + A - d)$, so $q^2 \mid g_d(B) = f^2 g_D(y)$ and
-  therefore $q^2 \mid g_D(y)$. This contradicts
-  Lemma~\ref{prop-3-1-1-ramified}: for a fundamental discriminant $D$ and a prime
-  $q \mid D$, $g_D$ has no root modulo $q^2$.
+  Lemma~\ref{infra-glue-shift} gives $g_d(fy + c_0) = f^2 g_D(y)$ for every integer $y$, where $c_0 = Df(f - 1)/2$. Since $q \mid Df^2$ and $q \nmid f$, we have $q \mid D$. Suppose $q^2 \mid g_d(A)$. Choose $u, v \in \mathbb{Z}$ with $uf + vq^2 = 1$, and set $y := u(A - c_0)$ and $B := fy + c_0$. Then $B - A = -vq^2(A - c_0) \equiv 0 \pmod{q^2}$, so $g_d(B) - g_d(A) = (B - A)(B + A - d)$ gives $q^2 \mid g_d(B) = f^2 g_D(y)$ and hence $q^2 \mid g_D(y)$, contradicting Lemma~\ref{prop-3-1-1-ramified}(c).
 \end{proof}
 
-\begin{theorem}[Index prime to the conductor implies invertible]
+\begin{theorem}[Ideals of index coprime to the conductor are invertible]
   \label{infra-invertibility-coprime}
   \lean{QuadraticOrder.isInvertibleIdeal_of_coprime_conductor,
     QuadraticOrder.exists_mul_eq_span_natCast_of_coprime_conductor,
@@ -504,84 +244,29 @@ integer $A$,
   \uses{infra-invertibility-def, notation, infra-index, infra-index-split,
     lem-3-2-4-exists, infra-invertibility-witness, infra-invertibility-criterion,
     infra-invertibility-no-sq-root}
-  Let $\mathfrak{a} \subseteq \mathcal{O}_d$ be an ideal of finite index
-  $n = [\mathcal{O} : \mathfrak{a}]$ with $\gcd(n, f) = 1$. Then $\mathfrak{a}$
-  is invertible. More precisely, $\mathfrak{a}\mathfrak{b} = N\mathcal{O}$ for some
-  ideal $\mathfrak{b}$ and some integer $N \geq 1$; and this holds for $d = Df^2$
-  with $D$ a fundamental discriminant of either sign and $f \geq 1$.
+  Let $D$ be a fundamental discriminant (of either sign), $f \ge 1$, and $d = Df^2$. Every ideal $\mathfrak{a} \subseteq \mathcal{O}_d$ of finite index $n = [\mathcal{O}_d : \mathfrak{a}]$ coprime to $f$ is an integer divisor ($\mathfrak{a}\mathfrak{b} = N\mathcal{O}_d$ for some ideal $\mathfrak{b}$ and integer $N \ge 1$), and is therefore invertible.
 \end{theorem}
 
 \begin{proof}
   \uses{infra-index-split, lem-3-2-4-exists, infra-invertibility-witness,
     infra-invertibility-criterion, infra-invertibility-no-sq-root, infra-glue-shift,
     prop-3-1-1-identities}
-  Note $d \equiv 0, 1 \pmod 4$ (Lemma~\ref{infra-glue-shift}), so
-  $4g_d(A) = (2A - d)^2 - d$. We prove, by induction on $n$ along its
-  factorization, that
-  \emph{$(\star)$ every ideal of index $n \geq 1$ prime to $f$ divides a nonzero
-  integer}; the theorem follows by
-  Proposition~\ref{infra-invertibility-witness}(b). Every $n \geq 2$ is a prime
-  power or a product of two coprime integers $> 1$.
+  Since $D \equiv 0$ or $1 \pmod 4$, Lemma~\ref{infra-glue-shift} gives $d \equiv 0$ or $1 \pmod 4$, so $4g_d(A) = (2A - d)^2 - d$. We show by strong induction on $n \ge 1$ that every ideal of index $n$ coprime to $f$ is an integer divisor; invertibility then follows from Proposition~\ref{infra-invertibility-witness}(b).
 
-  \emph{$n = 1$.} $\mathfrak{a} = \mathcal{O}$ divides $1$.
+  For $n = 1$, $\mathfrak{a} = \mathcal{O}_d$ divides $1$. For $n = q^m$ with $q$ prime and $m \ge 1$, we have $q \nmid f$. Proposition~\ref{lem-3-2-4-exists} writes $\mathfrak{a} = (q^k, q^{m-k}(\tau - A))$ with $k \le m \le 2k$ and $q^s \mid g_d(A)$, where $s = 2k - m$. If $s = 0$, then $\mathfrak{a} = q^k\mathcal{O}_d$ by Theorem~\ref{infra-invertibility-criterion}(a). If $s \ge 1$, the joint divisibilities $q \mid 2A - d$ and $q^{s+1} \mid g_d(A)$ cannot both hold: they would force $q \mid (2A - d)^2 - 4g_d(A) = d$ and $q^2 \mid g_d(A)$, contradicting Lemma~\ref{infra-invertibility-no-sq-root}. Hence Theorem~\ref{infra-invertibility-criterion}(b) applies and $\mathfrak{a}$ divides $q^k$.
 
-  \emph{$n = q^m$, $q$ prime, $m \geq 1$.} Then $q \nmid f$. By
-  Proposition~\ref{lem-3-2-4-exists},
-  $\mathfrak{a} = (q^k, q^{m-k}(\tau - A))$ with $k \leq m \leq 2k$ and
-  $q^{s} \mid g_d(A)$, $s = 2k - m$. If $s = 0$, $\mathfrak{a} = q^k\mathcal{O}$
-  (Theorem~\ref{infra-invertibility-criterion}(a)). If $s \geq 1$, suppose
-  $q \mid 2A - d$ and $q^{s+1} \mid g_d(A)$. Then $q \mid g_d(A)$, hence
-  $q \mid (2A - d)^2 - 4g_d(A) = d$, and $q^2 \mid g_d(A)$ since $s + 1 \geq 2$:
-  this contradicts Lemma~\ref{infra-invertibility-no-sq-root}. So
-  Theorem~\ref{infra-invertibility-criterion}(b) applies and $\mathfrak{a}$ divides
-  $q^k$.
-
-  \emph{$n = ab$ with $a, b > 1$ coprime.} By
-  Proposition~\ref{infra-index-split},
-  $\mathfrak{a} = (\mathfrak{a} + a\mathcal{O})(\mathfrak{a} + b\mathcal{O})$ with
-  factors of indices $a$ and $b$, both prime to $f$; by induction each divides a
-  nonzero integer, and so does the product
-  (Proposition~\ref{infra-invertibility-witness}(c)).
-
-  The integer witness is what makes the induction work when $\mathcal{O}_d$ is
-  not a domain.
+  Finally, if $n = ab$ with coprime integers $a, b > 1$, Proposition~\ref{infra-index-split} factors $\mathfrak{a} = (\mathfrak{a} + a\mathcal{O}_d)(\mathfrak{a} + b\mathcal{O}_d)$ into ideals of indices $a$ and $b$, both coprime to $f$. By the inductive hypothesis, each factor is an integer divisor, and so is their product by Proposition~\ref{infra-invertibility-witness}(c).
 \end{proof}
 
-\begin{remark}[The classical proof of Theorem~\ref{infra-invertibility-coprime}]
+\begin{remark}[Localization proof for $d < 0$]
   \label{infra-invertibility-coprime-classical}
   \uses{infra-invertibility, infra-invertibility-away, infra-invertibility-dvr,
     infra-invertibility-coprime}
-  For $d < 0$ the theorem also follows by localization (this is the classical
-  argument; it is not formalized and does not give the integer
-  witness). Finite index gives $\mathfrak{a} \neq 0$, and $\mathcal{O}_d$ is
-  Noetherian; one verifies condition (iv) of Theorem~\ref{infra-invertibility}. Let
-  $\mathfrak{m} \supseteq \mathfrak{a}$ be maximal, of residue characteristic
-  $q$. By Lemma~\ref{infra-invertibility-away}(b), $q \mid n$; with
-  $\gcd(n, f) = 1$ this forces $q \nmid f$. By
-  Lemma~\ref{infra-invertibility-dvr}(4),
-  $\mathfrak{a}\,\mathcal{O}_{\mathfrak{m}}$ is principal. Hence (iv) holds and
-  $\mathfrak{a}$ is invertible.
+  When $d < 0$, invertibility in Theorem~\ref{infra-invertibility-coprime} also follows by localization: every maximal ideal $\mathfrak{m} \supseteq \mathfrak{a}$ lies over a prime $q \mid n$ (Lemma~\ref{infra-invertibility-away}(b)), so $q \nmid f$, making $\mathcal{O}_{\mathfrak{m}}$ a discrete valuation ring (Lemma~\ref{infra-invertibility-dvr}(4)) and $\mathfrak{a}\,\mathcal{O}_{\mathfrak{m}}$ principal. Theorem~\ref{infra-invertibility} then concludes that $\mathfrak{a}$ is invertible.
 \end{remark}
 
-\begin{remark}\label{infra-invertibility-remarks}
+\begin{remark}[Ideals prime to the conductor]\label{infra-invertibility-remarks}
   \uses{infra-invertibility, infra-invertibility-coprime,
     infra-invertibility-local-at-p, infra-invertibility-dvr}
-  (1) The hypothesis $\gcd([\mathcal{O} : \mathfrak{a}], f) = 1$ is equivalent
-  to the classical ``$\mathfrak{a}$ is prime to the conductor'',
-  $\mathfrak{a} + f\mathcal{O} = \mathcal{O}$ (Cox, Lemma 7.18): one direction
-  is $1 = an + bf \in \mathfrak{a} + f\mathcal{O}$ via
-  $n\mathcal{O} \subseteq \mathfrak{a}$; conversely, if a prime $q$ divides
-  $\gcd(n, f)$, then $\mathfrak{a} + q\mathcal{O} = \mathcal{O}$ would make
-  multiplication by $q$ bijective on $\mathcal{O}/\mathfrak{a}$, contradicting
-  $q \mid n$ by Cauchy's theorem; so
-  $\mathfrak{a} + f\mathcal{O} \subseteq \mathfrak{a} + q\mathcal{O} \subsetneq \mathcal{O}$.
-  (2) The converse of Theorem~\ref{infra-invertibility-coprime} fails: for
-  $p \mid f$ the principal ideal $p\mathcal{O}$ has index $p^2$ and is
-  invertible. The corrected Corollary~3.1.3* counts exactly the
-  invertible ideals of $p$-power index for $p \mid f$, and by
-  Corollary~\ref{infra-invertibility-local-at-p} that count is a purely local
-  computation at the primes over $p$.
-  (3) At a prime over $p \mid f$ the local ring is \emph{not} a DVR, so
-  Lemma~\ref{infra-invertibility-dvr} genuinely requires $q \nmid f$; this is
-  why the invertible count differs from the total count of Theorem~3.1.2*.
+  For a nonzero ideal $\mathfrak{a} \subseteq \mathcal{O}_d$ of index $n$, the condition $\gcd(n, f) = 1$ is equivalent to $\mathfrak{a} + f\mathcal{O}_d = \mathcal{O}_d$: if $an + bf = 1$, then $1 \in \mathfrak{a} + f\mathcal{O}_d$ since $n \in \mathfrak{a}$; conversely, if a prime $q$ divides $\gcd(n, f)$, then $\mathfrak{a} + q\mathcal{O}_d = \mathcal{O}_d$ would make multiplication by $q$ bijective on $\mathcal{O}_d/\mathfrak{a}$, contradicting $q \mid n$ by Cauchy's theorem. The converse of Theorem~\ref{infra-invertibility-coprime} fails: for any $p \mid f$, the principal ideal $p\mathcal{O}_d$ has index $p^2$ and is invertible. At a prime lying over $p \mid f$, the local ring fails to be a discrete valuation ring, causing the invertible ideal count of Corollary~\ref{cor-3-1-3} to diverge from the total ideal count of Theorem~\ref{thm-3-1-2}.
 \end{remark}

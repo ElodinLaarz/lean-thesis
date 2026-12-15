@@ -17,9 +17,9 @@ setting for the matrix dictionary in `proofs/thm-tree-dictionary.md`.
 >
 > - (a) $T$ is a tree;
 > - (b) $d(r, v) = \ell(v)$ for every vertex $v$;
-> - (c) the neighbours of $v$ are its children together with $\pi(v)$ when $\ell(v) \ge 1$,
->   and $\pi(v)$ is never a child of $v$; thus a vertex with $k$ children has $k$ neighbours
->   at the root and $k + 1$ neighbours elsewhere.
+> - (c) the neighbors of $v$ are its children together with $\pi(v)$ when $\ell(v) \ge 1$,
+>   and $\pi(v)$ is never a child of $v$; thus a vertex with $k$ children has $k$ neighbors
+>   at the root and $k + 1$ neighbors elsewhere.
 >
 > **Definition (the lattice tree).** Fix a prime $p$. For each $n \ge 0$, set
 > $$V_n := \{\,\mathrm{fin}_n(a) : a \in \mathbb{Z}/p^n\,\} \;\sqcup\;
@@ -36,7 +36,7 @@ setting for the matrix dictionary in `proofs/thm-tree-dictionary.md`.
 >   L(\mathrm{inf}_n(b)) := \{(x, y) : y \equiv p\,b\,x \pmod{p^n}\}.$$
 >
 > **(2) The lattice tree is a regular tree.** $T_p$ is a tree with $d(r, v) = \ell(v)$,
-> every vertex has $p + 1$ neighbours, and $\# V_n = p^n + p^{n-1}$ for all $n \ge 1$.
+> every vertex has $p + 1$ neighbors, and $\# V_n = p^n + p^{n-1}$ for all $n \ge 1$.
 >
 > **(3) Lattices.** For every vertex $v$, $L(v)$ is a $\mathbb{Z}_p$-submodule of
 > $\mathbb{Z}_p^2$, $L(r) = \mathbb{Z}_p^2$, and
@@ -69,7 +69,7 @@ since $\pi(w) = v$ would force $\ell(w) = \ell(v) + 1$. Inducting on $\ell(v)$, 
 $v, \pi(v), \pi^2(v), \dots$ walks down to $r$ in $\ell(v)$ steps, proving connectedness and
 $d(r, v) \le \ell(v)$; conversely, any walk shifts $\ell$ by at most $1$ per edge, giving
 $d(r, v) = \ell(v)$ and proving (b). For acyclicity (a), pick a vertex $x_i$ of maximal
-level in any cycle $x_0, x_1, \dots, x_k = x_0$ ($k \ge 3$); its two distinct neighbours
+level in any cycle $x_0, x_1, \dots, x_k = x_0$ ($k \ge 3$); its two distinct neighbors
 $x_{i-1}$ and $x_{i+1}$ on the cycle have level at most $\ell(x_i)$ and hence both equal
 $\pi(x_i)$ by (P), a contradiction. Finally, (c) reads off the definition of adjacency,
 noting that children have level $\ell(v) + 1$ whereas $\pi(v)$ has level $\ell(v) - 1$.
@@ -90,7 +90,7 @@ In particular, $p\,b \in \mathbb{Z}/p^n$ is well defined for $b \in \mathbb{Z}/p
 Because each $L(v)$ is defined by a single $\mathbb{Z}_p$-linear congruence (vacuous at
 $r$), $L(v)$ is a $\mathbb{Z}_p$-submodule with $L(r) = \mathbb{Z}_p^2$.
 
-Reducing the defining congruence modulo $p^n$ immediately yields $L(v) \subseteq L(\pi(v))$
+Reducing the defining congruence modulo $p^n$ yields $L(v) \subseteq L(\pi(v))$
 (using (R) for $\mathrm{inf}_{n+2}(b)$). In the opposite direction, if
 $(x, y) \in L(\mathrm{fin}_n(a))$ then $x - ay$ vanishes modulo $p^n$, so (R) gives
 $p(x - ay) \equiv 0 \pmod{p^{n+1}}$, placing $(px, py) \in L(\mathrm{fin}_{n+1}(a))$;
@@ -107,33 +107,32 @@ vertices are adjacent by the definition of $\pi$. $\square$
 
 ## Remarks
 
-1. *Connection with the Bruhat–Tits tree* (informal background, not formalized). Here
-   $L(\mathrm{fin}_n(a))$ has basis $(a, 1), (p^n, 0)$ and $L(\mathrm{inf}_n(b))$ has basis
-   $(1, pb), (0, p^n)$, so $\mathbb{Z}_p^2/L(v) \cong \mathbb{Z}/p^n$. Conversely, every
-   sublattice with cyclic quotient of order $p^n$ corresponds to a free rank-$1$ direct
-   summand of $(\mathbb{Z}/p^n)^2$, i.e., a point of $\mathbb{P}^1(\mathbb{Z}/p^n)$, and
-   each homothety class of $\mathbb{Q}_p^2$-lattices contains a unique such sublattice.
+1. *Connection with the Bruhat–Tits tree.* The lattice $L(\mathrm{fin}_n(a))$ has basis
+   $(a, 1), (p^n, 0)$ and $L(\mathrm{inf}_n(b))$ has basis $(1, pb), (0, p^n)$, so
+   $\mathbb{Z}_p^2/L(v) \cong \mathbb{Z}/p^n\mathbb{Z}$. Conversely, every sublattice with
+   cyclic quotient of order $p^n$ corresponds to a free rank-$1$ direct summand of
+   $(\mathbb{Z}/p^n\mathbb{Z})^2$, i.e., a point of $\mathbb{P}^1(\mathbb{Z}/p^n\mathbb{Z})$,
+   and each homothety class of $\mathbb{Q}_p^2$-lattices contains a unique such sublattice.
    Statement (3) identifies the parent $\pi(v)$ with the lattice between $L(v)$ and
    $p^{-1}L(v)$ one step closer to $\mathbb{Z}_p^2$.
 2. The line $\gamma$ in (4) is the standard apartment:
    $L(\gamma(i)) = p^i\mathbb{Z}_p \oplus \mathbb{Z}_p$ and
    $L(\gamma(-i)) = \mathbb{Z}_p \oplus p^i\mathbb{Z}_p$ ($i \ge 0$).
-3. *Lean encoding.* Vertices are `fin n a` (`a : ZMod (p ^ n)`, level `n`) and `inf n b`
-   (`b : ZMod (p ^ n)`, level `n + 1`, shifting the index of $\mathrm{inf}$ by $1$
-   relative to the prose); the root is `fin 0 0` (whose dummy parent `fin 0 0` is never used).
-   In $L(\mathrm{inf}_n(b))$, $b$ is lifted via `ZMod.cast`, and $L(v)$ is typed as
-   `Submodule ℤ_[p] (Fin 2 → ℤ_[p])`.
-4. Statement (1) depends only on the two abstract axioms of `SimpleGraph.IsRooted`, paired
-   with `SimpleGraph.ofParent`.
-5. Primality of $p$ is used in (2) and (4) only through $p \neq 0$ (finiteness of
-   $\mathbb{Z}/p^n$), whereas (3) requires $\mathbb{Z}_p$ and thus primes $p$.
-6. Later steps (`proofs/thm-tree-dictionary.md`) show injectivity of $v \mapsto L(v)$
+3. Primality of $p$ is used in (2) and (4) only through $p \neq 0$ (finiteness of
+   $\mathbb{Z}/p^n\mathbb{Z}$), whereas (3) requires $\mathbb{Z}_p$ and thus primes $p$.
+4. Later steps (`proofs/thm-tree-dictionary.md`) show injectivity of $v \mapsto L(v)$
    and construct explicit bases of each $L(v)$.
 
 ## Appendix: Lean correspondence
 
 Paths are relative to `singular_moduli/`. Declarations under `ForMathlib/` live in
-namespace `SimpleGraph`; all others live in `QuadraticOrder`.
+namespace `SimpleGraph`; all others live in `QuadraticOrder`. Vertices are encoded as
+`fin n a` (`a : ZMod (p ^ n)`, level `n`) and `inf n b` (`b : ZMod (p ^ n)`, level `n + 1`,
+shifting the index of $\mathrm{inf}$ by $1$ relative to the prose); the root is `fin 0 0`
+(whose dummy parent `fin 0 0` is unused). In $L(\mathrm{inf}_n(b))$, $b$ is lifted via
+`ZMod.cast`, and $L(v)$ is typed as `Submodule ℤ_[p] (Fin 2 → ℤ_[p])`. Statement (1)
+depends only on the two abstract axioms of `SimpleGraph.IsRooted`, paired with
+`SimpleGraph.ofParent`.
 
 | Statement | Lean declaration | File | Status |
 |---|---|---|---|
@@ -142,11 +141,11 @@ namespace `SimpleGraph`; all others live in `QuadraticOrder`.
 | (1) connectedness | `SimpleGraph.IsRooted.exists_walk_length_eq_level`, `SimpleGraph.IsRooted.connected` | same | proved |
 | (1)(b) root distance | `SimpleGraph.IsRooted.level_le_add_length`, `SimpleGraph.IsRooted.dist_root` | same | proved |
 | (1)(a) acyclicity / tree | `SimpleGraph.IsRooted.isAcyclic`, `SimpleGraph.IsRooted.isTree` | same | proved |
-| (1)(c) neighbour set | `SimpleGraph.IsRooted.neighborSet_eq`, `SimpleGraph.IsRooted.ncard_neighborSet` | same | proved |
+| (1)(c) neighbor set | `SimpleGraph.IsRooted.neighborSet_eq`, `SimpleGraph.IsRooted.ncard_neighborSet` | same | proved |
 | lattice tree definition | `QuadraticOrder.LatticeVertex`, `LatticeVertex.level`, `LatticeVertex.root`, `QuadraticOrder.zmodPowReduce`, `LatticeVertex.parent`, `QuadraticOrder.latticeTree`, `QuadraticOrder.latticeTree_adj_iff` | `QuadraticOrder/Extensions/LatticeTree/Basic.lean` | defined |
 | (2) rooted hypotheses | `QuadraticOrder.LatticeVertex.level_parent`, `LatticeVertex.fin_zero_eq_root`, `LatticeVertex.eq_root_of_level_eq_zero`, `QuadraticOrder.isRooted_latticeTree` | same | proved |
 | (2) tree and root distance | `QuadraticOrder.latticeTree_isTree`, `QuadraticOrder.latticeTree_dist_root` | same | proved |
-| (2) reduction fibres | `QuadraticOrder.zmodPowReduce_surjective`, `QuadraticOrder.ncard_zmodPowReduce_fibre` | same | proved |
+| (2) reduction fibers | `QuadraticOrder.zmodPowReduce_surjective`, `QuadraticOrder.ncard_zmodPowReduce_fibre` | same | proved |
 | (2) children | `QuadraticOrder.LatticeVertex.children_root`, `LatticeVertex.children_fin_succ`, `LatticeVertex.children_inf` | same | proved |
 | (2) regularity and level sizes | `QuadraticOrder.ncard_neighborSet_latticeTree`, `LatticeVertex.setOf_level_eq_zero`, `LatticeVertex.setOf_level_eq_succ`, `LatticeVertex.ncard_setOf_level_eq` | same | proved |
 | $L(v)$ and congruences | `QuadraticOrder.LatticeVertex.lattice`, `mem_lattice_fin`, `mem_lattice_inf`, `toZModPow_eq_zero_iff_dvd`, `mem_lattice_fin_iff_dvd`, `mem_lattice_inf_iff_dvd` | `QuadraticOrder/Extensions/LatticeTree/Lattice.lean` | defined/proved |
