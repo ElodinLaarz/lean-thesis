@@ -1,12 +1,6 @@
-% Lemma 3.2.2 -- localization at the unique prime over p.
+% lem-3-2-2: localization at the unique prime over a conductor prime p | f.
 
-When $p$ divides the conductor $f$, the local ring $\mathcal{O}_{\mathfrak{P}}$
-is no longer a discrete valuation ring, so one cannot measure divisibility by
-a uniformizer. Instead, because $\mathfrak{P}$ is the \emph{only} prime of
-$\mathcal{O}$ lying over $p$, it is forced to be stable under conjugation, which
-makes the norm $N(\alpha) = \alpha\bar\alpha$ detect membership in $\mathfrak{P}$
-and allows every denominator outside $\mathfrak{P}$ to be cleared to an integer
-coprime to $p$.
+When $p$ divides the conductor $f$, the local ring $\mathcal{O}_{\mathfrak{P}}$ at the unique prime $\mathfrak{P}$ over $p$ fails to be a discrete valuation ring, so divisibility cannot be measured by a uniformizer. Because $\mathfrak{P}$ is the unique prime above $p$, it is fixed by conjugation; consequently the norm $N(\alpha) = \alpha\bar\alpha$ detects membership in $\mathfrak{P}$, and every denominator outside $\mathfrak{P}$ can be cleared to an integer coprime to $p$.
 
 \begin{lemma}[The norm detects the prime over $p$]
   \label{lem-3-2-2-norm}
@@ -16,40 +10,20 @@ coprime to $p$.
     QuadraticOrder.exists_mul_conj_eq_intCast_of_notMem}
   \leanok
   \uses{notation, infra-units-conj, prop-3-2-1-unique-prime}
-  Let $d = Df^2 < 0$ be an imaginary quadratic discriminant with $D$
-  fundamental and $f \ge 1$ the conductor, let
-  $\mathcal{O} = \mathcal{O}_d = \mathbb{Z}[\tau]$, and let
-  $N(\alpha) = \alpha\bar\alpha$ be the norm. Fix a rational prime $p \mid f$,
-  and let $\mathfrak{P}$ be the unique prime ideal of $\mathcal{O}$ containing
-  $p$ (Proposition~\ref{prop-3-2-1-unique-prime}). Then:
+  Let $d = Df^2 < 0$ be an imaginary quadratic discriminant, fix a rational prime $p \mid f$, and let $\mathfrak{P}$ be the unique prime ideal of $\mathcal{O} = \mathcal{O}_d$ containing $p$ (Proposition~\ref{prop-3-2-1-unique-prime}). Then:
   \begin{enumerate}
     \item an integer $n$ lies in $\mathfrak{P}$ if and only if $p \mid n$;
-    \item $\mathfrak{P}$ is stable under conjugation, i.e.\
-      $\bar\alpha \in \mathfrak{P}$ if and only if $\alpha \in \mathfrak{P}$;
+    \item $\mathfrak{P}$ is stable under conjugation: $\bar\alpha \in \mathfrak{P}$ if and only if $\alpha \in \mathfrak{P}$;
     \item for every $\alpha \in \mathcal{O}$,
       \[
-        \alpha \in \mathfrak{P} \iff p \mid N(\alpha) .
+        \alpha \in \mathfrak{P} \iff p \mid N(\alpha).
       \]
   \end{enumerate}
 \end{lemma}
 
 \begin{proof}
   \uses{infra-units-conj, prop-3-2-1-unique-prime}
-  For~(1), if $p \mid n$ then $n \in p\mathcal{O} \subseteq \mathfrak{P}$;
-  conversely, if $p \nmid n$, choosing integers $u, v$ with $un + vp = 1$ shows
-  $n \notin \mathfrak{P}$ since $\mathfrak{P}$ is proper.
-
-  For~(2), conjugation is a ring automorphism of $\mathcal{O}$
-  (Lemma~\ref{infra-units-conj}) that fixes $p$, so
-  $\overline{\mathfrak{P}}$ is also a prime ideal containing $p$. By
-  uniqueness of the prime above $p$, $\overline{\mathfrak{P}} = \mathfrak{P}$.
-
-  For~(3), if $\alpha \in \mathfrak{P}$, then $N(\alpha) = \alpha\bar\alpha$ is
-  an integer in $\mathfrak{P}$, so $p \mid N(\alpha)$ by~(1). Conversely, if
-  $p \mid N(\alpha)$, then $\alpha\bar\alpha \in \mathfrak{P}$ by~(1); since
-  $\mathfrak{P}$ is prime, either $\alpha \in \mathfrak{P}$ or
-  $\bar\alpha \in \mathfrak{P}$, and in the second case~(2) gives
-  $\alpha \in \mathfrak{P}$ as well.
+  For~(1), $p \mid n$ places $n \in p\mathcal{O} \subseteq \mathfrak{P}$; conversely, if $p \nmid n$, choosing $u, v \in \mathbb{Z}$ with $un + vp = 1$ shows $n \notin \mathfrak{P}$ because $\mathfrak{P}$ is proper. For~(2), conjugation is a ring automorphism of $\mathcal{O}$ (Lemma~\ref{infra-units-conj}) fixing $p$, so $\overline{\mathfrak{P}}$ is a prime ideal containing $p$ and hence equals $\mathfrak{P}$ by uniqueness. For~(3), if $\alpha \in \mathfrak{P}$, then $N(\alpha) = \alpha\bar\alpha \in \mathfrak{P} \cap \mathbb{Z}$, giving $p \mid N(\alpha)$ by~(1). Conversely, if $p \mid N(\alpha)$, then $\alpha\bar\alpha \in \mathfrak{P}$; primality forces $\alpha \in \mathfrak{P}$ or $\bar\alpha \in \mathfrak{P}$, and~(2) reduces the second alternative to the first.
 \end{proof}
 
 \begin{lemma}[Localization at the unique prime over $p$]
@@ -58,62 +32,25 @@ coprime to $p$.
     QuadraticOrder.isUnit_algebraMap_atPrime_iff_not_dvd_norm}
   \leanok
   \uses{notation, lem-3-2-2-norm}
-  Keep the notation of Lemma~\ref{lem-3-2-2-norm}; in particular $p \mid f$ and
-  $\mathfrak{P}$ is the prime of $\mathcal{O}$ containing $p$. Let
-  $\mathcal{O}_{\mathfrak{P}}$ be the localization of $\mathcal{O}$ at
-  $\mathfrak{P}$, and set
-  $\mathbb{Z}_{(p)} = \{a/t : a, t \in \mathbb{Z},\ p \nmid t\}$.
+  Under the hypotheses of Lemma~\ref{lem-3-2-2-norm}, write $\mathbb{Z}_{(p)} := \{a/t : a, t \in \mathbb{Z},\ p \nmid t\}$.
   \begin{enumerate}
-    \item[(i)] (\emph{Integer denominators.}) Every
-      $z \in \mathcal{O}_{\mathfrak{P}}$ can be written $z = \alpha/t$ with
-      $\alpha \in \mathcal{O}$, $t \in \mathbb{Z}$, and $p \nmid t$. Conversely,
-      every such fraction lies in $\mathcal{O}_{\mathfrak{P}}$, so that
+    \item[(i)] Every element $z \in \mathcal{O}_{\mathfrak{P}}$ can be written as $z = \alpha/t$ with $\alpha \in \mathcal{O}$, $t \in \mathbb{Z}$, and $p \nmid t$, and every such fraction lies in $\mathcal{O}_{\mathfrak{P}}$. Hence
       \[
-        \mathcal{O}_{\mathfrak{P}}
-          = \mathbb{Z}_{(p)}[\tau]
-          = \mathbb{Z}_{(p)} + \mathbb{Z}_{(p)}\tau .
+        \mathcal{O}_{\mathfrak{P}} = \mathbb{Z}_{(p)}[\tau] = \mathbb{Z}_{(p)} + \mathbb{Z}_{(p)}\tau.
       \]
-    \item[(ii)] (\emph{Unit criterion.}) For $x, y \in \mathbb{Z}$, the image of
-      $x + y\tau$ in $\mathcal{O}_{\mathfrak{P}}$ is a unit if and only if
-      $p \nmid N(x + y\tau) = x^2 + dxy + \frac{d^2 - d}{4}y^2$.
+    \item[(ii)] For $x, y \in \mathbb{Z}$, the image of $x + y\tau$ in $\mathcal{O}_{\mathfrak{P}}$ is a unit if and only if $p \nmid N(x + y\tau) = x^2 + dxy + \frac{d^2 - d}{4}y^2$.
   \end{enumerate}
 \end{lemma}
 
 \begin{proof}
   \uses{lem-3-2-2-norm}
-  An element $\alpha \in \mathcal{O}$ becomes a unit in
-  $\mathcal{O}_{\mathfrak{P}}$ if and only if $\alpha \notin \mathfrak{P}$,
-  which by Lemma~\ref{lem-3-2-2-norm}(3) holds precisely when
-  $p \nmid N(\alpha)$; this proves~(ii).
+  An element $\alpha \in \mathcal{O}$ maps to a unit of $\mathcal{O}_{\mathfrak{P}}$ if and only if $\alpha \notin \mathfrak{P}$, which by Lemma~\ref{lem-3-2-2-norm}(3) holds if and only if $p \nmid N(\alpha)$, proving~(ii).
 
-  For~(i), we replace any denominator outside $\mathfrak{P}$ by its norm. Given
-  $z = \alpha/\beta$ with $\alpha \in \mathcal{O}$ and
-  $\beta \notin \mathfrak{P}$, set $t := N(\beta) = \beta\bar\beta \in \mathbb{Z}$.
-  Then $p \nmid t$ by Lemma~\ref{lem-3-2-2-norm}(3), and
-  \[
-    z = \frac{\alpha\bar\beta}{\beta\bar\beta} = \frac{\alpha\bar\beta}{t}
-  \]
-  has the desired integer denominator. Conversely, any integer $t$ with
-  $p \nmid t$ lies outside $\mathfrak{P}$ by Lemma~\ref{lem-3-2-2-norm}(1), so
-  $\alpha/t \in \mathcal{O}_{\mathfrak{P}}$ for every $\alpha \in \mathcal{O}$.
-  Bringing coordinates in $\mathcal{O} = \mathbb{Z} \oplus \mathbb{Z}\tau$ to a
-  common denominator identifies these fractions with
-  $\mathbb{Z}_{(p)} + \mathbb{Z}_{(p)}\tau$, which coincides with the ring
-  $\mathbb{Z}_{(p)}[\tau]$ since $\tau^2 = d\tau - \frac{d^2-d}{4}$.
+  For~(i), given $z = \alpha/\beta$ with $\alpha \in \mathcal{O}$ and $\beta \notin \mathfrak{P}$, set $t := N(\beta) = \beta\bar\beta \in \mathbb{Z}$. Lemma~\ref{lem-3-2-2-norm}(3) ensures $p \nmid t$, and writing $z = (\alpha\bar\beta)/t$ yields an integer denominator coprime to $p$. Conversely, any integer $t$ with $p \nmid t$ lies outside $\mathfrak{P}$ by Lemma~\ref{lem-3-2-2-norm}(1), so $\alpha/t \in \mathcal{O}_{\mathfrak{P}}$ for every $\alpha \in \mathcal{O}$. Bringing the coordinates in $\mathcal{O} = \mathbb{Z} \oplus \mathbb{Z}\tau$ to a common denominator identifies these fractions with $\mathbb{Z}_{(p)} + \mathbb{Z}_{(p)}\tau$, which equals $\mathbb{Z}_{(p)}[\tau]$ since $\tau^2 = d\tau - \frac{d^2 - d}{4}$.
 \end{proof}
 
-\begin{remark}[Scope of the hypothesis and failure for split primes]
+\begin{remark}[Scope of the non-splitting hypothesis]
   \label{lem-3-2-2-split}
   \uses{lem-3-2-2}
-  The hypothesis $p \mid f$ enters the proof only to guarantee that
-  $\mathfrak{P}$ is the unique prime over $p$, so both lemmas hold verbatim
-  for any prime $p$ that does not split in $\mathcal{O}$ (the generality stated
-  in Lemma~3.2.2 of the thesis). When $p$ splits, conjugation swaps the two
-  primes over $p$ and both claims fail: for $d = -4$, $\mathcal{O} = \mathbb{Z}[i]$,
-  $p = 5$, and $\mathfrak{P} = (2+i)$, the element $2 - i \notin \mathfrak{P}$
-  is a unit of $\mathcal{O}_{\mathfrak{P}}$ even though $5 \mid N(2 - i) = 5$,
-  and its inverse $(2 + i)/5$ cannot be written with an integer denominator
-  coprime to $5$ (since $t(2+i) = 5\alpha$ forces $t^2 = 5N(\alpha)$). Notice
-  also that the conjugation proof above avoids factoring
-  $N(\beta) = [\mathcal{O} : \beta\mathcal{O}]$ into local primary components.
+  The proof uses $p \mid f$ only to guarantee that $\mathfrak{P}$ is the unique prime over $p$, so Lemmas~\ref{lem-3-2-2-norm} and~\ref{lem-3-2-2} hold for every prime $p$ that does not split in $\mathcal{O}$. When $p$ splits, conjugation swaps the two primes above $p$ and both conclusions fail: for $d = -4$ ($\mathcal{O} = \mathbb{Z}[i]$), $p = 5$, and $\mathfrak{P} = (2 + i)$, the element $2 - i \notin \mathfrak{P}$ is a unit in $\mathcal{O}_{\mathfrak{P}}$ even though $5 \mid N(2 - i) = 5$, and its inverse $(2 + i)/5$ cannot be written with an integer denominator coprime to $5$ (since $t(2 + i) = 5\alpha$ forces $t^2 = 5N(\alpha)$).
 \end{remark}

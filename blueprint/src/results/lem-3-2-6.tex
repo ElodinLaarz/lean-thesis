@@ -1,175 +1,70 @@
-% Lemma 3.2.6 (corrected/completed): solutions of x^2 = p^{2r} u mod p^s
+% lem-3-2-6: counting square roots modulo a prime power p^s.
 
-To count ideals of norm $p^m$, we will shortly reduce the problem to counting
-roots of $g(x) \equiv 0 \pmod{p^i}$ and then complete the square. That leaves
-us needing the number of square roots of an integer $c$ modulo $p^s$. When
-$c = p^{2r} u$ with $p \nmid u$ and $2r < s$, each solution modulo $p^s$ must
-already be divisible by $p^r$, so the count scales down to counting square roots
-of the unit $u$ modulo the residual modulus $p^{s - 2r}$. Keeping track of that
-residual exponent $s - 2r$ (rather than $s$ itself) is especially important when
-$p = 2$, where squares of units stabilize modulo $8$.
+Counting ideals of index $p^m$ reduces via Theorem~\ref{lem-3-2-4} to counting roots of $g(x) \equiv 0 \pmod{p^i}$, and completing the square turns those roots into square roots modulo $p^i$. When $c = p^{2r} u$ with $p \nmid u$ and $2r < s$, every solution to $x^2 \equiv c \pmod{p^s}$ is divisible by $p^r$, so the count scales down to counting square roots of the unit $u$ modulo the residual modulus $p^{s - 2r}$.
 
 \begin{definition}[Square-root count modulo a prime power]\label{lem-3-2-6-cardSqrts}
   \lean{QuadraticOrder.cardSqrts}
   \leanok
   \uses{notation}
-  Let $p$ be a rational prime and $s \geq 1$. For $c \in \mathbb{Z}/p^s\mathbb{Z}$,
-  write
+  For a rational prime $p$, an integer $s \ge 1$, and $c \in \mathbb{Z}/p^s\mathbb{Z}$, specialize the square-root count of Definition~\ref{notation} to
   \[
-    N_s(c) \;:=\; \#\{\, x \in \mathbb{Z}/p^s\mathbb{Z} : x^2 = c \,\}.
+    \eta_{p^s}(c) := \#\{x \in \mathbb{Z}/p^s\mathbb{Z} : x^2 = c\}.
   \]
-  We denote by $v_p$ the $p$-adic valuation on $\mathbb{Z}$ (with
-  $v_p(0) = \infty$), and for odd $p$ and $\gcd(u, p) = 1$, by
-  $\left(\frac{u}{p}\right)$ the Legendre symbol.
 \end{definition}
 
 \begin{lemma}[Square roots modulo $p^s$]\label{lem-3-2-6}
   \lean{QuadraticOrder.cardSqrts_prime, QuadraticOrder.cardSqrts_prime_pow_coprime, QuadraticOrder.cardSqrts_prime_pow_even_val, QuadraticOrder.cardSqrts_odd_val_eq_zero, QuadraticOrder.cardSqrts_zero, QuadraticOrder.cardSqrts_two, QuadraticOrder.cardSqrts_four_odd, QuadraticOrder.cardSqrts_eight, QuadraticOrder.cardSqrts_two_pow_even_val}
   \leanok
   \uses{lem-3-2-6-cardSqrts, notation}
-  Let $p$ be a prime, let $s \geq 1$ and $r \geq 0$ be integers, and let
-  $u \in \mathbb{Z}$ satisfy $\gcd(u, p) = 1$.
-
-  \emph{(i) (Even valuation.)} Suppose $2r < s$. If $p$ is odd, then
-  \[
-    N_s\bigl(p^{2r}u\bigr) \;=\;
-    \begin{cases}
-      2p^{r} & \text{if } \left(\frac{u}{p}\right) = 1,\\
-      0      & \text{if } \left(\frac{u}{p}\right) = -1,
-    \end{cases}
-  \]
-  and $\left(\frac{u}{p}\right) = 1$ holds if and only if $u$ is a quadratic
-  residue modulo $p^{s-2r}$. If $p = 2$, the count depends on the residual
-  exponent $s - 2r$:
-  \[
-    N_s\bigl(2^{2r}u\bigr) \;=\;
-    \begin{cases}
-      2^{r}   & \text{if } s - 2r = 1,\\
-      2^{r+1} & \text{if } s - 2r = 2 \text{ and } u \equiv 1 \pmod{4},\\
-      2^{r+2} & \text{if } s - 2r \geq 3 \text{ and } u \equiv 1 \pmod{8},\\
-      0       & \text{otherwise.}
-    \end{cases}
-  \]
-
-  \emph{(ii) (Odd valuation.)} If $2r + 1 < s$, then $N_s\bigl(p^{2r+1}u\bigr) = 0$
-  for every prime $p$ (including $p = 2$).
-
-  \emph{(iii) (Zero.)} $N_s(0) = p^{\lfloor s/2 \rfloor}$.
-
-  Every element $c \in \mathbb{Z}/p^s\mathbb{Z}$ falls under one of (i)--(iii):
-  if $c \neq 0$, its $p$-adic valuation $v = v_p(c) < s$ and unit part $u$ are
-  well defined; if $c = 0$, part~(iii) applies. Moreover, every case of~(i)
-  reduces to the identity
-  \[
-    N_s\bigl(p^{2r}u\bigr) \;=\; p^{r}\cdot N_{s-2r}(u)
-    \qquad (2r < s,\ \gcd(u,p) = 1). \tag{$*$}
-  \]
+  Let $p$ be a prime, let $s \ge 1$ and $r \ge 0$ be integers, and let $u \in \mathbb{Z}$ satisfy $\gcd(u, p) = 1$.
+  \begin{enumerate}
+    \item[(i)] \emph{Even valuation.} Suppose $2r < s$. Then
+      \begin{equation}\label{eq:sqrt-reduction}
+        \eta_{p^s}\bigl(p^{2r} u\bigr) = p^r\,\eta_{p^{s - 2r}}(u).
+      \end{equation}
+      When $p$ is odd,
+      \[
+        \eta_{p^s}\bigl(p^{2r} u\bigr) =
+        \begin{cases}
+          2p^r & \text{if } \left(\frac{u}{p}\right) = 1,\\
+          0 & \text{if } \left(\frac{u}{p}\right) = -1,
+        \end{cases}
+      \]
+      where $\left(\frac{u}{p}\right) = 1$ holds if and only if $u$ is a square modulo $p^{s - 2r}$. When $p = 2$,
+      \[
+        \eta_{2^s}\bigl(2^{2r} u\bigr) =
+        \begin{cases}
+          2^r & \text{if } s - 2r = 1,\\
+          2^{r+1} & \text{if } s - 2r = 2 \text{ and } u \equiv 1 \pmod 4,\\
+          2^{r+2} & \text{if } s - 2r \ge 3 \text{ and } u \equiv 1 \pmod 8,\\
+          0 & \text{otherwise.}
+        \end{cases}
+      \]
+    \item[(ii)] \emph{Odd valuation.} If $2r + 1 < s$, then $\eta_{p^s}\bigl(p^{2r+1} u\bigr) = 0$.
+    \item[(iii)] \emph{Zero.} $\eta_{p^s}(0) = p^{\lfloor s/2 \rfloor}$.
+  \end{enumerate}
+  Every residue class $c \in \mathbb{Z}/p^s\mathbb{Z}$ falls under one of (i)--(iii): either $c = 0$, or $v_p(c) < s$ is even or odd with unit part $u$.
 \end{lemma}
 
 \begin{proof}
   \uses{lem-3-2-6-cardSqrts}
-  We first establish the reduction identity~($*$) when $2r < s$ and
-  $\gcd(u, p) = 1$. Put $t := s - 2r \geq 1$, and consider the reduction map
-  $\rho \colon \mathbb{Z}/p^{s-r}\mathbb{Z} \twoheadrightarrow \mathbb{Z}/p^t\mathbb{Z}$
-  together with the scaling map
-  $\mu \colon \mathbb{Z}/p^{s-r}\mathbb{Z} \to \mathbb{Z}/p^s\mathbb{Z}$ defined
-  by $\mu(b) := p^r \tilde{b} \bmod p^s$ for any integer lift $\tilde{b}$ of
-  $b$. Because changing $\tilde{b}$ by a multiple of $p^{s-r}$ alters
-  $p^r\tilde{b}$ by a multiple of $p^s$, $\mu$ is well defined, and it is
-  injective because $p^s \mid p^r(\tilde{b} - \tilde{b}')$ implies
-  $p^{s-r} \mid \tilde{b} - \tilde{b}'$.
+  We first prove~\eqref{eq:sqrt-reduction} for $2r < s$ and $\gcd(u, p) = 1$. Set $t := s - 2r \ge 1$, let $\rho \colon \mathbb{Z}/p^{s-r}\mathbb{Z} \twoheadrightarrow \mathbb{Z}/p^t\mathbb{Z}$ be reduction modulo $p^t$, and define $\mu \colon \mathbb{Z}/p^{s-r}\mathbb{Z} \to \mathbb{Z}/p^s\mathbb{Z}$ by $\mu(b) := p^r \tilde b \bmod p^s$ for any integer lift $\tilde b$ of $b$. Changing $\tilde b$ by a multiple of $p^{s-r}$ changes $p^r \tilde b$ by a multiple of $p^s$, and $p^s \mid p^r(\tilde b - \tilde b')$ implies $p^{s-r} \mid \tilde b - \tilde b'$, so $\mu$ is well defined and injective.
 
-  Every solution $x \in \mathbb{Z}/p^s\mathbb{Z}$ of $x^2 = p^{2r}u$ lies in the
-  image of $\mu$: if $a \in \mathbb{Z}$ lifts $x$ and had $v_p(a) < r$, then
-  $v_p(a^2) \leq 2r - 2 < 2r = v_p(p^{2r}u)$, so
-  $v_p(a^2 - p^{2r}u) = 2v_p(a) < s$, contradicting $p^s \mid a^2 - p^{2r}u$.
-  Thus $a = p^r \tilde{b}$ for some integer $\tilde{b}$, giving $x = \mu(b)$.
-  Furthermore, $\mu(b)^2 \equiv p^{2r}u \pmod{p^s}$ holds if and only if
-  $p^t \mid \tilde{b}^2 - u$, which is $\rho(b)^2 = u$ in
-  $\mathbb{Z}/p^t\mathbb{Z}$. Hence $\mu$ restricts to a bijection from
-  $\rho^{-1}\bigl(\{y \in \mathbb{Z}/p^t\mathbb{Z} : y^2 = u\}\bigr)$ onto the
-  solutions of $x^2 = p^{2r}u$ in $\mathbb{Z}/p^s\mathbb{Z}$. Since $\rho$ is
-  a surjective homomorphism between cyclic groups of orders $p^{s-r}$ and $p^t$,
-  each fiber has size $p^{(s-r)-t} = p^r$, yielding~($*$).
+  Every solution $x \in \mathbb{Z}/p^s\mathbb{Z}$ of $x^2 = p^{2r} u$ lies in the image of $\mu$: if an integer lift $a$ had $v_p(a) < r$, then $v_p(a^2) \le 2r - 2 < 2r = v_p(p^{2r} u)$, giving $v_p(a^2 - p^{2r} u) = 2v_p(a) < s$, which contradicts $p^s \mid a^2 - p^{2r} u$. Hence $a = p^r \tilde b$ for some $\tilde b \in \mathbb{Z}$, so $x = \mu(b)$. Moreover, $\mu(b)^2 \equiv p^{2r} u \pmod{p^s}$ holds if and only if $p^t \mid \tilde b^2 - u$, i.e., $\rho(b)^2 = u$ in $\mathbb{Z}/p^t\mathbb{Z}$. Thus $\mu$ bijects $\rho^{-1}\bigl(\{y \in \mathbb{Z}/p^t\mathbb{Z} : y^2 = u\}\bigr)$ onto $\{x \in \mathbb{Z}/p^s\mathbb{Z} : x^2 = p^{2r} u\}$. Because $\rho$ is a surjective homomorphism between cyclic groups of orders $p^{s-r}$ and $p^t$, every fiber has size $p^{(s-r)-t} = p^r$, establishing~\eqref{eq:sqrt-reduction}.
 
-  Next, we evaluate $N_t(u)$ for $t \geq 1$ and $\gcd(u, p) = 1$. Any solution
-  $y \in \mathbb{Z}/p^t\mathbb{Z}$ to $y^2 = u$ must be a unit, so all solutions
-  lie in $G := (\mathbb{Z}/p^t\mathbb{Z})^\times$, of order
-  $\varphi(p^t) = p^{t-1}(p - 1)$. For the squaring endomorphism
-  $\sigma(y) = y^2$ on $G$, every nonempty fiber is a coset of $\ker\sigma$, so
-  $N_t(u) = |\ker\sigma|$ when $u \in \sigma(G)$ and $0$ otherwise, with
-  $|\sigma(G)| = |G|/|\ker\sigma|$.
+  Next we compute $\eta_{p^t}(u)$ for $t \ge 1$ and $\gcd(u, p) = 1$. Any root of $y^2 = u$ modulo $p^t$ is a unit, so solutions lie in $G := (\mathbb{Z}/p^t\mathbb{Z})^\times$, of order $\varphi(p^t) = p^{t-1}(p - 1)$. For the squaring homomorphism $\sigma(y) = y^2$ on $G$, every nonempty fiber is a coset of $\ker\sigma$, giving $\eta_{p^t}(u) = |\ker\sigma|$ when $u \in \sigma(G)$ and $0$ otherwise, with $|\sigma(G)| = |G|/|\ker\sigma|$.
 
-  When $p$ is odd, any lift $\tilde{y}$ of $y \in \ker\sigma$ satisfies
-  $p^t \mid (\tilde{y} - 1)(\tilde{y} + 1)$. Since
-  $\gcd(\tilde{y} - 1, \tilde{y} + 1) \mid 2$ and $p$ is odd, $p^t$ divides one
-  factor, giving the two distinct solutions $y = \pm 1$ (as $p^t \geq 3$), so
-  $|\ker\sigma| = 2$. To determine $\sigma(G)$, consider the reduction
-  $\pi \colon (\mathbb{Z}/p^t\mathbb{Z})^\times \twoheadrightarrow (\mathbb{Z}/p\mathbb{Z})^\times$,
-  whose kernel has odd order $p^{t-1}$. In any finite group of odd order $q$,
-  every element $h$ is a square via $h = (h^{(q+1)/2})^2$, so
-  $\ker\pi \subseteq \sigma(G)$. Clearly every square in $G$ reduces to a
-  square modulo $p$; conversely, if $\pi(u) = \bar{w}^2$, lifting $\bar{w}$ to
-  $w \in G$ gives $uw^{-2} \in \ker\pi \subseteq \sigma(G)$, so
-  $u \in \sigma(G)$. Thus $N_t(u) = 2$ if $\left(\frac{u}{p}\right) = 1$ and
-  $0$ otherwise, proving the odd-$p$ case of~(i) via~($*$).
+  When $p$ is odd, any integer lift $\tilde y$ of $y \in \ker\sigma$ satisfies $p^t \mid (\tilde y - 1)(\tilde y + 1)$. Since $\gcd(\tilde y - 1, \tilde y + 1) \mid 2$ and $p$ is odd, $p^t$ divides one factor, giving the two distinct solutions $y = \pm 1$ and $|\ker\sigma| = 2$. Consider the reduction homomorphism $\pi \colon (\mathbb{Z}/p^t\mathbb{Z})^\times \twoheadrightarrow (\mathbb{Z}/p\mathbb{Z})^\times$, whose kernel has odd order $q = p^{t-1}$. Every element $h \in \ker\pi$ is a square via $h = (h^{(q+1)/2})^2$, so $\ker\pi \subseteq \sigma(G)$. Since $\pi$ is a homomorphism, every square in $G$ reduces to a square modulo $p$; conversely, if $\pi(u) = \bar w^2$ for some $w \in G$, then $u w^{-2} \in \ker\pi \subseteq \sigma(G)$, placing $u \in \sigma(G)$. Thus $\eta_{p^t}(u) = 2$ if $\left(\frac{u}{p}\right) = 1$ and $0$ otherwise, completing the odd-$p$ case via~\eqref{eq:sqrt-reduction}.
 
-  When $p = 2$, we treat $t = 1$, $t = 2$, and $t \geq 3$ separately:
+  When $p = 2$, we treat $t = 1$, $t = 2$, and $t \ge 3$ in turn:
   \begin{itemize}
-    \item For $t = 1$, odd $u$ means $u \equiv 1 \pmod 2$, and $y = 1$ is the
-      sole solution, so $N_1(u) = 1$.
-    \item For $t = 2$, $(\mathbb{Z}/4\mathbb{Z})^\times = \{1, 3\}$ satisfies
-      $1^2 = 3^2 = 1$, so $N_2(u) = 2$ if $u \equiv 1 \pmod 4$ and $0$
-      otherwise.
-    \item For $t \geq 3$, an odd lift $\tilde{y}$ of $y \in \ker\sigma$ satisfies
-      $2^t \mid (\tilde{y} - 1)(\tilde{y} + 1)$. Because $\tilde{y} - 1$ and
-      $\tilde{y} + 1$ are consecutive even integers, exactly one is
-      $\equiv 2 \pmod 4$, forcing the other to be divisible by $2^{t-1}$; thus
-      $y \in \{\pm 1, 2^{t-1} \pm 1\}$. Direct expansion confirms
-      $(\pm 1 + c\,2^{t-1})^2 \equiv 1 \pmod{2^t}$ for $c \in \{0, 1\}$ since
-      $2t - 2 \geq t$, and these four residues are pairwise distinct for
-      $t \geq 3$. Hence $|\ker\sigma| = 4$ and
-      $|\sigma(G)| = 2^{t-1}/4 = 2^{t-3}$. Every odd integer satisfies
-      $(2z + 1)^2 = 4z(z+1) + 1 \equiv 1 \pmod 8$, so $\sigma(G)$ lies inside
-      $H := \{u \in G : u \equiv 1 \bmod 8\}$. Since $|H| = 2^t/8 = 2^{t-3}$
-      matches $|\sigma(G)|$, we have $\sigma(G) = H$, giving $N_t(u) = 4$ if
-      $u \equiv 1 \pmod 8$ and $0$ otherwise.
+    \item For $t = 1$, $u \equiv 1 \pmod 2$ has the unique square root $y = 1$, so $\eta_2(u) = 1$.
+    \item For $t = 2$, $(\mathbb{Z}/4\mathbb{Z})^\times = \{1, 3\}$ satisfies $1^2 = 3^2 = 1$, so $\eta_4(u) = 2$ if $u \equiv 1 \pmod 4$ and $0$ otherwise.
+    \item For $t \ge 3$, an odd lift $\tilde y$ of $y \in \ker\sigma$ satisfies $2^t \mid (\tilde y - 1)(\tilde y + 1)$. Of two consecutive even integers, one is $\equiv 2 \pmod 4$, forcing the other to be divisible by $2^{t-1}$; thus $y \in \{\pm 1, 2^{t-1} \pm 1\}$. Expanding $(\pm 1 + c\,2^{t-1})^2 \equiv 1 \pmod{2^t}$ for $c \in \{0, 1\}$ (using $2t - 2 \ge t$) confirms that all four residues lie in $\ker\sigma$, and they are distinct for $t \ge 3$. Hence $|\ker\sigma| = 4$ and $|\sigma(G)| = 2^{t-1}/4 = 2^{t-3}$. Every odd square satisfies $(2z + 1)^2 = 4z(z + 1) + 1 \equiv 1 \pmod 8$, so $\sigma(G)$ is contained in $H := \{u \in G : u \equiv 1 \bmod 8\}$. Since $|H| = 2^t/8 = 2^{t-3} = |\sigma(G)|$, we get $\sigma(G) = H$, yielding $\eta_{2^t}(u) = 4$ if $u \equiv 1 \pmod 8$ and $0$ otherwise.
   \end{itemize}
-  Combining these values with~($*$) at $t = s - 2r$ gives all four lines of the
-  $p = 2$ formula in~(i).
+  Combining these counts with~\eqref{eq:sqrt-reduction} at $t = s - 2r$ gives the $p = 2$ formula of~(i).
 
-  For~(ii), assume $2r + 1 < s$ and suppose for contradiction that $a \in \mathbb{Z}$
-  satisfies $p^s \mid a^2 - p^{2r+1}u$. Then $p^{2r+1} \mid a^2$, so
-  $2v_p(a) \geq 2r + 1$; being even, $v_p(a^2) \geq 2r + 2 > 2r + 1 = v_p(p^{2r+1}u)$.
-  Hence $v_p(a^2 - p^{2r+1}u) = 2r + 1 < s$, contradicting $p^s \mid a^2 - p^{2r+1}u$.
+  For~(ii), assume $2r + 1 < s$. If $a \in \mathbb{Z}$ satisfied $p^s \mid a^2 - p^{2r+1} u$, then $p^{2r+1} \mid a^2$ would make the even integer $v_p(a^2) = 2v_p(a)$ at least $2r + 2$, forcing $v_p(a^2 - p^{2r+1} u) = 2r + 1 < s$, a contradiction. Thus $\eta_{p^s}(p^{2r+1} u) = 0$.
 
-  For~(iii), set $\kappa := \lceil s/2 \rceil$, so $s - \kappa = \lfloor s/2 \rfloor$.
-  An element $x \in \mathbb{Z}/p^s\mathbb{Z}$ with lift $a$ satisfies
-  $x^2 = 0$ if and only if $2v_p(a) \geq s$, which is equivalent to
-  $v_p(a) \geq \kappa$, i.e., $x \in p^\kappa(\mathbb{Z}/p^s\mathbb{Z})$. This
-  subgroup has size $p^{s - \kappa} = p^{\lfloor s/2 \rfloor}$.
+  For~(iii), put $\kappa := \lceil s/2 \rceil$, so $s - \kappa = \lfloor s/2 \rfloor$. A class $x \in \mathbb{Z}/p^s\mathbb{Z}$ with lift $a$ satisfies $x^2 = 0$ if and only if $2v_p(a) \ge s$, equivalently $v_p(a) \ge \kappa$, meaning $x \in p^\kappa(\mathbb{Z}/p^s\mathbb{Z})$. This subgroup has size $p^{s - \kappa} = p^{\lfloor s/2 \rfloor}$.
 \end{proof}
-
-\begin{remark}[Corrections to the printed thesis]\label{lem-3-2-6-divergence}
-  \uses{lem-3-2-6}
-  Three small adjustments bring the statement in line with what Theorem~3.1.2
-  requires. First, in the display of Lemma~3.2.6 in the thesis, the first line
-  prints ``$2p^r$, when $p = 2$'' where $p \neq 2$ was intended. Second, we
-  state the $p = 2$ conditions directly as congruences modulo $4$ or $8$ rather
-  than via quadratic residues modulo $2^{s - 2r}$ (and a separate count of
-  square roots of $1$), since being a square modulo $2^t$ stabilizes at $t = 3$.
-  Third, parts~(ii) and~(iii) appear only inline inside the proof of
-  Theorem~3.1.2 in~\S3.3 of the thesis; stating them explicitly makes the lemma
-  cover every element $c \in \mathbb{Z}/p^s\mathbb{Z}$.
-\end{remark}
-
-\begin{remark}[The role of $s - 2r$ in the $2$-adic counting]\label{lem-3-2-6-e3-warning}
-  \uses{lem-3-2-6}
-  For $p = 2$, the condition distinguishing the branches of part~(i) is on the
-  residual exponent $s - 2r$, not on $s$ itself. In~\S3.3 of the thesis,
-  $s = 2k - m$ varies over the ideal strata while $r$ is fixed ($r = w - 1$ for
-  odd $D$ and $r = w$ for $D \equiv 4 \pmod 8$, where $w = v_2(f)$); reading
-  the condition as $s \in \{1, 2\}$ instead of $s - 2r \in \{1, 2\}$ drops
-  strata whenever $r \geq 1$. Restoring those strata reconciles the $2$-adic
-  counts in Theorem~3.1.2 with the odd-$p$ formulas evaluated at $p = 2$.
-\end{remark}

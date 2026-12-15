@@ -1,11 +1,6 @@
-% infra-tree-potential: The potential lemma for height functions on a tree
+% infra-tree-potential: the potential lemma for height functions on a tree.
 
-In Theorem~\ref{thm-tree-dictionary-locus}, each quadratic order generates a local height
-function $h$ on the vertices of the lattice tree that we can analyze directly at a single
-vertex and its immediate neighbours. The potential lemma proved here bridges that local
-step to the global tree geometry: it guarantees that the top level set $\{v : h(v) = w\}$
-is a locus of the expected type and that $h(v)$ drops off linearly with distance from it.
-Notation follows the preceding two sections, with $a(\mathsf{V}), a(\mathsf{E}), a(\mathsf{L}) = 0, 1, 2$.
+In Theorem~\ref{thm-tree-dictionary-locus}, each quadratic order defines an integer height function $h$ on the lattice tree whose behavior at a vertex and its immediate neighbors can be read off locally. The potential lemma below converts those local ascent rules into global tree geometry: the top level set $\{v : h(v) = w\}$ is a locus of the expected type, and $h(v) = w - d(v, A)$ everywhere. We keep $a(\mathsf{V}) = 0$, $a(\mathsf{E}) = 1$, and $a(\mathsf{L}) = 2$.
 
 \begin{lemma}[Walks without backtracking]\label{infra-tree-potential-geodesic}
   \lean{SimpleGraph.IsTree.dist_add_eq_of_adj_of_ne,
@@ -13,21 +8,13 @@ Notation follows the preceding two sections, with $a(\mathsf{V}), a(\mathsf{E}),
     SimpleGraph.IsTree.injective_of_adj_of_ne}
   \leanok
   \uses{infra-tree}
-  Let $(x_i)$ be a walk in $T$ indexed by $\mathbb{N}$ or $\mathbb{Z}$ with
-  $x_i \sim x_{i+1}$ and $x_{i+2} \neq x_i$ for all $i$. Then $d(x_i, x_j) = |i - j|$ for
-  all $i, j$, and in particular the vertices $x_i$ are pairwise distinct.
+  Let $(x_i)$ be a walk in $T$ indexed by $\mathbb{N}$ or $\mathbb{Z}$ with $x_i \sim x_{i+1}$ and $x_{i+2} \neq x_i$ for all $i$. Then $d(x_i, x_j) = |i - j|$ for all $i, j$; in particular, the vertices $x_i$ are pairwise distinct.
 \end{lemma}
 
 \begin{proof}
   \leanok
   \uses{infra-tree}
-  For $\mathbb{N}$-indexed sequences, induct jointly on $k$ and $k + 1$ to show
-  $d(x_m, x_{m+k}) = k$ for every $m$; the cases $k = 0, 1$ follow from $x_m \sim x_{m+1}$.
-  By \eqref{infra-tree-parity} on $x_{m+k+1} \sim x_{m+k+2}$, $d(x_m, x_{m+k+2})$ is either
-  $k + 2$ or $k$. The latter would force both $x_{m+k+2}$ and $x_{m+k}$ to be the
-  neighbour of $x_{m+k+1}$ towards $x_m$, contradicting Lemma~\ref{infra-tree} and
-  $x_{m+k+2} \neq x_{m+k}$. For $\mathbb{Z}$-indexed sequences and $i \leq j$, apply this
-  to $n \mapsto x_{i+n}$.
+  For $\mathbb{N}$-indexed sequences, induct jointly on $k$ and $k + 1$ to show $d(x_m, x_{m+k}) = k$ for every $m$; the cases $k = 0, 1$ follow from $x_m \sim x_{m+1}$. Applying~\eqref{infra-tree-parity} to $x_{m+k+1} \sim x_{m+k+2}$ places $d(x_m, x_{m+k+2}) \in \{k + 2, k\}$. The value $k$ would make both $x_{m+k+2}$ and $x_{m+k}$ the neighbor of $x_{m+k+1}$ toward $x_m$, contradicting Lemma~\ref{infra-tree} and $x_{m+k+2} \neq x_{m+k}$. For $\mathbb{Z}$-indexed sequences and $i \le j$, apply this to $n \mapsto x_{i+n}$.
 \end{proof}
 
 \begin{lemma}[Filling a line]\label{infra-tree-potential-fill}
@@ -35,21 +22,13 @@ Notation follows the preceding two sections, with $a(\mathsf{V}), a(\mathsf{E}),
     QuadraticOrder.IsLocus.range_eq_of_line}
   \leanok
   \uses{infra-tree-convex, thm-tree-count-locus-facts}
-  Let $A$ be a convex set in which every point has exactly two neighbours in $A$, and let
-  $(z_i)_{i \in \mathbb{Z}}$ satisfy $z_i \in A$, $z_i \sim z_{i+1}$, and
-  $z_{i+2} \neq z_i$ for all $i$. Then $A = \{z_i : i \in \mathbb{Z}\}$. In particular, any
-  line containing an injective sequence $(z_i)_{i \in \mathbb{Z}}$ with $z_i \sim z_{i+1}$
-  coincides with $\{z_i : i \in \mathbb{Z}\}$.
+  Let $A$ be a convex set in which every vertex has two neighbors in $A$, and let $(z_i)_{i \in \mathbb{Z}}$ satisfy $z_i \in A$, $z_i \sim z_{i+1}$, and $z_{i+2} \neq z_i$ for all $i$. Then $A = \{z_i : i \in \mathbb{Z}\}$. In particular, any line containing an injective sequence $(z_i)_{i \in \mathbb{Z}}$ with $z_i \sim z_{i+1}$ equals $\{z_i : i \in \mathbb{Z}\}$.
 \end{lemma}
 
 \begin{proof}
   \leanok
   \uses{infra-tree-convex, thm-tree-count-locus-facts}
-  Induct on $n = d(z_i, c)$ to show that any $c \in A$ lies on the sequence. When
-  $n \geq 1$, the neighbour $c'$ of $z_i$ towards $c$ stays in $A$ by convexity, so it must
-  be one of the only two neighbours $z_{i-1}$ and $z_{i+1}$ of $z_i$ in $A$, reducing $n$
-  by $1$. The second statement follows because a line is convex and every vertex on it has
-  degree $2$ in the line by Lemma~\ref{thm-tree-count-locus-facts}(b).
+  Induct on $n = d(z_i, c)$ to prove that every $c \in A$ lies in $\{z_j : j \in \mathbb{Z}\}$. For $n \ge 1$, the neighbor $c'$ of $z_i$ toward $c$ lies in $A$ by convexity, so it must be one of the two neighbors $z_{i-1}, z_{i+1}$ of $z_i$ in $A$, reducing $n$ by~$1$. The second statement holds because a line is convex and every vertex on it has degree~$2$ in the line (Lemma~\ref{thm-tree-count-locus-facts}(b)).
 \end{proof}
 
 \begin{proposition}[Recognizing a locus]\label{infra-tree-potential-criterion}
@@ -58,29 +37,17 @@ Notation follows the preceding two sections, with $a(\mathsf{V}), a(\mathsf{E}),
   \leanok
   \uses{thm-tree-count-locus, infra-tree-convex, infra-tree-potential-geodesic,
     infra-tree-potential-fill}
-  If $A$ is a nonempty convex subset of $T$ and every point of $A$ has exactly $a(t)$
-  neighbours inside $A$, then $A$ is a locus of type $t$.
+  If $A \subseteq T$ is nonempty and convex, and every vertex of $A$ has $a(t)$ neighbors in $A$, then $A$ is a locus of type $t$.
 \end{proposition}
 
 \begin{proof}
   \leanok
   \uses{infra-tree-convex, infra-tree-potential-geodesic, infra-tree-potential-fill}
-  \emph{Type $\mathsf{V}$.} Fixing $a \in A$, any distinct $c \in A$ would place the
-  neighbour of $a$ towards $c$ inside $A$, contradicting $a(\mathsf{V}) = 0$; hence $A = \{a\}$.
+  For type $\mathsf{V}$, fix $a \in A$; any distinct $c \in A$ would place the neighbor of $a$ toward $c$ in $A$, contradicting $a(\mathsf{V}) = 0$, so $A = \{a\}$.
 
-  \emph{Type $\mathsf{E}$.} Pick $a \in A$ and its unique neighbour $b \in A$; then $a$ is
-  the unique neighbour of $b$ in $A$. Any $c \in A \setminus \{a\}$ satisfies
-  $d(b, c) + 1 = d(a, c)$ by convexity, while any $c \in A \setminus \{b\}$ satisfies
-  $d(a, c) + 1 = d(b, c)$; hence $A = \{a, b\}$.
+  For type $\mathsf{E}$, pick $a \in A$ and its unique neighbor $b \in A$; then $a$ is the unique neighbor of $b$ in $A$. Any $c \in A \setminus \{a\}$ satisfies $d(b, c) + 1 = d(a, c)$ by convexity, while any $c \in A \setminus \{b\}$ satisfies $d(a, c) + 1 = d(b, c)$, forcing $A = \{a, b\}$.
 
-  \emph{Type $\mathsf{L}$.} Every $c \in A$ has two neighbours in $A$, so for any vertex $x$
-  we can pick a neighbour $\nu(c, x) \in A \setminus \{x\}$. Starting from $a \in A$ and
-  its two neighbours $b \neq b'$ in $A$, recursively extend rays $r_0 = r'_0 = a$,
-  $r_1 = b$, $r'_1 = b'$, $r_{n+2} = \nu(r_{n+1}, r_n)$, $r'_{n+2} = \nu(r'_{n+1}, r'_n)$,
-  and splice them as $z_i = r_i$ ($i \geq 0$) and $z_i = r'_{-i}$ ($i \leq 0$). Then
-  $z_i \in A$, $z_i \sim z_{i+1}$, and $z_{i+2} \neq z_i$ everywhere (checked at $i = -1$
-  via $b \neq b'$). By Lemma~\ref{infra-tree-potential-geodesic}, $z$ is injective, and by
-  Lemma~\ref{infra-tree-potential-fill}, its image exhausts $A$.
+  For type $\mathsf{L}$, every $c \in A$ has two neighbors in $A$, so for any vertex $x$ we may pick a neighbor $\nu(c, x) \in A \setminus \{x\}$. Starting from $a \in A$ and its two neighbors $b \neq b'$ in $A$, define two rays by $r_0 = r'_0 = a$, $r_1 = b$, $r'_1 = b'$, $r_{n+2} = \nu(r_{n+1}, r_n)$, and $r'_{n+2} = \nu(r'_{n+1}, r'_n)$, and splice them as $z_i = r_i$ ($i \ge 0$) and $z_i = r'_{-i}$ ($i \le 0$). Then $z_i \in A$, $z_i \sim z_{i+1}$, and $z_{i+2} \neq z_i$ for all $i \in \mathbb{Z}$ (with $z_1 = b \neq b' = z_{-1}$). Lemma~\ref{infra-tree-potential-geodesic} makes $z$ injective, and Lemma~\ref{infra-tree-potential-fill} gives $A = \{z_i : i \in \mathbb{Z}\}$.
 \end{proof}
 
 \begin{theorem}[The potential lemma]\label{infra-tree-potential}
@@ -92,40 +59,21 @@ Notation follows the preceding two sections, with $a(\mathsf{V}), a(\mathsf{E}),
     QuadraticOrder.isLocus_setOf_eq_and_eq_sub_distTo}
   \leanok
   \uses{thm-tree-count-locus, infra-tree-convex, infra-tree-potential-criterion}
-  Let $h : V \to \mathbb{Z}$, $w \in \mathbb{Z}$, and let $t$ be a type. Assume:
+  Let $h \colon V \to \mathbb{Z}$, $w \in \mathbb{Z}$, and $t \in \{\mathsf{V}, \mathsf{E}, \mathsf{L}\}$. Assume:
   \begin{enumerate}
-    \item[(a)] $h(v) \leq w$ for every vertex $v$;
-    \item[(b)] whenever $h(v) < w$, $v$ has a unique neighbour $u$ with $h(u) = h(v) + 1$,
-      while every other neighbour $u'$ has $h(u') = h(v) - 1$;
-    \item[(c)] whenever $h(v) = w$, $v$ has exactly $a(t)$ neighbours $u$ with $h(u) = w$,
-      while every other neighbour $u'$ has $h(u') = w - 1$.
+    \item[(a)] $h(v) \le w$ for every vertex $v$;
+    \item[(b)] whenever $h(v) < w$, $v$ has a unique neighbor $u$ with $h(u) = h(v) + 1$, and every other neighbor $u'$ satisfies $h(u') = h(v) - 1$;
+    \item[(c)] whenever $h(v) = w$, $v$ has $a(t)$ neighbors $u$ with $h(u) = w$, and every other neighbor $u'$ satisfies $h(u') = w - 1$.
   \end{enumerate}
-  Then $A = \{v : h(v) = w\}$ is a locus of type $t$, and $h(v) = w - d(v, A)$ for every
-  vertex $v$.
+  Then $A := \{v : h(v) = w\}$ is a locus of type $t$, and $h(v) = w - d(v, A)$ for every vertex $v$.
 \end{theorem}
 
 \begin{proof}
   \leanok
   \uses{infra-tree, infra-tree-convex, infra-tree-potential-criterion}
-  \emph{Step 1: $h(u) \leq h(v) + d(v, u)$.} Along an edge $u \sim v$, $h(u) \leq h(v) + 1$
-  by (b) when $h(v) < w$ and by (a) when $h(v) = w$; induction on $d(v, u)$ along the
-  neighbour towards $u$ gives the general inequality.
+  Along any edge $u \sim v$, we have $h(u) \le h(v) + 1$ by~(b) when $h(v) < w$ and by~(a) when $h(v) = w$; inducting on $d(v, u)$ along the neighbor toward $u$ yields $h(u) \le h(v) + d(v, u)$ for all $u, v$. Ascending from $v$ along the higher neighbor of~(b) for $w - h(v)$ steps reaches a vertex $a \in A$ with $d(v, a) \le w - h(v)$, proving $A \neq \emptyset$ and $d(v, A) \le w - h(v)$. Choosing $a \in A$ nearest to $v$ in the Lipschitz bound gives the reverse inequality $w = h(a) \le h(v) + d(v, A)$, so $h(v) = w - d(v, A)$.
 
-  \emph{Step 2: $h(v) = w - d(v, A)$.} Ascending from $v$ along the higher neighbour given
-  by (b) $w - h(v)$ times reaches some $a \in A$ with $d(v, a) \leq w - h(v)$, proving $A$
-  is nonempty and $d(v, A) \leq w - h(v)$. Choosing $a \in A$ nearest to $v$ in Step 1
-  gives the reverse inequality $w = h(a) \leq h(v) + d(v, A)$.
+  To check convexity of $A$, we first verify by induction on $d(y, b)$ that if $y \sim y^-$, $h(y^-) = h(y) + 1$, and $d(y^-, b) = d(y, b) + 1$, then $h(b) \le h(y) - d(y, b)$: for $y \neq b$, the neighbor $y'$ of $y$ toward $b$ differs from $y^-$, and since $h(y) < h(y^-) \le w$, (b) forces $h(y') = h(y) - 1$, advancing the induction along $y'$. Now let $c \neq b$ belong to $A$ with $c'$ the neighbor of $c$ toward $b$. If $h(c') < w$, then~(b) at $c'$ forces $h(c) = h(c') + 1$ (since $h(c) = w$), and the descent bound with $y = c'$ and $y^- = c$ gives $h(b) \le h(c') < w$, contradicting $b \in A$. Hence $c' \in A$, so $A$ is convex.
 
-  \emph{Step 3: $A$ is convex.} First observe by induction on $d(y, b)$ that if
-  $y \sim y^-$, $h(y^-) = h(y) + 1$, and $d(y^-, b) = d(y, b) + 1$, then
-  $h(b) \leq h(y) - d(y, b)$: for $y \neq b$, the neighbour $y'$ of $y$ towards $b$
-  differs from $y^-$, and since $h(y) < h(y^-) \leq w$, (b) makes $y^-$ the unique higher
-  neighbour of $y$, forcing $h(y') = h(y) - 1$ so the induction step propagates along $y'$.
-  Now let $c \neq b$ lie in $A$ with $c'$ the neighbour of $c$ towards $b$. If $h(c') < w$,
-  then (b) at $c'$ forces $h(c) = h(c') + 1$ (since $h(c) = w$), and the observation with
-  $y = c'$ and $y^- = c$ gives $h(b) \leq h(c') < w$, contradicting $b \in A$. Hence $c' \in A$.
-
-  \emph{Step 4.} By Steps 2 and 3, $A$ is nonempty and convex, and by (c) every vertex in
-  $A$ has $a(t)$ neighbours in $A$; Proposition~\ref{infra-tree-potential-criterion} finishes
-  the proof.
+  By~(c), every vertex of $A$ has $a(t)$ neighbors in $A$, so Proposition~\ref{infra-tree-potential-criterion} shows that $A$ is a locus of type $t$.
 \end{proof}

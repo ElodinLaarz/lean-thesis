@@ -1,23 +1,6 @@
-% Prop 3.1.1 -- ideal counts in the maximal order.
+% prop-3-1-1: ideal counts in the maximal order O_D via polynomial root counts.
 
-Before turning to non-maximal orders, we settle the maximal-order case
-$\mathcal{O}_D = \mathbb{Z}[x]/(g_D)$, where
-$g_D(x) = x^2 - Dx + \tfrac{D^2 - D}{4}$ and $D \equiv 0, 1 \pmod 4$ is a
-fundamental discriminant. In the thesis, Proposition~3.1.1 is proved via unique
-factorization of ideals in the ring of integers $\mathcal{O}_K$ of an imaginary
-quadratic field $K = \mathbb{Q}(\sqrt D)$. Here we instead combine the
-every-prime counting formula of Theorem~\ref{lem-3-2-4} with a direct root
-count for $g_D$ modulo $p^i$. Besides keeping the mechanism uniform with the
-non-maximal theorem that follows, this root-count proof works verbatim for
-real quadratic fields and even for the degenerate fundamental discriminant
-$D = 1$, where $\mathcal{O}_1 \cong \mathbb{Z} \times \mathbb{Z}$ is no longer
-an integral domain.
-
-Throughout, let $\rho_D(N) := \#\{x \in \mathbb{Z}/N\mathbb{Z} : g_D(x) \equiv 0 \pmod N\}$
-for $N \geq 1$, and say an integer $a$ is a root of $g_D$ modulo $N$ when
-$N \mid g_D(a)$. Write $\left(\frac{D}{p}\right)$ for the Kronecker symbol:
-the Legendre symbol when $p$ is odd, and for $p = 2$ equal to $1$, $-1$, or
-$0$ according as $D \equiv 1 \pmod 8$, $D \equiv 5 \pmod 8$, or $2 \mid D$.
+We first settle the maximal order $\mathcal{O}_D = \mathbb{Z}[x]/(g_D)$, where $D \equiv 0$ or $1 \pmod 4$ is a fundamental discriminant and $g_D(x) = x^2 - Dx + \frac{D^2 - D}{4}$. Combining the counting formula of Theorem~\ref{lem-3-2-4} with a direct root count for $g_D$ modulo $p^i$ handles every prime $p$ uniformly, and applies to fundamental discriminants of either sign, including $D = 1$ (where $\mathcal{O}_1 \cong \mathbb{Z} \times \mathbb{Z}$). Throughout this section, an integer $a$ is called a root of $g_D$ modulo $N$ when $N \mid g_D(a)$, and $\left(\frac{D}{p}\right) = \chi_p(D)$ is the Kronecker symbol of Definition~\ref{notation}.
 
 \begin{lemma}[Counting roots through integer representatives]
   \label{prop-3-1-1-count}
@@ -26,25 +9,17 @@ $0$ according as $D \equiv 1 \pmod 8$, $D \equiv 5 \pmod 8$, or $2 \mid D$.
     QuadraticOrder.rootCountMod_pow_zero}
   \leanok
   \uses{notation}
-  Let $N \ge 1$. A class $x \in \mathbb{Z}/N\mathbb{Z}$ is a root of $g_D$ if
-  and only if $N \mid g_D(\tilde x)$ for its standard representative
-  $\tilde x$. Consequently:
+  Let $N \ge 1$. A residue class $x \in \mathbb{Z}/N\mathbb{Z}$ is a root of $g_D$ if and only if $N \mid g_D(\tilde x)$ for its integer representative $\tilde x$. In particular, $\rho_D(1) = 1$, and:
   \begin{enumerate}
-    \item[(R0)] $\rho_D(N) = 0$ if no integer is a root of $g_D$ modulo $N$;
-    \item[(R1)] $\rho_D(N) = 1$ if some integer $a$ is a root modulo $N$ and
-      every integer root $x$ modulo $N$ satisfies $x \equiv a \pmod N$;
-    \item[(R2)] $\rho_D(N) = 2$ if there exist $a \not\equiv b \pmod N$ such
-      that an integer $x$ is a root modulo $N$ if and only if $x \equiv a$ or
-      $x \equiv b \pmod N$.
+    \item[(R0)] $\rho_D(N) = 0$ if $g_D$ has no integer root modulo $N$;
+    \item[(R1)] $\rho_D(N) = 1$ if $g_D$ has a root $a$ modulo $N$ and every root $x$ modulo $N$ satisfies $x \equiv a \pmod N$;
+    \item[(R2)] $\rho_D(N) = 2$ if there exist $a \not\equiv b \pmod N$ such that $N \mid g_D(x)$ if and only if $x \equiv a$ or $x \equiv b \pmod N$.
   \end{enumerate}
-  In particular, $\rho_D(1) = 1$.
 \end{lemma}
 
 \begin{proof}
   \uses{notation}
-  Because $g_D$ has integer coefficients, divisibility $N \mid g_D(a)$ depends
-  only on $a \bmod N$, so $\rho_D(N)$ counts the residue classes modulo $N$ of
-  integer roots. Taking $N = 1$ gives (R1) with $a = 0$.
+  Because $g_D \in \mathbb{Z}[x]$, the divisibility $N \mid g_D(a)$ depends only on $a \bmod N$, so $\rho_D(N)$ counts the residue classes modulo $N$ of integer roots. At $N = 1$, every integer is congruent to $0$, giving $\rho_D(1) = 1$.
 \end{proof}
 
 \begin{lemma}[Three identities for $g_D$]
@@ -54,13 +29,15 @@ $0$ according as $D \equiv 1 \pmod 8$, $D \equiv 5 \pmod 8$, or $2 \mid D$.
   \leanok
   \uses{notation}
   For all integers $a, x, t$:
-  \[ 4\,g_D(a) = (2a - D)^2 - D, \tag{I1} \]
-  \[ g_D(x) = (x - a)\bigl(x - (D - a)\bigr) + g_D(a), \tag{I2} \]
-  \[ g_D(a + t) = g_D(a) + (2a - D)\,t + t^2. \tag{I3} \]
+  \begin{align}
+    4\,g_D(a) &= (2a - D)^2 - D, \tag{I1}\\
+    g_D(x) &= (x - a)\bigl(x - (D - a)\bigr) + g_D(a), \tag{I2}\\
+    g_D(a + t) &= g_D(a) + (2a - D)\,t + t^2. \tag{I3}
+  \end{align}
 \end{lemma}
 
 \begin{proof}
-  Each identity follows by direct expansion using $4 \cdot \tfrac{D^2 - D}{4} = D^2 - D$.
+  Each identity follows by expanding both sides using $4 \cdot \frac{D^2 - D}{4} = D^2 - D$.
 \end{proof}
 
 \begin{lemma}[The Kronecker symbol and roots modulo $p$]
@@ -72,30 +49,17 @@ $0$ according as $D \equiv 1 \pmod 8$, $D \equiv 5 \pmod 8$, or $2 \mid D$.
   \uses{prop-3-1-1-identities, notation}
   Let $p$ be a prime.
   \begin{enumerate}
-    \item[(a)] If $\left(\frac{D}{p}\right) = 1$, then $p \nmid D$ and $g_D$
-      has a root modulo $p$.
-    \item[(b)] If $\left(\frac{D}{p}\right) = -1$, then $g_D$ has no root
-      modulo $p$.
+    \item[(a)] If $\left(\frac{D}{p}\right) = 1$, then $p \nmid D$ and $g_D$ has a root modulo $p$.
+    \item[(b)] If $\left(\frac{D}{p}\right) = -1$, then $g_D$ has no root modulo $p$.
     \item[(c)] If $\left(\frac{D}{p}\right) = 0$, then $p \mid D$.
   \end{enumerate}
 \end{lemma}
 
 \begin{proof}
   \uses{prop-3-1-1-identities}
-  Suppose $p$ is odd. Part~(c) holds because the Legendre symbol vanishes
-  exactly when $p \mid D$. For~(a), we have $p \nmid D$ and
-  $D \equiv y^2 \pmod p$ for some integer $y$; setting $a := (y + D)\frac{p+1}{2}$
-  gives $2a - D \equiv y \pmod p$, so~(I1) yields
-  $4g_D(a) \equiv y^2 - D \equiv 0 \pmod p$, whence $p \mid g_D(a)$. For~(b),
-  if $p \mid g_D(a)$ then~(I1) makes $D \equiv (2a - D)^2 \pmod p$ a square
-  modulo $p$, ruling out $\left(\frac{D}{p}\right) = -1$.
+  Suppose $p$ is odd. Part~(c) holds because the Legendre symbol vanishes if and only if $p \mid D$. For~(a), we have $p \nmid D$ and $D \equiv y^2 \pmod p$ for some $y \in \mathbb{Z}$; setting $a := (y + D)\frac{p+1}{2}$ gives $2a - D \equiv y \pmod p$, so~(I1) yields $4g_D(a) \equiv y^2 - D \equiv 0 \pmod p$ and hence $p \mid g_D(a)$. For~(b), if $p \mid g_D(a)$, then~(I1) makes $D \equiv (2a - D)^2 \pmod p$ a square modulo $p$, incompatible with $\left(\frac{D}{p}\right) = -1$.
 
-  Suppose $p = 2$. For~(c), $D \not\equiv 1, 5 \pmod 8$ together with
-  $D \equiv 0, 1 \pmod 4$ forces $D \equiv 0 \pmod 4$. For~(a),
-  $D = 8j + 1$ is odd and $g_D(0) = 2j(8j + 1)$ is even. For~(b),
-  $D = 8j + 5$ gives $\tfrac{D^2 - D}{4} = (8j + 5)(2j + 1)$ odd, while
-  $a^2 - Da = a(a - D)$ is even for every integer $a$, so $g_D(a)$ is always
-  odd.
+  Suppose $p = 2$. For~(c), $D \equiv 0$ or $1 \pmod 4$ together with $D \not\equiv 1, 5 \pmod 8$ forces $4 \mid D$. For~(a), $D = 8j + 1$ is odd and $g_D(0) = 2j(8j + 1)$ is even. For~(b), $D = 8j + 5$ gives $\frac{D^2 - D}{4} = (8j + 5)(2j + 1)$ odd, while $a^2 - Da = a(a - D)$ is even for every integer $a$, so $g_D(a)$ is always odd.
 \end{proof}
 
 \begin{lemma}[Unramified primes: Hensel lifting and two roots]
@@ -109,36 +73,20 @@ $0$ according as $D \equiv 1 \pmod 8$, $D \equiv 5 \pmod 8$, or $2 \mid D$.
   Let $p$ be a prime with $p \nmid D$.
   \begin{enumerate}
     \item[(a)] If $p \mid g_D(a)$, then $p \nmid 2a - D$.
-    \item[(b)] If $i \ge 1$ and $p^i \mid g_D(a)$, there is an integer $b$
-      with $p^{i+1} \mid g_D(b)$.
-    \item[(c)] If $g_D$ has a root modulo $p$, it has a root modulo $p^i$ for
-      every $i \ge 0$.
-    \item[(d)] If $i \ge 1$ and $p^i \mid g_D(a)$, then an integer $x$ satisfies
-      $p^i \mid g_D(x)$ if and only if $x \equiv a$ or $x \equiv D - a \pmod{p^i}$,
-      and $a \not\equiv D - a \pmod{p^i}$.
-    \item[(e)] For $i \ge 1$, $\rho_D(p^i) = 2$ if $g_D$ has a root modulo $p$,
-      and $\rho_D(p^i) = 0$ if it has none (the second assertion holds for any
-      prime $p$, without assuming $p \nmid D$).
+    \item[(b)] If $i \ge 1$ and $p^i \mid g_D(a)$, there exists $b \in \mathbb{Z}$ with $p^{i+1} \mid g_D(b)$.
+    \item[(c)] If $g_D$ has a root modulo $p$, it has a root modulo $p^i$ for every $i \ge 0$.
+    \item[(d)] If $i \ge 1$ and $p^i \mid g_D(a)$, then $p^i \mid g_D(x)$ if and only if $x \equiv a$ or $x \equiv D - a \pmod{p^i}$, and $a \not\equiv D - a \pmod{p^i}$.
+    \item[(e)] For $i \ge 1$, $\rho_D(p^i) = 2$ if $g_D$ has a root modulo $p$, and $\rho_D(p^i) = 0$ if it has none (the second assertion holds for every prime $p$).
   \end{enumerate}
 \end{lemma}
 
 \begin{proof}
   \uses{prop-3-1-1-identities, prop-3-1-1-count}
-  If $p$ divided both $g_D(a)$ and $2a - D$, then~(I1) would give $p \mid D$,
-  proving~(a). For~(b), since $p \nmid 2a - D$, choose integers $s, r$ with
-  $sp + r(2a - D) = 1$, write $g_D(a) = p^i u$, and set $t := -ur$ and
-  $b := a + tp^i$; then~(I3) gives
+  If $p$ divided both $g_D(a)$ and $2a - D$, then~(I1) would yield $p \mid D$, proving~(a). For~(b), since $p \nmid 2a - D$, choose integers $s, r$ with $sp + r(2a - D) = 1$, write $g_D(a) = p^i u$, and set $t := -ur$ and $b := a + t p^i$. Identity~(I3) gives
   \[
     g_D(b) = p^i u\bigl(1 - r(2a - D)\bigr) + t^2 p^{2i} = p^{i+1} u s + t^2 p^{2i},
   \]
-  which is divisible by $p^{i+1}$ because $2i \ge i + 1$. Induction on $i$
-  gives~(c). For~(d), by~(I2) we have
-  $p^i \mid g_D(x) \iff p^i \mid (x - a)(x - (D - a))$. The two factors differ
-  by $D - 2a$, which is prime to $p$ by~(a), so $p$ divides at most one of
-  them; hence $p^i$ must divide one factor or the other, and
-  $a \not\equiv D - a \pmod{p^i}$. Part~(e) now follows from~(c), (d), and
-  Lemma~\ref{prop-3-1-1-count} (noting that when $g_D$ has no root modulo $p$,
-  it cannot have one modulo $p^i$).
+  which is divisible by $p^{i+1}$ since $2i \ge i + 1$. Induction on $i$ yields~(c). For~(d), identity~(I2) gives $p^i \mid g_D(x) \iff p^i \mid (x - a)(x - (D - a))$. The two factors differ by $D - 2a$, which is coprime to $p$ by~(a), so $p$ divides at most one of them; hence $p^i$ divides one factor and $a \not\equiv D - a \pmod{p^i}$. Combining~(c), (d), and Lemma~\ref{prop-3-1-1-count} proves~(e), since any root modulo $p^i$ reduces to a root modulo $p$.
 \end{proof}
 
 \begin{lemma}[Ramified primes: one root modulo $p$, none modulo $p^2$]
@@ -149,32 +97,19 @@ $0$ according as $D \equiv 1 \pmod 8$, $D \equiv 5 \pmod 8$, or $2 \mid D$.
     QuadraticOrder.rootCountMod_prime_pow_eq_zero_of_dvd}
   \leanok
   \uses{prop-3-1-1-identities, prop-3-1-1-count}
-  Let $p$ be a prime with $p \mid D$.
+  Let $p$ be a prime dividing $D$.
   \begin{enumerate}
     \item[(a)] $g_D$ has a root modulo $p$.
-    \item[(b)] If $p \mid g_D(a)$ and $p \mid g_D(x)$, then
-      $x \equiv a \pmod p$. Consequently, $\rho_D(p) = 1$.
-    \item[(c)] If $D$ is a fundamental discriminant, then $p^2 \nmid g_D(a)$
-      for every integer $a$, so $\rho_D(p^i) = 0$ for all $i \ge 2$.
+    \item[(b)] If $p \mid g_D(a)$ and $p \mid g_D(x)$, then $x \equiv a \pmod p$; hence $\rho_D(p) = 1$.
+    \item[(c)] Because $D$ is fundamental, $p^2 \nmid g_D(a)$ for every integer $a$, so $\rho_D(p^i) = 0$ for all $i \ge 2$.
   \end{enumerate}
 \end{lemma}
 
 \begin{proof}
   \uses{prop-3-1-1-identities, prop-3-1-1-count}
-  For~(a), if $p$ is odd then $4g_D(0) = D(D - 1)$ is divisible by $p$, so
-  $p \mid g_D(0)$; if $p = 2$, write $D = 4k$, so $g_D(k) = k(k - 1)$ is even.
-  For~(b), if $p \mid g_D(a)$ then~(I1) yields $p \mid (2a - D)^2$, hence
-  $p \mid 2a - D$. By~(I2), $p$ divides either $x - a$ or
-  $x - (D - a) = (x - a) + (2a - D)$, so $p \mid x - a$ in both cases, giving
-  $\rho_D(p) = 1$ by Lemma~\ref{prop-3-1-1-count}(R1).
+  For~(a), when $p$ is odd we have $4g_D(0) = D(D - 1) \equiv 0 \pmod p$, so $p \mid g_D(0)$; when $p = 2$, writing $D = 4k$ gives $g_D(k) = k(k - 1)$, which is even. For~(b), $p \mid g_D(a)$ and~(I1) yield $p \mid (2a - D)^2$, hence $p \mid 2a - D$. By~(I2), $p$ divides either $x - a$ or $x - (D - a) = (x - a) + (2a - D)$, so $p \mid x - a$ in both cases, giving $\rho_D(p) = 1$ by Lemma~\ref{prop-3-1-1-count}(R1).
 
-  For~(c), suppose $p^2 \mid g_D(a)$. When $p$ is odd, $p \mid 2a - D$ by~(b),
-  so~(I1) forces $p^2 \mid D$; this contradicts fundamentality, since $D$ is
-  either squarefree or $4k$ with $k$ squarefree. When $p = 2$, write $D = 4k$
-  with $k \equiv 2, 3 \pmod 4$; then $g_D(a) = (a - 2k)^2 - k$ is congruent to
-  $-k \pmod 4$ when $a$ is even and $1 - k \pmod 4$ when $a$ is odd, neither
-  of which vanishes modulo $4$. Thus $p^2 \nmid g_D(a)$, so $g_D$ has no roots
-  modulo $p^i$ for $i \ge 2$.
+  For~(c), suppose $p^2 \mid g_D(a)$. When $p$ is odd, $p \mid 2a - D$ by~(b), so~(I1) forces $p^2 \mid D$, contradicting fundamentality of $D$. When $p = 2$, write $D = 4k$ with $k \equiv 2$ or $3 \pmod 4$; then $g_D(a) = (a - 2k)^2 - k$ is congruent to $-k \pmod 4$ for even $a$ and $1 - k \pmod 4$ for odd $a$, neither of which vanishes modulo $4$. Thus $p^2 \nmid g_D(a)$, so $\rho_D(p^i) = 0$ for all $i \ge 2$.
 \end{proof}
 
 \begin{proposition}[Root counts of $g_D$ for a fundamental discriminant]
@@ -185,25 +120,21 @@ $0$ according as $D \equiv 1 \pmod 8$, $D \equiv 5 \pmod 8$, or $2 \mid D$.
     QuadraticOrder.rootCountMod_prime_pow_of_kroneckerAtPrime_eq_zero}
   \leanok
   \uses{prop-3-1-1-symbol, prop-3-1-1-hensel, prop-3-1-1-ramified}
-  Let $D$ be a fundamental discriminant, $p$ a prime, and $i \ge 1$. Then
+  Let $D$ be a fundamental discriminant, $p$ a prime, and $i \ge 1$. Then $\rho_D(1) = 1$ and
   \[
     \rho_D(p^i) =
     \begin{cases}
       2 & \text{if } \left(\frac{D}{p}\right) = 1,\\[2pt]
       0 & \text{if } \left(\frac{D}{p}\right) = -1,\\[2pt]
       1 & \text{if } \left(\frac{D}{p}\right) = 0 \text{ and } i = 1,\\[2pt]
-      0 & \text{if } \left(\frac{D}{p}\right) = 0 \text{ and } i \ge 2,
+      0 & \text{if } \left(\frac{D}{p}\right) = 0 \text{ and } i \ge 2.
     \end{cases}
   \]
-  and $\rho_D(p^0) = 1$. (The first two lines require only
-  $D \equiv 0, 1 \pmod 4$.)
 \end{proposition}
 
 \begin{proof}
   \uses{prop-3-1-1-symbol, prop-3-1-1-hensel, prop-3-1-1-ramified}
-  Apply Lemma~\ref{prop-3-1-1-symbol} to translate $\left(\frac{D}{p}\right)$,
-  then invoke Lemma~\ref{prop-3-1-1-hensel}(e) when $p \nmid D$ and
-  Lemma~\ref{prop-3-1-1-ramified}(b),(c) when $p \mid D$.
+  Translate $\left(\frac{D}{p}\right)$ via Lemma~\ref{prop-3-1-1-symbol}, then apply Lemma~\ref{prop-3-1-1-hensel}(e) when $p \nmid D$ and Lemma~\ref{prop-3-1-1-ramified}(b)--(c) when $p \mid D$.
 \end{proof}
 
 \begin{proposition}[Ideal counts in the maximal order]
@@ -211,66 +142,35 @@ $0$ according as $D \equiv 1 \pmod 8$, $D \equiv 5 \pmod 8$, or $2 \mid D$.
   \lean{QuadraticOrder.maximalIdealCount_split, QuadraticOrder.maximalIdealCount_inert, QuadraticOrder.maximalIdealCount_ramified}
   \leanok
   \uses{notation, lem-3-2-4, prop-3-1-1-roots}
-  Let $D$ be a fundamental discriminant (of either sign, $D = 1$ allowed), let
-  $\mathcal{O}_D = \mathbb{Z}[x]/(g_D)$, let $p$ be a rational prime, and let
-  $m \ge 0$ be an integer. Then
+  Let $D$ be a fundamental discriminant (of either sign, $D = 1$ allowed), let $p$ be a rational prime, and let $m \ge 0$. Then
   \[
-    \#\bigl\{\, \mathfrak{a} \subseteq \mathcal{O}_D \text{ ideal} \;:\;
-      [\mathcal{O}_D : \mathfrak{a}] = p^m \,\bigr\}
-    \;=\; \sum_{j=0}^{m} \left(\frac{D}{p}\right)^{\!j}
+    r_D(p^m) = \sum_{j=0}^{m} \left(\frac{D}{p}\right)^{\!j}
   \]
-  (with the convention $0^0 = 1$); explicitly, this count equals
+  (with $0^0 = 1$). Explicitly,
   \[
+    r_D(p^m) =
     \begin{cases}
-      m + 1
-        & \text{if } \left(\frac{D}{p}\right) = 1 \text{ ($p$ split)},\\[3pt]
-      1
-        & \text{if } \left(\frac{D}{p}\right) = -1 \text{ and } m \text{ is even ($p$ inert)},
-          \text{ or } \left(\frac{D}{p}\right) = 0 \text{ ($p$ ramified)},\\[3pt]
-      0
-        & \text{if } \left(\frac{D}{p}\right) = -1 \text{ and } m \text{ is odd ($p$ inert)}.
+      m + 1 & \text{if } \left(\frac{D}{p}\right) = 1 \text{ ($p$ split)},\\[3pt]
+      1 & \text{if } \left(\frac{D}{p}\right) = -1 \text{ ($p$ inert) and } m \text{ is even},\\[3pt]
+      1 & \text{if } \left(\frac{D}{p}\right) = 0 \text{ ($p$ ramified)},\\[3pt]
+      0 & \text{if } \left(\frac{D}{p}\right) = -1 \text{ ($p$ inert) and } m \text{ is odd}.
     \end{cases}
   \]
 \end{proposition}
 
 \begin{proof}
   \uses{lem-3-2-4, prop-3-1-1-roots, prop-3-1-1-count}
-  Writing $r_D(p^m)$ for the number of ideals of $\mathcal{O}_D$ of index
-  $p^m$, Theorem~\ref{lem-3-2-4} (valid for every prime $p$ and every integer
-  $D$) expresses $r_D(p^m) = \sum_{k = \lceil m/2 \rceil}^{m} \rho_D(p^{2k - m})$.
-  As $k$ runs from $\lceil m/2 \rceil$ to $m$, the exponent $2k - m$ visits
-  each integer $i \in \{0, \dots, m\}$ with $i \equiv m \pmod 2$ exactly once,
-  so
+  By Theorem~\ref{lem-3-2-4}, $r_D(p^m) = \sum_{k = \lceil m/2 \rceil}^{m} \rho_D(p^{2k - m})$. As $k$ runs from $\lceil m/2 \rceil$ to $m$, the exponent $2k - m$ visits each $i \in \{0, \dots, m\}$ with $i \equiv m \pmod 2$ once, giving
   \[
     r_D\bigl(p^{2n}\bigr) = \rho_D(1) + \sum_{j=1}^{n} \rho_D\bigl(p^{2j}\bigr),
     \qquad
     r_D\bigl(p^{2n+1}\bigr) = \sum_{j=0}^{n} \rho_D\bigl(p^{2j+1}\bigr).
   \]
-  We now substitute the root counts of Proposition~\ref{prop-3-1-1-roots},
-  recalling $\rho_D(1) = 1$. If $p$ is split, every term with positive exponent
-  is $2$, yielding $1 + 2n$ for $m = 2n$ and $2(n+1)$ for $m = 2n+1$, so
-  $r_D(p^m) = m + 1$ in both parities. If $p$ is inert, every term with
-  positive exponent vanishes, leaving $1$ when $m$ is even and $0$ when $m$ is
-  odd. If $p$ is ramified, only $\rho_D(1) = 1$ survives when $m$ is even and
-  only $\rho_D(p) = 1$ survives when $m$ is odd, giving $r_D(p^m) = 1$ for
-  every $m$. Finally, checking the three values $\chi \in \{1, -1, 0\}$
-  confirms that $\sum_{j=0}^{m} \chi^j$ matches these counts in every case.
+  Substitute Proposition~\ref{prop-3-1-1-roots} and $\rho_D(1) = 1$. If $p$ splits, every term with positive exponent equals $2$, giving $1 + 2n$ for $m = 2n$ and $2(n + 1)$ for $m = 2n + 1$, so $r_D(p^m) = m + 1$. If $p$ is inert, every term with positive exponent vanishes, leaving $1$ for even $m$ and $0$ for odd $m$. If $p$ ramifies, only $\rho_D(1) = 1$ survives when $m$ is even and only $\rho_D(p) = 1$ survives when $m$ is odd, giving $r_D(p^m) = 1$. Checking $\chi \in \{1, -1, 0\}$ matches $\sum_{j=0}^m \chi^j$ in each case.
 \end{proof}
 
-\begin{remark}[The Dedekind-domain route in the thesis]
-  \label{prop-3-1-1-thesis-route}
+\begin{remark}[The role of fundamentality]
+  \label{prop-3-1-1-scope}
   \uses{prop-3-1-1, prop-3-2-1}
-  In the thesis, Proposition~\ref{prop-3-1-1} is proved for imaginary quadratic
-  fields ($D < 0$, in particular $D \neq 1$) by factoring ideals uniquely into
-  prime ideals of $\mathcal{O}_K$ and splitting on whether $p\mathcal{O}_K$ is
-  $\mathfrak{p}_1\mathfrak{p}_2$, prime, or $\mathfrak{p}^2$. The root-counting
-  proof above avoids Dedekind theory, encompasses real quadratic fields and
-  $D = 1$ ($\mathcal{O}_1 \cong \mathbb{Z} \times \mathbb{Z}$, where $p$ splits
-  into the $m + 1$ ideals $p^a\mathbb{Z} \times p^{m-a}\mathbb{Z}$), and treats
-  $\mathcal{O}_K$ by the same mechanism that governs non-maximal orders in
-  Theorem~\ref{thm-3-1-2}. Notice also why fundamentality matters: Steps up to
-  Proposition~\ref{prop-3-1-1-hensel} require only $D \equiv 0, 1 \pmod 4$,
-  whereas Lemma~\ref{prop-3-1-1-ramified}(c) relies on fundamentality to bar
-  roots modulo $p^2$; in non-maximal orders $g_d$ does have roots modulo $p^2$,
-  which is the source of the extra ideals counted next.
+  Lemmas~\ref{prop-3-1-1-count}--\ref{prop-3-1-1-hensel} require only $D \equiv 0$ or $1 \pmod 4$. Fundamentality enters only in Lemma~\ref{prop-3-1-1-ramified}(c) to exclude roots of $g_D$ modulo $p^2$ at ramified primes. For a non-maximal order $\mathcal{O}_d$ with $p \mid f$, $g_d$ acquires roots modulo higher powers of $p$, generating the extra ideals counted in Theorem~\ref{thm-3-1-2}.
 \end{remark}

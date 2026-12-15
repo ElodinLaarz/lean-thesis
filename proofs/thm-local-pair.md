@@ -4,7 +4,7 @@
 
 This note complements `proofs/thm-tree-dictionary.md`: while the tree dictionary counts
 common optimal vertices once a matrix pair with invariants $(d_1, d_2, x)$ is given,
-Theorem 3 below determines when such a pair exists over $\mathbb{Z}_p$ (precisely when
+Theorem 3 below determines when such a pair exists over $\mathbb{Z}_p$ (if and only if
 $(d_1, -m)_p = 1$), yielding the intrinsic formulation of $N_p(m_x)$ in Corollary 4.
 
 Let $p$ be a prime. For $\tau \in M_2(\mathbb{Z}_p)$, set
@@ -20,8 +20,8 @@ $x(\tau_1, \tau_2) = x$.
 > $$(a, b)_p := (-1)^{\alpha\beta(p-1)/2}\Bigl(\frac{u}{p}\Bigr)^{\beta}\Bigl(\frac{v}{p}\Bigr)^{\alpha}
 > \qquad (p \text{ odd}),$$
 > and for $p = 2$,
-> $$(a, b)_2 := (-1)^{\varepsilon(u)\varepsilon(v) + \alpha\,\omega(v) + \beta\,\omega(u)},
->   \qquad \varepsilon(u) = \frac{u - 1}{2},\quad \omega(u) = \frac{u^2 - 1}{8}.$$
+> $$(a, b)_2 := (-1)^{\epsilon(u)\epsilon(v) + \alpha\,\omega(v) + \beta\,\omega(u)},
+>   \qquad \epsilon(u) = \frac{u - 1}{2},\quad \omega(u) = \frac{u^2 - 1}{8}.$$
 >
 > **Theorem 1 (the ternary criterion).** For nonzero integers $a, b$, $(a, b)_p = 1$ if
 > and only if $z^2 = ax^2 + by^2$ has a nonzero solution $(x, y, z) \in \mathbb{Z}_p^3$.
@@ -127,9 +127,9 @@ be the parities of $\alpha, \beta$. By (1.1)–(1.2), $(a, b)$ has a zero iff $(
 has one, and the symbol depends only on $i, j, u, v$. For odd $p$, (3.1)–(3.3) match the
 Legendre-symbol formula directly across the four cases of $(i, j)$ (using
 $\bigl(\frac{-1}{p}\bigr) = (-1)^{(p-1)/2}$ for $i = j = 1$). For $p = 2$,
-$\varepsilon(u)$ is even iff $u \equiv 1 \pmod 4$ and $\omega(u)$ is even iff
+$\epsilon(u)$ is even iff $u \equiv 1 \pmod 4$ and $\omega(u)$ is even iff
 $u \equiv \pm 1 \pmod 8$; checking parity of
-$\varepsilon(u)\varepsilon(v) + i\,\omega(v) + j\,\omega(u)$ on each $(i, j)$ yields
+$\epsilon(u)\epsilon(v) + i\,\omega(v) + j\,\omega(u)$ on each $(i, j)$ yields
 (4.1) when $i = j = 0$, $v \equiv 1, 7 \pmod 8$ ($u \equiv 1 \pmod 4$) or
 $v \equiv 1, 3 \pmod 8$ ($u \equiv 3 \pmod 4$) matching (4.2) when $i + j = 1$, and
 $u + v \equiv 0, 2 \pmod 8$ (equivalent to $-uv \equiv 1$ or $1 - 2u \pmod 8$ upon
@@ -141,9 +141,9 @@ For $\tau_1 = \begin{pmatrix} A & B \\ C & D \end{pmatrix}$,
 $\tau_2 = \begin{pmatrix} a & b \\ c & e \end{pmatrix}$, and $h = A - D$, $h' = a - e$,
 direct calculation gives
 $$\operatorname{disc}\tau_1 = h^2 + 4BC, \qquad \operatorname{disc}\tau_2 = h'^2 + 4bc, \qquad
-  x(\tau_1, \tau_2) = hh' + 2(Bc + Cb). \tag{6.2}$$
+  x(\tau_1, \tau_2) = hh' + 2(Bc + Cb). \tag{6.1}$$
 Expanding $d_1(Ch' - hc)^2 - (d_1 c - xC)^2$ and substituting
-$h^2 - d_1 = -4BC$ and $x - hh' = 2(Bc + Cb)$ that
+$h^2 - d_1 = -4BC$ and $x - hh' = 2(Bc + Cb)$ yields
 $$(d_1 c - xC)^2 = d_1\,(Ch' - hc)^2 - m\,(2C)^2. \tag{6.3}$$
 (Conceptually, $E = 2\tau_1 - \operatorname{tr}\tau_1$ and
 $J = d_1(2\tau_2 - \operatorname{tr}\tau_2) - xE$ satisfy $E^2 = d_1$ and $J^2 = 4md_1$,
@@ -220,9 +220,9 @@ $\ell$ (without saying anything about $J(d_1, d_2)$).
 
 - Theorem 2 needs neither $d_1 \neq 0$ nor $m \neq 0$; Theorem 3 uses both through
   Theorem 1, and $d_1 \neq 0$ again in (7.1).
-- The descent proof stays entirely inside $M_2(\mathbb{Z}_p)$ rather than embedding
-  $\mathbb{Z}_p[\tau_1, \tau_2]$ in $M_2(\mathbb{Q}_p)$ and conjugating along the tree;
-  step (7.3) is explicitly one edge of that conjugation written out in coordinates.
+- The descent proof stays entirely inside $M_2(\mathbb{Z}_p)$, avoiding any embedding of
+  $\mathbb{Z}_p[\tau_1, \tau_2]$ in $M_2(\mathbb{Q}_p)$ or conjugation along the tree;
+  step (7.3) is one edge of that conjugation written out in coordinates.
 - When $p$ is odd, the congruences $d_i \equiv 0, 1 \pmod 4$ are unnecessary and are kept
   solely to match the global discriminant hypothesis of Theorem F.
 

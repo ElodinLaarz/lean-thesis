@@ -1,11 +1,8 @@
-% infra-lattice-tree: The tree of sublattices of Z_p^2 with cyclic quotient
+% infra-lattice-tree: the rooted tree of sublattices of Z_p^2 with cyclic quotient.
 
-Theorem~\ref{thm-tree-count} applies to any tree whose vertices all have $p + 1$
-neighbours. Here we build the standard concrete instance: the rooted tree of sublattices
-$L \subseteq \Z_p^2$ with cyclic quotient $\Z_p^2/L$, which realizes the Bruhat--Tits tree
-of $\mathrm{PGL}_2(\Q_p)$ anchored at the base vertex $\Z_p^2$.
+We construct the standard $(p+1)$-regular tree realizing the Bruhat--Tits tree of $\mathrm{PGL}_2(\mathbb{Q}_p)$: the rooted tree of sublattices $L \subseteq \mathbb{Z}_p^2$ with cyclic quotient $\mathbb{Z}_p^2/L$, anchored at $\mathbb{Z}_p^2$.
 
-\begin{lemma}[A graph given by a parent map is a tree]\label{infra-lattice-tree-rooted}
+\begin{lemma}[A graph defined by a parent map is a tree]\label{infra-lattice-tree-rooted}
   \lean{SimpleGraph.ofParent, SimpleGraph.IsRooted, SimpleGraph.isRooted_ofParent,
     SimpleGraph.IsRooted.adj_parent, SimpleGraph.IsRooted.level_eq_or_of_adj,
     SimpleGraph.IsRooted.eq_parent_of_adj_of_level_le,
@@ -14,37 +11,20 @@ of $\mathrm{PGL}_2(\Q_p)$ anchored at the base vertex $\Z_p^2$.
     SimpleGraph.IsRooted.isAcyclic, SimpleGraph.IsRooted.isTree,
     SimpleGraph.IsRooted.neighborSet_eq, SimpleGraph.IsRooted.ncard_neighborSet}
   \leanok
-  Let $V$ be a set equipped with a \emph{level} $\ell : V \to \Z_{\geq 0}$ and a
-  \emph{parent map} $\pi : V \to V$ such that $\ell(\pi(v)) = \ell(v) - 1$ whenever
-  $\ell(v) \geq 1$, and assume a unique vertex $r$ has level $0$. Define a graph $T$ on
-  $V$ by $v \sim w$ whenever either $\ell(v) \geq 1$ and $\pi(v) = w$, or $\ell(w) \geq 1$
-  and $\pi(w) = v$; call vertices $w$ with $\ell(w) \geq 1$ and $\pi(w) = v$ the
-  \emph{children} of $v$. Then:
+  Let $V$ be a set with a \emph{level} $\ell \colon V \to \mathbb{Z}_{\ge 0}$ and a \emph{parent map} $\pi \colon V \to V$ such that $\ell(\pi(v)) = \ell(v) - 1$ whenever $\ell(v) \ge 1$, and assume a unique vertex $r$ has level $0$. Define a graph $T$ on $V$ by $v \sim w$ whenever either $\ell(v) \ge 1$ and $\pi(v) = w$, or $\ell(w) \ge 1$ and $\pi(w) = v$; call vertices $w$ with $\ell(w) \ge 1$ and $\pi(w) = v$ the \emph{children} of $v$. Then:
   \begin{enumerate}
     \item[(a)] $T$ is a tree;
     \item[(b)] $d(r, v) = \ell(v)$ for every $v \in V$;
-    \item[(c)] the neighbours of $v$ are its children together with $\pi(v)$ (when
-      $\ell(v) \geq 1$), and $\pi(v)$ is never a child of $v$; hence a vertex with $k$
-      children has $k$ neighbours at $r$ and $k + 1$ neighbours otherwise.
+    \item[(c)] the neighbors of $v$ are its children together with $\pi(v)$ (when $\ell(v) \ge 1$), and $\pi(v)$ is distinct from every child of $v$; thus a vertex with $k$ children has $k$ neighbors at $r$ and $k + 1$ neighbors otherwise.
   \end{enumerate}
 \end{lemma}
 
 \begin{proof}
   \leanok
-  Adjacent vertices differ in level by $1$, and whenever $v \sim w$ with
-  $\ell(w) \leq \ell(v)$ we must have $\ell(v) \geq 1$ and $w = \pi(v)$ (the alternative
-  $\pi(w) = v$ forces $\ell(w) = \ell(v) + 1$). Inducting on $\ell(v)$, the path
-  $v, \pi(v), \pi^2(v), \dots$ reaches $r$ in $\ell(v)$ steps, giving connectedness and
-  $d(r, v) \leq \ell(v)$; the reverse inequality holds because each edge shifts the level by
-  at most $1$. Any cycle $x_0, \dots, x_k = x_0$ ($k \geq 3$) has a vertex $x_i$ of maximal
-  level whose two distinct neighbours $x_{i-1}, x_{i+1}$ on the cycle have level at most
-  $\ell(x_i)$ and hence both equal $\pi(x_i)$, impossible. This establishes (a) and (b),
-  and (c) follows immediately from the levels of children and parents.
+  Adjacent vertices differ in level by~$1$, and if $v \sim w$ with $\ell(w) \le \ell(v)$, then $\ell(v) \ge 1$ and $w = \pi(v)$ (since $\pi(w) = v$ forces $\ell(w) = \ell(v) + 1$). Inducting on $\ell(v)$, the path $v, \pi(v), \pi^2(v), \dots$ reaches $r$ in $\ell(v)$ steps, proving connectedness and $d(r, v) \le \ell(v)$; the reverse bound holds because each edge shifts $\ell$ by at most~$1$. Any cycle $x_0, \dots, x_k = x_0$ ($k \ge 3$) contains a vertex $x_i$ of maximal level whose two distinct neighbors $x_{i-1}, x_{i+1}$ on the cycle have level at most $\ell(x_i)$ and hence both equal $\pi(x_i)$, a contradiction. This proves~(a) and~(b). Part~(c) follows because every child of $v$ has level $\ell(v) + 1$ while $\pi(v)$ has level $\ell(v) - 1$.
 \end{proof}
 
-Sublattices $L \subseteq \Z_p^2$ with $\Z_p^2/L \cong \Z/p^n\Z$ are preimages of free
-rank-$1$ direct summands of $(\Z/p^n\Z)^2$, meaning points $[a : 1]$ and $[1 : pb]$ of
-$\mathbb{P}^1(\Z/p^n\Z)$.
+Sublattices $L \subseteq \mathbb{Z}_p^2$ with $\mathbb{Z}_p^2/L \cong \mathbb{Z}/p^n\mathbb{Z}$ are preimages of free rank-$1$ direct summands of $(\mathbb{Z}/p^n\mathbb{Z})^2$, parametrized by points $[a : 1]$ and $[1 : pb]$ of $\mathbb{P}^1(\mathbb{Z}/p^n\mathbb{Z})$.
 
 \begin{definition}[The lattice tree]\label{infra-lattice-tree-def}
   \lean{QuadraticOrder.LatticeVertex, QuadraticOrder.LatticeVertex.level,
@@ -55,23 +35,21 @@ $\mathbb{P}^1(\Z/p^n\Z)$.
     QuadraticOrder.LatticeVertex.mem_lattice_inf}
   \leanok
   \uses{infra-lattice-tree-rooted}
-  Let $p$ be a prime. For $n \geq 0$, set
+  Let $p$ be a prime. For $n \ge 0$, set
   \[
-    V_n = \{\mathrm{fin}_n(a) : a \in \Z/p^n\} \sqcup
-          \{\mathrm{inf}_n(b) : b \in \Z/p^{n-1}\},
+    V_n := \{\mathrm{fin}_n(a) : a \in \mathbb{Z}/p^n\mathbb{Z}\} \sqcup
+           \{\mathrm{inf}_n(b) : b \in \mathbb{Z}/p^{n-1}\mathbb{Z}\},
   \]
-  taking the second summand empty for $n = 0$. Let $V = \bigsqcup_{n \geq 0} V_n$ with
-  level $n$ on $V_n$, root $r = \mathrm{fin}_0(0)$, and parent map given by reduction:
+  with the second summand empty for $n = 0$. Put $V := \bigsqcup_{n \ge 0} V_n$ with level $n$ on $V_n$, root $r := \mathrm{fin}_0(0)$, and parent map given by reduction:
   \[
     \pi(\mathrm{fin}_{n+1}(a)) = \mathrm{fin}_n(a \bmod p^n), \qquad
     \pi(\mathrm{inf}_{n+2}(b)) = \mathrm{inf}_{n+1}(b \bmod p^n), \qquad
     \pi(\mathrm{inf}_1(b)) = r.
   \]
-  The \emph{lattice tree} $T_p$ is the graph of Lemma~\ref{infra-lattice-tree-rooted} on
-  these data. Each vertex $v$ carries the lattice $L(v) \subseteq \Z_p^2$ defined by
+  The \emph{lattice tree} $T_p$ is the graph of Lemma~\ref{infra-lattice-tree-rooted} on $(V, \ell, \pi)$. Each vertex $v$ carries the sublattice $L(v) \subseteq \mathbb{Z}_p^2$ defined by
   \[
-    L(\mathrm{fin}_n(a)) = \{(x, y) \in \Z_p^2 : x \equiv a\,y \bmod p^n\}, \qquad
-    L(\mathrm{inf}_n(b)) = \{(x, y) \in \Z_p^2 : y \equiv p\,b\,x \bmod p^n\}.
+    L(\mathrm{fin}_n(a)) := \{(x, y) \in \mathbb{Z}_p^2 : x \equiv a\,y \bmod p^n\}, \qquad
+    L(\mathrm{inf}_n(b)) := \{(x, y) \in \mathbb{Z}_p^2 : y \equiv p\,b\,x \bmod p^n\}.
   \]
 \end{definition}
 
@@ -90,20 +68,13 @@ $\mathbb{P}^1(\Z/p^n\Z)$.
     QuadraticOrder.LatticeVertex.ncard_setOf_level_eq}
   \leanok
   \uses{infra-lattice-tree-def, infra-lattice-tree-rooted}
-  $T_p$ is a tree in which $d(r, v) = \ell(v)$, every vertex has $p + 1$ neighbours, and
-  $\#V_n = p^n + p^{n-1}$ for every $n \geq 1$.
+  $T_p$ is a $(p+1)$-regular tree with $d(r, v) = \ell(v)$ for every $v$, and $\#V_n = p^n + p^{n-1}$ for every $n \ge 1$.
 \end{proposition}
 
 \begin{proof}
   \leanok
   \uses{infra-lattice-tree-rooted}
-  By construction $\ell(\pi(v)) = \ell(v) - 1$ for $\ell(v) \geq 1$ and $V_0 = \{r\}$
-  (as $\Z/p^0$ is trivial), so Lemma~\ref{infra-lattice-tree-rooted} gives that $T_p$ is a
-  tree with $d(r, v) = \ell(v)$. Since reduction $\Z/p^{n+1} \to \Z/p^n$ is a surjective
-  homomorphism with $p$-element fibres, every $\mathrm{fin}_n(a)$ and $\mathrm{inf}_n(b)$
-  ($n \geq 1$) has $p$ children, whereas $r$ has the $p + 1$ children $\mathrm{fin}_1(a)$
-  and $\mathrm{inf}_1(0)$. Lemma~\ref{infra-lattice-tree-rooted}(c) gives degree $p + 1$
-  everywhere, and $\#V_n = \#(\Z/p^n) + \#(\Z/p^{n-1}) = p^n + p^{n-1}$.
+  By definition, $\ell(\pi(v)) = \ell(v) - 1$ for $\ell(v) \ge 1$ and $V_0 = \{r\}$ (since $\mathbb{Z}/p^0\mathbb{Z}$ has one element), so Lemma~\ref{infra-lattice-tree-rooted} makes $T_p$ a tree with $d(r, v) = \ell(v)$. Reduction $\mathbb{Z}/p^{n+1}\mathbb{Z} \to \mathbb{Z}/p^n\mathbb{Z}$ is a surjective homomorphism with fibers of size $p$, so every $\mathrm{fin}_n(a)$ and $\mathrm{inf}_n(b)$ ($n \ge 1$) has $p$ children, while $r$ has the $p + 1$ children $\mathrm{fin}_1(a)$ ($a \in \mathbb{Z}/p\mathbb{Z}$) and $\mathrm{inf}_1(0)$. Lemma~\ref{infra-lattice-tree-rooted}(c) gives degree $p + 1$ at every vertex, and $\#V_n = p^n + p^{n-1}$.
 \end{proof}
 
 \begin{proposition}[Lattices along an edge]\label{infra-lattice-tree-lattice}
@@ -121,28 +92,19 @@ $\mathbb{P}^1(\Z/p^n\Z)$.
     QuadraticOrder.LatticeVertex.vec_mem_lattice_inf}
   \leanok
   \uses{infra-lattice-tree-def}
-  For every vertex $v$ of $T_p$, $L(v)$ is a $\Z_p$-submodule of $\Z_p^2$,
-  $L(r) = \Z_p^2$, and
+  For every vertex $v$ of $T_p$, $L(v)$ is a $\mathbb{Z}_p$-submodule of $\mathbb{Z}_p^2$, $L(r) = \mathbb{Z}_p^2$, and
   \[
     p\,L(\pi(v)) \subseteq L(v) \subseteq L(\pi(v)).
   \]
-  Furthermore, $p^n\,\Z_p^2 \subseteq L(v)$ whenever $\ell(v) = n$,
-  $(a, 1) \in L(\mathrm{fin}_n(a))$, and $(1, pb) \in L(\mathrm{inf}_n(b))$.
+  Moreover, $p^n \mathbb{Z}_p^2 \subseteq L(v)$ when $\ell(v) = n$, $(a, 1) \in L(\mathrm{fin}_n(a))$, and $(1, pb) \in L(\mathrm{inf}_n(b))$.
 \end{proposition}
 
 \begin{proof}
   \leanok
-  In $\Z/p^{n+1}$, if $z \equiv 0 \pmod{p^n}$ then $p\,z = 0$, so $z \equiv z' \pmod{p^n}$
-  implies $p\,z = p\,z'$ (making $p\,b \in \Z/p^n$ well defined for $b \in \Z/p^{n-1}$).
-  Each $L(v)$ is cut out by a linear congruence (vacuous at $r$), hence is a submodule.
-  Reducing that congruence modulo $p^n$ gives $L(v) \subseteq L(\pi(v))$. Conversely, if
-  $(x, y) \in L(\mathrm{fin}_n(a))$ then $x - ay \in p^n\Z_p$, so $px - apy \in p^{n+1}\Z_p$
-  puts $(px, py) \in L(\mathrm{fin}_{n+1}(a))$; the same scaling handles
-  $\mathrm{inf}_{n+2}(b)$, while at $\mathrm{inf}_1(b)$ both sides of the congruence modulo
-  $p$ vanish on $p\Z_p^2$. The remaining inclusions are immediate from the congruences.
+  In $\mathbb{Z}/p^{n+1}\mathbb{Z}$, $z \equiv z' \pmod{p^n}$ implies $pz = pz'$, making $pb \in \mathbb{Z}/p^n\mathbb{Z}$ well defined for $b \in \mathbb{Z}/p^{n-1}\mathbb{Z}$. Each $L(v)$ is defined by a linear congruence modulo $p^n$ (vacuous at $r$), so it is a $\mathbb{Z}_p$-submodule containing $p^n \mathbb{Z}_p^2$, and reducing the congruence modulo $p^{n-1}$ gives $L(v) \subseteq L(\pi(v))$. Conversely, if $(x, y) \in L(\mathrm{fin}_n(a))$ then $x - ay \in p^n\mathbb{Z}_p$, so $px - apy \in p^{n+1}\mathbb{Z}_p$ puts $(px, py) \in L(\mathrm{fin}_{n+1}(a))$; the same scaling handles $\mathrm{inf}_{n+2}(b)$, while at $\mathrm{inf}_1(b)$ both sides of the congruence modulo $p$ vanish on $p\mathbb{Z}_p^2$. Direct substitution verifies $(a, 1) \in L(\mathrm{fin}_n(a))$ and $(1, pb) \in L(\mathrm{inf}_n(b))$.
 \end{proof}
 
-\begin{corollary}[Spheres around the root; a line]\label{infra-lattice-tree-sphere}
+\begin{corollary}[Spheres around the root and the standard axis]\label{infra-lattice-tree-sphere}
   \lean{QuadraticOrder.ncard_setOf_dist_root_eq_localFactor,
     QuadraticOrder.ncard_setOf_dist_root, QuadraticOrder.localFactor_vertex_vertex_self,
     QuadraticOrder.sphere_zero_succ,
@@ -151,21 +113,11 @@ $\mathbb{P}^1(\Z/p^n\Z)$.
     QuadraticOrder.LatticeVertex.adj_axis, QuadraticOrder.isLocus_range_axis}
   \leanok
   \uses{infra-lattice-tree, thm-tree-count, thm-tree-count-locus, q-3-0-1-closed-def}
-  For every $w \geq 0$, the number of vertices of $T_p$ at distance $w$ from $r$ is
-  $N^{\mathrm{cl}}_p(\mathsf{V}, w; \mathsf{V}, w; 4w) = \sigma_0(w)$, equal to
-  $(p+1)p^{w-1} = p^w + p^{w-1} = \#V_w$ for $w \geq 1$. Moreover,
-  $\gamma(i) = \mathrm{fin}_i(0)$ ($i \geq 0$), $\gamma(-i) = \mathrm{inf}_i(0)$ ($i \geq 1$)
-  defines a line in $T_p$.
+  For every $w \ge 0$, the number of vertices of $T_p$ at distance $w$ from $r$ is $N^{\mathrm{cl}}_p(\mathsf{V}, w; \mathsf{V}, w; 4w) = \sigma_0(w)$, equal to $(p + 1)p^{w-1} = \#V_w$ for $w \ge 1$. Moreover, $\gamma(i) := \mathrm{fin}_i(0)$ ($i \ge 0$) and $\gamma(-i) := \mathrm{inf}_i(0)$ ($i \ge 1$) define a line in $T_p$.
 \end{corollary}
 
 \begin{proof}
   \leanok
   \uses{infra-lattice-tree, thm-tree-count}
-  Setting $A_1 = A_2 = \{r\}$ (type $\mathsf{V}$) places the loci in the position prescribed
-  by $\mu = 4w$ for $w_1 = w_2 = w$; Theorem~\ref{thm-tree-count} applies by
-  Proposition~\ref{infra-lattice-tree} and gives $\sigma_0(w) = \#V_w$. Injectivity of
-  $\gamma$ follows from $\ell(\gamma(i)) = |i|$ and the separation of $\mathrm{fin}$ and
-  $\mathrm{inf}$, while $\pi(\mathrm{fin}_{i+1}(0)) = \mathrm{fin}_i(0)$,
-  $\pi(\mathrm{inf}_{i+2}(0)) = \mathrm{inf}_{i+1}(0)$, and $\pi(\mathrm{inf}_1(0)) = r$
-  verify adjacency along $\gamma$.
+  Setting $A_1 = A_2 = \{r\}$ (type $\mathsf{V}$) places the loci in the position prescribed by $\mu = 4w$ for $w_1 = w_2 = w$, so Theorem~\ref{thm-tree-count} and Proposition~\ref{infra-lattice-tree} give $\sigma_0(w) = \#V_w$. Injectivity of $\gamma$ follows from $\ell(\gamma(i)) = |i|$ and disjointness of the $\mathrm{fin}$ and $\mathrm{inf}$ branches, while $\pi(\mathrm{fin}_{i+1}(0)) = \mathrm{fin}_i(0)$, $\pi(\mathrm{inf}_{i+2}(0)) = \mathrm{inf}_{i+1}(0)$, and $\pi(\mathrm{inf}_1(0)) = r$ verify adjacency along $\gamma$.
 \end{proof}

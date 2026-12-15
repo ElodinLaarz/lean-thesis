@@ -2,7 +2,7 @@
 
 ## Statement
 
-The local factor of Question 3.0.1 (`proofs/q-3-0-1.md`, Theorem B) reduces to counting
+The local factor of Definition 1 and Theorem B in `proofs/q-3-0-1.md` reduces to counting
 vertices at fixed distances from two subtrees of a $(p+1)$-regular tree. Because that
 argument uses nothing about quaternion algebras or quadratic orders, we record the metric
 geometry of trees cleanly on its own.
@@ -11,15 +11,15 @@ geometry of trees cleanly on its own.
 > set $V$). Write $x \sim y$ for adjacent vertices, $d(x, y)$ for the graph distance, and
 > $d(v, A) := \min_{a \in A} d(v, a)$ for a nonempty set $A \subseteq V$.
 >
-> **(1) The neighbour towards a vertex.** For distinct vertices $v \neq u$, there exists a
-> unique neighbour $w$ of $v$ satisfying $d(w, u) + 1 = d(v, u)$, called *the neighbour of
-> $v$ towards $u$*.
+> **(1) The neighbor toward a vertex.** For distinct vertices $v \neq u$, there exists a
+> unique neighbor $w$ of $v$ satisfying $d(w, u) + 1 = d(v, u)$, called *the neighbor of
+> $v$ toward $u$*.
 >
 > **(2) Separation.** Let $c \sim u$ be an edge. If $d(v, c) = d(v, u) + 1$ and
 > $d(t, u) = d(t, c) + 1$, then $d(v, t) = d(v, u) + 1 + d(c, t)$.
 >
 > **Definition (convex set).** A set $S \subseteq V$ is *convex* if for every $c \neq t$ in
-> $S$, the neighbour of $c$ towards $t$ belongs to $S$.
+> $S$, the neighbor of $c$ toward $t$ belongs to $S$.
 >
 > **(3) Gate.** Let $S \subseteq V$ be convex and nonempty. For every vertex $v \in V$,
 > there is a unique $c \in S$, called *the gate of $v$ in $S$*, satisfying
@@ -37,19 +37,19 @@ geometry of trees cleanly on its own.
 > convex, and contains $a$ and $b$.
 >
 > **Regular trees.** From statement (7) onward, assume that every vertex of $T$ has exactly
-> $p + 1$ neighbours, where $p \ge 0$ is an integer.
+> $p + 1$ neighbors, where $p \ge 0$ is an integer.
 >
 > **(7) Branches.** For an edge $c \sim u$ and any $k \ge 0$, the branch
 > $\{v : d(v, u) = k,\ d(v, c) = k + 1\}$ is finite of cardinality $p^k$.
 >
-> **(8) Fibres of the gate map.** Let $S$ be convex, let $c \in S$, and let $k$ be the
-> number of neighbours of $c$ inside $S$. For each $h \ge 0$, the set of vertices having
+> **(8) Fibers of the gate map.** Let $S$ be convex, let $c \in S$, and let $k$ be the
+> number of neighbors of $c$ inside $S$. For each $h \ge 0$, the set of vertices having
 > gate $c$ in $S$ and distance $h$ to $c$ is finite of cardinality
 > $$\sigma_k(h) := \begin{cases} 1, & h = 0,\\ (p + 1 - k)\,p^{h - 1}, & h \ge 1. \end{cases}$$
 >
 > **(9) The counting formula.** Let $S$ be convex, let $A_1, A_2 \subseteq S$ be nonempty,
 > and let $w_1, w_2 \ge 0$. For $c \in S$, put $a_i(c) := d(c, A_i)$ and let $k(c)$ be the
-> number of neighbours of $c$ in $S$. Call $c \in S$ *contributing* if $a_1(c) \le w_1$,
+> number of neighbors of $c$ in $S$. Call $c \in S$ *contributing* if $a_1(c) \le w_1$,
 > $a_2(c) \le w_2$, and $w_1 - a_1(c) = w_2 - a_2(c)$. If a finite subset $C \subseteq S$
 > contains every contributing point, then $\{v : d(v, A_1) = w_1,\ d(v, A_2) = w_2\}$ is
 > finite and
@@ -63,7 +63,7 @@ distances from two loci $A_1, A_2$. Formula (9) collapses that count to a finite
 the convex hull $S$ of $A_1 \cup A_2$, so proving Theorem B (carried out in
 `proofs/thm-tree-count.md`) reduces to determining the points of $S$, their internal
 degrees $k(c)$, and their distances $a_i(c)$ in each relative position. Statements (1)–(6)
-supply the convexity and projection geometry, while (7) and (8) count the tree fibres
+supply the convexity and projection geometry, while (7) and (8) count the tree fibers
 above each point of $S$.
 
 ## Proof
@@ -81,7 +81,7 @@ $v = x_0, x_1, \dots, x_n = u$ ($n = d(v, u) \ge 1$), the vertex $w := x_1$ has
 $d(w, u) \le n - 1$, while $d(v, u) \le 1 + d(w, u)$ by the triangle inequality, forcing
 $d(w, u) + 1 = d(v, u)$.
 
-For *uniqueness*, suppose $w$ and $w'$ are two such neighbours and pick shortest paths $Q$
+For *uniqueness*, suppose $w$ and $w'$ are two such neighbors and pick shortest paths $Q$
 from $w$ to $u$ and $Q'$ from $w'$ to $u$. Both $vwQ$ and $vw'Q'$ are walks of length
 $d(v, u)$ and hence cannot repeat vertices, making them paths from $v$ to $u$. Since a tree
 has only one path between any two vertices, $w = w'$.
@@ -91,31 +91,31 @@ $d(x, u) = d(x, c) + 1$. We induct on $k = d(v, u)$ to prove $d(v, t) = k + 1 + 
 for every $v$ on the $u$-side and every $t$ on the $c$-side; for $k = 0$ ($v = u$), this
 is the hypothesis on $t$.
 
-Suppose $d(v, u) = k + 1$, and let $v'$ be the neighbour of $v$ towards $u$ so that
+Suppose $d(v, u) = k + 1$, and let $v'$ be the neighbor of $v$ toward $u$ so that
 $d(v', u) = k$. By (M), $d(v', c)$ is either $k + 3$ or $k + 1$, and the triangle inequality
 gives $d(v', c) \le d(v', u) + 1 = k + 1$, so $d(v', c) = k + 1$ and $v'$ lies on the
 $u$-side. By the outer induction hypothesis,
 $$d(v', t') = k + 1 + d(c, t') \qquad \text{for every } t' \text{ on the } c\text{-side.} \tag{$*$}$$
 We now induct on $j = d(c, t)$ to show $d(v, t) = k + 2 + j$ for all $t$ on the $c$-side.
 For $j = 0$, $t = c$ and $d(v, c) = k + 2$ because $v$ is on the $u$-side. For
-$d(c, t) = j + 1$, let $t'$ be the neighbour of $t$ towards $c$ ($d(t', c) = j$). Just as
+$d(c, t) = j + 1$, let $t'$ be the neighbor of $t$ toward $c$ ($d(t', c) = j$). As
 for $v'$, $t'$ lies on the $c$-side, so the inner induction hypothesis gives
 $d(v, t') = k + 2 + j$. By (M), $d(v, t)$ must be $k + j + 3$ or $k + j + 1$. Were
-$d(v, t) = k + j + 1$, let $q$ be the neighbour of $v$ towards $t$ ($d(q, t) = k + j$).
+$d(v, t) = k + j + 1$, let $q$ be the neighbor of $v$ toward $t$ ($d(q, t) = k + j$).
 Applying (M) to $t \sim t'$ forces $d(q, t') \in \{k + j + 1, k + j - 1\}$, while applying
 (M) to $q \sim v$ forces $d(q, t') \in \{k + j + 3, k + j + 1\}$. Thus
-$d(q, t') = k + j + 1 = d(v, t') - 1$, making $q$ a neighbour of $v$ towards $t'$. Since
-$v'$ is also a neighbour of $v$ towards $t'$ by $(*)$, uniqueness in (1) gives $q = v'$,
+$d(q, t') = k + j + 1 = d(v, t') - 1$, making $q$ a neighbor of $v$ toward $t'$. Since
+$v'$ is also a neighbor of $v$ toward $t'$ by $(*)$, uniqueness in (1) gives $q = v'$,
 contradicting $d(q, t) = k + j$ versus $d(v', t) = k + j + 2$ from $(*)$.
 
 **Side lemma.** *If $S$ is convex, $c \in S$, $u \notin S$, and $c \sim u$, then
 $d(s, u) = d(s, c) + 1$ for every $s \in S$.* Otherwise (M) gives $d(s, c) = d(s, u) + 1$,
-forcing $u$ to be the neighbour of $c$ towards $s \in S$, hence $u \in S$ by convexity.
+forcing $u$ to be the neighbor of $c$ toward $s \in S$, hence $u \in S$ by convexity.
 
-**(3).** Pick $c \in S$ minimizing $d(v, c)$. If $v = c$, the gate equation is trivial. If
-$v \neq c$, let $u$ be the neighbour of $c$ towards $v$; since $d(v, u) < d(v, c)$,
-minimality puts $u \notin S$. Thus $v$ lies on the $u$-side of $c \sim u$ while every
-$s \in S$ lies on the $c$-side by the side lemma, so (2) yields
+**(3).** Pick $c \in S$ minimizing $d(v, c)$. If $v = c$, the gate equation holds because
+$d(c, c) = 0$. If $v \neq c$, let $u$ be the neighbor of $c$ toward $v$; since
+$d(v, u) < d(v, c)$, minimality puts $u \notin S$. Thus $v$ lies on the $u$-side of
+$c \sim u$ while every $s \in S$ lies on the $c$-side by the side lemma, so (2) yields
 $d(v, s) = d(v, u) + 1 + d(c, s) = d(v, c) + d(c, s)$. If $c$ and $c'$ both satisfy the
 gate equation, evaluating at $s = c'$ and $s = c$ and adding gives $d(c, c') = 0$, proving
 uniqueness. Minimizing $d(v, a) = d(v, c) + d(c, a)$ over $a \in A \subseteq S$ gives
@@ -126,89 +126,90 @@ and $w \sim x$ satisfies $d(w, y) + 1 = d(x, y)$, then $d(w, t) + 1 = d(x, t)$, 
 $d(w, t) \le d(w, y) + d(y, t) = d(x, t) - 1$ while $d(x, t) \le 1 + d(w, t)$.
 
 Now let $S$ be convex with $x, t \in S$ and $d(x, y) + d(y, t) = d(x, t)$. We show $y \in S$
-by induction on $d(x, y)$. For $y = x$ this is clear; for $x \neq y$ (so $x \neq t$), the
-neighbour $w$ of $x$ towards $y$ is also the neighbour of $x$ towards $t$ by the paragraph
+by induction on $d(x, y)$. For $y = x$, $x \in S$ by hypothesis; for $x \neq y$ (so $x \neq t$),
+the neighbor $w$ of $x$ toward $y$ is also the neighbor of $x$ toward $t$ by the paragraph
 above, so $w \in S$ by convexity, and the induction hypothesis applies to $w, t$ since
 $d(w, y) + d(y, t) = d(w, t)$ and $d(w, y) < d(x, y)$.
 
 **(5).** Pick $x_0 \in S_1 \cap S_2$ and distinct $c, t \in S_1 \cup S_2$. If both belong
-to one $S_i$, convexity of $S_i$ handles the neighbour of $c$ towards $t$. Otherwise assume
+to one $S_i$, convexity of $S_i$ handles the neighbor of $c$ toward $t$. Otherwise assume
 without loss of generality $c \in S_1$ and $t \in S_2$, and let $g$ be the gate of $t$ in
-$S_1$. If $c \neq g$, the neighbour $c'$ of $c$ towards $g$ lies in $S_1$, and since
-$d(c, g) + d(g, t) = d(c, t)$ it also serves as the neighbour of $c$ towards $t$ by the
+$S_1$. If $c \neq g$, the neighbor $c'$ of $c$ toward $g$ lies in $S_1$, and since
+$d(c, g) + d(g, t) = d(c, t)$ it also serves as the neighbor of $c$ toward $t$ by the
 first paragraph of (4). If $c = g$, the gate equation at $x_0 \in S_1$ gives
 $d(t, x_0) = d(t, g) + d(g, x_0)$, putting $g \in S_2$ by (4), so convexity of $S_2$ puts
-the neighbour of $c$ towards $t$ in $S_2$.
+the neighbor of $c$ toward $t$ in $S_2$.
 
-**(6).** Singletons and edges $\{a, b\}$ are trivially convex. For the segment $[a, b]$,
-induct on $d(a, b)$ with $[a, a] = \{a\}$. When $a \neq b$, let $a'$ be the neighbour of
-$a$ towards $b$. Any $x \in [a', b]$ satisfies
+**(6).** A singleton contains no distinct pair of vertices, and in an edge $\{a, b\}$ the
+neighbor of $a$ toward $b$ is $b$, so both are convex. For the segment $[a, b]$,
+induct on $d(a, b)$ with $[a, a] = \{a\}$. When $a \neq b$, let $a'$ be the neighbor of
+$a$ toward $b$. Any $x \in [a', b]$ satisfies
 $d(a, x) + d(x, b) \le 1 + d(a', x) + d(x, b) = d(a, b)$, hence $x \in [a, b]$. Conversely,
-for $x \in [a, b] \setminus \{a\}$, the neighbour $w$ of $a$ towards $x$ equals $a'$ by
+for $x \in [a, b] \setminus \{a\}$, the neighbor $w$ of $a$ toward $x$ equals $a'$ by
 the first paragraph of (4) and (1), yielding $d(a', x) + d(x, b) = d(a', b)$. Thus
 $[a, b] = \{a, a'\} \cup [a', b]$, which is finite by induction and convex by (5) since
 $\{a, a'\}$ and $[a', b]$ share $a'$.
 
-**(7).** For any $v \neq c$, (M) gives $d(w, c) = d(v, c) \pm 1$ for every neighbour $w$
-of $v$, and by (1) only one neighbour takes the minus sign, leaving $p$ neighbours with
+**(7).** For any $v \neq c$, (M) gives $d(w, c) = d(v, c) \pm 1$ for every neighbor $w$
+of $v$, and by (1) only one neighbor takes the minus sign, leaving $p$ neighbors with
 $d(w, c) = d(v, c) + 1$.
 
 Setting $B_k := \{v : d(v, u) = k,\ d(v, c) = k + 1\}$, we have $B_0 = \{u\}$. Each
 $B_{k+1}$ decomposes over $v' \in B_k$ as the union of
 $N^+(v') := \{v \sim v' : d(v, c) = d(v', c) + 1\}$, each of size $p$ (as $v' \neq c$).
 Every $v \in N^+(v')$ has $d(v, c) = k + 2$, forcing $d(v, u) = k + 1$ by the
-triangle inequality; conversely, for $v \in B_{k+1}$ its neighbour $v'$ towards $u$ lies in
-$B_k$ (just as in the proof of (2)) with $v \in N^+(v')$. The sets $N^+(v')$ are pairwise
-disjoint because $v'$ is recovered from $v \in N^+(v')$ as the neighbour towards $c$, so
+triangle inequality; conversely, for $v \in B_{k+1}$ its neighbor $v'$ toward $u$ lies in
+$B_k$ (as in the proof of (2)) with $v \in N^+(v')$. The sets $N^+(v')$ are pairwise
+disjoint because $v'$ is recovered from $v \in N^+(v')$ as the neighbor toward $c$, so
 $\#B_{k+1} = p \cdot \#B_k = p^{k+1}$.
 
-**(8).** Call $F_h$ the fibre above $c$ at distance $h$. Then $F_0 = \{c\}$. For
-$h \ge 1$, $F_h$ is the disjoint union over the $p + 1 - k$ neighbours $u \notin S$ of
+**(8).** Call $F_h$ the fiber above $c$ at distance $h$. Then $F_0 = \{c\}$. For
+$h \ge 1$, $F_h$ is the disjoint union over the $p + 1 - k$ neighbors $u \notin S$ of
 $c$ of $B^u_{h-1} := \{v : d(v, u) = h - 1,\ d(v, c) = h\}$. Indeed, if $v \in F_h$, its
-neighbour $u$ from $c$ towards $v$ cannot lie in $S$ (since $d(v, u) = h - 1$ violates the
+neighbor $u$ from $c$ toward $v$ cannot lie in $S$ (since $d(v, u) = h - 1$ violates the
 gate equation $d(v, s) = h + d(c, s)$), putting $v \in B^u_{h-1}$. Conversely, if
 $u \notin S$ ($u \sim c$) and $v \in B^u_{h-1}$, then $v$ lies on the $u$-side while all
 $s \in S$ lie on the $c$-side by the side lemma, so (2) gives $d(v, s) = h + d(c, s)$ and
-$v \in F_h$. Disjointness holds because $u$ is uniquely the neighbour of $c$ towards $v$,
+$v \in F_h$. Disjointness holds because $u$ is uniquely the neighbor of $c$ toward $v$,
 and (7) counts each $B^u_{h-1}$ as $p^{h-1}$.
 
 **(9).** By (3), every vertex $v$ has a unique gate $c \in S$, with
 $d(v, A_i) = d(v, c) + a_i(c)$. Thus $v$ satisfies $d(v, A_1) = w_1$ and $d(v, A_2) = w_2$
-precisely when $c$ is contributing and $d(v, c) = w_1 - a_1(c)$. Partitioning the set of
-such vertices by their gate expresses it as the finite disjoint union of the gate fibres
+if and only if $c$ is contributing and $d(v, c) = w_1 - a_1(c)$. Partitioning the set of
+such vertices by their gate expresses it as the finite disjoint union of the gate fibers
 of (8) over all contributing $c \in C$, whose sizes sum to the stated formula. $\square$
 
 ## Remarks
 
-**Remark 1 (conventions of the Lean statements).** "The neighbour of $v$ towards $u$" is
-phrased relationally in Lean via `G.Adj v w` and `G.dist w u + 1 = G.dist v u`, and (1) is
-split into existence and uniqueness lemmas. Distance to a set $d(v, A)$ is `G.distTo A v`
-(an infimum in `ℕ`, returning `0` when $A$ is empty, so statements assume $A$ nonempty).
-Cardinalities use `Set.ncard`, which returns `0` on infinite sets, explaining the separate
-finiteness assertions in (7)–(9).
-
-**Remark 2 ($p = 0$).** Statements (7)–(9) hold for $p = 0$ as well (a single-edge tree),
+**Remark 1 ($p = 0$).** Statements (7)–(9) hold for $p = 0$ as well (a single-edge tree),
 with $0^0 = 1$.
 
-**Remark 3 (the finite superset $C$).** Any finite subset $C \subseteq S$ containing all
+**Remark 2 (the finite superset $C$).** Any finite subset $C \subseteq S$ containing all
 contributing points works in (9), since non-contributing points are excluded from the sum;
 omitting $C \subseteq S$, however, would break the proof's restriction to $S$.
 
-**Remark 4 (connected graphs).** Existence in (1), the first paragraph of (4), the
-consequences of the gate equation in (3), and the examples of singletons and edges in (6)
-hold in arbitrary connected graphs and are formalized in that generality.
+**Remark 3 (connected graphs).** Existence in (1), the first paragraph of (4), the
+consequences of the gate equation in (3), and convexity of singletons and edges in (6)
+hold in arbitrary connected graphs.
 
-**Remark 5 (paths in a segment).** The segment file also establishes three facts used in
+**Remark 4 (paths in a segment).** Three further properties of $[a, b]$ are used in
 `proofs/thm-tree-count.md`: $[a, b]$ has $d(a, b) + 1$ points, contains a unique point at
 distance $k$ from $a$ for each $0 \le k \le d(a, b)$, and satisfies
 $d(a, x) + d(x, y) = d(a, y)$ whenever $x, y \in [a, b]$ have $d(a, x) \le d(a, y)$. All
-three follow from $[a, b] = \{a\} \cup [a', b]$ in the proof of (6).
+three follow by induction from $[a, b] = \{a\} \cup [a', b]$ in the proof of (6), since
+$a \notin [a', b]$ and $d(a, x) = d(a', x) + 1$ on $[a', b]$.
 
 ## Appendix: Lean correspondence
 
 Declarations under `ForMathlib/` lie in namespace `SimpleGraph`; those under
 `QuadraticOrder/Extensions/Tree/` lie in namespace `QuadraticOrder`. Paths are relative
-to `singular_moduli/`.
+to `singular_moduli/`. "The neighbor of $v$ toward $u$" is phrased relationally in Lean
+via `G.Adj v w` and `G.dist w u + 1 = G.dist v u`, and (1) is split into existence and
+uniqueness lemmas. Distance to a set $d(v, A)$ is `G.distTo A v` (an infimum in `ℕ`,
+returning `0` when $A$ is empty, so statements assume $A$ nonempty). Cardinalities use
+`Set.ncard`, which returns `0` on infinite sets, explaining the separate finiteness
+assertions in (7)–(9). The results listed in Remark 3 are formalized in the generality of
+`SimpleGraph.Connected`.
 
 | Statement | Lean declaration | File | Status |
 |---|---|---|---|
@@ -225,11 +226,11 @@ to `singular_moduli/`.
 | (4) betweenness | `SimpleGraph.IsTree.mem_of_isConvex_of_dist_add_dist_eq` | same | proved |
 | (5) union | `SimpleGraph.IsTree.isConvex_union` | same | proved |
 | (6) vertex, edge | `SimpleGraph.isConvex_singleton`, `SimpleGraph.isConvex_pair` | same | proved |
-| (6) segment and Remark 5 | `SimpleGraph.segment`, `SimpleGraph.IsTree.isConvex_segment`, `SimpleGraph.IsTree.finite_segment`, `SimpleGraph.left_mem_segment`, `SimpleGraph.right_mem_segment`, `SimpleGraph.IsTree.segment_eq_insert`, `SimpleGraph.IsTree.ncard_segment`, `SimpleGraph.IsTree.segment_subset_of_isConvex`, `SimpleGraph.IsTree.existsUnique_mem_segment_dist_eq`, `SimpleGraph.IsTree.dist_add_dist_eq_of_mem_segment` | `ForMathlib/Combinatorics/SimpleGraph/Tree/Segment.lean` | proved |
-| (7) count of neighbours | `SimpleGraph.IsTree.ncard_setOf_adj_dist_eq_add_one` | `ForMathlib/Combinatorics/SimpleGraph/Tree/Regular.lean` | proved |
+| (6) segment and Remark 4 | `SimpleGraph.segment`, `SimpleGraph.IsTree.isConvex_segment`, `SimpleGraph.IsTree.finite_segment`, `SimpleGraph.left_mem_segment`, `SimpleGraph.right_mem_segment`, `SimpleGraph.IsTree.segment_eq_insert`, `SimpleGraph.IsTree.ncard_segment`, `SimpleGraph.IsTree.segment_subset_of_isConvex`, `SimpleGraph.IsTree.existsUnique_mem_segment_dist_eq`, `SimpleGraph.IsTree.dist_add_dist_eq_of_mem_segment` | `ForMathlib/Combinatorics/SimpleGraph/Tree/Segment.lean` | proved |
+| (7) count of neighbors | `SimpleGraph.IsTree.ncard_setOf_adj_dist_eq_add_one` | `ForMathlib/Combinatorics/SimpleGraph/Tree/Regular.lean` | proved |
 | (7) branches | `SimpleGraph.IsTree.finite_branch`, `SimpleGraph.IsTree.ncard_branch` | same | proved |
-| (8) fibres, $h = 0$ and $h \ge 1$ | `SimpleGraph.Connected.gateFibre_zero`, `SimpleGraph.IsTree.finite_gateFibre`, `SimpleGraph.IsTree.ncard_gateFibre_succ` | same | proved |
-| (8) fibres with $\sigma_k(h)$ | `QuadraticOrder.ncard_gateFibre` | `QuadraticOrder/Extensions/Tree/GateCount.lean` | proved |
+| (8) fibers, $h = 0$ and $h \ge 1$ | `SimpleGraph.Connected.gateFibre_zero`, `SimpleGraph.IsTree.finite_gateFibre`, `SimpleGraph.IsTree.ncard_gateFibre_succ` | same | proved |
+| (8) fibers with $\sigma_k(h)$ | `QuadraticOrder.ncard_gateFibre` | `QuadraticOrder/Extensions/Tree/GateCount.lean` | proved |
 | (9) counting formula and finiteness | `QuadraticOrder.ncard_setOf_distTo_eq_sum`, `QuadraticOrder.finite_setOf_distTo_eq` | same | proved |
 
 Mathlib provides (M) as `SimpleGraph.IsTree.dist_eq_dist_add_one_of_adj`, path uniqueness

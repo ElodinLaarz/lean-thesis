@@ -4,9 +4,10 @@
 
 This note gives a direct, order-free proof of Parts 0–1 of `proofs/q-3-0-1.md`
 ((T1)–(T4), Lemma 1, and Corollary 2) inside the rooted lattice tree $T_p$ of
-`proofs/infra-lattice-tree.md`. Rather than quoting Bruhat–Tits theory for maximal orders
-and quaternion algebras, everything works concretely with $2 \times 2$ matrices over
-$\mathbb{Z}_p$ acting on the cyclic-quotient sublattices $L(v) \subseteq \mathbb{Z}_p^2$.
+`proofs/infra-lattice-tree.md`. Working directly with $2 \times 2$ matrices over
+$\mathbb{Z}_p$ acting on the cyclic-quotient sublattices $L(v) \subseteq \mathbb{Z}_p^2$,
+we establish the dictionary without appealing to general Bruhat–Tits theory for maximal
+orders and quaternion algebras.
 
 > **Definition (optimal embedding).** A matrix $\tau \in M_2(\mathbb{Z}_p)$ is *optimally
 > embedded at* a vertex $v$ of $T_p$ if $\tau L(v) \subseteq L(v)$ and no $s \in \mathbb{Z}_p$
@@ -46,12 +47,11 @@ $e_1 e_2 + e_2 e_1 = 2x$, while $e_1 e_2 - e_2 e_1 = 4(\tau_1\tau_2 - \tau_2\tau
 $$16\det(\tau_1\tau_2 - \tau_2\tau_1) = \det(e_1 e_2 - e_2 e_1) = 4(d_1 d_2 - x^2),$$
 identifying $m = (d_1 d_2 - x^2)/4$ with the commutator determinant. Working with matrices
 over $\mathbb{Z}_p$ is harmless whenever $\tau_1, \tau_2 \in M_2(\mathbb{Q}_p)$ are integral
-over $\mathbb{Z}_p$ and $m \in \mathbb{Z}_p \setminus \{0\}$: one checks easily that
+over $\mathbb{Z}_p$ and $m \in \mathbb{Z}_p \setminus \{0\}$: one checks directly that
 $x \in \mathbb{Z}_p$ (and $x \equiv \operatorname{tr}\tau_1\operatorname{tr}\tau_2 \pmod 2$
 at $p = 2$), so $\mathbb{Z}_p[\tau_1, \tau_2]$ is an order in $M_2(\mathbb{Q}_p)$, hence
 contained in some maximal order $\operatorname{End}(L)$, and conjugating into a basis of
-$L$ puts both matrices in $M_2(\mathbb{Z}_p)$. (This reduction stays in prose; the
-formalization begins with integral matrices.)
+$L$ puts both matrices in $M_2(\mathbb{Z}_p)$.
 
 ## Proof
 
@@ -66,7 +66,7 @@ and $T_p$ is $(p+1)$-regular (`proofs/infra-lattice-tree.md`, (2)), so Theorem 3
 The central object is the *height* $h_\tau(v)$ introduced in Step 2, which measures the
 largest power of $p$ modulo which $\tau$ acts as a scalar on $L(v)$ after subtracting
 $\ell(v)$. Steps 1–4 compute how $h_\tau$ varies along edges and show that optimal
-embedding is precisely $h_\tau(v) = 0$; the potential lemma (`proofs/infra-tree-potential.md`)
+embedding holds if and only if $h_\tau(v) = 0$; the potential lemma (`proofs/infra-tree-potential.md`)
 then yields Theorem 2. Theorem 3 is established in Steps 5–6 and the section *Two lines*.
 
 Throughout, divisibility is in $\mathbb{Z}_p$, $\operatorname{adj}(g)$ denotes the
@@ -89,15 +89,15 @@ $(u_0, p\tilde b u_0 + p^n u_1)$, matching the congruences defining $L(v)$.
 carrying the transition matrix
 $$E_\xi = \begin{pmatrix} 1 & 0 \\ \tilde\xi & p \end{pmatrix} \ (\xi \in \mathbb{F}_p),
   \qquad E_\infty = \begin{pmatrix} p & 0 \\ 0 & 1 \end{pmatrix},$$
-and neighbour $\nu_P(v)$ defined by
+and neighbor $\nu_P(v)$ defined by
 $$\nu_\xi(\mathrm{fin}_n(a)) = \mathrm{fin}_{n+1}(\tilde a + p^n\tilde\xi), \qquad
   \nu_\xi(\mathrm{inf}_n(b)) = \mathrm{inf}_{n+1}(\tilde b + p^{n-1}\tilde\xi),$$
 $$\nu_\infty(v) = \pi(v) \ (v \neq r), \qquad \nu_\infty(r) = \mathrm{inf}_1(0).$$
 
 **(1.2)** *For every vertex $v$, $P \mapsto \nu_P(v)$ bijects the $p + 1$ directions onto
-the $p + 1$ neighbours of $v$.* Each $\nu_\xi(v)$ is a child of $v$ (distinct for
+the $p + 1$ neighbors of $v$.* Each $\nu_\xi(v)$ is a child of $v$ (distinct for
 distinct $\tilde\xi$), while $\nu_\infty(v)$ is $\pi(v)$ (or $\mathrm{inf}_1(0)$ at $r$);
-all $p + 1$ vertices are distinct and exhaust the neighbours (`proofs/infra-lattice-tree.md`, (2)).
+all $p + 1$ vertices are distinct and exhaust the neighbors (`proofs/infra-lattice-tree.md`, (2)).
 
 **(1.3) Transition.** *For every $v$ and $P$, there exist $e \in \{0, 1\}$ and a unimodular
 $U$ such that $g_v E_P = p^e g_{\nu_P(v)} U$ and $\ell(\nu_P(v)) + 2e = \ell(v) + 1$.*
@@ -112,7 +112,7 @@ $\square$
 
 **(1.4) Other bases.** *For any unimodular $k$, there exist a direction $P$ and a
 unimodular $k'$ with $k E_\infty = E_P k'$. Consequently, whenever $B = p^e g_v k$,
-$B E_\infty = p^{e'} g_u k''$ for a neighbour $u = \nu_P(v)$, some $e'$ with
+$B E_\infty = p^{e'} g_u k''$ for a neighbor $u = \nu_P(v)$, some $e'$ with
 $\ell(u) + 2e' = \ell(v) + 2e + 1$, and a unimodular $k''$.* For
 $k = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$, take $P = \infty$ and
 $k' = \begin{pmatrix} a & b/p \\ pc & d \end{pmatrix}$ when $p \mid b$, or choose
@@ -125,7 +125,7 @@ otherwise, then apply (1.3). $\square$
 **Forms.** Associate to $N \in M_2(\mathbb{Z}_p)$ the binary quadratic form
 $$q_N(x, y) = \det(z \mid Nz) = Ax^2 + Bxy + Cy^2, \qquad z = (x, y), \qquad
   (A, B, C) = (N_{10},\, N_{11} - N_{00},\, -N_{01}).$$
-Notice $q_N = 0$ precisely when $N$ is scalar, and $p^k \mid A, B, C$ precisely when
+We have $q_N = 0$ if and only if $N$ is scalar, and $p^k \mid A, B, C$ if and only if
 $N \in \mathbb{Z}_p + p^k M_2(\mathbb{Z}_p)$ (in which case we call $N$ *scalar modulo $p^k$*);
 the discriminant $B^2 - 4AC$ equals $\operatorname{disc} N = (\operatorname{tr} N)^2 - 4\det N$.
 
@@ -169,7 +169,7 @@ and $e_P = 1$ otherwise. Then $h_\tau(\nu_P(v)) = h_\tau(v) + e_P - 1$.*
 *Proof.* By (2.1), $\operatorname{adj}(E_P) N_v E_P$ has form
 $q_{N_v} \circ E_P = p^k(\mathrm{val}_P,\, p\,\mathrm{der}_P,\, p^2\,\mathrm{thd}_P)$.
 The largest $p$-power dividing $\mathrm{val}_P$, $p\,\mathrm{der}_P$, and $p^2\,\mathrm{thd}_P$
-is precisely $p^{e_P}$ (using primitivity of $(\mathrm{val}_P, \mathrm{der}_P, \mathrm{thd}_P)$
+is $p^{e_P}$ (using primitivity of $(\mathrm{val}_P, \mathrm{der}_P, \mathrm{thd}_P)$
 to rule out $p^3$). Thus $\operatorname{cont}(\operatorname{adj}(E_P) N_v E_P) = k + e_P$.
 Comparing with $\operatorname{adj}(E_P) N_v E_P = p^{2e}\operatorname{adj}(U) N_u U$
 from (1.3) ($u = \nu_P(v)$) yields
@@ -182,9 +182,9 @@ $D \neq 0$ and $\tau$ is non-scalar). We verify the three hypotheses of the pote
 lemma:
 
 - **(a)** $h_\tau(v) \le w$ for all $v$;
-- **(b)** if $h_\tau(v) < w$, exactly one neighbour has height $h_\tau(v) + 1$ and all
+- **(b)** if $h_\tau(v) < w$, exactly one neighbor has height $h_\tau(v) + 1$ and all
   others have height $h_\tau(v) - 1$;
-- **(c)** if $h_\tau(v) = w$, exactly $0, 1, 2$ neighbours have height $w$ (for
+- **(c)** if $h_\tau(v) = w$, exactly $0, 1, 2$ neighbors have height $w$ (for
   $t = \mathsf{V}, \mathsf{E}, \mathsf{L}$) and all others have height $w - 1$.
 
 Call a direction $P$ a *root* if $p \mid \mathrm{val}_P$, and a *double root* if also
@@ -222,14 +222,14 @@ With these in hand, let $h = h_\tau(v)$ so $p^{2h}\Delta = p^{2w} D$ by (2.3).
 (3.4), and (3.6) provide a unique root $P_0$, which is double and satisfies
 $p^2 \mid \mathrm{val}_{P_0}$.
 
-*Proof of (c).* When $h = w$, $\Delta = D$. By (3.6) and (3.2), no neighbour reaches
-height $w + 1$, so we just count roots. In type $\mathsf{V}$, a root would force
+*Proof of (c).* When $h = w$, $\Delta = D$. By (3.6) and (3.2), no neighbor reaches
+height $w + 1$, so it remains to count roots. In type $\mathsf{V}$, a root would force
 $D \equiv \mathrm{der}_P^2 \pmod p$ (square modulo odd $p$) or $D \equiv 1 \pmod 8$ ($p = 2$),
 leaving $0$ roots. In type $\mathsf{E}$, $p \mid D$ gives $1$ root by (3.5), (3.3), (3.4).
 In type $\mathsf{L}$, for odd $p$ ($\bar D = s^2 \neq 0$) either $p \nmid C$ and
 $(2\bar C\xi + \bar B)^2 = s^2$ gives two roots $(-\bar B \pm s)/(2\bar C)$, or $p \mid C$
 and $\{\infty, -\bar A/\bar B\}$ are the two roots; for $p = 2$ ($D \equiv 1 \pmod 8$),
-$B$ is odd and $4AC = B^2 - D \equiv 0 \pmod 8$, so among $C, A, A + B + C$ precisely two
+$B$ is odd and $4AC = B^2 - D \equiv 0 \pmod 8$, so among $C, A, A + B + C$ two
 are even, picking out two roots in $\{\infty, 0, 1\}$. $\square$
 
 #### Step 4. Optimal embedding is height zero
@@ -244,15 +244,15 @@ $\operatorname{adj}(g_v)$ is $(0, -p^{\ell(v)})$ or $(p^{\ell(v)}, 0)$.
 
 **(4.3)** *A non-scalar $\tau$ is optimally embedded at $v$ if and only if $h_\tau(v) = 0$.*
 
-*Proof.* Set $n = \ell(v)$, $g = g_v$, $N = N_v$, and $\det g = \varepsilon p^n$
-($\varepsilon = \pm 1$). By (4.1), $\tau L(v) \subseteq L(v)$ iff $p^n \mid N$, and
-$(\tau - s)L(v) \subseteq pL(v)$ iff $p^{n+1} \mid (N - s\varepsilon p^n)$. Meanwhile
+*Proof.* Set $n = \ell(v)$, $g = g_v$, $N = N_v$, and $\det g = \lambda p^n$
+($\lambda = \pm 1$). By (4.1), $\tau L(v) \subseteq L(v)$ iff $p^n \mid N$, and
+$(\tau - s)L(v) \subseteq pL(v)$ iff $p^{n+1} \mid (N - s\lambda p^n)$. Meanwhile
 $h_\tau(v) = 0$ means $N$ is scalar modulo $p^n$ and not modulo $p^{n+1}$. If $\tau$ is
 optimal at $v$, then $p^n \mid N$, making $N$ scalar modulo $p^n$; if it were scalar modulo
-$p^{n+1}$, setting $N_{00} = p^n c_0$ and $s = \varepsilon c_0$ would make
-$N - s\varepsilon p^n = N - N_{00}$ divisible by $p^{n+1}$, contradiction. Conversely, if
+$p^{n+1}$, setting $N_{00} = p^n c_0$ and $s = \lambda c_0$ would make
+$N - s\lambda p^n = N - N_{00}$ divisible by $p^{n+1}$, contradiction. Conversely, if
 $N$ is scalar modulo $p^n$ and not modulo $p^{n+1}$, (4.2) ensures $p^n \mid N_{00}, N_{01}$
-so $p^n \mid N$, while any $s$ with $p^{n+1} \mid (N - s\varepsilon p^n)$ would force $N$
+so $p^n \mid N$, while any $s$ with $p^{n+1} \mid (N - s\lambda p^n)$ would force $N$
 scalar modulo $p^{n+1}$. $\square$
 
 ### Theorem 2, conclusion, and Theorem 3
@@ -263,10 +263,11 @@ $h_\tau(v) = w - d(v, A_\tau)$, and (4.3) proves Theorem 2.
 
 For Theorem 3 (Steps 5–6 and *Two lines*), we express $\det(\tau_1\tau_2 - \tau_2\tau_1)$
 at any vertex $v$ through the resultant of the two primitive forms $Q_1, Q_2$ at $v$:
-$$v_p(m) = 2\bigl(h_1(v) + h_2(v)\bigr) + \varepsilon(v), \qquad \varepsilon(v) = v_p\bigl(R(Q_1, Q_2)\bigr) \ge 0.$$
-Since $h_i(v) = w_i - d(v, A_i)$, $\varepsilon(v)$ records both the distance/overlap data
-and the shared roots modulo $p$ of $Q_1$ and $Q_2$, which represent shared neighbours in
-$A_1 \cap A_2$. Comparing these at closest points or common vertices resolves every case.
+$$v_p(m) = 2\bigl(h_1(v) + h_2(v)\bigr) + v_p\bigl(R(Q_1, Q_2)\bigr), \qquad v_p\bigl(R(Q_1, Q_2)\bigr) \ge 0.$$
+Since $h_i(v) = w_i - d(v, A_i)$, the valuation $v_p(R(Q_1, Q_2))$ records both the
+distance/overlap data and the shared roots modulo $p$ of $Q_1$ and $Q_2$, which represent
+shared neighbors in $A_1 \cap A_2$. Comparing these at closest points or common vertices
+resolves every case.
 
 #### Step 5. The resultant of two forms
 
@@ -304,8 +305,8 @@ units.)
 **(5.6) The key identity.** *At any vertex $v$, let $k_i = \operatorname{cont}(N_{i, v})$
 and let $Q_i$ be the primitive form of $\tau_i$ at $v$. Then*
 $$m \cdot p^{4\ell(v)} = -\,p^{2(k_1 + k_2)}\,R(Q_1, Q_2).$$
-*When $m \neq 0$, $R(Q_1, Q_2) \neq 0$ and with $\varepsilon(v) := v_p(R(Q_1, Q_2))$,*
-$$v_p(m) = 2\bigl(h_{\tau_1}(v) + h_{\tau_2}(v)\bigr) + \varepsilon(v).$$
+*When $m \neq 0$, $R(Q_1, Q_2) \neq 0$ and*
+$$v_p(m) = 2\bigl(h_{\tau_1}(v) + h_{\tau_2}(v)\bigr) + v_p\bigl(R(Q_1, Q_2)\bigr).$$
 Applying (5.1) with $g = g_v$ ($\det g_v = \pm p^{\ell(v)}$) and (5.2) proves the identity;
 taking valuations with $h_{\tau_i}(v) = k_i - \ell(v)$ finishes (5.6).
 
@@ -313,28 +314,28 @@ taking valuations with $h_{\tau_i}(v) = k_i - \ell(v)$ finishes (5.6).
 
 Put $h_i = h_{\tau_i}$, $A_i = \{v : h_i(v) = w_i\}$, $\mu = v_p(m)$, and
 $n = \mu - 2(w_1 + w_2)$. By Theorem 2, $h_i(v) = w_i - d(v, A_i)$, so (5.6) reads
-$$\varepsilon(v) = n + 2\,d(v, A_1) + 2\,d(v, A_2). \tag{6.1}$$
+$$v_p\bigl(R(Q_1, Q_2)\bigr) = n + 2\,d(v, A_1) + 2\,d(v, A_2). \tag{6.1}$$
 Moreover, **(6.2)** for $v \in A_i$ with primitive form $Q_i$, $\operatorname{disc}(Q_i) = D_i$
 and $\nu_P(v) \in A_i$ iff $P$ is a root of $Q_i$ (Step 3(c)).
 
 **(6.3) Disjoint loci.** *If $A_1 \cap A_2 = \emptyset$, then $\mu$ is even,
 $\mu < 2(w_1 + w_2)$, and $\min_{a_i \in A_i} d(a_1, a_2) = w_1 + w_2 - \mu/2$.*
 Pick closest points $a_i \in A_i$ at distance $\beta = d(a_1, a_2) \ge 1$, and let
-$u = \nu_P(a_1)$ be the neighbour of $a_1$ towards $a_2$. Because $d(a_1, A_2) = \beta$
+$u = \nu_P(a_1)$ be the neighbor of $a_1$ toward $a_2$. Because $d(a_1, A_2) = \beta$
 and $d(u, A_2) = \beta - 1$, Theorem 2 gives $h_2(u) = h_2(a_1) + 1$, forcing $P$ to be a
 double root of $Q_2$ at $a_1$ by (2.5); meanwhile $u \notin A_1$ (as $d(u, a_2) < \beta$),
-so $P$ is not a root of $Q_1$ by (6.2). By (5.5)(ii), $\varepsilon(a_1) = 0$, so (6.1)
-at $a_1$ gives $0 = n + 2\beta$. $\square$
+so $P$ is not a root of $Q_1$ by (6.2). By (5.5)(ii), $p \nmid R(Q_1, Q_2)$, so
+$v_p(R(Q_1, Q_2)) = 0$ and (6.1) at $a_1$ gives $0 = n + 2\beta$. $\square$
 
 **(6.4) A common vertex.** *If $v \in A_1 \cap A_2$, then $n \ge 0$, and $n = 0$ forces
-$A_1 \cap A_2 = \{v\}$.* Formula (6.1) at $v$ gives $n = \varepsilon(v) \ge 0$; any
-second common vertex $v' \neq v$ puts its neighbour $\nu_P(v)$ from $v$ towards $v'$ in
-both loci by convexity, making $P$ a common root by (6.2) and forcing $n = \varepsilon(v) \ge 1$
-by (5.5)(i). $\square$
+$A_1 \cap A_2 = \{v\}$.* Formula (6.1) at $v$ gives $n = v_p(R(Q_1, Q_2)) \ge 0$; any
+second common vertex $v' \neq v$ puts its neighbor $\nu_P(v)$ from $v$ toward $v'$ in
+both loci by convexity, making $P$ a common root by (6.2) and forcing
+$n = v_p(R(Q_1, Q_2)) \ge 1$ by (5.5)(i). $\square$
 
 **(6.5) The case $n > 0$.** Let $v \in A_1 \cap A_2$ (existing by (6.3)), with primitive
 forms $Q_1, Q_2$ of discriminants $D_1, D_2$, so $p \mid R(Q_1, Q_2)$ since
-$\varepsilon(v) = n \ge 1$. If $t_1 = \mathsf{V}$, (5.5)(iv) implies $Q_2$ has no root,
+$v_p(R(Q_1, Q_2)) = n \ge 1$. If $t_1 = \mathsf{V}$, (5.5)(iv) implies $Q_2$ has no root,
 forcing $t_2 = \mathsf{V}$ and $A_1 = \{v\} = A_2$; thus $\mathsf{V}$ cannot pair with
 $\mathsf{E}$ or $\mathsf{L}$. If $t_1 = \mathsf{E}$, $Q_1$ has a double root $P_1$
 ((3.5), (3.3)), which is also a root of $Q_2$ by (5.5)(ii); hence $\nu_{P_1}(v) \in A_1 \cap A_2$
@@ -412,9 +413,8 @@ valid type at every prime). Theorem 3 then concludes. $\square$
 matrices across $p \in \{2, 3, 5, 7\}$, covering every type pair and position with zero
 mismatches.
 
-In addition, `QuadraticOrder/Extensions/LatticeTree/Examples.lean` formally proves five
-concrete instances via `ncard_setOf_isOptimalAt_*`, witnessing satisfiability for every
-type at both odd $p$ and $p = 2$ (writing $J_c = \begin{pmatrix} 0 & -c \\ 1 & 0 \end{pmatrix}$):
+Five concrete matrix instances witness satisfiability for every type at both odd $p$ and
+$p = 2$ (writing $J_c = \begin{pmatrix} 0 & -c \\ 1 & 0 \end{pmatrix}$):
 at $p = 3$, $(J_1, J_2)$ ($\mathsf{V}/\mathsf{L}$, $w = (0, 0)$, $m = -1$, count $1$),
 $(J_9, J_2)$ ($\mathsf{V}/\mathsf{L}$, $w = (1, 0)$, $m = -49$, count $1$), and
 $\bigl(\begin{smallmatrix} 0 & 0 \\ 0 & 1 \end{smallmatrix}, \begin{smallmatrix} 0 & 3 \\ 3 & 1 \end{smallmatrix}\bigr)$
@@ -430,6 +430,10 @@ All declarations below are proved under `singular_moduli/QuadraticOrder/Extensio
 (Step 3), `OptimalHeight.lean` (Step 4), `HeightLocus.lean` (Theorem 2), `Resultant.lean`
 (Step 5), `Position.lean` (Step 6), `Diagonal.lean` and `LineLine.lean` (*Two lines*),
 `Dictionary.lean` (Theorem 3), and `Invariants.lean` (*In terms of $(d_1, d_2, x)$*).
+The formalization begins with integral matrices in $M_2(\mathbb{Z}_p)$ (the reduction from
+integral elements of $M_2(\mathbb{Q}_p)$ stays in prose). The five concrete instances in
+the Evidence section are proved in `QuadraticOrder/Extensions/LatticeTree/Examples.lean`
+via `ncard_setOf_isOptimalAt_*`.
 `QuadraticOrder.treeDictionary` proves `QuadraticOrder.TreeDictionary`, and the clean
 statement to cite is `QuadraticOrder.ncard_setOf_isOptimalAt_eq_localFactor` (plus
 `QuadraticOrder.ncard_setOf_isOptimalAt_eq_localFactor_of_pairInvariant` for integers).

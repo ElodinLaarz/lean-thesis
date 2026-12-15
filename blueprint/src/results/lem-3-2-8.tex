@@ -1,4 +1,4 @@
-% lem-3-2-8: Equality criterion for principal local ideals (thesis Lemma 3.2.8).
+% lem-3-2-8: equality criterion for principal local ideals at a conductor prime.
 
 \begin{lemma}[Equality criterion for principal local ideals]
   \label{lem-3-2-8}
@@ -7,71 +7,32 @@
     QuadraticOrder.map_span_tau_sub_eq_iff}
   \leanok
   \uses{notation, lem-3-2-7, lem-3-2-4-index, lem-3-2-4-inj}
-  Let $d = Df^2 < 0$ be an imaginary quadratic discriminant with $D$
-  fundamental and $f$ the conductor, let
-  $\mathcal{O} = \mathcal{O}_d = \mathbb{Z}[\tau]$ with
-  $\tau = \tfrac{d+\sqrt d}{2}$, and let $g(x) = x^2 - dx + \tfrac{d^2-d}{4}$ be
-  the minimal polynomial of $\tau$, so that
-  $N(\tau - t) = (\tau - t)(\bar\tau - t) = g(t) > 0$ for every
-  $t \in \mathbb{Z}$. Let $p$ be a rational prime with $p \mid f$, let
-  $\mathfrak{P}$ be the unique prime of $\mathcal{O}$ containing $p$, and let
-  $\mathcal{O}_{\mathfrak{P}}$ be the localization of $\mathcal{O}$ at
-  $\mathfrak{P}$.
-
-  Then for all $\alpha, \beta \in \mathbb{Z}$ and all integers $r \geq 0$,
-  \[
+  Let $d = Df^2 < 0$ be an imaginary quadratic discriminant, fix a rational prime $p \mid f$, and let $\mathfrak{P}$ be the unique prime of $\mathcal{O} = \mathcal{O}_d$ containing $p$. For all integers $\alpha, \beta$ and every $r \ge 0$,
+  \begin{multline*}
     p^r(\tau - \alpha)\,\mathcal{O}_{\mathfrak{P}}
-      \;=\; p^r(\tau - \beta)\,\mathcal{O}_{\mathfrak{P}}
-    \quad\Longleftrightarrow\quad
+    = p^r(\tau - \beta)\,\mathcal{O}_{\mathfrak{P}} \\
+    \iff
     v_p\bigl(g(\alpha)\bigr) = v_p\bigl(g(\beta)\bigr)
     \ \text{ and }\
-    \alpha \equiv \beta \pmod{p^{\,v_p(g(\alpha))}} .
-  \]
+    \alpha \equiv \beta \pmod{p^{\,v_p(g(\alpha))}}.
+  \end{multline*}
 \end{lemma}
 
 \begin{proof}
   \uses{lem-3-2-7, lem-3-2-4-index, lem-3-2-4-inj}
-  Put $\nu := v_p(g(\alpha))$, $\mu := v_p(g(\beta))$, and define the two
-  canonical ideals
+  Put $\nu := v_p(g(\alpha))$ and $\mu := v_p(g(\beta))$, and define the canonical ideals
   \[
-    \mathfrak{a}_\alpha := \bigl(p^{r+\nu}, p^r(\tau - \alpha)\bigr), \qquad
-    \mathfrak{a}_\beta := \bigl(p^{r+\mu}, p^r(\tau - \beta)\bigr).
+    \mathfrak{a}_\alpha := \bigl(p^{r+\nu},\; p^r(\tau - \alpha)\bigr),
+    \qquad
+    \mathfrak{a}_\beta := \bigl(p^{r+\mu},\; p^r(\tau - \beta)\bigr).
   \]
-  In any localization, an ideal $L \subseteq \mathcal{O}_{\mathfrak{P}}$ is
-  recovered from its contraction $L \cap \mathcal{O}$ by extending back (any
-  $b/s \in L$ is $1/s$ times $b = s \cdot (b/s) \in L \cap \mathcal{O}$), so
-  two ideals of $\mathcal{O}_{\mathfrak{P}}$ agree if and only if their
-  contractions to $\mathcal{O}$ agree. By Lemma~\ref{lem-3-2-7}, the
-  contractions of $p^r(\tau - \alpha)\mathcal{O}_{\mathfrak{P}}$ and
-  $p^r(\tau - \beta)\mathcal{O}_{\mathfrak{P}}$ are $\mathfrak{a}_\alpha$ and
-  $\mathfrak{a}_\beta$, so the local equality is equivalent to
-  $\mathfrak{a}_\alpha = \mathfrak{a}_\beta$.
+  In any localization, an ideal $L \subseteq \mathcal{O}_{\mathfrak{P}}$ is recovered by extending its contraction $L \cap \mathcal{O}$ (every $b/s \in L$ equals $s^{-1}\cdot b$ with $b = s(b/s) \in L \cap \mathcal{O}$), so two ideals of $\mathcal{O}_{\mathfrak{P}}$ coincide if and only if their contractions to $\mathcal{O}$ coincide. By Lemma~\ref{lem-3-2-7}, the contractions of $p^r(\tau - \alpha)\mathcal{O}_{\mathfrak{P}}$ and $p^r(\tau - \beta)\mathcal{O}_{\mathfrak{P}}$ are $\mathfrak{a}_\alpha$ and $\mathfrak{a}_\beta$, reducing the local equality to $\mathfrak{a}_\alpha = \mathfrak{a}_\beta$.
 
-  With $k_\alpha = r + \nu$ and $m_\alpha = 2r + \nu$, the pair
-  $(k_\alpha, \alpha)$ is admissible for $m_\alpha$, so
-  $[\mathcal{O} : \mathfrak{a}_\alpha] = p^{2r+\nu}$ by
-  Lemma~\ref{lem-3-2-4-index}; likewise
-  $[\mathcal{O} : \mathfrak{a}_\beta] = p^{2r+\mu}$. If
-  $\mathfrak{a}_\alpha = \mathfrak{a}_\beta$, comparing indices forces
-  $\nu = \mu$, putting both ideals at the same $k$ and $m$; uniqueness of the
-  normal form (Proposition~\ref{lem-3-2-4-inj}) then gives
-  $\alpha \equiv \beta \pmod{p^{\nu}}$. Conversely, if $\nu = \mu$ and
-  $\alpha \equiv \beta \pmod{p^{\nu}}$, then $\mathfrak{a}_\alpha$ and
-  $\mathfrak{a}_\beta$ share the same $k$, $m$, and residue class modulo
-  $p^{2k-m} = p^\nu$, so Proposition~\ref{lem-3-2-4-inj} yields
-  $\mathfrak{a}_\alpha = \mathfrak{a}_\beta$.
+  The pair $(r + \nu, \alpha)$ is admissible for $m_\alpha := 2r + \nu$, so Lemma~\ref{lem-3-2-4-index} gives $[\mathcal{O} : \mathfrak{a}_\alpha] = p^{2r+\nu}$, and likewise $[\mathcal{O} : \mathfrak{a}_\beta] = p^{2r+\mu}$. If $\mathfrak{a}_\alpha = \mathfrak{a}_\beta$, comparing indices forces $\nu = \mu$, giving both ideals the same parameters $k = r + \nu$ and $m = 2r + \nu$; Proposition~\ref{lem-3-2-4-inj} then yields $\alpha \equiv \beta \pmod{p^\nu}$. Conversely, if $\nu = \mu$ and $\alpha \equiv \beta \pmod{p^\nu}$, then $\mathfrak{a}_\alpha$ and $\mathfrak{a}_\beta$ share the same $k$, $m$, and residue class modulo $p^{2k - m} = p^\nu$, so Proposition~\ref{lem-3-2-4-inj} gives $\mathfrak{a}_\alpha = \mathfrak{a}_\beta$.
 \end{proof}
 
-\begin{remark}[Hypothesis and comparison with the thesis]
+\begin{remark}[Necessity of non-splitting]
   \label{lem-3-2-8-remarks}
   \uses{lem-3-2-8}
-  The two-sentence proof in the thesis passes directly from the contractions of
-  Lemma~3.2.7 to the uniqueness clause of Lemma~3.2.4; spelling out that
-  local ideals are determined by their contractions and comparing indices
-  first ensures that both contractions share the same parameters $k$ and $m$.
-  As with Lemma~\ref{lem-3-2-7}, the hypothesis $p \mid f$ is necessary: for
-  $d = -4$, $p = 5$, and $\mathfrak{p} = (5, \tau)$ with $\tau = -2 + i$,
-  both $\tau - 1$ and $\tau - 2$ are units in $\mathcal{O}_{\mathfrak{p}}$,
-  yet $v_5(g(1)) = 1 \neq 0 = v_5(g(2))$. (In $\mathbb{Z}_{(p)}[\tau]$, the
-  same proof gives the criterion for every prime $p$.)
+  The hypothesis $p \mid f$ is necessary. For $d = -4$, $p = 5$, and $\mathfrak{p} = (5, \tau)$ with $\tau = -2 + i$, both $\tau - 1$ and $\tau - 2$ are units in $\mathcal{O}_{\mathfrak{p}}$, so $(\tau - 1)\mathcal{O}_{\mathfrak{p}} = (\tau - 2)\mathcal{O}_{\mathfrak{p}} = \mathcal{O}_{\mathfrak{p}}$, yet $v_5(g(1)) = 1 \neq 0 = v_5(g(2))$. In the larger localization $\mathbb{Z}_{(p)}[\tau]$, the same proof holds for every prime $p$.
 \end{remark}

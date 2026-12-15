@@ -2,13 +2,12 @@
 
 ## Statement
 
-This note proves the tree-counting theorem (`proofs/q-3-0-1.md`, Theorem B) in complete
-generality: for any $(p+1)$-regular tree and any pair of loci in the prescribed position,
-the vertex count equals the closed form `localFactor`, with no arithmetic assumptions on
-$p$.
+We prove the tree-counting theorem (`proofs/q-3-0-1.md`, Theorem B) for any
+$(p+1)$-regular tree and any pair of loci in the prescribed position, with no arithmetic
+assumptions on $p$.
 
 > **Setting.** Let $T$ be a tree on a vertex set $V$ whose every vertex has exactly $p + 1$
-> neighbours ($p \ge 0$ an integer). Notation follows `proofs/infra-tree.md`: $x \sim y$,
+> neighbors ($p \ge 0$ an integer). Notation follows `proofs/infra-tree.md`: $x \sim y$,
 > $d(x, y)$, $d(v, A)$, convex sets, gates, segments $[a, b]$, and
 > $\sigma_k(h) = 1$ for $h = 0$, $\sigma_k(h) = (p + 1 - k)\,p^{h-1}$ for $h \ge 1$.
 >
@@ -68,12 +67,12 @@ the arithmetic bridge from quadratic orders to loci in the lattice tree.
 ## Proof
 
 Statements (1)–(9) and fact (M) are cited from `proofs/infra-tree.md`. For a convex set
-$S$ and $c \in S$, write $\deg_S(c)$ for the number of neighbours of $c$ inside $S$.
+$S$ and $c \in S$, write $\deg_S(c)$ for the number of neighbors of $c$ inside $S$.
 
 ### Part 0: five complements on convex sets
 
 **(10) Intersection.** *The intersection of two convex sets $X, Y$ is convex.* For
-$c \neq t$ in $X \cap Y$, the neighbour of $c$ towards $t$ belongs to both $X$ and $Y$.
+$c \neq t$ in $X \cap Y$, the neighbor of $c$ toward $t$ belongs to both $X$ and $Y$.
 
 **(11) The gate in an intersection.** *Let $X, Y$ be convex with $x_0 \in X \cap Y$, and
 let $c \in X$. Then the gate $g$ of $c$ in $Y$ lies in $X \cap Y$, and
@@ -81,17 +80,17 @@ $d(c, Y) = d(c, X \cap Y)$.* Because $d(c, x_0) = d(c, g) + d(g, x_0)$, betweenn
 puts $g \in X$. Hence $g$ satisfies the gate equation of $c$ inside $X \cap Y$ as well, so
 both distances equal $d(c, g)$ by (3).
 
-**(12) Neighbours in a union.** *Let $X, Y$ be intersecting convex sets. Every neighbour
+**(12) Neighbors in a union.** *Let $X, Y$ be intersecting convex sets. Every neighbor
 of $c \in X \setminus Y$ belonging to $Y$ also belongs to $X$, so $\deg_{X \cup Y}(c) = \deg_X(c)$.
 For any vertex $c$ of finite degree, $\deg_{X \cup Y}(c) + \deg_{X \cap Y}(c) = \deg_X(c) + \deg_Y(c)$.*
 If $c' \in Y$ is adjacent to $c \in X \setminus Y$ and $g$ is the gate of $c$ in $Y$, then
 $1 = d(c, c') = d(c, g) + d(g, c')$ with $d(c, g) \ge 1$ forces $c' = g \in X$ by (11); the
-second identity is inclusion–exclusion on the neighbour set of $c$.
+second identity is inclusion–exclusion on the neighbor set of $c$.
 
 **(13) The bridge.** *Let $X_1, X_2$ be convex, with $a_i \in X_i$ minimizing distance at
 $D := d(a_1, a_2) \ge 1$ ($D \le d(b_1, b_2)$ for all $b_i \in X_i$). Then*
 $$d(b_1, b_2) = d(b_1, a_1) + D + d(a_2, b_2) \qquad (b_1 \in X_1,\ b_2 \in X_2).$$
-Let $u$ be the neighbour of $a_1$ towards $a_2$. Since $d(u, a_2) = D - 1 < D$, we have
+Let $u$ be the neighbor of $a_1$ toward $a_2$. Since $d(u, a_2) = D - 1 < D$, we have
 $u \notin X_1$, so the side lemma gives $d(b_1, u) = d(b_1, a_1) + 1$ for all $b_1 \in X_1$.
 Next, let $g$ be the gate of $a_1$ in $X_2$; from $D = d(a_1, g) + d(g, a_2)$ and
 $d(a_1, g) \ge D$ we get $g = a_2$, so $d(a_1, b_2) = D + d(a_2, b_2)$ for $b_2 \in X_2$.
@@ -99,12 +98,12 @@ Then $d(u, b_2) \le d(u, a_2) + d(a_2, b_2) = d(a_1, b_2) - 1$, forcing
 $d(b_2, a_1) = d(b_2, u) + 1$ by (M), and separation (2) across $a_1 \sim u$ yields
 $d(b_2, b_1) = d(b_2, u) + 1 + d(a_1, b_1) = d(b_2, a_1) + d(a_1, b_1)$.
 
-**(14) Neighbours in a segment.** *Vertices $c, x \in [a, b]$ are adjacent if and only if
+**(14) Neighbors in a segment.** *Vertices $c, x \in [a, b]$ are adjacent if and only if
 $d(a, x) = d(a, c) \pm 1$; hence $\deg_{[a, b]}(c) = [c \neq a] + [c \neq b]$ for
 $c \in [a, b]$.* Adjacent vertices have distances differing by $1$ by (M). Conversely, of
 two points in $[a, b]$, the closer one to $a$ lies between $a$ and the other (`infra-tree`,
-Remark 5), giving $d(c, x) = |d(a, c) - d(a, x)|$. Since $[a, b]$ contains a unique vertex
-at each distance $0, \dots, d(a, b)$ from $a$, $c$ has one neighbour in $[a, b]$ at distance
+Remark 4), giving $d(c, x) = |d(a, c) - d(a, x)|$. Since $[a, b]$ contains a unique vertex
+at each distance $0, \dots, d(a, b)$ from $a$, $c$ has one neighbor in $[a, b]$ at distance
 $d(a, c) - 1$ when $c \neq a$, and one at distance $d(a, c) + 1$ when $c \neq b$.
 
 ### Part 1: loci
@@ -112,21 +111,23 @@ $d(a, c) - 1$ when $c \neq a$, and one at distance $d(a, c) + 1$ when $c \neq b$
 Let $A$ be a locus of type $t$.
 
 **(L1) A line is a geodesic:** $d(\gamma(i), \gamma(j)) = |i - j|$. Induct on $k \ge 0$
-to prove $d(\gamma(i), \gamma(i + k)) = k$ for all $i$. The cases $k = 0, 1$ are immediate;
-assuming the identity for $k - 1$ and $k$ ($k \ge 1$), (M) gives
+to prove $d(\gamma(i), \gamma(i + k)) = k$ for all $i$. The cases $k = 0, 1$ follow from
+$\gamma(i) \sim \gamma(i + 1)$; assuming the identity for $k - 1$ and $k$ ($k \ge 1$), (M) gives
 $d(\gamma(i), \gamma(i + k + 1)) \in \{k + 1, k - 1\}$, and $k - 1$ would make
-$\gamma(i + k + 1)$ and $\gamma(i + k - 1)$ both equal to the neighbour of $\gamma(i + k)$
-towards $\gamma(i)$, contradicting injectivity and (1).
+$\gamma(i + k + 1)$ and $\gamma(i + k - 1)$ both equal to the neighbor of $\gamma(i + k)$
+toward $\gamma(i)$, contradicting injectivity and (1).
 
 **(L2) $A$ is nonempty and convex.** Singletons and edges are covered by (6); on a line,
-when $i \neq j$, the neighbour $\gamma(i \pm 1)$ stepping toward $j$ is closer to $\gamma(j)$
+when $i \neq j$, the neighbor $\gamma(i \pm 1)$ stepping toward $j$ is closer to $\gamma(j)$
 by (L1).
 
-**(L3) $\deg_A(c) = a(t)$ for every $c \in A$.** Clear for a vertex and an edge; on a line,
-(L1) gives $\gamma(j) \sim \gamma(i)$ precisely when $j = i \pm 1$.
+**(L3) $\deg_A(c) = a(t)$ for every $c \in A$.** A vertex has $0$ neighbors in itself and
+each endpoint of an edge has $1$; on a line, (L1) gives $\gamma(j) \sim \gamma(i)$ if and
+only if $j = i \pm 1$.
 
-**(L4) Any nonempty finite convex subset $I \subseteq A$ is a segment.** Clear for a
-vertex or an edge. On a line, let $i_0 \le i_1$ be the minimum and maximum indices in $I$;
+**(L4) Any nonempty finite convex subset $I \subseteq A$ is a segment.** Every nonempty
+subset of a vertex or an edge is a singleton or the edge itself, both of which are segments.
+On a line, let $i_0 \le i_1$ be the minimum and maximum indices in $I$;
 every $\gamma(j)$ with $i_0 \le j \le i_1$ lies between $\gamma(i_0)$ and $\gamma(i_1)$
 by (L1), hence in $I$ by (4), so $I = \gamma([i_0, i_1]) = [\gamma(i_0), \gamma(i_1)]$.
 
@@ -164,7 +165,7 @@ by (L3) and (14). Every interior vertex $c \in B \setminus \{a_1, a_2\}$ lies ou
 $A_1 \cup A_2$, so (12) and (14) give $\deg_S(c) = \deg_B(c) = 2$.
 
 *Contributing points.* Apply the counting formula (9). When $w_1 + D \le w_2$, write
-$k = w_2 - w_1 - D \ge 0$. A point $c \in A_1$ contributes precisely when
+$k = w_2 - w_1 - D \ge 0$. A point $c \in A_1$ contributes if and only if
 $d(c, a_1) = k$ (at height $w_1$), whereas no interior point of $B$ (which would need
 $2j = D + w_1 - w_2 \le 0$) and no point of $A_2$ contributes. Hence $a_1$ (degree
 $a_1 + 1$) contributes when $k = 0$, and $\pi_{t_1}(k)$ points of degree $a_1$ contribute
@@ -173,7 +174,7 @@ when $k \ge 1$ by (L5). Exchanging indices handles $w_2 + D \le w_1$.
 When $|w_1 - w_2| < D$, neither $A_1$ nor $A_2$ has contributing points, and a point on
 $B$ at distance $j$ from $a_1$ contributes if and only if $j \le w_1$, $D - j \le w_2$, and
 $w_1 - j = w_2 - D + j$, meaning $2j = w_1 + D - w_2$ and $D \le w_1 + w_2$. Such an
-interior point exists precisely when $D \le w_1 + w_2$ and $w_1 + w_2 - D$ is even,
+interior point exists if and only if $D \le w_1 + w_2$ and $w_1 + w_2 - D$ is even,
 giving degree $2$ and height $w_1 - j = \tfrac12(w_1 + w_2 - D)$. $\square$
 
 ### Part 3: proof of Theorem 2
@@ -187,7 +188,7 @@ If $w_1 < w_2$, the contributing points are those $c \in A_1$ at distance $w_2 -
 from $I$. They lie outside $A_2$, so $\deg_S(c) = a_1$ by (12) and (L3), sit at height
 $w_1$, and number $\pi^{(m)}_{t_1}(w_2 - w_1)$ by (L5); the case $w_2 < w_1$ is symmetric.
 
-If $w_1 = w_2 = w$, the contributing points are precisely $I$, each at height $w$ and with
+If $w_1 = w_2 = w$, the contributing points form $I$, each at height $w$ and with
 $\deg_S(c) = a_1 + a_2 - \deg_I(c)$ by (12) and (L3). By (L4), $I$ is a segment $[x, y]$
 of length $d(x, y) = m$; thus $\deg_I = 0$ when $m = 0$, while for $m \ge 1$, (14) gives
 $\deg_I = 1$ at the $2$ endpoints and $\deg_I = 2$ at the $m - 1$ interior vertices. $\square$
@@ -212,36 +213,32 @@ produces each row of table (III) in Theorem B. $\square$
 
 ## Remarks
 
-**Remark 1 (organisation).** Unlike `proofs/q-3-0-1.md`, Part 2, which separates cases (II)
-and (III), every position with $n \ge 0$ is unified here under Theorem 2, parameterized solely
+**Remark 1 (organization).** Unlike `proofs/q-3-0-1.md`, Part 2, which separates cases (II)
+and (III), every position with $n \ge 0$ is unified here under Theorem 2, parametrized solely
 by the edge length $m$ of $A_1 \cap A_2$ ($m = 0, 1, 1, n$).
 
 **Remark 2 (arbitrary degree $p + 1$).** Theorems 1–3 hold for all integers $p \ge 0$.
 In valid tree configurations, the truncated subtraction $p + 1 - k$ inside $\sigma_k$
-never sees $k > p + 1$, because $k$ counts neighbours of a vertex inside a subset; two
-crossing lines simply cannot occur unless $p \ge 3$.
-
-**Remark 3 (the position predicate in Lean).** For $n < 0$, the Lean predicate
-`InPosition` requires minimal-distance points $a_i \in A_i$ with
-$d(a_1, a_2) = w_1 + w_2 - \mu/2$, plus disjointness (which follows automatically). For
-$\mathsf{L}/\mathsf{L}$ with $n > 0$, the condition `(A₁ ∩ A₂).ncard = n + 1` implicitly
-excludes infinite intersections since `Set.ncard` returns `0` on infinite sets.
-
-**Remark 4 (verification against `localFactor`).** No defined position exhibits any
-discrepancy between `localFactor` and the tree count.
+never sees $k > p + 1$, because $k$ counts neighbors of a vertex inside a subset; two
+crossing lines cannot occur unless $p \ge 3$.
 
 ## Appendix: Lean correspondence
 
 Paths are relative to `singular_moduli/`. Declarations under `ForMathlib/` live in
-namespace `SimpleGraph`, and all others in `QuadraticOrder`.
+namespace `SimpleGraph`, and all others in `QuadraticOrder`. For $n < 0$, the Lean
+predicate `InPosition` requires minimal-distance points $a_i \in A_i$ with
+$d(a_1, a_2) = w_1 + w_2 - \mu/2$, together with disjointness (which follows from
+$d(a_1, a_2) \ge 1$). For $\mathsf{L}/\mathsf{L}$ with $n > 0$, the condition
+`(A₁ ∩ A₂).ncard = n + 1` excludes infinite intersections because `Set.ncard` returns `0`
+on infinite sets. Every defined position agrees with `localFactor` without discrepancy.
 
 | Statement | Lean declaration | File | Status |
 |---|---|---|---|
 | (10) intersection | `SimpleGraph.IsTree.isConvex_inter` | `ForMathlib/Combinatorics/SimpleGraph/Tree/Glue.lean` | proved |
 | (11) gate in an intersection | `SimpleGraph.IsTree.exists_gate_mem_inter`, `SimpleGraph.IsTree.distTo_eq_distTo_inter` | same | proved |
-| (12) neighbours in a union | `SimpleGraph.IsTree.mem_of_adj_of_notMem`, `SimpleGraph.IsTree.neighborSet_inter_union_of_notMem`, `SimpleGraph.ncard_neighborSet_inter_union` | same | proved |
+| (12) neighbors in a union | `SimpleGraph.IsTree.mem_of_adj_of_notMem`, `SimpleGraph.IsTree.neighborSet_inter_union_of_notMem`, `SimpleGraph.ncard_neighborSet_inter_union` | same | proved |
 | (13) the bridge | `SimpleGraph.IsTree.dist_eq_of_isConvex_of_forall_le` | same | proved |
-| (14) neighbours in a segment | `SimpleGraph.IsTree.adj_iff_of_mem_segment`, `SimpleGraph.IsTree.ncard_neighborSet_inter_segment`, `SimpleGraph.IsTree.exists_setOf_mem_segment_dist_eq`, `SimpleGraph.IsTree.segment_eq_pair` | same | proved |
+| (14) neighbors in a segment | `SimpleGraph.IsTree.adj_iff_of_mem_segment`, `SimpleGraph.IsTree.ncard_neighborSet_inter_segment`, `SimpleGraph.IsTree.exists_setOf_mem_segment_dist_eq`, `SimpleGraph.IsTree.segment_eq_pair` | same | proved |
 | loci, profile, position | `QuadraticOrder.IsLocus`, `QuadraticOrder.LocusType.profile`, `QuadraticOrder.InPosition` | `QuadraticOrder/Extensions/Tree/Locus.lean` | defined |
 | (L1) line is a geodesic | `QuadraticOrder.dist_line`, `QuadraticOrder.adj_line_iff` | same | proved |
 | (L2) nonempty, convex | `QuadraticOrder.IsLocus.nonempty`, `QuadraticOrder.IsLocus.isConvex`, `QuadraticOrder.isConvex_range_line` | same | proved |
