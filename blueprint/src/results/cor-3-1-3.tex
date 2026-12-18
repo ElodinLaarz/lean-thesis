@@ -1,75 +1,33 @@
-% cor-3-1-3: invertible ideals of norm p^m at a conductor prime p | f.
+% cor-3-1-3: invertible ideals of norm p^m at a conductor prime, torus factorization, and global assembly.
 
-We now isolate the invertible ideals among the ideals of norm $p^m$ counted in Theorem~\ref{thm-3-1-2}. By Theorem~\ref{lem-3-2-4}, every ideal of index $p^m$ has a unique normal form $\mathfrak{a}_{k,A} = (p^k, p^{m-k}(\tau - A))$ with $\lceil m/2 \rceil \le k \le m$ and $p^s \mid g(A)$, where $s = 2k - m$.
-
-To test invertibility, write $\mathfrak a_{k,A}=p^{m-k}(p^s,\tau-A)$. Multiplying the second factor by its conjugate gives
+We now isolate the invertible ideals among those counted in Theorem~\ref{thm-3-1-2}. By
+Theorem~\ref{lem-3-2-4}(2) and Theorem~\ref{infra-invertibility-criterion}(c), at a prime
+$p \mid d$ the invertible ideals of norm $p^m$ with $s = 2k - m \ge 1$ correspond to the roots
+$[A] \in \mathbb{Z}/p^s\mathbb{Z}$ of $g_d$ satisfying $v_p(g_d(A)) = s$. Define $E_0 := 1$
+(for the principal ideal $p^{m/2}\mathcal{O}_d$ when $m$ is even) and
 \[
-  (p^s, \tau - A)(p^s, \bar\tau - A) = p^s \cdot \bigl(p^s,\ \tau - A,\ \bar\tau - A,\ g(A)/p^s\bigr).
+  E_s := \#\bigl\{[A] \in \mathbb{Z}/p^s\mathbb{Z} : v_p(g_d(A)) = s\bigr\}
+  \qquad (p \mid d,\ s \ge 1).
 \]
-After removing $p^s$, the remaining ideal contains both $g(A)/p^s$ and $(\tau-A)+(\bar\tau-A)=d-2A$. If either is prime to $p$, it generates the unit ideal together with $p^s$. If both are divisible by $p$ and $s\ge 1$, multiplication by $(\tau-A)/p$ preserves $\mathfrak a_{k,A}$. This is impossible for an invertible ideal, since $(\tau-A)/p$ lies outside the order.
+For example, at $d = -48$, $p = 2$, and $m = 2$, the roots of $g_{-48}(x) = x^2 + 48x + 588$
+modulo $4$ are $0$ and $2$: $v_2(g_{-48}(0)) = v_2(588) = 2$ gives the invertible ideal
+$(4, \tau)$, whereas $v_2(g_{-48}(2)) = v_2(688) = 4$ gives the noninvertible ideal
+$(4, \tau - 2)$; adding $2\mathcal{O}_{-48}$ yields $r_{-48}(4) = 3$ and $R_{-48}(4) = 2$.
+Rather than testing roots individually, we count the roots modulo $p^s$ that fail to lift to
+roots modulo $p^{s+1}$.
 
-By Theorem~\ref{infra-invertibility-criterion}, for $s\ge 1$ we therefore count precisely the roots $[A]$ modulo $p^s$ for which $p\nmid 2A-d$ or $p^{s+1}\nmid g(A)$. Denote their number by $E_s$. Put $E_0=1$ for the principal ideal $p^{m/2}\mathcal O_d$ that occurs when $m$ is even.
-
-Does the test depend on the representative $A$? Replacing $A$ by $A+p^s t$ leaves $2A-d$ unchanged modulo $p$. If $p\mid 2A-d$, the change in $g(A)$ is $(2A-d)p^s t+p^{2s}t^2$, a multiple of $p^{s+1}$. Thus both parts of the test make sense on the classes where we use them.
-
-When $p\mid d$, every root satisfies $p\mid 2A-d$ by $(2A-d)^2=4g(A)+d$. Only the second test remains, so
-\[
-  E_s = \#\bigl\{[A] \in \mathbb{Z}/p^s\mathbb{Z} : v_p(g(A)) = s\bigr\} \qquad (p \mid d,\ s \ge 1).
-\]
-
-\begin{lemma}[Invertible summation formula]
-  \label{cor-3-1-3-summation}
+\begin{lemma}[Lifting lemma and invertible-root counts $E_s$]\label{cor-3-1-3-lift}
   \lean{QuadraticOrder.invertibleRootCount, QuadraticOrder.invertibleRootCount_zero,
     QuadraticOrder.invertibleRootCount_of_pos,
     QuadraticOrder.card_filter_val_eq_card_filter_range,
     QuadraticOrder.card_isInvertibleIdeal_canonicalIdeal,
     QuadraticOrder.invertibleIdealCount_prime_pow_eq_sum_invertibleRootCount,
-    QuadraticOrder.invertibleIdealCount_prime_pow_eq_sum_range}
-  \leanok
-  \uses{notation, lem-3-2-4, infra-invertibility-def, infra-invertibility-criterion}
-  For every rational prime $p$, every imaginary quadratic discriminant $d$, and every $m \ge 0$ with $\varepsilon := m \bmod 2$,
-  \[
-    R_d(p^m) = \sum_{k = \lceil m/2 \rceil}^{m} E_{2k - m} = \sum_{j = 0}^{\lfloor m/2 \rfloor} E_{\varepsilon + 2j}.
-  \]
-\end{lemma}
-
-\begin{proof}
-  \uses{lem-3-2-4, infra-invertibility-criterion}
-  By Theorem~\ref{lem-3-2-4}, ideals of index $p^m$ are indexed bijectively by integers $k$ with $\lceil m/2 \rceil \le k \le m$ and roots $[A] \in \mathbb{Z}/p^{2k - m}\mathbb{Z}$ of $g$. At $2k = m$, the unique ideal $p^k\mathcal{O}_d$ is invertible, contributing $1 = E_0$; at $2k > m$, Theorem~\ref{infra-invertibility-criterion} selects the $E_{2k - m}$ invertible ideals in that stratum. Substituting $k = \lceil m/2 \rceil + j$ reindexes $2k - m$ as $\varepsilon + 2j$.
-\end{proof}
-
-For example, take $d=-48$, $p=2$ and $m=2$. Here $g(x)=x^2+48x+588$. Modulo $4$ the roots are $0$ and $2$. Since $g(0)=588$ is divisible by $4$ but not by $8$, the ideal $(4,\tau)$ is invertible. Since $g(2)=688$ is divisible by $8$, the ideal $(4,\tau-2)$ is not. The third ideal, $2\mathcal O_d$, is principal. Thus $r_{-48}(4)=3$ and $R_{-48}(4)=2$.
-
-We can make this distinction without testing roots one by one. When $p\mid d$, each root modulo $p^s$ has either $p$ lifts that are roots modulo $p^{s+1}$ or none. The roots with no lift are exactly the ones counted by $E_s$.
-
-\begin{lemma}[The lifting lemma]
-  \label{cor-3-1-3-lift}
-  \lean{QuadraticOrder.rootCountMod_eq_card_filter_range,
+    QuadraticOrder.invertibleIdealCount_prime_pow_eq_sum_range,
+    QuadraticOrder.rootCountMod_eq_card_filter_range,
     QuadraticOrder.card_filter_range_mul_of_mod,
     QuadraticOrder.pow_succ_dvd_normEval_iff_mod,
-    QuadraticOrder.mul_invertibleRootCount_add_rootCountMod}
-  \leanok
-  \uses{cor-3-1-3-summation, prop-3-1-1-identities, prop-3-1-1-ramified}
-  Let $d$ be a discriminant, let $p$ be a prime dividing $d$, and let $s \ge 1$. Then
-  \[
-    E_s = \rho_d(p^s) - \frac{\rho_d(p^{s+1})}{p},
-    \qquad\text{equivalently}\qquad
-    p\,E_s + \rho_d(p^{s+1}) = p\,\rho_d(p^s).
-  \]
-\end{lemma}
-
-\begin{proof}
-  \uses{prop-3-1-1-identities, prop-3-1-1-ramified}
-  Let $[A] \in \mathbb{Z}/p^s\mathbb{Z}$ be a root of $g$ modulo $p^s$. Since $p \mid d$, the identity $(2A - d)^2 = 4g(A) + d$ forces $p \mid 2A - d$, so for every integer $t$ the expansion
-  \[
-    g(A + p^s t) = g(A) + (2A - d)\,p^s t + p^{2s} t^2
-  \]
-  satisfies $g(A + p^s t) \equiv g(A) \pmod{p^{s+1}}$ (as $s \ge 1$ gives $p^{s+1} \mid p^{2s}$). Partition the $\rho_d(p^s)$ roots modulo $p^s$ into the $E_s$ classes with $v_p(g(A)) = s$ and the $L_s$ classes with $p^{s+1} \mid g(A)$. Under lifting to $\mathbb{Z}/p^{s+1}\mathbb{Z}$, all $p$ lifts $A + p^s t$ ($0 \le t < p$) of $[A]$ are roots modulo $p^{s+1}$ when $p^{s+1} \mid g(A)$, and none is a root otherwise. Because every root modulo $p^{s+1}$ reduces to a root modulo $p^s$, we obtain $\rho_d(p^{s+1}) = p\,L_s = p\bigl(\rho_d(p^s) - E_s\bigr)$.
-\end{proof}
-
-\begin{lemma}[The numbers $E_s$ at a conductor prime]
-  \label{cor-3-1-3-levels}
-  \lean{QuadraticOrder.ConductorPrimeSetup.natCast_dvd,
+    QuadraticOrder.mul_invertibleRootCount_add_rootCountMod,
+    QuadraticOrder.ConductorPrimeSetup.natCast_dvd,
     QuadraticOrder.ConductorPrimeSetup.isDiscriminant,
     QuadraticOrder.mul_invertibleRootCount_add_rootCountMod_of_setup,
     QuadraticOrder.ExactRoots.below_even,
@@ -82,90 +40,152 @@ We can make this distinction without testing roots one by one. When $p\mid d$, e
     QuadraticOrder.ExactRoots.Split.at_threshold,
     QuadraticOrder.ExactRoots.Split.above}
   \leanok
-  \uses{cor-3-1-3-lift, thm-3-1-2-uniform, notation}
-  Let $d = Df^2 < 0$ with $D$ fundamental, let $p \mid f$ be prime with $w = v_p(f) \ge 1$, and let $s \ge 1$. Then $E_s$ is given by the following table:
-  \begin{center}
-  \begin{tabular}{llll}
-  $s$ & ramified & inert & split\\ \hline
-  $s = 2t < 2w$ ($t \ge 1$) & $p^t - p^{t-1}$ & $p^t - p^{t-1}$ & $p^t - p^{t-1}$\\
-  $s$ odd, $s < 2w$ & $0$ & $0$ & $0$\\
-  $s = 2w$ & $p^w - p^{w-1}$ & $p^w$ & $p^w - 2p^{w-1}$\\
-  $s = 2w + 1$ & $p^w$ & $0$ & $2(p^w - p^{w-1})$\\
-  $s \ge 2w + 2$ & $0$ & $0$ & $2(p^w - p^{w-1})$
-  \end{tabular}
-  \end{center}
+  \uses{lem-3-2-4, infra-invertibility-criterion, thm-3-1-2-uniform}
+  Let $d = Df^2 < 0$ with $D$ fundamental, let $p \mid f$ be prime with $w = v_p(f) \ge 1$, and
+  let $m \ge 0$ with $\varepsilon = m \bmod 2$.
+  \begin{enumerate}
+    \item $R_d(p^m) = \sum_{j=0}^{\lfloor m/2 \rfloor} E_{\varepsilon + 2j}$.
+    \item For every $s \ge 1$,
+      \[
+        E_s = \rho_d(p^s) - \frac{\rho_d(p^{s+1})}{p},
+      \]
+      giving the table:
+      \begin{center}
+      \small
+      \begin{tabular}{llll}
+      $s$ & ramified & inert & split\\ \hline
+      $s = 2t < 2w$ ($t \ge 1$) & $p^t - p^{t-1}$ & $p^t - p^{t-1}$ & $p^t - p^{t-1}$\\
+      $s$ odd, $s < 2w$ & $0$ & $0$ & $0$\\
+      $s = 2w$ & $p^w - p^{w-1}$ & $p^w$ & $p^w - 2p^{w-1}$\\
+      $s = 2w + 1$ & $p^w$ & $0$ & $2(p^w - p^{w-1})$\\
+      $s \ge 2w + 2$ & $0$ & $0$ & $2(p^w - p^{w-1})$
+      \end{tabular}
+      \end{center}
+  \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-  \uses{cor-3-1-3-lift, thm-3-1-2-uniform}
-  Since $p \mid f$ implies $p \mid d$, Lemma~\ref{cor-3-1-3-lift} gives $E_s = \rho_d(p^s) - \rho_d(p^{s+1})/p$. Each row follows from Corollary~\ref{thm-3-1-2-uniform}. For even $s = 2t < 2w$, we have $\rho_d(p^{2t}) = \rho_d(p^{2t+1}) = p^t$, giving $E_{2t} = p^t - p^{t-1}$, while for odd $s = 2t + 1 < 2w$, $\rho_d(p^s) = p^t$ and $\rho_d(p^{s+1}) = p^{t+1}$ yield $E_s = 0$. At $s = 2w$, $\rho_d(p^{2w}) = p^w$ while $\rho_d(p^{2w+1})$ is $p^w$, $0$, or $2p^w$; for $s = 2w + 1$ and $s \ge 2w + 2$, the pair $(\rho_d(p^s), \rho_d(p^{s+1}))$ is $(p^w, 0)$ or $(0, 0)$ in the ramified case, $(0, 0)$ in the inert case, and $(2p^w, 2p^w)$ in the split case.
+  \uses{lem-3-2-4, infra-invertibility-criterion, thm-3-1-2-uniform}
+  Part~(1) follows from Theorem~\ref{lem-3-2-4}(2) and
+  Theorem~\ref{infra-invertibility-criterion}(a),(c) under the substitution
+  $k = \lceil m/2 \rceil + j$. For~(2), let $[A] \in \mathbb{Z}/p^s\mathbb{Z}$ satisfy
+  $p^s \mid g_d(A)$ ($s \ge 1$). Since $p \mid d$, the identity $(2A - d)^2 = 4g_d(A) + d$
+  forces $p \mid 2A - d$, so for every integer $t$,
+  \[
+    g_d(A + p^s t) = g_d(A) + (2A - d)\,p^s t + p^{2s} t^2 \equiv g_d(A) \pmod{p^{s+1}}.
+  \]
+  Hence all $p$ lifts $A + p^s t$ ($0 \le t < p$) are roots modulo $p^{s+1}$ when
+  $p^{s+1} \mid g_d(A)$, and none is a root when $v_p(g_d(A)) = s$. Because every root modulo
+  $p^{s+1}$ reduces to a root modulo $p^s$, this yields
+  $\rho_d(p^{s+1}) = p\bigl(\rho_d(p^s) - E_s\bigr)$, i.e.,
+  $E_s = \rho_d(p^s) - \rho_d(p^{s+1})/p$. Substituting Proposition~\ref{thm-3-1-2-uniform}
+  into this identity produces each row of the table.
 \end{proof}
 
-\begin{proposition}[Invertible ideals of norm $p^m$ at a conductor prime]
-  \label{cor-3-1-3-uniform}
+\begin{theorem}[Invertible ideals of norm $p^m$ at a conductor prime]\label{cor-3-1-3-uniform}
   \lean{QuadraticOrder.sum_range_invertibleRootCount_two_mul,
     QuadraticOrder.invertibleIdealCount_prime_pow_of_lt_two_mul,
     QuadraticOrder.invertibleIdealCount_prime_pow_of_ramified,
     QuadraticOrder.invertibleIdealCount_prime_pow_of_inert,
     QuadraticOrder.invertibleIdealCount_prime_pow_of_split}
   \leanok
-  \uses{cor-3-1-3-summation, cor-3-1-3-levels, notation}
-  Let $d = Df^2 < 0$ with $D$ fundamental, let $p \mid f$ be prime, and put $w = v_p(f) \ge 1$.
+  \uses{cor-3-1-3-lift}
+  Let $d = Df^2 < 0$ with $D$ fundamental, let $p \mid f$ be prime with $w = v_p(f) \ge 1$, and
+  let $m \ge 0$.
   \begin{itemize}
     \item If $m < 2w$, then $R_d(p^m) = p^{m/2}$ for even $m$ and $0$ for odd $m$.
-    \item If $m \ge 2w$, then $R_d(p^m)$ is given by
+    \item If $m \ge 2w$, then
       \[
+        R_d(p^m) =
         \begin{cases}
-          p^w & \text{if } \chi_p(D) = 0 \text{ ($p$ ramified)},\\
-          p^w + p^{w-1} & \text{if } \chi_p(D) = -1 \text{ ($p$ inert), } m \text{ even},\\
-          0 & \text{if } \chi_p(D) = -1 \text{ ($p$ inert), } m \text{ odd},\\
-          (p^w - p^{w-1})(m + 1 - 2w) & \text{if } \chi_p(D) = 1 \text{ ($p$ split)}.
+          p^w & \chi_p(D) = 0 \text{ (ramified)},\\
+          p^w + p^{w-1} & \chi_p(D) = -1 \text{ (inert), } m \text{ even},\\
+          0 & \chi_p(D) = -1 \text{ (inert), } m \text{ odd},\\
+          (p^w - p^{w-1})(m + 1 - 2w) & \chi_p(D) = 1 \text{ (split)}.
         \end{cases}
       \]
   \end{itemize}
+\end{theorem}
+
+\begin{proof}
+  \uses{cor-3-1-3-lift}
+  For $0 \le h \le w - 1$, the first row of Lemma~\ref{cor-3-1-3-lift}(2) telescopes:
+  \[
+    \sum_{t=0}^{h} E_{2t} = 1 + \sum_{t=1}^{h}(p^t - p^{t-1}) = p^h.
+  \]
+  When $m < 2w$, Lemma~\ref{cor-3-1-3-lift}(1) yields $R_d(p^m) = p^{m/2}$ for even $m$ and $0$
+  for odd $m$ (all odd $E_s$ below $2w$ vanish).
+
+  Assume $m \ge 2w$. For $m = 2h$ ($h \ge w$), splitting the sum at $2w$ gives
+  $R_d(p^m) = p^{w-1} + E_{2w} + (h - w)\,c$, where $c$ is the constant value of $E_{2t}$ for
+  $t > w$; reading the three columns of Lemma~\ref{cor-3-1-3-lift}(2) gives $p^w$ (ramified),
+  $p^w + p^{w-1}$ (inert), and
+  $p^{w-1} + (p^w - 2p^{w-1}) + 2(h - w)(p^w - p^{w-1}) = (p^w - p^{w-1})(m + 1 - 2w)$ (split).
+  For $m = 2h + 1$ ($h \ge w$), all odd indices below $2w$ vanish, leaving
+  $R_d(p^m) = E_{2w+1} + (h - w)\,c'$, which yields $p^w$ (ramified), $0$ (inert), and
+  $2(p^w - p^{w-1})(h - w + 1) = (p^w - p^{w-1})(m + 1 - 2w)$ (split).
+\end{proof}
+
+Comparing Theorem~\ref{cor-3-1-3-uniform} with Proposition~\ref{prop-3-1-1} reveals a single
+factor connecting invertible ideals of $\mathcal{O}_d$ above $p^{2w}$ to ideals of the maximal
+order $\mathcal{O}_K$: the group of points of the quotient torus
+$T := R_{\mathcal{O}_K/\mathbb{Z}}\mathbb{G}_m / \mathbb{G}_m$ over $\mathbb{Z}/p^w\mathbb{Z}$.
+
+\begin{proposition}[Torus factorization of invertible ideal counts]\label{q-3-0-1-torus}
+  \lean{QuadraticOrder.torusCard, QuadraticOrder.torusCard_of_ramified,
+    QuadraticOrder.torusCard_of_inert, QuadraticOrder.torusCard_of_split,
+    QuadraticOrder.torusCard_cast,
+    QuadraticOrder.invertibleIdealCount_prime_pow_eq_torusCard_mul}
+  \leanok
+  \uses{cor-3-1-3-uniform, prop-3-1-1}
+  Let $d = Df^2 < 0$ with $D$ fundamental, let $p \mid f$ be prime with $w = v_p(f) \ge 1$, and
+  set $\#T(\mathbb{Z}/p^w\mathbb{Z}) := p^{w-1}\bigl(p - \chi_p(D)\bigr)$ (counting the points
+  of $\mathbb{P}^1$, $\mathbb{G}_a$, or $\mathbb{G}_m$ over $\mathbb{Z}/p^w\mathbb{Z}$ according
+  as $p$ is inert, ramified, or split in $\mathcal{O}_K$). Then for every $m \ge 2w$,
+  \[
+    R_d(p^m) = \#T(\mathbb{Z}/p^w\mathbb{Z}) \cdot r_D\bigl(p^{m - 2w}\bigr).
+  \]
 \end{proposition}
 
 \begin{proof}
-  \uses{cor-3-1-3-summation, cor-3-1-3-levels}
-  For $0 \le h \le w - 1$, the first row of Lemma~\ref{cor-3-1-3-levels} telescopes:
-  \begin{equation}\label{eq:Es-telescope}
-    \sum_{t=0}^{h} E_{2t} = 1 + \sum_{t=1}^{h}(p^t - p^{t-1}) = p^h.
-  \end{equation}
-  When $m < 2w$, Lemma~\ref{cor-3-1-3-summation} gives $R_d(p^m) = p^{m/2}$ by~\eqref{eq:Es-telescope} if $m$ is even, and $0$ if $m$ is odd since every odd $E_{\varepsilon + 2j}$ below $2w$ vanishes.
+  \uses{cor-3-1-3-uniform, prop-3-1-1}
+  Comparing Theorem~\ref{cor-3-1-3-uniform} for $m \ge 2w$ against Proposition~\ref{prop-3-1-1}
+  at exponent $m - 2w$ verifies the identity directly across $\chi_p(D) \in \{0, -1, 1\}$.
 
-  Suppose now that $m \ge 2w$. When $m = 2h$ with $h \ge w$, splitting at $2w$ and applying~\eqref{eq:Es-telescope} at $h = w - 1$ gives
-  \[
-    R_d(p^m) = p^{w-1} + E_{2w} + (h - w)\,c,
-  \]
-  where $c$ is the constant value of $E_{2t}$ for $t \ge w + 1$. Reading the three columns of Lemma~\ref{cor-3-1-3-levels} gives $p^{w-1} + (p^w - p^{w-1}) = p^w$ in the ramified case ($c = 0$), $p^{w-1} + p^w$ in the inert case ($c = 0$), and $p^{w-1} + (p^w - 2p^{w-1}) + 2(h - w)(p^w - p^{w-1}) = (p^w - p^{w-1})(m + 1 - 2w)$ in the split case.
-
-  When $m = 2h + 1$ with $h \ge w$, all odd indices below $2w$ vanish, leaving $R_d(p^m) = E_{2w+1} + (h - w)\,c'$, where $c'$ is the constant value of $E_{2j+1}$ for $j \ge w + 1$. Substituting the table yields $p^w$ in the ramified case, $0$ in the inert case, and $2(p^w - p^{w-1}) + 2(h - w)(p^w - p^{w-1}) = (p^w - p^{w-1})(m + 1 - 2w)$ in the split case.
+  Conceptually, passing to the $p$-adic completion $\mathcal{O}_p = \mathbb{Z}_p +
+  p^w\mathcal{O}_{K,p}$ (which is local, so every invertible ideal is principal), any generator
+  $\beta = s + p^w t$ ($s \in \mathbb{Z}_p$, $t \in \mathcal{O}_{K,p}$) of norm valuation
+  $m \ge 2w$ satisfies $v_p(s) \ge w$, hence $\beta = p^w \beta_K$ with $\beta_K \in
+  \mathcal{O}_{K,p}$ of norm valuation $m - 2w$. The map $\mathfrak{b} \mapsto
+  p^{-w}\mathfrak{b}\mathcal{O}_{K,p} = \beta_K\mathcal{O}_{K,p}$ therefore surjects onto ideals
+  of $\mathcal{O}_{K,p}$ of norm $p^{m-2w}$, with fibers that are torsors under
+  $\mathcal{O}_{K,p}^\times / \mathcal{O}_p^\times \cong (\mathcal{O}_K/p^w\mathcal{O}_K)^\times
+  / (\mathbb{Z}/p^w\mathbb{Z})^\times = T(\mathbb{Z}/p^w\mathbb{Z})$. Removing the
+  $1 + \chi_p(D)$ directions in $\mathbb{P}^1(\mathbb{F}_p)$ where the norm vanishes leaves
+  $p - \chi_p(D)$ directions, each with $p^{w-1}$ lifts to $\mathbb{P}^1(\mathbb{Z}/p^w\mathbb{Z})$,
+  giving $\#T(\mathbb{Z}/p^w\mathbb{Z}) = p^{w-1}(p - \chi_p(D))$.
 \end{proof}
 
-\begin{corollary}[Invertible ideals of norm $p^m$ relative to $v = v_p(d/4)$]\label{cor-3-1-3}
-  \lean{QuadraticOrder.invertibleIdealCount_prime_pow_trivial,
-    QuadraticOrder.invertibleIdealCount_prime_pow_ramified,
-    QuadraticOrder.invertibleIdealCount_prime_pow_inert,
-    QuadraticOrder.invertibleIdealCount_prime_pow_split,
-    QuadraticOrder.valD4_le_two_mul_add_one,
-    QuadraticOrder.kroneckerAtPrime_eq_zero_of_two_mul_lt_valD4}
-  \leanok
-  \uses{notation, cor-3-1-3-uniform, thm-3-1-2-unit-part, infra-invertibility-def}
-  Under the hypotheses of Proposition~\ref{cor-3-1-3-uniform}, set $v := v_p(d/4)$.
-  \begin{itemize}
-    \item If $m < v$, or if $m = v = 2w - 2$, then $R_d(p^m) = p^{m/2}$ for even $m$ and $0$ for odd $m$.
-    \item If $v < m$, or if $m = v \ge 2w$, then $R_d(p^m)$ is given by the $m \ge 2w$ display of Proposition~\ref{cor-3-1-3-uniform}.
-  \end{itemize}
+\begin{corollary}[Ideal counts for arbitrary norm]\label{infra-glue}
+  \uses{infra-index-count, infra-invertibility-arith, infra-glue-coprime, thm-3-1-2,
+    cor-3-1-3-uniform}
+  Let $d = Df^2 < 0$ be an imaginary quadratic discriminant with $D$ fundamental. For every
+  integer $n \ge 1$,
+  \[
+    r_d(n) = \prod_{p \mid n} r_d\bigl(p^{v_p(n)}\bigr),
+    \qquad
+    R_d(n) = \prod_{p \mid n} R_d\bigl(p^{v_p(n)}\bigr),
+  \]
+  where for $p \nmid f$ we have $r_d(p^m) = R_d(p^m) = r_D(p^m)$ (Proposition~\ref{prop-3-1-1}
+  and Theorem~\ref{infra-glue-coprime}), and for $p \mid f$ the local factors are given by
+  Theorems~\ref{thm-3-1-2} and~\ref{cor-3-1-3-uniform}.
 \end{corollary}
 
 \begin{proof}
-  \uses{cor-3-1-3-uniform, thm-3-1-2-unit-part}
-Lemma~\ref{thm-3-1-2-unit-part} gives $v-2w\in\{0,1,-2\}$. For $v=2w$ there is nothing to change. For $v=2w+1$ the prime ramifies. The only exponent that changes sides is $m=2w$, where both formulas give $p^w$.
-
-Suppose $v=2w-2$, so $p=2$ and $D$ is odd. At $m=2w-1$ both formulas give zero. At $m=v=2w-2$ the first formula gives $2^{w-1}$. The inert formula would give $3\cdot 2^{w-1}$ and the split formula would give $-2^{w-1}$. Thus the equality $m=v$ belongs in the first case here, including $w=1$ and $m=0$.
+  \uses{infra-index-count, infra-invertibility-arith, infra-glue-coprime, thm-3-1-2,
+    cor-3-1-3-uniform}
+  Combine Theorem~\ref{infra-index-count} and Proposition~\ref{infra-invertibility-arith}(d)
+  with the local prime-power formulas of Proposition~\ref{prop-3-1-1},
+  Theorem~\ref{infra-glue-coprime}, Theorem~\ref{thm-3-1-2}, and
+  Theorem~\ref{cor-3-1-3-uniform}.
 \end{proof}
-
-\begin{remark}[Relation to local principality]\label{cor-3-1-3-local-route}
-  \uses{cor-3-1-3, lem-3-2-7, lem-3-2-8, infra-invertibility-local-at-p}
-  For $p \mid f$ and $s = 2k - m \ge 1$, the invertibility criterion $v_p(g(A)) = s$ can also be obtained via localization at the unique prime $\mathfrak{P}$ over $p$: $\mathfrak{a}_{k,A}$ is invertible if and only if its localization is principal (Corollary~\ref{infra-invertibility-local-at-p}), Lemma~\ref{lem-3-2-7} identifies the contraction of $p^{m-k}(\tau - \alpha)\mathcal{O}_{\mathfrak{P}}$ as having parameters $k' = m - k + \nu$ and $m' = 2(m - k) + \nu$ with $\nu = v_p(g(\alpha))$, and uniqueness together with Lemma~\ref{lem-3-2-8} forces $\nu = s$ and $\alpha \equiv A \pmod{p^s}$.
-\end{remark}

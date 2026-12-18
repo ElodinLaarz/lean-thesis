@@ -1,17 +1,12 @@
-% thm-global-count: local discriminant data, supersingular indices, and the global valuation assembly.
+% thm-global-count: local counts, supersingular indices, Gross-Keating invariants, and global assembly.
 
-The local count uses a conductor exponent and a splitting type at each prime. Both can be read from the discriminant $d$. The only subtlety is that removing the largest square power of $p$ need not leave a discriminant. For example, dividing $-12$ by $4$ leaves $-3$, but dividing $-4$ by $4$ leaves $-1$, which is $3$ modulo $4$. The congruence in the definition of $w_p(d)$ distinguishes these cases.
+We now assemble Theorem~\ref{q-3-0-1-ell} from the components established in
+Sections~\ref{sec:tree-counting}--\ref{sec:local-existence}, using the local data
+$(w_p(d), d^{(p)}, t_p(d))$, the set $\tilde X$, and the quantities
+$\tilde d_i, s_i, \delta_i, \tilde m, m, N_p(m), I_\ell, H, V_\ell, \widehat V_\ell$ of
+Definitions~\ref{q-3-0-1-closed-def}--\ref{q-3-0-1-formula-def}.
 
-We then use the local counts to derive the valuation formula of Theorem~\ref{q-3-0-1-ell} under four geometric hypotheses. We will keep track of which primes occur in the product and show why one Hilbert symbol condition suffices to select the terms of the sum.
-
-For a nonzero integer $d \equiv 0$ or $1 \pmod 4$ and a prime $p$, put as in Definition~\ref{q-3-0-1-formula-def}:
-\begin{align*}
-  w_p(d) &:= \max\{k \ge 0 : p^{2k} \mid d,\ d/p^{2k} \equiv 0 \text{ or } 1 \pmod 4\}, \\
-  d^{(p)} &:= d/p^{2 w_p(d)},
-\end{align*}
-and let $t_p(d)$ be $\mathsf{V}$, $\mathsf{E}$, or $\mathsf{L}$ according as $\chi_p(d^{(p)}) = -1, 0, 1$.
-
-\begin{proposition}[Local data of a discriminant]\label{thm-global-count-local}
+\begin{proposition}[Local discriminant data and optimal vertex count]\label{thm-global-count-count}
   \lean{QuadraticOrder.conductorExpAux_le, QuadraticOrder.conductorExpAux_spec,
     QuadraticOrder.not_of_conductorExpAux_lt, QuadraticOrder.maximalDisc_emod_four,
     QuadraticOrder.two_mul_conductorExp_le, QuadraticOrder.pow_conductorExp_dvd,
@@ -21,116 +16,63 @@ and let $t_p(d)$ be $\mathsf{V}$, $\mathsf{E}$, or $\mathsf{L}$ according as $\c
     QuadraticOrder.exists_isFundamentalAtInt_maximalDisc,
     QuadraticOrder.isFundamentalAtInt_maximalDisc, QuadraticOrder.mul_sq_emod_four,
     QuadraticOrder.exists_eq_pow_mul_of_ne_zero, QuadraticOrder.primeVal_natAbs_pow_mul,
-    QuadraticOrder.pow_mul_ediv_pow, QuadraticOrder.conductorExp_eq_padicValNat}
-  \leanok
-  \uses{q-3-0-1-formula-def, thm-tree-dictionary-invariants, notation}
-  Let $d \neq 0$ satisfy $d \equiv 0$ or $1 \pmod 4$, let $p$ be prime, and write $w = w_p(d)$ and $\tilde d = d^{(p)}$. Then:
-  \begin{enumerate}
-    \item $d = p^{2w}\tilde d$ and $\tilde d \equiv 0$ or $1 \pmod 4$;
-    \item $\tilde d$ has type $t_p(d)$ at $p$ (Corollary~\ref{thm-tree-dictionary-invariants});
-    \item if $d = Df^2$ with $D$ fundamental and $f \neq 0$, then $w = v_p(f)$.
-  \end{enumerate}
-\end{proposition}
-
-\begin{proof}
-  \leanok
-  Part~(1) is the definition of $w$, whose maximality implies that if $\tilde d = p^2 e$ then $e \not\equiv 0, 1 \pmod 4$. For~(2), if $p$ is odd, either $p \nmid \tilde d$ (giving $\chi_p(\tilde d) = \pm 1$) or $p \mid \tilde d$ and $p^2 \nmid \tilde d$ (since $\tilde d = p^2 e$ would give $e \equiv \tilde d \equiv 0$ or $1 \pmod 4$); if $p = 2$, odd $\tilde d \equiv 1 \pmod 4$ lies in $\{1, 5\} \pmod 8$, while even $\tilde d = 4e$ forces $e \equiv 2$ or $3 \pmod 4$, i.e., $\tilde d \equiv 8$ or $12 \pmod{16}$, so $\chi_p(\tilde d)$ determines the type. For~(3), writing $f = p^a g$ ($p \nmid g$) and $E = Dg^2$ gives $d = p^{2a} E$ with $E \equiv 0$ or $1 \pmod 4$, so $a \le w$. Strict inequality $a < w$ forces $p^2 \mid E = p^{2(w-a)}\tilde d$, which is impossible for odd $p$ (since $D$ is fundamental and $p \nmid g$), while for $p = 2$ it forces $E/4 = 4^{w-a-1}\tilde d \equiv 0$ or $1 \pmod 4$, contradicting $E/4 = (D/4)g^2 \equiv 2$ or $3 \pmod 4$.
-\end{proof}
-
-\begin{proposition}[The local factor at $\mu = 0$]\label{thm-global-count-zero}
-  \lean{QuadraticOrder.sphere_zero, QuadraticOrder.sideCount_zero,
-    QuadraticOrder.localFactor_zero}
-  \leanok
-  \uses{q-3-0-1-closed-def}
-  For the closed form $N_p = N^{\mathrm{cl}}_p$ of Definition~\ref{q-3-0-1-closed-def},
-  \[
-    N_p(t_1, w_1;\, t_2, w_2;\, 0) = 1
-  \]
-  for all types $t_1, t_2$ and $w_1, w_2 \ge 0$, except when $p = 2$, $t_1 = t_2 = \mathsf{L}$, and $w_1 = w_2 = 0$, where the value is $0$.
-\end{proposition}
-
-\begin{proof}
-  \leanok
-  Evaluate Definition~\ref{q-3-0-1-closed-def} at $\mu = 0$: if $w_1 + w_2 > 0$, branch~(I) at $\xi = 0$ yields $B = \sigma_k(0) = 1$ and $S_1 = S_2 = 0$; if $w_1 = w_2 = 0$, branch~(II) yields $\sigma_{a_1 + a_2}(0) = 1$ outside the $p = 2$, $\mathsf{L}/\mathsf{L}$ exclusion.
-\end{proof}
-
-\begin{theorem}[Common optimal vertices for two discriminants]\label{thm-global-count-count}
-  \lean{QuadraticOrder.four_dvd_mul_sub_sq, QuadraticOrder.four_mul_mInvariant,
+    QuadraticOrder.pow_mul_ediv_pow, QuadraticOrder.conductorExp_eq_padicValNat,
+    QuadraticOrder.sphere_zero, QuadraticOrder.sideCount_zero,
+    QuadraticOrder.localFactor_zero,
+    QuadraticOrder.four_dvd_mul_sub_sq, QuadraticOrder.four_mul_mInvariant,
     QuadraticOrder.mInvariant_ne_zero, QuadraticOrder.ne_zero_of_mem_admissibleX,
     QuadraticOrder.HasInvariants.ncard_setOf_isOptimalAt_of_mem_admissibleX,
     QuadraticOrder.HasInvariants.ncard_setOf_isOptimalAt_eq_localFactorAt,
     QuadraticOrder.localFactor_eq_one_of_not_dvd,
-    QuadraticOrder.HasInvariants.ncard_setOf_isOptimalAt_eq_one}
+    QuadraticOrder.HasInvariants.ncard_setOf_isOptimalAt_eq_one,
+    QuadraticOrder.localCount, QuadraticOrder.localCount_eq_localFactorAt,
+    QuadraticOrder.LocalPair.optimalCount_eq_localCount,
+    QuadraticOrder.nonempty_localPair_iff,
+    QuadraticOrder.exists_hasInvariants_iff_of_mem_admissibleX,
+    QuadraticOrder.HasInvariants.hilbertSym_eq_one,
+    QuadraticOrder.HasInvariants.ncard_setOf_isOptimalAt_eq_localFactorAt_of_mem_admissibleX,
+    QuadraticOrder.LocalPair.optimalCount_eq_localFactorAt_of_mem_admissibleX,
+    QuadraticOrder.localFactorAt_eq_zero_of_isEmpty}
   \leanok
-  \uses{thm-global-count-local, thm-global-count-zero, thm-tree-dictionary-invariants,
-    q-3-0-1-formula-def}
-  Let $d_1, d_2$ be integers congruent to $0$ or $1 \pmod 4$, and let $x \in \mathbb{Z}$ satisfy $x^2 < d_1 d_2$ and $x \equiv d_1 d_2 \pmod 2$, so that $m := (d_1 d_2 - x^2)/4$ is a positive integer. For any prime $p$ and any pair $\tau_1, \tau_2 \in M_2(\mathbb{Z}_p)$ with $\operatorname{disc}\tau_i = d_i$ and $x(\tau_1, \tau_2) = x$, the number of common optimal vertices in $T_p$ equals
-  \[
-    N_p\bigl(t_p(d_1), w_p(d_1);\, t_p(d_2), w_p(d_2);\, v_p(m)\bigr).
-  \]
-  When $p \nmid m$ this count equals $1$; when $(d_1, -m)_p = 1$ it agrees with $N_p(m)$ of Definition~\ref{q-3-0-1-formula-def}.
-\end{theorem}
-
-\begin{proof}
-  \leanok
-  Comparing $d_1 d_2$ and $x^2$ modulo $4$ shows $4 \mid d_1 d_2 - x^2$, and $d_1 d_2 > x^2 \ge 0$ ensures $d_1, d_2 \neq 0$. Proposition~\ref{thm-global-count-local} and Corollary~\ref{thm-tree-dictionary-invariants} yield the vertex count. When $p \nmid m$, Proposition~\ref{thm-global-count-zero} gives $1$, since the exception ($p = 2$, $t_1 = t_2 = \mathsf{L}$, $w_1 = w_2 = 0$) would force $d_1 \equiv d_2 \equiv 1 \pmod 8$, $x^2 \equiv 1 \pmod 8$, and hence $2 \mid m$.
-\end{proof}
-
-\begin{proposition}[Properties of the explicit Hilbert symbol]\label{thm-global-count-hilbert}
-  \lean{QuadraticOrder.sq_sub_one_ediv_eight_emod_two,
-    QuadraticOrder.legendreEuler_eq_one_or_neg_one, QuadraticOrder.legendreEuler_mul_sq,
-    QuadraticOrder.hilbertSym_comm, QuadraticOrder.hilbertSym_eq_one_or_neg_one,
-    QuadraticOrder.hilbertSym_mul_sq_left, QuadraticOrder.hilbertSym_mul_sq_right,
-    QuadraticOrder.hilbertSym_eq_one_of_not_dvd}
-  \leanok
-  \uses{q-3-0-1-formula-def}
-  For the explicit formula $(a, b)_p$ of Definition~\ref{q-3-0-1-formula-def} and nonzero integers $a, b, c$:
+  \uses{q-3-0-1-formula-def, thm-tree-dictionary-final, thm-local-pair}
+  Let $d_1, d_2 \equiv 0$ or $1 \pmod 4$, let $x \in \mathbb{Z}$ satisfy $x^2 < d_1 d_2$ and
+  $x \equiv d_1 d_2 \pmod 2$, and put $m := (d_1 d_2 - x^2)/4 \in \mathbb{Z}_{\ge 1}$. For
+  every prime $p$:
   \begin{enumerate}
-    \item $(a, b)_p \in \{1, -1\}$ and $(a, b)_p = (b, a)_p$;
-    \item $(ac^2, b)_p = (a, b)_p$ and $(a, bc^2)_p = (a, b)_p$;
-    \item $(a, b)_p = 1$ whenever $p$ is odd and $p \nmid ab$.
+    \item $d_i = p^{2w_p(d_i)} d_i^{(p)}$ with $d_i^{(p)}$ fundamental at $p$ of type
+      $t_p(d_i)$, and $w_p(d_i) = v_p(f_i)$ when $d_i = D_i f_i^2$ with $D_i$ fundamental.
+    \item A matrix pair $\tau_1, \tau_2 \in M_2(\mathbb{Z}_p)$ with invariants $(d_1, d_2, x)$
+      exists if and only if $(d_1, -m)_p = 1$. Whenever a pair exists, its number $c_p$ of
+      common optimal vertices in $T_p$ depends only on $(d_1, d_2, x)$ and equals $N_p(m)$
+      (setting $c_p := 0$ when no pair exists gives $c_p = N_p(m)$ unconditionally).
+    \item Whenever $p \nmid m$, we have $N^{\mathrm{cl}}_p(t_p(d_1), w_p(d_1);\, t_p(d_2),
+      w_p(d_2);\, 0) = 1$, and hence $c_p = 1$ whenever a pair exists.
   \end{enumerate}
 \end{proposition}
 
 \begin{proof}
   \leanok
-  Write $a = p^\alpha u$, $b = p^\beta v$, and $c = p^\gamma c'$ with $p \nmid uv c'$. Parts~(1) and~(3) follow from the defining exponents and symmetry in $(a, b)$. Part~(2) holds because shifting $\alpha \mapsto \alpha + 2\gamma$ preserves parity, while multiplying $u$ by $c'^2$ preserves $\legendre{u}{p}$ (odd $p$) and $u \bmod 8$ ($p = 2$).
+  \uses{thm-tree-dictionary-final, thm-local-pair, q-3-0-1-closed-def}
+  For~(1), maximality of $w = w_p(d)$ ensures that $\tilde d = d^{(p)}$ cannot equal $p^2 e$
+  with $e \equiv 0, 1 \pmod 4$: thus $p^2 \nmid \tilde d$ for odd $p$, and for $p = 2$ an even
+  $\tilde d = 4e$ forces $e \equiv 2, 3 \pmod 4$ ($\tilde d \equiv 8, 12 \pmod{16}$), making
+  $\tilde d$ fundamental at $p$ of type $t_p(d)$. If $d = Df^2$ with $f = p^a g$ ($p \nmid g$),
+  then $Dg^2 \equiv 0, 1 \pmod 4$ gives $a \le w$, while $a < w$ would contradict fundamentality
+  of $D$.
+
+  For~(2), $d_1 d_2 > x^2 \ge 0$ and $x \equiv d_1 d_2 \pmod 2$ give $d_1, d_2 \neq 0$ and
+  $m \in \mathbb{Z}_{\ge 1}$. Theorem~\ref{thm-local-pair} supplies the existence criterion,
+  and part~(1) with Theorem~\ref{thm-tree-dictionary-final} identifies the optimal vertex count
+  with $N_p(m)$ whenever $(d_1, -m)_p = 1$ (both sides vanishing otherwise).
+
+  For~(3), evaluating Definition~\ref{q-3-0-1-closed-def} at $\mu = 0$ gives $B = \sigma_k(0) = 1$
+  (if $w_1 + w_2 > 0$) or $\sigma_{a_1 + a_2}(0) = 1$ (if $w_1 = w_2 = 0$), outside the single
+  excluded case $p = 2$, $t_1 = t_2 = \mathsf{L}$, $w_1 = w_2 = 0$; that case cannot occur with
+  $2 \nmid m$, because $d_1 \equiv d_2 \equiv 1 \pmod 8$ and $x^2 \equiv 1 \pmod 8$ force
+  $8 \mid d_1 d_2 - x^2$, hence $2 \mid m$.
 \end{proof}
 
-Fix discriminants $d_1,d_2$ and a prime $\ell$. We need two sets of discriminants. The original $d_i$ determine the orders to embed away from $\ell$. At $\ell$ we first remove the $\ell$-part of each conductor, recording the removed exponents $s_i=w_\ell(d_i)$ as the levels of the liftings. Put $\tilde d_i=d_i\ell^{-2s_i}$ and $\delta_i=[t_\ell(d_i)=\mathsf E]$.
-
-Let $\tilde X$ consist of the integers $\tilde x$ with $\tilde x^2<\tilde d_1\tilde d_2$ and $\tilde x\equiv\tilde d_1\tilde d_2\pmod 2$. For each such integer define
-\[
-  \tilde m=\frac{\tilde d_1\tilde d_2-\tilde x^2}{4},\qquad
-  x=\ell^{s_1+s_2}\tilde x,\qquad m=\frac{d_1d_2-x^2}{4}.
-\]
-We can now state the four hypotheses used in Theorem~\ref{q-3-0-1-ell}.
-
-\begin{definition}[Inputs for the formula at $\ell$]\label{thm-global-count-inputs}
-  \lean{QuadraticOrder.factPrimeOfPrimes, QuadraticOrder.LocalPair,
-    QuadraticOrder.LocalPair.optimalCount, QuadraticOrder.IsSupersingularIndex,
-    QuadraticOrder.TheoremFInputs}
-  \leanok
-  \uses{q-3-0-1-formula-def, q-3-0-1-ell-def, q-3-0-1-ell, q-3-0-1-gk,
-    thm-tree-dictionary-def, thm-tree-dictionary-invariants}
-  Call $\tilde x \in \tilde X$ a \emph{supersingular index} if $\ell$ is the unique prime $p$ with $(\tilde d_1, -\tilde m)_p = -1$, and in addition $\ell \mid \tilde m$, $t_\ell(d_1) \neq \mathsf{L}$, and $t_\ell(d_2) \neq \mathsf{L}$. A \emph{system of inputs} for $(d_1, d_2, \ell)$ is a rational number $\nu$ together with functions $n, \iota \colon \tilde X \to \mathbb{Z}_{\ge 0}$ satisfying:
-  \begin{enumerate}
-    \item[(F1)] $\nu = H + \sum_{\tilde x \in \tilde X} \iota(\tilde x)\,n(\tilde x)$, where $H$ is the term in Theorem~\ref{q-3-0-1-ell};
-    \item[(F2)] $n(\tilde x) = 0$ whenever $\tilde x$ is not a supersingular index;
-    \item[(F3)] for each supersingular index $\tilde x$ and each prime $p \neq \ell$, there exist $\tau_{1,p}, \tau_{2,p} \in M_2(\mathbb{Z}_p)$ with $\operatorname{disc}\tau_{i,p} = d_i$ and $x(\tau_{1,p}, \tau_{2,p}) = x$ such that $n(\tilde x) = \prod_{p \neq \ell} c_p$, where $c_p$ is the number of common optimal vertices of $\tau_{1,p}, \tau_{2,p}$ in $T_p$;
-    \item[(F4)] for each supersingular index $\tilde x$, $\iota(\tilde x) = I_\ell(\delta_1, s_1;\, \delta_2, s_2;\, v_\ell(\tilde m))$ as in Definition~\ref{q-3-0-1-ell-def}.
-  \end{enumerate}
-\end{definition}
-
-\begin{remark}[Geometric meaning of the inputs]\label{thm-global-count-inputs-remark}
-The four hypotheses separate two questions. How many maximal orders contribute at a given index $\tilde x$? This is $n(\tilde x)$. How much does each contribute? This is the intersection multiplicity $\iota(\tilde x)$ of two divisors of quasi-canonical liftings.
-
-In the application, $\nu=v_\ell(J(d_1,d_2)^{8/(W_1W_2)})$. Hypothesis (F1) writes this valuation as a sum of intersection numbers and a separate term $H$. Hypothesis (F2) restricts the sum to the quaternion algebra ramified at $\ell$ and $\infty$. Hypothesis (F3) counts maximal orders by independent choices away from $\ell$. Finally (F4) evaluates the intersection at $\ell$ by the Gross--Keating formula and Lemma~\ref{q-3-0-1-gk}. Theorem~\ref{thm-global-count-main} proves the implication from these hypotheses to the formula in Theorem~\ref{q-3-0-1-ell}.
-\end{remark}
-
-In Proposition~\ref{thm-global-count-index} and Corollaries~\ref{thm-global-count-symmetry}--\ref{thm-global-count-valuation}, $d_1$ and $d_2$ may be arbitrary nonzero integers congruent to $0$ or $1 \pmod 4$.
-
-\begin{proposition}[The supersingular index condition]\label{thm-global-count-index}
+\begin{proposition}[Supersingular indices and valuation parity]\label{thm-global-count-index}
   \lean{QuadraticOrder.sq_emod_eight, QuadraticOrder.exists_eq_two_mul_of_four_mul,
     QuadraticOrder.emod_four_eq_three_of_odd, QuadraticOrder.neg_emod_eight_of_odd,
     QuadraticOrder.four_dvd_intCast_sub_one_iff,
@@ -148,50 +90,10 @@ In Proposition~\ref{thm-global-count-index} and Corollaries~\ref{thm-global-coun
     QuadraticOrder.hilbertSym_eq_one_of_not_dvd_mInvariant,
     QuadraticOrder.isSupersingularIndex_iff_hilbertNegOnlyAt,
     QuadraticOrder.hilbertNegOnlyAt_iff,
-    QuadraticOrder.isSupersingularIndex_iff_forall_prime}
-  \leanok
-  \uses{thm-global-count-inputs, thm-global-count-local, thm-global-count-count,
-    thm-global-count-hilbert, thm-local-pair-def, thm-local-pair-criterion,
-    thm-local-pair-formal, thm-local-pair-squares, thm-local-pair-two}
-  Let $d_1, d_2 \neq 0$ satisfy $d_i \equiv 0$ or $1 \pmod 4$, let $\ell$ be prime, and let $\tilde x \in \tilde X$ with $\tilde d_i = d_i \ell^{-2 s_i}$ and $\tilde m = (\tilde d_1 \tilde d_2 - \tilde x^2)/4$.
-  \begin{enumerate}
-    \item If $t_\ell(d_1) = \mathsf{L}$ or $t_\ell(d_2) = \mathsf{L}$, then $(\tilde d_1, -\tilde m)_\ell = 1$.
-    \item If $\ell \nmid \tilde m$, then $(\tilde d_1, -\tilde m)_\ell = 1$.
-    \item Consequently, $\tilde x$ is a supersingular index if and only if $\ell$ is the unique prime $p$ with $(\tilde d_1, -\tilde m)_p = -1$.
-  \end{enumerate}
-\end{proposition}
-
-\begin{proof}
-  \leanok
-  By Proposition~\ref{thm-global-count-local} and Theorem~\ref{thm-global-count-count}, $\tilde d_i \equiv 0$ or $1 \pmod 4$ is nonzero of type $t_\ell(d_i)$ at $\ell$, and $\tilde m > 0$ satisfies $4\tilde m = \tilde d_1 \tilde d_2 - \tilde x^2$. Theorem~\ref{thm-local-pair-criterion} reduces~(1) and~(2) to producing zeros of $(\tilde d_1, -\tilde m)$ in $\mathbb{Z}_\ell$, and Lemma~\ref{thm-local-pair-squares} shows that type $\mathsf{L}$ at $\ell$ means the integer is a square in $\mathbb{Z}_\ell$.
-
-  For~(1), if $\tilde d_1$ is a square then Lemma~\ref{thm-local-pair-formal}(4) applies; if $\tilde d_2 = t^2$, then $\tilde x^2 = \tilde d_1 t^2 - \tilde m \cdot 2^2$ gives the nonzero solution $(t, 2, \tilde x)$.
-
-For (2), suppose $\ell\nmid\tilde m$. If $\ell$ is odd and $\ell\nmid\tilde d_1$, both entries are units and Proposition~\ref{thm-global-count-hilbert}(3) applies. If $\ell$ is odd and divides $\tilde d_1$, then $-4\tilde m\equiv\tilde x^2\pmod\ell$. Thus $-\tilde m$ is a nonzero square modulo $\ell$, so it lifts to a square in $\mathbb Z_\ell$.
-
-Now let $\ell=2$. If $\tilde d_1\equiv1\pmod8$, use (1). If $\tilde d_1\equiv5\pmod8$, use Proposition~\ref{thm-local-pair-two}(1). Otherwise write $\tilde d_1=4e$ and $\tilde x=2y$. Removing the square factor $4$ leaves the pair $(e,-\tilde m)$ with $\tilde m=e\tilde d_2-y^2$.
-
-If $e\equiv3\pmod4$, the two terms $e\tilde d_2$ and $-y^2$ are each $0$ or $3$ modulo $4$. Their sum is odd, so $-\tilde m\equiv1\pmod4$. If $e=2u$ with $u$ odd, then $y$ is odd and $y^2\equiv1\pmod8$. Hence $-\tilde m\equiv1$ or $1-2u\pmod8$ according as $\tilde d_2\equiv0$ or $1\pmod4$. These are exactly the alternatives in Proposition~\ref{thm-local-pair-two}(1),(2).
-
-For (3), if the symbol at $\ell$ is $-1$, neither order can have type $\mathsf L$ by (1), and $\ell$ must divide $\tilde m$ by (2). Thus the Hilbert condition already implies all the other requirements in Definition~\ref{thm-global-count-inputs}.
-\end{proof}
-
-\begin{corollary}[Symmetry of the Hilbert symbol]\label{thm-global-count-symmetry}
-  \lean{QuadraticOrder.mInvariant_comm, QuadraticOrder.mem_admissibleX_comm,
-    QuadraticOrder.hilbertSym_neg_mInvariant_comm}
-  \leanok
-  \uses{thm-local-pair, thm-global-count-count, thm-global-count-hilbert}
-  Let $d_1, d_2 \equiv 0$ or $1 \pmod 4$, let $x \in \mathbb{Z}$ satisfy $x^2 < d_1 d_2$ and $x \equiv d_1 d_2 \pmod 2$, and set $m = (d_1 d_2 - x^2)/4$. Then $(d_1, -m)_p = (d_2, -m)_p$ for every prime $p$.
-\end{corollary}
-
-\begin{proof}
-  \leanok
-  By Theorem~\ref{thm-local-pair}, $(d_1, -m)_p = 1$ holds if and only if a matrix pair over $\mathbb{Z}_p$ with invariants $(d_1, d_2, x)$ exists, a condition symmetric in $d_1$ and $d_2$.
-\end{proof}
-
-\begin{corollary}[The valuation of $\tilde m$ at a supersingular index]
-  \label{thm-global-count-valuation}
-  \lean{QuadraticOrder.not_four_dvd_of_emod_four, QuadraticOrder.primeVal_odd_of_vertex,
+    QuadraticOrder.isSupersingularIndex_iff_forall_prime,
+    QuadraticOrder.mInvariant_comm, QuadraticOrder.mem_admissibleX_comm,
+    QuadraticOrder.hilbertSym_neg_mInvariant_comm,
+    QuadraticOrder.not_four_dvd_of_emod_four, QuadraticOrder.primeVal_odd_of_vertex,
     QuadraticOrder.not_sq_dvd_of_edge_of_vertex, QuadraticOrder.sq_dvd_of_edge_of_edge,
     QuadraticOrder.dvd_mInvariant_of_hilbertSym_eq_neg_one,
     QuadraticOrder.primeVal_mInvariant_odd_of_vertex,
@@ -200,30 +102,124 @@ For (3), if the symbol at $\ell$ is $-1$, neither order can have type $\mathsf L
     QuadraticOrder.IsSupersingularIndex.hilbertSym_eq_neg_one,
     QuadraticOrder.IsSupersingularIndex.primeVal_cases}
   \leanok
-  \uses{thm-global-count-index, thm-global-count-symmetry, thm-global-count-hilbert,
-    thm-local-pair-criterion, thm-local-pair-two}
-  In the setting of Proposition~\ref{thm-global-count-index}, suppose $(\tilde d_1, -\tilde m)_\ell = -1$ and write $\mu := v_\ell(\tilde m)$. Then neither $t_\ell(d_1)$ nor $t_\ell(d_2)$ equals $\mathsf{L}$, and:
+  \uses{thm-global-count-count, thm-local-pair-criterion}
+  Let $d_1, d_2 \neq 0$ satisfy $d_i \equiv 0$ or $1 \pmod 4$, let $\ell$ be a prime, and let
+  $\tilde x \in \tilde X$ with $\tilde m = (\tilde d_1 \tilde d_2 - \tilde x^2)/4$.
   \begin{enumerate}
-    \item if $t_\ell(d_1) = \mathsf{V}$ or $t_\ell(d_2) = \mathsf{V}$, then $\mu$ is odd;
-    \item if one type is $\mathsf{V}$ and the other is $\mathsf{E}$, then $\mu = 1$;
-    \item if $t_\ell(d_1) = t_\ell(d_2) = \mathsf{E}$, then $\mu \ge 2$.
+    \item For every prime $p$, $(\tilde d_1, -\tilde m)_p = (\tilde d_2, -\tilde m)_p$.
+    \item If $(\tilde d_1, -\tilde m)_\ell = -1$, then necessarily $t_\ell(d_1) \neq \mathsf{L}$,
+      $t_\ell(d_2) \neq \mathsf{L}$, and $\ell \mid \tilde m$. Moreover, setting
+      $\mu := v_\ell(\tilde m)$, the surviving local type pairs satisfy: $\mu$ is odd for
+      $\mathsf{V}/\mathsf{V}$; $\mu = 1$ for $\mathsf{V}/\mathsf{E}$ or $\mathsf{E}/\mathsf{V}$;
+      and $\mu \ge 2$ for $\mathsf{E}/\mathsf{E}$.
   \end{enumerate}
-  Thus the admissible pairs are $\mathsf{V}/\mathsf{V}$ with $\mu$ odd, $\mathsf{V}/\mathsf{E}$ with $\mu = 1$, and $\mathsf{E}/\mathsf{E}$ with $\mu \ge 2$.
-\end{corollary}
+\end{proposition}
 
 \begin{proof}
   \leanok
-  Proposition~\ref{thm-global-count-index}(1)--(2) and Corollary~\ref{thm-global-count-symmetry} ensure that neither type is $\mathsf{L}$, $\mu \ge 1$, and $(\tilde d_2, -\tilde m)_\ell = -1$. For~(1), take $t_\ell(d_1) = \mathsf{V}$ by symmetry; if $\mu = 2k$ were even, writing $\tilde m = m'(\ell^k)^2$ ($\ell \nmid m'$) would give $(\tilde d_1, -\tilde m)_\ell = (\tilde d_1, -m')_\ell = 1$ by Proposition~\ref{thm-global-count-hilbert}(2)--(3) for odd $\ell$ (since $\ell \nmid \tilde d_1$) and by Proposition~\ref{thm-local-pair-two}(1) for $\ell = 2$ (since $\tilde d_1 \equiv 5 \pmod 8$).
+  \uses{thm-global-count-count, thm-local-pair-criterion, thm-local-pair}
+  Part~(1) follows from Theorem~\ref{thm-local-pair}, because the existence of a matrix pair
+  over $\mathbb{Z}_p$ with invariants $(\tilde d_1, \tilde d_2, \tilde x)$ is symmetric in
+  $\tilde d_1$ and $\tilde d_2$.
 
-  For~(2) and~(3) with odd $\ell$: since $\ell \mid \tilde d_1 \tilde d_2$ and $\ell \mid \tilde m$, the relation $4\tilde m = \tilde d_1 \tilde d_2 - \tilde x^2$ forces $\ell \mid \tilde x$ and $\ell^2 \mid \tilde x^2$; type $\mathsf{E}$ has $\ell \parallel \tilde d_i$ and type $\mathsf{V}$ has $\ell \nmid \tilde d_i$, yielding $\ell^2 \nmid \tilde m$ in~(2) and $\ell^2 \mid \tilde m$ in~(3). For $\ell = 2$, type $\mathsf{E}$ has $\tilde d_i = 4e$ with $e \equiv 2$ or $3 \pmod 4$, forcing $\tilde x = 2y$; when the other discriminant $D' \equiv 5 \pmod 8$ has type $\mathsf{V}$, $\tilde m = e D' - y^2 \equiv e - y^2 \not\equiv 0 \pmod 4$ gives $\mu = 1$, while for $\mathsf{E}/\mathsf{E}$ ($4e_1 e_2 - y^2$ even), $y$ is even and $4 \mid \tilde m$.
+  For~(2), we first prove the contrapositive of the three non-vanishing conditions via
+  Theorem~\ref{thm-local-pair-criterion}(2). If $t_\ell(d_1) = \mathsf{L}$, then $\tilde d_1$
+  is a square in $\mathbb{Z}_\ell$, giving $(\tilde d_1, -\tilde m)_\ell = 1$; symmetrically
+  for $t_\ell(d_2) = \mathsf{L}$ (or directly via $(t, 2, \tilde x)$ for $\tilde d_2 = t^2$).
+  Suppose $\ell \nmid \tilde m$. For odd $\ell$: if $\ell \nmid \tilde d_1$,
+  Theorem~\ref{thm-local-pair-criterion}(1) gives $(\tilde d_1, -\tilde m)_\ell = 1$; if
+  $\ell \mid \tilde d_1$, then $-4\tilde m \equiv \tilde x^2 \pmod\ell$ makes $-\tilde m$ a
+  square in $\mathbb{Z}_\ell$. For $\ell = 2$: $\tilde d_1 \equiv 1 \pmod 8$ has type
+  $\mathsf{L}$, and $\tilde d_1 \equiv 5 \pmod 8$ gives $(\tilde d_1, -\tilde m)_2 = 1$ since
+  both entries are odd and $\tilde d_1 \equiv 1 \pmod 4$. Otherwise $\tilde d_1 = 4e$ and
+  $\tilde x = 2y$ with $\tilde m = e\tilde d_2 - y^2$: if $e \equiv 3 \pmod 4$, then
+  $e\tilde d_2, -y^2 \in \{0, 3\} \pmod 4$ with odd sum gives $-\tilde m \equiv 1 \pmod 4$; if
+  $e = 2u$ ($u$ odd), then $y$ is odd and $-\tilde m \equiv 1$ or $1 - 2u \pmod 8$ according as
+  $\tilde d_2 \equiv 0$ or $1 \pmod 4$; in both cases $(e, -\tilde m)_2 = 1$.
+
+  Thus $(\tilde d_1, -\tilde m)_\ell = -1$ forces $t_\ell(d_i) \in \{\mathsf{V}, \mathsf{E}\}$
+  and $\mu \ge 1$. If either type is $\mathsf{V}$ (say $t_\ell(d_1) = \mathsf{V}$ by~(1)), an
+  even $\mu = 2k$ would write $\tilde m = m'\ell^{2k}$ ($\ell \nmid m'$) and give
+  $(\tilde d_1, -\tilde m)_\ell = (\tilde d_1, -m')_\ell = 1$ (since $\ell \nmid \tilde d_1$
+  for odd $\ell$ and $\tilde d_1 \equiv 5 \pmod 8$ for $\ell = 2$), so $\mu$ is odd. Finally,
+  for $\mathsf{V}/\mathsf{E}$ and $\mathsf{E}/\mathsf{E}$: when $\ell$ is odd,
+  $\ell \mid \tilde d_1 \tilde d_2$ and $\ell \mid \tilde m$ force $\ell \mid \tilde x$, so
+  $4\tilde m = \tilde d_1\tilde d_2 - \tilde x^2$ gives $\mu = 1$ for $\mathsf{V}/\mathsf{E}$
+  and $\mu \ge 2$ for $\mathsf{E}/\mathsf{E}$; when $\ell = 2$, type $\mathsf{E}$ has
+  $\tilde d_i = 4e$ ($e \equiv 2, 3 \pmod 4$) and $\tilde x = 2y$, giving
+  $\tilde m = eD' - y^2 \not\equiv 0 \pmod 4$ ($\mu = 1$) for $\mathsf{V}/\mathsf{E}$ and
+  $2 \mid y$, $4 \mid \tilde m$ ($\mu \ge 2$) for $\mathsf{E}/\mathsf{E}$.
 \end{proof}
 
-\begin{remark}[Integrality of $I_\ell$]\label{thm-global-count-valuation-remark}
-  \uses{thm-global-count-index, thm-global-count-valuation}
-  Corollary~\ref{thm-global-count-valuation} guarantees that whenever $I_\ell$ of Definition~\ref{q-3-0-1-ell-def} is evaluated on a supersingular index, $\mu = v_\ell(\tilde m)$ satisfies the exact parity and lower bounds required for its closed form ($\mu$ odd for $\mathsf{V}/\mathsf{V}$, $\mu = 1$ for $\mathsf{V}/\mathsf{E}$, and $\mu \ge 2$ for $\mathsf{E}/\mathsf{E}$).
-\end{remark}
+Notice that Proposition~\ref{thm-global-count-index}(2) supplies the exact admissibility
+conditions ($\mu$ odd for $\mathsf{V}/\mathsf{V}$, $\mu = 1$ for $\mathsf{V}/\mathsf{E}$,
+$\mu \ge 2$ for $\mathsf{E}/\mathsf{E}$) under which $I_\ell$ in
+Definition~\ref{q-3-0-1-ell-def} takes its closed form. At $\ell$, the intersection
+multiplicity of two quasi-canonical lifting divisors of levels $s_1, s_2$ is computed by taking
+the second difference of the cumulative Gross--Keating lengths $T(c_1, c_2)$ of the ternary
+lattices $\mathbb{Z}_\ell + \ell^{c_1}\mathcal{O}_1 + \ell^{c_2}\mathcal{O}_2$ inside the
+quaternion division algebra $B_\ell$ over $\mathbb{Q}_\ell$.
 
-\begin{theorem}[The valuation formula from its inputs]\label{thm-global-count-main}
+\begin{lemma}[Gross--Keating invariants of two quadratic orders]\label{q-3-0-1-gk}
+  Let $B_\ell$ be the quaternion division algebra over $\mathbb{Q}_\ell$, let $K_1 \neq K_2$ be
+  quadratic subfields with maximal orders $\mathcal{O}_1, \mathcal{O}_2$, set $\delta_i := 1$
+  if $K_i$ is ramified and $0$ otherwise, and let $\ell^\mu$ be the reduced discriminant of
+  $\mathbb{Z}_\ell[\mathcal{O}_1, \mathcal{O}_2]$. For all $c_1, c_2 \ge 0$, the
+  Gross--Keating invariants of $L := \mathbb{Z}_\ell + \ell^{c_1}\mathcal{O}_1 +
+  \ell^{c_2}\mathcal{O}_2$ (with the reduced norm) are $(0, a_2, a_3)$, where
+  \[
+    a_2 = \min(2c_1 + \delta_1,\, 2c_2 + \delta_2)
+    \qquad\text{and}\qquad
+    a_2 + a_3 = \mu + 2c_1 + 2c_2.
+  \]
+\end{lemma}
+
+\begin{proof}
+  Normalize the valuation on $B_\ell$ by $v_B(\ell) = 2$. Because
+  $2v_\ell(\operatorname{tr}(x\bar y)) \ge v_B(x) + v_B(y)$ for all $x, y \in B_\ell$, sorting
+  any $\mathbb{Z}_\ell$-basis of $L$ by valuation automatically satisfies the Gross--Keating
+  off-diagonal bounds, so the invariants are obtained by maximizing the sorted valuations
+  lexicographically. Since $1 \in L$, the first invariant is $0$. On nonscalar classes in
+  $L/\mathbb{Z}_\ell$, define $n(\varphi) := \max_{a \in \mathbb{Z}_\ell} v_B(\varphi - a)$.
+  Choosing a primitive class maximizing $n$ and completing it to a basis of $L/\mathbb{Z}_\ell$
+  shows that $a_2$ and $a_3$ are the minimum and maximum of $n$ on primitive classes.
+
+  The two generators $\ell^{c_i}\omega_i$ satisfy $n(\ell^{c_i}\omega_i) = 2c_i + \delta_i$ (an
+  unramified generator remains nonscalar modulo the maximal ideal, while a ramified uniformizer
+  has valuation $1$, which no scalar attains), yielding
+  $a_2 = \min(2c_1 + \delta_1, 2c_2 + \delta_2)$. Adjoining the product of the two optimized
+  representatives yields a valuation-orthogonal basis of the generated order whose reduced
+  discriminant has valuation $a_2 + a_3 = \mu + 2c_1 + 2c_2$.
+\end{proof}
+
+We now isolate the four arithmetic-geometric inputs from the theory of singular moduli and
+quasi-canonical liftings, and show that together with our local counts they yield
+Theorem~\ref{q-3-0-1-ell}.
+
+\begin{definition}[Geometric inputs (F1)--(F4)]\label{thm-global-count-inputs}
+  \lean{QuadraticOrder.factPrimeOfPrimes, QuadraticOrder.LocalPair,
+    QuadraticOrder.LocalPair.optimalCount, QuadraticOrder.IsSupersingularIndex,
+    QuadraticOrder.TheoremFInputs}
+  \leanok
+  \uses{q-3-0-1-formula-def, thm-global-count-index, q-3-0-1-gk}
+  Call $\tilde x \in \tilde X$ a \emph{supersingular index} if $\ell$ is the unique prime $p$
+  with $(\tilde d_1, -\tilde m)_p = -1$ (by Proposition~\ref{thm-global-count-index}(2), this
+  automatically implies $\ell \mid \tilde m$ and $t_\ell(d_i) \neq \mathsf{L}$). A
+  \emph{system of inputs} for $(d_1, d_2, \ell)$ consists of $\nu \in \mathbb{Q}$ and functions
+  $n, \iota \colon \tilde X \to \mathbb{Z}_{\ge 0}$ satisfying:
+  \begin{enumerate}
+    \item[(F1)] $\nu = H + \sum_{\tilde x \in \tilde X} \iota(\tilde x)\,n(\tilde x)$;
+    \item[(F2)] $n(\tilde x) = 0$ whenever $\tilde x$ is not a supersingular index;
+    \item[(F3)] for each supersingular index $\tilde x$ and each prime $p \neq \ell$, there
+      exist $\tau_{1,p}, \tau_{2,p} \in M_2(\mathbb{Z}_p)$ with invariants $(d_1, d_2, x)$
+      such that $n(\tilde x) = \prod_{p \neq \ell} c_p$, where $c_p$ is the number of common
+      optimal vertices of $\tau_{1,p}, \tau_{2,p}$ in $T_p$;
+    \item[(F4)] for each supersingular index $\tilde x$,
+      $\iota(\tilde x) = I_\ell(\delta_1, s_1;\, \delta_2, s_2;\, v_\ell(\tilde m))$.
+  \end{enumerate}
+\end{definition}
+
+\begin{theorem}[Assembly of the valuation formula from (F1)--(F4)]\label{thm-global-count-main}
   \lean{QuadraticOrder.nodup_primeDivisorsAux, QuadraticOrder.nodup_primeDivisors,
     QuadraticOrder.LocalPair.optimalCount_eq_localFactor,
     QuadraticOrder.LocalPair.optimalCount_eq_one,
@@ -234,41 +230,127 @@ For (3), if the symbol at $\ell$ is $-1$, neither order can have type $\mathsf L
     QuadraticOrder.finprod_optimalCount,
     QuadraticOrder.TheoremFInputs.intersection_mul_orderCount,
     QuadraticOrder.TheoremFInputs.valuation_eq_valuationFormulaRat,
-    QuadraticOrder.TheoremFInputs.unitCount_mul_valuation}
+    QuadraticOrder.TheoremFInputs.unitCount_mul_valuation,
+    QuadraticOrder.TheoremFInputs.nonempty_of_localPair,
+    QuadraticOrder.TheoremFInputs.nonempty}
   \leanok
-  \uses{thm-global-count-inputs, thm-global-count-count, thm-global-count-hilbert,
-    thm-global-count-local, q-3-0-1-formula-def, q-3-0-1-formula-table}
-  Let $d_1, d_2$ be imaginary quadratic discriminants, let $\ell$ be a prime, and let $(\nu, n, \iota)$ be a system of inputs for $(d_1, d_2, \ell)$. Then
-  \[
-    \nu = H + \sum_{\tilde x} I_\ell\bigl(\delta_1, s_1;\, \delta_2, s_2;\, v_\ell(\tilde m)\bigr) \prod_{p \mid \tilde m,\ p \neq \ell} N_p(m),
-  \]
-  summed over supersingular indices $\tilde x$, where $N_p(m)$ is the local factor of $(d_1, d_2, x)$. In the notation of Definition~\ref{q-3-0-1-formula-def}, we have $\nu = V_\ell(d_1, d_2)$ and $\widehat V_\ell(d_1, d_2) = W(d_1) W(d_2)\,\nu$.
+  \uses{thm-global-count-inputs, thm-global-count-count, thm-global-count-index}
+  For any imaginary quadratic discriminants $d_1 \neq d_2$ and any prime $\ell$:
+  \begin{enumerate}
+    \item a system of inputs $(\nu, n, \iota)$ exists (so (F1)--(F4) are mutually consistent);
+    \item every system of inputs satisfies $\nu = V_\ell(d_1, d_2)$ and
+      $W(d_1) W(d_2)\,\nu = \widehat V_\ell(d_1, d_2)$.
+  \end{enumerate}
 \end{theorem}
 
 \begin{proof}
   \leanok
-Set $\lambda=\ell^{s_1+s_2}$. For $\tilde x\in\tilde X$, the identity $d_1d_2=\lambda^2\tilde d_1\tilde d_2$ gives $x^2<d_1d_2$ and $x\equiv d_1d_2\pmod 2$, since $\lambda^2\equiv\lambda\pmod 2$. More importantly,
-\[
-  m=\lambda^2\tilde m,\qquad v_p(m)=v_p(\tilde m)\quad(p\ne\ell).
-\]
+  \uses{thm-global-count-inputs, thm-global-count-count, thm-global-count-index,
+    thm-local-pair-criterion}
+  Set $\lambda := \ell^{s_1 + s_2}$. For $\tilde x \in \tilde X$, $d_1 d_2 =
+  \lambda^2 \tilde d_1 \tilde d_2$ implies $x^2 < d_1 d_2$, $x \equiv d_1 d_2 \pmod 2$, and
+  $m = \lambda^2 \tilde m$, so $v_p(m) = v_p(\tilde m)$ for every $p \neq \ell$. Furthermore,
+  scaling by squares preserves the Hilbert symbol (Theorem~\ref{thm-local-pair-criterion}(1)),
+  so at a supersingular index $\tilde x$ we have
+  $(d_1, -m)_p = (\tilde d_1, -\tilde m)_p = 1$ for every $p \neq \ell$.
 
-By (F2) we can discard the indices that are not supersingular. Fix one of the remaining indices. By Proposition~\ref{thm-global-count-local} and Theorem~\ref{thm-global-count-count}, the matrices in (F3) give
-\[
-  c_p=N_p(t_p(d_1),w_p(d_1);\,t_p(d_2),w_p(d_2);\,v_p(m)).
-\]
-This equals $1$ when $p\nmid m$, so the only primes we need in (F3) are the divisors of $\tilde m$ other than $\ell$.
-
-There is one more check. The definition of $N_p(m)$ includes a Hilbert symbol test. Both $d_1$ and $m$ differ from their tilded versions by squares, so Proposition~\ref{thm-global-count-hilbert}(2) gives $(d_1,-m)_p=(\tilde d_1,-\tilde m)_p=1$ for $p\ne\ell$. The last equality holds because $\tilde x$ is supersingular. Thus each $c_p$ is exactly $N_p(m)$. Substituting their product and (F4) into (F1) gives the formula for $\nu$. Multiplying by $W(d_1)W(d_2)$ gives the stated normalization.
+  For~(2), discard non-supersingular indices by~(F2). At each supersingular index $\tilde x$
+  and each $p \neq \ell$, Proposition~\ref{thm-global-count-count}(2)--(3) evaluates the factor
+  $c_p$ in~(F3) as $N_p(m)$, with $c_p = 1$ whenever $p \nmid \tilde m$. Thus
+  $n(\tilde x) = \prod_{p \mid \tilde m,\ p \neq \ell} N_p(m)$. Substituting this product and
+  (F4) into~(F1) yields $\nu = V_\ell(d_1, d_2)$ and $W(d_1)W(d_2)\,\nu =
+  \widehat V_\ell(d_1, d_2)$. For~(1), Proposition~\ref{thm-global-count-count}(2) supplies the
+  local matrix pairs over $\mathbb{Z}_p$ at every supersingular index and $p \neq \ell$ (since
+  $(d_1, -m)_p = 1$), so defining $\iota, n, \nu$ by the right-hand sides satisfies (F1)--(F4).
 \end{proof}
 
-\begin{proposition}[Mutual consistency of (F1)--(F4)]\label{thm-global-count-consistent}
-  \lean{QuadraticOrder.TheoremFInputs.nonempty_of_localPair}
-  \leanok
-  \uses{thm-global-count-inputs, thm-global-count-main}
-  Let $d_1, d_2 \equiv 0$ or $1 \pmod 4$ and let $\ell$ be a prime. If for every supersingular index $\tilde x$ and every prime $p \neq \ell$ there exists a matrix pair in $M_2(\mathbb{Z}_p)$ with invariants $(d_1, d_2, x)$, then a system of inputs for $(d_1, d_2, \ell)$ exists.
+\begin{proof}[Proof of Theorem~\ref{q-3-0-1-ell}]
+  \uses{thm-global-count-main, q-3-0-1-gk}
+  Up to sign, $J(d_1, d_2)$ is the resultant of the Hilbert class polynomials of $d_1$ and
+  $d_2$, so $v_\ell(J(d_1, d_2))$ is a sum of intersection multiplicities on the $j$-line in
+  characteristic $\ell$. At a supersingular reduction $E_0$, pulling back the two CM divisors
+  to the deformation space of $E_0$ produces the quasi-canonical lifting divisors of levels
+  $s_1, s_2$, indexed by conjugate pairs of optimal embeddings of $\mathcal{O}_{\tilde d_i}$
+  into $\operatorname{End}(E_0)$ (which exist only when the definite quaternion algebra
+  $(\tilde d_1, -\tilde m)$ is ramified precisely at $\ell$ and $\infty$, giving~(F2)).
+  Matching maximal orders locally away from $\ell$ gives~(F3), while pairs with the same
+  embedded field (plus ordinary points when $\ell$ splits) contribute the diagonal term $H$
+  in~(F1).
+
+  For distinct embedded fields at a supersingular index $\tilde x$, Gross's lifting theorem
+  identifies the lifting locus of a generator of conductor $\ell^{c_i}$ with the sum of
+  quasi-canonical divisors of levels $0, \dots, c_i$. By bilinearity, the Gross--Keating
+  intersection length $T(c_1, c_2)$ computed via Lemma~\ref{q-3-0-1-gk} sums the intersections
+  for all pairs of levels up to $(c_1, c_2)$, so taking the second difference isolates the
+  exact pair $(s_1, s_2)$ and yields $\iota(\tilde x) = I_\ell$ in~(F4). Each maximal order
+  gives two isomorphism classes of triples weighted by $1/2$ after normalization by $8/(W_1W_2)$,
+  completing (F1)--(F4). Theorem~\ref{thm-global-count-main}(2) now gives
+  $v_\ell(J(d_1, d_2)^{8/(W_1 W_2)}) = V_\ell(d_1, d_2)$.
+\end{proof}
+
+Returning to the comparison with Chapter~\ref{ch:counting}, we record what information
+counting ideals of $\mathcal{O}_{d_1}$ alone discards at an odd prime $p \mid f_1$: to recover
+$N_p(m)$ from invertible ideals of norm $p^\mu$, one must retain a generator $\beta$ of norm
+$-m$ (a genus constraint) together with its congruence class modulo the different.
+
+\begin{proposition}[Interpretation via ideals of $\mathcal{O}_{d_1}$ at odd $p$]
+  \label{q-3-0-1-ideals}
+  \uses{thm-global-count-count, lem-3-2-4}
+  Let $p \neq \ell$ be an odd prime, let $m = (d_1 d_2 - x^2)/4 \neq 0$ with
+  $\mu := v_p(m) \ge 1$, and put $\mathcal{O}_p := \mathbb{Z}_p[\tau_1]$ and
+  $\mathfrak{D}_p := \sqrt{d_1}\,\mathcal{O}_p$. Then $N_p(m)$ counts pairs $(\mathfrak{b}, \beta)$
+  consisting of an invertible ideal $\mathfrak{b} \subseteq \mathcal{O}_p$ of norm $p^\mu$ and
+  a generator $\beta$ of $\mathfrak{b}$, taken modulo norm-one units congruent to $1$ modulo
+  $\mathfrak{D}_p$, subject to:
+  \begin{enumerate}
+    \item[(D0)] $N(\beta) = -m$;
+    \item[(D1)] $\beta \equiv \frac{1}{2}(x + d_2\sqrt{d_1}) \pmod{\mathfrak{D}_p}$;
+    \item[(D2)] if $p \mid f_2$ and $p \mid x$, then
+      $\beta \not\equiv \frac{1}{2}(x + \frac{d_2}{p}\sqrt{d_1}) \pmod{p\mathfrak{D}_p}$.
+  \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-  \leanok
-  Set $\iota(\tilde x) := I_\ell(\delta_1, s_1;\, \delta_2, s_2;\, v_\ell(\tilde m))$, define $n(\tilde x) := \prod_{p \mid \tilde m,\ p \neq \ell} N_p(m)$ on supersingular indices and $0$ elsewhere, and set $\nu := H + \sum_{\tilde x} \iota(\tilde x) n(\tilde x)$. Then (F1), (F2), and (F4) hold by construction, and (F3) follows from the proof of Theorem~\ref{thm-global-count-main}.
+  \uses{thm-global-count-count, thm-local-pair-criterion}
+  Set $K := \mathbb{Q}_p[\tau_1]$ and let $\tau_1$ act on $K$ by left multiplication. If
+  $(d_1, -m)_p = -1$, then $-m$ is not a norm from $K$, so both sides vanish. Assume
+  $(d_1, -m)_p = 1$, choose $\nu \in K$ with $N(\nu) = -4m$, and define
+  $\tau_2(z) := (az + \frac{1}{2}\nu\bar z)/\sqrt{d_1}$ with $a := \frac{1}{2}(x + d_2\sqrt{d_1})$,
+  so $\tau_1, \tau_2$ have invariants $(d_1, d_2, x)$.
+
+  The vertices of $T_p$ at which $\mathcal{O}_p$ embeds optimally are the homothety classes
+  $[\gamma\mathcal{O}_p]$ ($\gamma \in K^\times$). Conjugating by $\gamma$ turns $\tau_2$ on
+  $\gamma\mathcal{O}_p$ into $z \mapsto (az - \beta\bar z)/\sqrt{d_1}$ on $\mathcal{O}_p$,
+  where $\beta := -\frac{1}{2}\nu\bar\gamma/\gamma$ satisfies $N(\beta) = -m$. This operator
+  preserves $\mathcal{O}_p$ if and only if $(a - \beta)/\sqrt{d_1} \in \mathcal{O}_p$, i.e.,
+  (D1), which places $\beta \in \mathcal{O}_p$ and makes $\mathfrak{b} := \beta\mathcal{O}_p$
+  an invertible ideal of norm $p^\mu$. Optimality of $\mathbb{Z}_p[\tau_2]$ fails precisely
+  when $p \mid f_2$ and $(\tau_2 - k)/p$ preserves $\gamma\mathcal{O}_p$, which translates by
+  the same calculation to $p \mid x$ and the negated congruence in~(D2). By Hilbert's
+  Theorem~90, $\gamma \mapsto \bar\gamma/\gamma$ bijects $K^\times/\mathbb{Q}_p^\times$ onto
+  norm-$1$ elements of $K$, so classes $[\gamma\mathcal{O}_p]$ correspond bijectively to
+  elements $\beta$ of norm $-m$ modulo $G := \{\bar\epsilon/\epsilon : \epsilon \in
+  \mathcal{O}_p^\times\}$. Since $p$ is odd, every $\eta \in \mathcal{O}_p^\times$ of norm $1$
+  with $\eta \equiv 1 \pmod{\mathfrak{D}_p}$ lies in $G$ (taking $\epsilon = 1 + \bar\eta$ when
+  $p \mid d_1$, or $\epsilon = (u^{-1}, 1)$ in the split unramified case, and
+  $\epsilon = 1 + \bar\eta$ or $\sqrt{d_1}(1 - \bar\eta)$ in the inert unramified case).
+  Proposition~\ref{thm-global-count-count}(2) concludes the proof.
 \end{proof}
+
+\begin{remark}[Computational verification]\label{q-3-0-1-formula-table}
+  \lean{QuadraticOrder.valuationFormula_cast, QuadraticOrder.primeVal_eq_padicValNat,
+    QuadraticOrder.kroneckerSym_eq_kroneckerAtPrime, QuadraticOrder.localType_eq,
+    QuadraticOrder.mem_admissibleX, QuadraticOrder.mem_primeDivisors}
+  \leanok
+  \uses{q-3-0-1-formula-def, thm-global-count-main}
+  Direct evaluation of $\widehat V_\ell(d_1, d_2)$ in Theorem~\ref{q-3-0-1-ell} matches
+  $8\,v_\ell(J(d_1, d_2))$, computed independently from resultants of Hilbert class polynomials
+  in PARI/GP, on all $227$ triples of a test suite spanning $53$ triples from $17$ pairs of
+  class-number-one discriminants (such as $|J(-3, -4)| = 2^6 3^3$, $|J(-3, -12)| = 2^4 3^3 5^3$,
+  and Gross and Zagier's example
+  $|J(-67, -163)| = 2^{15} 3^7 5^3 7^2 \cdot \allowbreak 13 \cdot 139 \cdot 331$) together with
+  $174$ representatives covering $\ell = 2, 3, \ge 5$, conductor divisibility by $\ell$ (none in
+  $96$, one in $78$, both in $53$), all local type combinations (including $82$ cases at
+  $\ell = 2$ with $18$ doubly ramified), nontrivial conductors away from $\ell$, and $40$ cases
+  with $H \neq 0$.
+\end{remark}

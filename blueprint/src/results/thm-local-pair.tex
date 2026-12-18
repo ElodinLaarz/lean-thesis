@@ -1,268 +1,200 @@
 % thm-local-pair: Hilbert symbol criterion and existence of matrix pairs over Z_p.
 
-The tree count starts with two matrices. The valuation formula starts with three integers $d_1,d_2,x$. Can we find two integral matrices with those discriminants and that trace invariant? Put $4m=d_1d_2-x^2$. Under the hypotheses below, the answer is yes exactly when $(d_1,-m)_p=1$.
+Theorem~\ref{thm-tree-dictionary-final} counts common optimal vertices starting from a pair of
+integral matrices $\tau_1, \tau_2 \in M_2(\mathbb{Z}_p)$. The valuation formula
+(Theorem~\ref{q-3-0-1-ell}), however, begins with integer invariants $(d_1, d_2, x)$ and
+$4m = d_1 d_2 - x^2$. We now prove that such a pair over $\mathbb{Z}_p$ exists if and only if
+$(d_1, -m)_p = 1$. After verifying that the explicit Hilbert symbol of
+Definition~\ref{q-3-0-1-formula-def} detects nonzero solutions of $Z^2 = aX^2 + bY^2$, we build
+an integral matrix pair up to square factors and remove those factors one power of $p$ at a
+time by simultaneous conjugation (Proposition~\ref{thm-local-pair-descent}).
 
-To apply Corollary~\ref{thm-tree-dictionary-invariants}, we need both matrices over $\mathbb Z_p$. A nonzero solution of $Z^2=d_1X^2-mY^2$ gives a pair with the right invariants up to square factors. Dividing the matrices by those factors could introduce denominators. We will instead change the lattice and remove one power of $p$ at a time. First we check that the explicit Hilbert symbol in Definition~\ref{q-3-0-1-formula-def} detects exactly when the equation has a nonzero solution. A unit below means an element of $\mathbb Z_p^\times$.
-
-\begin{definition}[Zeros and matrix pairs with invariants]\label{thm-local-pair-def}
-  \lean{QuadraticOrder.HasZero, QuadraticOrder.HasInvariants, QuadraticOrder.ExistsPair}
-  \leanok
-  \uses{thm-tree-dictionary-invariants}
-  For $a, b \in \mathbb{Z}_p$, the pair $(a, b)$ \emph{has a zero} if there exist $x, y, z \in \mathbb{Z}_p$, not all zero, satisfying $z^2 = ax^2 + by^2$. Matrices $\tau_1, \tau_2 \in M_2(\mathbb{Z}_p)$ \emph{have invariants} $(d_1, d_2, x)$ if $\operatorname{disc}\tau_1 = d_1$, $\operatorname{disc}\tau_2 = d_2$, and $x(\tau_1, \tau_2) = x$.
-\end{definition}
-
-\begin{lemma}[Formal properties of zeros]\label{thm-local-pair-formal}
-  \lean{QuadraticOrder.hasZero_comm, QuadraticOrder.hasZero_mul_sq_left,
+\begin{theorem}[The Hilbert symbol detects ternary zeros]\label{thm-local-pair-criterion}
+  \lean{QuadraticOrder.HasZero,
+    QuadraticOrder.hasZero_comm, QuadraticOrder.hasZero_mul_sq_left,
     QuadraticOrder.hasZero_mul_sq_right, QuadraticOrder.HasZero.neg_mul,
     QuadraticOrder.hasZero_neg_mul_iff, QuadraticOrder.HasZero.of_isSquare_left,
-    QuadraticOrder.HasZero.of_isSquare_right, QuadraticOrder.HasZero.exists_primitive}
-  \leanok
-  \uses{thm-local-pair-def}
-  For any $a, b, c \in \mathbb{Z}_p$:
-  \begin{enumerate}
-    \item $(a, b)$ has a zero if and only if $(b, a)$ has one;
-    \item if $c \neq 0$, then $(ac^2, b)$ has a zero if and only if $(a, b)$ has one;
-    \item if $a \neq 0$, then $(a, b)$ has a zero if and only if $(a, -ab)$ has one;
-    \item if $a$ is a square in $\mathbb{Z}_p$, then $(a, b)$ has a zero;
-    \item every $(a, b)$ admitting a zero admits a \emph{primitive} zero (one whose coordinates are not all divisible by $p$).
-  \end{enumerate}
-\end{lemma}
-
-\begin{proof}
-  \leanok
-  Swap $x$ and $y$ for~(1). For~(2), send $(x, y, z)$ for $(ac^2, b)$ to $(cx, y, z)$ for $(a, b)$, and $(x, y, z)$ for $(a, b)$ to $(x, cy, cz)$ for $(ac^2, b)$. For~(3), a zero $(x, y, z)$ of $(a, b)$ satisfies $(ax)^2 = az^2 + (-ab)y^2$, giving $(z, y, ax)$ for $(a, -ab)$; iterating yields $(a, a^2 b)$, which reduces to $(a, b)$ by~(1) and~(2). For~(4), write $a = t^2$ and take $(1, 0, t)$. For~(5), divide by the largest power $p^n$ dividing $x, y$, and $z$.
-\end{proof}
-
-\begin{lemma}[Squares in $\mathbb{Z}_p$]\label{thm-local-pair-squares}
-  \lean{QuadraticOrder.isSquare_of_isSquare_toZMod,
-    QuadraticOrder.isSquare_of_eight_dvd_sub_one}
-  \leanok
-  \leavevmode
-  \begin{enumerate}
-    \item For odd $p$, every $u \in \mathbb{Z}_p$ whose residue modulo $p$ is a nonzero square is a square in $\mathbb{Z}_p$.
-    \item Every $u \in \mathbb{Z}_2$ satisfying $u \equiv 1 \pmod 8$ is a square in $\mathbb{Z}_2$.
-  \end{enumerate}
-\end{lemma}
-
-\begin{proof}
-  \leanok
-  Apply Hensel's lemma to $F(T) = T^2 - u$: in~(1), start from $t_0^2 \equiv u \pmod p$ (where $|F'(t_0)|_p = 1$); in~(2), start from $t_0 = 1$, where $|F(1)|_2 \le 1/8 < 1/4 = |F'(1)|_2^2$.
-\end{proof}
-
-\begin{proposition}[Zeros for odd $p$]\label{thm-local-pair-odd}
-  \lean{QuadraticOrder.toZMod_ne_zero_of_isUnit, QuadraticOrder.hasZero_of_isUnit,
-    QuadraticOrder.hasZero_p_mul_iff, QuadraticOrder.hasZero_p_mul_p_mul_iff}
-  \leanok
-  \uses{thm-local-pair-formal, thm-local-pair-squares}
-  Let $p$ be odd and $u, v \in \mathbb{Z}_p^\times$.
-  \begin{enumerate}
-    \item $(u, v)$ has a zero.
-    \item $(pu, v)$ has a zero if and only if $v$ is a square modulo $p$.
-    \item $(pu, pv)$ has a zero if and only if $-uv$ is a square modulo $p$.
-  \end{enumerate}
-\end{proposition}
-
-\begin{proof}
-  \leanok
-  For~(1), the sets $\{\bar u T^2 : T \in \mathbb{F}_p\}$ and $\{1 - \bar v T^2 : T \in \mathbb{F}_p\}$ each have size $(p + 1)/2$, so they intersect, lifting to $ux^2 + vy^2 \equiv 1 \pmod p$; Lemma~\ref{thm-local-pair-squares}(1) supplies $z$. For~(2), if $v$ is a square modulo $p$, Lemmas~\ref{thm-local-pair-squares}(1) and~\ref{thm-local-pair-formal}(4) yield a zero; conversely, in a primitive zero $z^2 = pux^2 + vy^2$, divisibility $p \mid y$ would force $p \mid z$ and hence $p^2 \mid pux^2$ and $p \mid x$, so $y$ is a unit and $\bar v = (\bar z/\bar y)^2$. For~(3), Lemma~\ref{thm-local-pair-formal}(1)--(3) reduces $(pu, pv)$ to $(pu, -p^2 uv)$ and then to $(pu, -uv)$, where~(2) applies.
-\end{proof}
-
-\begin{proposition}[Zeros for $p = 2$]\label{thm-local-pair-two}
-  \lean{QuadraticOrder.HasZero.exists_primitive_two, QuadraticOrder.exists_sq_residue,
+    QuadraticOrder.HasZero.of_isSquare_right, QuadraticOrder.HasZero.exists_primitive,
+    QuadraticOrder.isSquare_of_isSquare_toZMod,
+    QuadraticOrder.isSquare_of_eight_dvd_sub_one,
+    QuadraticOrder.toZMod_ne_zero_of_isUnit, QuadraticOrder.hasZero_of_isUnit,
+    QuadraticOrder.hasZero_p_mul_iff, QuadraticOrder.hasZero_p_mul_p_mul_iff,
+    QuadraticOrder.HasZero.exists_primitive_two, QuadraticOrder.exists_sq_residue,
     QuadraticOrder.four_dvd_add_one_of_isUnit, QuadraticOrder.HasZero.of_four_dvd_sub_one,
     QuadraticOrder.hasZero_iff_of_isUnit, QuadraticOrder.hasZero_two_mul_iff,
-    QuadraticOrder.hasZero_two_mul_two_mul_iff}
-  \leanok
-  \uses{thm-local-pair-formal, thm-local-pair-squares}
-  Let $u, v \in \mathbb{Z}_2^\times$.
-  \begin{enumerate}
-    \item $(u, v)$ has a zero if and only if $u \equiv 1$ or $v \equiv 1 \pmod 4$.
-    \item $(2u, v)$ has a zero if and only if $v \equiv 1$ or $v \equiv 1 - 2u \pmod 8$.
-    \item $(2u, 2v)$ has a zero if and only if $-uv \equiv 1$ or $-uv \equiv 1 - 2u \pmod 8$.
-  \end{enumerate}
-\end{proposition}
-
-\begin{proof}
-  \leanok
-  Every square of a $2$-adic unit is $\equiv 1 \pmod 8$, so every square in $\mathbb{Z}_2$ is congruent to $0, 1,$ or $4 \pmod 8$. For~(1), assume $u \equiv 1 \pmod 4$ by symmetry. If $u \equiv 1 \pmod 8$, Lemma~\ref{thm-local-pair-squares}(2) gives a zero; if $u \equiv 5 \pmod 8$, then $u + 4v \equiv 1 \pmod 8$ equals $z^2$ for some $z$, giving $(1, 2, z)$. Conversely, if $u \equiv v \equiv 3 \pmod 4$, then $z^2 = ux^2 + vy^2$ forces $x^2 + y^2 + z^2 \equiv 0 \pmod 4$, which makes $x, y, z$ all even, ruling out a primitive zero.
-
-  For~(2), if $v \equiv 1 \pmod 8$ then $v$ is a square, and if $v \equiv 1 - 2u \pmod 8$ then $2u + v = z^2$ gives $(1, 1, z)$. Conversely, in a primitive zero $z^2 = 2ux^2 + vy^2$, even $y$ would force even $z$, $4 \mid 2ux^2$, and even $x$; thus $y$ and $z$ are units, giving $1 \equiv 2ux^2 + v \pmod 8$ with $2ux^2 \equiv 0$ or $2u \pmod 8$. Part~(3) reduces $(2u, 2v)$ to $(2u, -uv)$ via Lemma~\ref{thm-local-pair-formal}(1)--(3) and invokes~(2).
-\end{proof}
-
-\begin{theorem}[Hilbert symbol and ternary zeros]\label{thm-local-pair-criterion}
-  \lean{QuadraticOrder.hilbertSym_eq_one_iff, QuadraticOrder.hilbertSym_eq_one_iff_hasZero,
+    QuadraticOrder.hasZero_two_mul_two_mul_iff,
+    QuadraticOrder.hilbertSym_eq_one_iff, QuadraticOrder.hilbertSym_eq_one_iff_hasZero,
     QuadraticOrder.hilbertSym_eq_one_iff_of_ne_two, QuadraticOrder.hilbertSym_two_eq_one_iff,
     QuadraticOrder.hasZero_intCast_iff, QuadraticOrder.hilbertSym_of_ne_two,
     QuadraticOrder.hilbertSym_two, QuadraticOrder.exponent_even_iff,
-    QuadraticOrder.eps_even_iff, QuadraticOrder.omega_even_iff}
+    QuadraticOrder.eps_even_iff, QuadraticOrder.omega_even_iff,
+    QuadraticOrder.sq_sub_one_ediv_eight_emod_two,
+    QuadraticOrder.legendreEuler_eq_one_or_neg_one, QuadraticOrder.legendreEuler_mul_sq,
+    QuadraticOrder.hilbertSym_comm, QuadraticOrder.hilbertSym_eq_one_or_neg_one,
+    QuadraticOrder.hilbertSym_mul_sq_left, QuadraticOrder.hilbertSym_mul_sq_right,
+    QuadraticOrder.hilbertSym_eq_one_of_not_dvd}
   \leanok
-  \uses{q-3-0-1-formula-def, thm-local-pair-odd, thm-local-pair-two}
-  For nonzero integers $a, b$, $(a, b)_p = 1$ if and only if $z^2 = ax^2 + by^2$ has a nonzero solution in $\mathbb{Z}_p$.
+  \uses{q-3-0-1-formula-def}
+  For any prime $p$ and nonzero integers $a, b, c$:
+  \begin{enumerate}
+    \item $(a, b)_p \in \{1, -1\}$, $(a, b)_p = (b, a)_p$, $(ac^2, b)_p = (a, b)_p$, and
+      $(a, b)_p = 1$ whenever $p$ is odd and $p \nmid ab$.
+    \item $(a, b)_p = 1$ if and only if $z^2 = ax^2 + by^2$ has a nonzero solution in
+      $\mathbb{Z}_p$.
+  \end{enumerate}
 \end{theorem}
 
 \begin{proof}
   \leanok
-  Write $a = p^\alpha u$ and $b = p^\beta v$ with $p \nmid uv$, and let $i, j \in \{0, 1\}$ be the parities of $\alpha, \beta$. Lemma~\ref{thm-local-pair-formal}(1)--(2) reduces $(a, b)$ to $(p^i u, p^j v)$, matching the dependence of $(a, b)_p$ on $\alpha, \beta \bmod 2$.
+  \uses{q-3-0-1-formula-def}
+  Part~(1) follows directly from Definition~\ref{q-3-0-1-formula-def}(2), since scaling by
+  $c^2$ preserves valuation parities, Legendre symbols for odd $p$, and odd parts modulo $8$.
 
-For odd $p$, use Proposition~\ref{thm-local-pair-odd} for each parity pair. When $i=j=1$, the sign is given by $\legendre{-1}{p}=(-1)^{(p-1)/2}$.
+  For~(2), call $(a, b) \in \mathbb{Z}_p^2$ \emph{isotropic} if $z^2 = ax^2 + by^2$ has a
+  nonzero solution in $\mathbb{Z}_p$ (equivalently, a primitive solution, after dividing out
+  the common power of $p$). Isotropy is symmetric in $(a, b)$, invariant under scaling either
+  entry by a nonzero square, holds whenever $a$ or $b$ is a square in $\mathbb{Z}_p$, and
+  satisfies $(a, b)$ isotropic $\iff (a, -ab)$ isotropic (via $(x, y, z) \mapsto (z, y, ax)$).
+  By Hensel's lemma on $T^2 - u$, a unit $u \in \mathbb{Z}_p^\times$ is a square if and only if
+  it is a square modulo $p$ (odd $p$) or $u \equiv 1 \pmod 8$ ($p = 2$). Writing
+  $a = p^\alpha u$ and $b = p^\beta v$ ($u, v \in \mathbb{Z}_p^\times$) reduces to
+  $(p^i u, p^j v)$ with $i, j \in \{0, 1\}$.
 
-For $p=2$ we need two parity tests. The integer $\epsilon(u)=(u-1)/2$ is even precisely for $u\equiv1\pmod4$, and $\omega(u)=(u^2-1)/8$ is even precisely for $u\equiv\pm1\pmod8$. Substitution into $\epsilon(u)\epsilon(v)+i\,\omega(v)+j\,\omega(u)$ gives the four cases of Proposition~\ref{thm-local-pair-two}.
+  For odd $p$: (i) $(u, v)$ is always isotropic because $\{\bar u T^2\}$ and
+  $\{1 - \bar v T^2\}$ in $\mathbb{F}_p$ each have size $(p + 1)/2$ and intersect, lifting via
+  Hensel; (ii) $(pu, v)$ is isotropic iff $v$ is a square modulo $p$ (a primitive solution
+  cannot have $p \mid y$, else $p \mid z$ and $p \mid x$); (iii) $(pu, pv)$ reduces via
+  $(pu, -p^2 uv) \sim (pu, -uv)$ to $-uv$ being a square modulo $p$. Comparing with
+  $(-1)^{ij(p-1)/2}\legendre{u}{p}^j\legendre{v}{p}^i$ (using $\legendre{-1}{p} =
+  (-1)^{(p-1)/2}$) settles odd $p$.
+
+  For $p = 2$: squares in $\mathbb{Z}_2$ are $\equiv 0, 1, 4 \pmod 8$. (i) $(u, v)$ is
+  isotropic iff $u \equiv 1$ or $v \equiv 1 \pmod 4$: if $u \equiv 1 \pmod 8$, $u$ is a square;
+  if $u \equiv 5 \pmod 8$, $u + 4v \equiv 1 \pmod 8$ is a square; if $u \equiv v \equiv 3 \pmod 4$,
+  then $x^2 + y^2 + z^2 \equiv 0 \pmod 4$ forbids a primitive solution. (ii) $(2u, v)$ is
+  isotropic iff $v \equiv 1$ or $1 - 2u \pmod 8$: both values produce squares $v$ or $2u + v$,
+  while a primitive solution forces $y, z$ odd and $1 \equiv 2ux^2 + v \pmod 8$. (iii) $(2u, 2v)$
+  reduces to $(2u, -uv)$. Since $\epsilon(u) = (u - 1)/2$ is even iff $u \equiv 1 \pmod 4$ and
+  $\omega(u) = (u^2 - 1)/8$ is even iff $u \equiv \pm 1 \pmod 8$, all four parity cases match
+  $(-1)^{\epsilon(u)\epsilon(v) + i\omega(v) + j\omega(u)}$.
 \end{proof}
 
-For matrices, the invariants $(d_1, d_2, x)$ depend on three entry combinations per matrix and satisfy a quadratic identity linking them to $Z^2 = d_1 X^2 - m Y^2$.
+Say that $\tau_1, \tau_2 \in M_2(\mathbb{Z}_p)$ \emph{have invariants} $(d_1, d_2, x)$ if
+$\operatorname{disc}\tau_i = d_i$ and $x(\tau_1, \tau_2) = x$.
 
-\begin{lemma}[Invariants in terms of matrix entries]\label{thm-local-pair-entries}
-  \lean{QuadraticOrder.pairInvariant_eq_entries, QuadraticOrder.matrixDisc_eq_entries,
+\begin{lemma}[Matrix invariants and an initial pair up to squares]\label{thm-local-pair-start}
+  \lean{QuadraticOrder.HasInvariants, QuadraticOrder.ExistsPair,
+    QuadraticOrder.pairInvariant_eq_entries, QuadraticOrder.matrixDisc_eq_entries,
     QuadraticOrder.existsPair_iff, QuadraticOrder.ExistsPair.symm,
-    QuadraticOrder.ExistsPair.of_isUnit_mul, QuadraticOrder.sq_eq_of_entries}
+    QuadraticOrder.ExistsPair.of_isUnit_mul, QuadraticOrder.sq_eq_of_entries,
+    QuadraticOrder.HasInvariants.exists_zero,
+    QuadraticOrder.hilbertSym_eq_one_of_hasInvariants,
+    QuadraticOrder.exists_sq_sub_eq, QuadraticOrder.existsPair_of_zero}
   \leanok
-  \uses{thm-local-pair-def}
-  For $\tau_1 = \bigl(\begin{smallmatrix} A & B \\ C & D \end{smallmatrix}\bigr)$ and $\tau_2 = \bigl(\begin{smallmatrix} a & b \\ c & e \end{smallmatrix}\bigr)$, put $h := A - D$ and $h' := a - e$.
+  \uses{thm-tree-dictionary-final, thm-local-pair-criterion}
+  Write $\tau_1 = \bigl(\begin{smallmatrix} A & B \\ C & D \end{smallmatrix}\bigr)$,
+  $\tau_2 = \bigl(\begin{smallmatrix} a & b \\ c & e \end{smallmatrix}\bigr)$, $h := A - D$,
+  and $h' := a - e$. Let $d_1, d_2, x, m \in \mathbb{Z}_p$ satisfy $4m = d_1 d_2 - x^2$.
   \begin{enumerate}
-    \item $\operatorname{disc}\tau_1 = h^2 + 4BC$ and $x(\tau_1, \tau_2) = hh' + 2(Bc + Cb)$. Thus a pair with invariants $(d_1, d_2, x)$ exists if and only if $h^2 + 4BC = d_1$, $h'^2 + 4bc = d_2$, and $hh' + 2(Bc + Cb) = x$ have a solution in $\mathbb{Z}_p$. Simultaneous transposition preserves the invariants, swapping the matrices swaps $d_1$ and $d_2$, and dividing $(h, B, C)$ by a unit $s$ converts $(s^2 d_1, d_2, sx)$ to $(d_1, d_2, x)$.
-    \item Whenever the pair has invariants $(d_1, d_2, x)$ and $4m = d_1 d_2 - x^2$,
+    \item $\tau_1, \tau_2$ have invariants $(d_1, d_2, x)$ if and only if
+      $h^2 + 4BC = d_1$, $h'^2 + 4bc = d_2$, and $hh' + 2(Bc + Cb) = x$. Such a pair satisfies
       \[
-        (d_1 c - x C)^2 = d_1(C h' - h c)^2 - m(2C)^2.
+        (d_1 c - xC)^2 = d_1(Ch' - hc)^2 - m(2C)^2,
       \]
+      forcing $Z^2 = d_1 X^2 - mY^2$ to have a nonzero solution in $\mathbb{Z}_p$ (hence
+      $(d_1, -m)_p = 1$ when $d_1, m \in \mathbb{Z} \setminus \{0\}$).
+    \item Conversely, if $d_1 \neq 0$ and $Z^2 = d_1 X^2 - mY^2$ has a nonzero solution in
+      $\mathbb{Z}_p$, then there exist nonzero $c_1, c_2 \in \mathbb{Z}_p$ and matrices in
+      $M_2(\mathbb{Z}_p)$ with invariants $(c_1^2 d_1,\, c_2^2 d_2,\, c_1 c_2 x)$.
   \end{enumerate}
 \end{lemma}
 
 \begin{proof}
   \leanok
-  Part~(1) follows by direct computation (setting $D = e = 0$ for the converse). For~(2), expanding $d_1(Ch' - hc)^2 - (d_1 c - xC)^2$ and substituting $h^2 - d_1 = -4BC$ and $x - hh' = 2(Bc + Cb)$ yields $C^2(d_1 d_2 - x^2) = 4m C^2$.
-\end{proof}
+  \uses{thm-local-pair-criterion}
+  Part~(1)'s entry formulas and the quadratic identity follow by direct expansion. Taking
+  $(Ch' - hc, 2C, d_1 c - xC)$ when $C \neq 0$, its transpose when $B \neq 0$, or $(1, 0, h)$
+  when $B = C = 0$ (where $d_1 = h^2$) produces a nonzero solution of $Z^2 = d_1 X^2 - mY^2$,
+  giving $(d_1, -m)_p = 1$ via Theorem~\ref{thm-local-pair-criterion}(2).
 
-\begin{theorem}[Necessity of the Hilbert condition]\label{thm-local-pair-necessary}
-  \lean{QuadraticOrder.HasInvariants.exists_zero,
-    QuadraticOrder.hilbertSym_eq_one_of_hasInvariants}
-  \leanok
-  \uses{thm-local-pair-entries, thm-local-pair-criterion}
-  Let $d_1, d_2, x, m \in \mathbb{Z}$ satisfy $4m = d_1 d_2 - x^2$. If $\tau_1, \tau_2 \in M_2(\mathbb{Z}_p)$ have invariants $(d_1, d_2, x)$, then $Z^2 = d_1 X^2 - m Y^2$ has a nonzero solution in $\mathbb{Z}_p$; when $d_1 \neq 0$ and $m \neq 0$, this gives $(d_1, -m)_p = 1$.
-\end{theorem}
-
-\begin{proof}
-  \leanok
-  By Lemma~\ref{thm-local-pair-entries}(2), take $(Ch' - hc, 2C, d_1 c - xC)$ when $C \neq 0$, the transposed triple $(Bh' - hb, 2B, d_1 b - xB)$ when $B \neq 0$, and $(1, 0, h)$ when $B = C = 0$ (where $d_1 = h^2$). Theorem~\ref{thm-local-pair-criterion} converts the zero into $(d_1, -m)_p = 1$.
-\end{proof}
-
-To construct the pair, we would like to divide the first matrix by $2$ and the second by $2cd_1$ in the calculation below. These numbers need not be units. We therefore keep the factors for now. Scaling a matrix by $u$ multiplies its discriminant by $u^2$ and the mixed invariant by $u$, so we know exactly what must be removed later.
-
-\begin{lemma}[A matrix pair up to squares]\label{thm-local-pair-start}
-  \lean{QuadraticOrder.exists_sq_sub_eq, QuadraticOrder.existsPair_of_zero}
-  \leanok
-  \uses{thm-local-pair-entries}
-  Let $d_1, d_2, x, m \in \mathbb{Z}_p$ satisfy $4m = d_1 d_2 - x^2$ and $d_1 \neq 0$. Whenever $Z^2 = d_1 X^2 - m Y^2$ has a nonzero solution, there exist nonzero $c_1, c_2 \in \mathbb{Z}_p$ and matrices in $M_2(\mathbb{Z}_p)$ with invariants $(c_1^2 d_1, c_2^2 d_2, c_1 c_2 x)$.
-\end{lemma}
-
-\begin{proof}
-  \leanok
-The first step is to find $r,s,c$ with $r^2-d_1s^2=4md_1c^2$ and $c\ne 0$. If $Y\ne 0$, multiplying $d_1X^2-Z^2=mY^2$ by $4d_1$ gives $(r,s,c)=(2d_1X,2Z,Y)$. If $Y=0$, that choice would give $c=0$. Instead use $Z^2=d_1X^2\ne 0$ and $(1+m)^2-(m-1)^2=4m$. Taking $(r,s,c)=(Z^2(1+m),XZ(m-1),XZ)$ gives the required identity.
-
-By Lemma~\ref{thm-local-pair-entries}(1), the matrices
+  For~(2), we first produce $r, s, c \in \mathbb{Z}_p$ with $c \neq 0$ and
+  $r^2 - d_1 s^2 = 4m d_1 c^2$: if $Y \neq 0$, take $(r, s, c) = (2d_1 X, 2Z, Y)$; if $Y = 0$,
+  then $Z^2 = d_1 X^2 \neq 0$ and $(r, s, c) = (Z^2(1 + m), XZ(m - 1), XZ)$ works via
+  $(1 + m)^2 - (m - 1)^2 = 4m$. By~(1), the matrices
   \[
     \tau_1 = \begin{pmatrix} 0 & d_1 \\ 1 & 0 \end{pmatrix},
     \qquad
     \tau_2 = \begin{pmatrix} r & d_1(cx - s) \\ cx + s & -r \end{pmatrix}
   \]
-  have invariants $(4d_1, (2c d_1)^2 d_2, 4c d_1 x)$.
+  have invariants $(4d_1,\, (2c d_1)^2 d_2,\, 4c d_1 x)$.
 \end{proof}
 
-\begin{proposition}[The descent step]\label{thm-local-pair-descent}
+To clear the square factors $c_1^2, c_2^2$ without introducing denominators, we remove one
+factor of $p$ at a time by conjugating both matrices simultaneously.
+
+\begin{proposition}[Simultaneous descent]\label{thm-local-pair-descent}
   \lean{QuadraticOrder.two_dvd_of_ne_two, QuadraticOrder.four_dvd_of_ne_two,
     QuadraticOrder.two_dvd_of_two_dvd_sq, QuadraticOrder.two_dvd_sq_add_self,
-    QuadraticOrder.exists_coords_of_isUnit, QuadraticOrder.ExistsPair.descent}
-  \leanok
-  \uses{thm-local-pair-entries}
-  Let $d, d_2, x \in \mathbb{Z}_p$ satisfy $d \equiv 0$ or $1 \pmod{4\mathbb{Z}_p}$ and $x \equiv d\,d_2 \pmod{2\mathbb{Z}_p}$ (both automatic for odd $p$). Whenever a matrix pair over $\mathbb{Z}_p$ has invariants $(p^2 d, d_2, px)$, there exists a matrix pair over $\mathbb{Z}_p$ with invariants $(d, d_2, x)$.
-\end{proposition}
-
-\begin{proof}
-  \leanok
-A scalar shift of either matrix leaves all three invariants unchanged. Thus we may divide the first matrix by $p$ as soon as its off-diagonal entries and the difference of its diagonal entries are multiples of $p$. The difficulty is to arrange this by a change of basis that keeps the second matrix integral. In the notation of Lemma~\ref{thm-local-pair-entries}(1), the given identities are
-\[
-  h^2+4BC=p^2d,\qquad hh'+2(Bc+Cb)=px,\qquad h'^2+4bc=d_2.
-\]
-  \begin{itemize}
-    \item If $p \mid B$ and $p \mid C$, then $p \mid h$, and $(h/p, B/p, C/p)$, $(h', b, c)$ have invariants $(d, d_2, x)$.
-    \item Suppose $C$ is a unit. Conjugate both matrices by $U=\bigl(\begin{smallmatrix}p&\mu\\0&1\end{smallmatrix}\bigr)$, replacing each $\tau$ by $U^{-1}\tau U$. For the first matrix the three entries of interest become
-\[
-  h-2C\mu,\qquad (B+h\mu-C\mu^2)/p,\qquad pC.
-\]
-To make the first of these divisible by $p$, choose $\rho\in\{0,1\}$ with $4\mid\rho^2-d$ and solve $2C\mu=h+p\rho$. Set $4Ck=\rho^2-d$. The discriminant identity then gives $B+h\mu-C\mu^2=-p^2 k$. A scalar shift followed by division by $p$ now gives the triple $(-\rho,-k,C)$.
-
-The only possible denominator in the second matrix occurs in $G=(b+h'\mu-c\mu^2)/p$. Substituting the expression for $B$ into the mixed identity gives
-\[
-  2C(b+h'\mu-c\mu^2)=p(x+\rho h'-2c\rho\mu+2cpk).
-\]
-Thus $G=C^{-1}(w-c\rho\mu+cpk)$ with $2w=x+\rho h'$. At $p=2$ we need to check both divisions by $2$. The first discriminant identity makes $h$ even, and $x\equiv d d_2\equiv\rho h'^2\pmod 2$ gives $x+\rho h'\equiv0\pmod 2$. Hence $\mu,w$ and $G$ are integral at every prime.
-
-The second triple is $(h'-2\mu c,G,pc)$. Simultaneous conjugation and the scalar shift preserve the invariants. Dividing the first matrix by $p$ changes them to $(d,d_2,x)$ as required.
-    \item If $B \in \mathbb{Z}_p^\times$, swap $(B, b)$ with $(C, c)$, apply the previous case, and swap back.\qedhere
-  \end{itemize}
-\end{proof}
-
-\begin{proposition}[Removing the square factors]\label{thm-local-pair-reduce}
-  \lean{QuadraticOrder.two_dvd_natCast_mul, QuadraticOrder.four_dvd_natCast_sq_mul,
+    QuadraticOrder.exists_coords_of_isUnit, QuadraticOrder.ExistsPair.descent,
+    QuadraticOrder.two_dvd_natCast_mul, QuadraticOrder.four_dvd_natCast_sq_mul,
     QuadraticOrder.ExistsPair.descent_pow, QuadraticOrder.ExistsPair.of_mul_sq}
   \leanok
-  \uses{thm-local-pair-descent}
-  Let $d_1, d_2, x \in \mathbb{Z}_p$ satisfy $d_1, d_2 \equiv 0$ or $1 \pmod{4\mathbb{Z}_p}$ and $x \equiv d_1 d_2 \pmod{2\mathbb{Z}_p}$, and let $c_1, c_2 \neq 0$. Whenever a matrix pair over $\mathbb{Z}_p$ has invariants $(c_1^2 d_1, c_2^2 d_2, c_1 c_2 x)$, there exists a pair with invariants $(d_1, d_2, x)$.
+  \uses{thm-local-pair-start}
+  Let $d_1, d_2, x \in \mathbb{Z}_p$ satisfy $d_1, d_2 \equiv 0$ or $1 \pmod{4\mathbb{Z}_p}$
+  and $x \equiv d_1 d_2 \pmod{2\mathbb{Z}_p}$ (both automatic for odd $p$). If
+  $c_1, c_2 \in \mathbb{Z}_p \setminus \{0\}$ and a matrix pair over $\mathbb{Z}_p$ has
+  invariants $(c_1^2 d_1,\, c_2^2 d_2,\, c_1 c_2 x)$, then a pair over $\mathbb{Z}_p$ exists
+  with invariants $(d_1, d_2, x)$.
 \end{proposition}
 
 \begin{proof}
   \leanok
-  Write $c_i = p^{k_i} u_i$ with $u_i \in \mathbb{Z}_p^\times$ and scale by $u_i^{-1}$ (Lemma~\ref{thm-local-pair-entries}(1)) to reach $(p^{2k_1} d_1, p^{2k_2} d_2, p^{k_1 + k_2} x)$. The congruences in Proposition~\ref{thm-local-pair-descent} persist under replacing $(d, d_2, x)$ by $(p^2 d, d_2, px)$ or $(d, p^2 d_2, px)$, so iterating Proposition~\ref{thm-local-pair-descent} $k_1$ times on the first coordinate and $k_2$ times on the second descends to $(d_1, d_2, x)$.
+  \uses{thm-local-pair-start}
+  Writing $c_i = p^{k_i} u_i$ ($u_i \in \mathbb{Z}_p^\times$) and dividing $(h, B, C)$ by $u_1$
+  and $(h', b, c)$ by $u_2$ reduces to $(p^{2k_1} d_1, p^{2k_2} d_2, p^{k_1 + k_2} x)$. Because
+  the congruences persist under multiplying a discriminant by $p^2$ and $x$ by $p$, it suffices
+  by induction and symmetry to descend one step from $(p^2 d, d_2, px)$ to $(d, d_2, x)$.
+
+  In the entry coordinates of Lemma~\ref{thm-local-pair-start}(1), we have
+  $h^2 + 4BC = p^2 d$, $hh' + 2(Bc + Cb) = px$, and $h'^2 + 4bc = d_2$. If $p \mid B$ and
+  $p \mid C$, then $p \mid h$, and $(h/p, B/p, C/p)$, $(h', b, c)$ have invariants
+  $(d, d_2, x)$. Otherwise $C$ or $B$ is a unit; by simultaneous transposition, assume
+  $C \in \mathbb{Z}_p^\times$. Conjugating both matrices by
+  $U = \bigl(\begin{smallmatrix} p & \mu \\ 0 & 1 \end{smallmatrix}\bigr)$ sends the first
+  triple to $(h - 2C\mu,\ (B + h\mu - C\mu^2)/p,\ pC)$ and the second to
+  $(h' - 2c\mu,\ (b + h'\mu - c\mu^2)/p,\ pc)$. Choose $\rho \in \{0, 1\}$ with
+  $4 \mid \rho^2 - d$, and solve $2C\mu = h + p\rho$ (at $p = 2$, $h^2 + 4BC = 4d$ forces
+  $2 \mid h$, so $\mu \in \mathbb{Z}_p$). Putting $4Ck := \rho^2 - d$, the discriminant
+  identity yields $B + h\mu - C\mu^2 = -p^2 k$, so dividing the first conjugated triple by $p$
+  gives the integral triple $(-\rho, -k, C)$ of discriminant $d$.
+
+  To check that $G := (b + h'\mu - c\mu^2)/p$ is integral, eliminate $B$ using the mixed
+  invariant identity:
+  \[
+    2C(b + h'\mu - c\mu^2) = p(x + \rho h' - 2c\rho\mu + 2cpk).
+  \]
+  Thus $G = C^{-1}(w - c\rho\mu + cpk)$ with $2w = x + \rho h'$. At $p = 2$, $d \equiv \rho$
+  and $d_2 \equiv h'^2 \equiv h' \pmod 2$ give $x \equiv d d_2 \equiv \rho h' \pmod 2$, so $w$
+  and $G$ lie in $\mathbb{Z}_p$. Simultaneous conjugation and dividing the first matrix by $p$
+  therefore produce an integral pair with invariants $(d, d_2, x)$.
 \end{proof}
 
 \begin{theorem}[Existence of a matrix pair with given invariants]\label{thm-local-pair}
   \lean{QuadraticOrder.exists_hasInvariants_iff, QuadraticOrder.existsPair_intCast_iff,
     QuadraticOrder.exists_hasInvariants_of_exists_zero}
   \leanok
-  \uses{thm-local-pair-necessary, thm-local-pair-start, thm-local-pair-reduce,
-    thm-local-pair-criterion}
-  Let $d_1, d_2, x, m \in \mathbb{Z}$ satisfy $d_1, d_2 \equiv 0$ or $1 \pmod 4$, $4m = d_1 d_2 - x^2$, $d_1 \neq 0$, and $m \neq 0$. There exists a pair $\tau_1, \tau_2 \in M_2(\mathbb{Z}_p)$ with invariants $(d_1, d_2, x)$ if and only if $(d_1, -m)_p = 1$.
+  \uses{thm-local-pair-criterion, thm-local-pair-start, thm-local-pair-descent}
+  Let $d_1, d_2, x, m \in \mathbb{Z}$ satisfy $d_1, d_2 \equiv 0$ or $1 \pmod 4$,
+  $4m = d_1 d_2 - x^2$, $d_1 \neq 0$, and $m \neq 0$. A pair $\tau_1, \tau_2 \in
+  M_2(\mathbb{Z}_p)$ with invariants $(d_1, d_2, x)$ exists if and only if $(d_1, -m)_p = 1$.
 \end{theorem}
 
 \begin{proof}
   \leanok
-  Necessity is Theorem~\ref{thm-local-pair-necessary}. Conversely, $(d_1, -m)_p = 1$ gives a nonzero solution of $Z^2 = d_1 X^2 - m Y^2$ (Theorem~\ref{thm-local-pair-criterion}), hence a matrix pair up to squares (Lemma~\ref{thm-local-pair-start}), and Proposition~\ref{thm-local-pair-reduce} descends to $(d_1, d_2, x)$ since $x \equiv x^2 = d_1 d_2 - 4m \equiv d_1 d_2 \pmod 2$.
-\end{proof}
-
-Combining Theorem~\ref{thm-local-pair} with Theorem~\ref{thm-global-count-count} matches the two branches of $N_p(m_x)$ in Definition~\ref{q-3-0-1-formula-def}: when $(d_1, -m_x)_p = -1$ no matrix pair has those invariants, and when $(d_1, -m_x)_p = 1$ a pair exists and $N_p(m_x)$ counts its common optimal vertices.
-
-\begin{corollary}[The local factor is the optimal-vertex count]\label{thm-local-pair-count}
-  \lean{QuadraticOrder.localCount, QuadraticOrder.localCount_eq_localFactorAt,
-    QuadraticOrder.LocalPair.optimalCount_eq_localCount,
-    QuadraticOrder.nonempty_localPair_iff,
-    QuadraticOrder.exists_hasInvariants_iff_of_mem_admissibleX,
-    QuadraticOrder.HasInvariants.hilbertSym_eq_one,
-    QuadraticOrder.HasInvariants.ncard_setOf_isOptimalAt_eq_localFactorAt_of_mem_admissibleX,
-    QuadraticOrder.LocalPair.optimalCount_eq_localFactorAt_of_mem_admissibleX,
-    QuadraticOrder.localFactorAt_eq_zero_of_isEmpty}
-  \leanok
-  \uses{thm-local-pair, thm-global-count-count, q-3-0-1-formula-def}
-  Let $d_1, d_2 \equiv 0$ or $1 \pmod 4$, let $x \in \mathbb{Z}$ satisfy $x^2 < d_1 d_2$ and $x \equiv d_1 d_2 \pmod 2$, and put $m := (d_1 d_2 - x^2)/4$. Write $N_p(m)$ for the factor of $(d_1, d_2, x)$ in Definition~\ref{q-3-0-1-formula-def}, and let $c_p(d_1, d_2, x)$ be the number of common optimal vertices in $T_p$ of a matrix pair with invariants $(d_1, d_2, x)$ (or $0$ if no pair exists). Then:
-  \begin{enumerate}
-    \item $c_p(d_1, d_2, x)$ does not depend on the pair chosen;
-    \item a pair with invariants $(d_1, d_2, x)$ exists if and only if $(d_1, -m)_p = 1$;
-    \item $c_p(d_1, d_2, x) = N_p(m)$.
-  \end{enumerate}
-\end{corollary}
-
-\begin{proof}
-  \leanok
-  By Theorem~\ref{thm-global-count-count}, $m$ is a positive integer and $d_1 \neq 0$, so~(2) is Theorem~\ref{thm-local-pair}. Whenever a pair exists, $(d_1, -m)_p = 1$ and Theorem~\ref{thm-global-count-count} identifies its common optimal vertex count with $N_p(m)$ independently of the pair; when no pair exists, both $c_p(d_1, d_2, x)$ and $N_p(m)$ equal $0$.
-\end{proof}
-
-\begin{corollary}[Consistency of the inputs at $\ell$]
-  \label{thm-local-pair-consistent}
-  \lean{QuadraticOrder.TheoremFInputs.nonempty}
-  \leanok
-  \uses{thm-local-pair-count, thm-global-count-consistent}
-  For any integers $d_1, d_2 \equiv 0$ or $1 \pmod 4$ and any prime $\ell$, a system of inputs for $(d_1, d_2, \ell)$ in the sense of Definition~\ref{thm-global-count-inputs} exists.
-\end{corollary}
-
-\begin{proof}
-  \leanok
-  By Proposition~\ref{thm-global-count-consistent}, it suffices to produce a matrix pair over $\mathbb{Z}_p$ with invariants $(d_1, d_2, x)$ at each supersingular index $\tilde x$ and each prime $p \neq \ell$. At such an index, $(d_1, -m)_p = 1$ (as in the proof of Theorem~\ref{thm-global-count-main}), so Corollary~\ref{thm-local-pair-count}(2) supplies the pair.
+  \uses{thm-local-pair-criterion, thm-local-pair-start, thm-local-pair-descent}
+  Necessity is Lemma~\ref{thm-local-pair-start}(1). Conversely, $(d_1, -m)_p = 1$ produces a
+  nonzero solution of $Z^2 = d_1 X^2 - mY^2$ (Theorem~\ref{thm-local-pair-criterion}(2)), hence
+  an integral pair up to squares (Lemma~\ref{thm-local-pair-start}(2)), and
+  Proposition~\ref{thm-local-pair-descent} descends to $(d_1, d_2, x)$ since
+  $x \equiv x^2 = d_1 d_2 - 4m \equiv d_1 d_2 \pmod 2$.
 \end{proof}

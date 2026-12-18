@@ -1,131 +1,64 @@
-% notation: standing conventions and definitions.
+% notation: standing conventions and definitions for imaginary quadratic orders.
 
-How many ideals of a given index does an imaginary quadratic order have, and how many of them are invertible? Write $r_d(n)$ for the first count and $R_d(n)$ for the second. The distinction already matters at index $2$. In $\mathcal O_{-12}=\mathbb Z[\sqrt{-3}]$ the ideal $\mathfrak P=(2,1+\sqrt{-3})$ has index $2$ and satisfies $\mathfrak P^2=2\mathfrak P$. If we could cancel $\mathfrak P$, we would get $\mathfrak P=2\mathcal O_{-12}$, an ideal of index $4$.
-
-The integer that tells us where to expect this difficulty is the conductor $f$. It measures the index of our order in the full ring of integers. Only primes dividing $f$ can distinguish the two counts.
-
-\begin{definition}[Notation and standing conventions]
+\begin{definition}[Standing conventions for imaginary quadratic orders]
   \label{notation}
   \lean{QuadraticOrder.IsDiscriminant, QuadraticOrder.IsFundamentalDiscriminant,
-    QuadraticOrder.ConductorPrimeSetup, QuadraticOrder.valD4, QuadraticOrder.epsilonEven,
     QuadraticOrder.kroneckerAtPrime, QuadraticOrder.normForm, QuadraticOrder.tauConj,
     QuadraticOrder.normEval, QuadraticOrder.idealIndex,
     QuadraticOrder.idealCount, QuadraticOrder.IsInvertibleIdeal,
     QuadraticOrder.invertibleIdealCount, QuadraticOrder.rootCountMod}
   \leanok
-  The following conventions remain in force throughout Chapters~\ref{ch:infrastructure} and~\ref{ch:counting}.
+  The following notation remains in force throughout the monograph.
   \begin{enumerate}
-    \item[(N1)] \textbf{Discriminants.} An integer $d$ is a \emph{discriminant} if
-      $d \equiv 0$ or $1 \pmod 4$, and an \emph{imaginary quadratic discriminant} if
-      in addition $d < 0$. Unless stated otherwise, $d$ denotes an imaginary quadratic
-      discriminant.
-    \item[(N2)] \textbf{Fundamental discriminant and conductor.} A discriminant $D$ is
-      \emph{fundamental} if either $D \equiv 1 \pmod 4$ and $D$ is squarefree, or
-      $D = 4m$ with $m$ squarefree and $m \equiv 2$ or $3 \pmod 4$. Every imaginary
-      quadratic discriminant factors uniquely as $d = D f^2$ with $D$ fundamental and
-      $f \in \mathbb{Z}_{\geq 1}$, the \emph{conductor} of $d$. We set
+    \item[(N1)] \textbf{Discriminants and conductor.} An integer $d$ is a \emph{discriminant} if
+      $d \equiv 0$ or $1 \pmod 4$, and an \emph{imaginary quadratic discriminant} if in addition
+      $d < 0$. A discriminant $D$ is \emph{fundamental} if either $D \equiv 1 \pmod 4$ is
+      squarefree, or $D = 4m$ with $m$ squarefree and $m \equiv 2$ or $3 \pmod 4$. Every
+      imaginary quadratic discriminant factors uniquely as $d = Df^2$ with $D$ fundamental and
+      $f \in \mathbb{Z}_{\ge 1}$, the \emph{conductor} of $d$. We set
       $K := \mathbb{Q}(\sqrt d) = \mathbb{Q}(\sqrt D)$ and
-      $\mathcal{O}_K := \mathbb{Z}[\omega]$ with $\omega := \frac{D + \sqrt D}{2}$,
-      so that $D = \operatorname{disc}(K)$.
-    \item[(N3)] \textbf{The order.} Put
-      $g(x) := x^2 - dx + \frac{d^2 - d}{4} \in \mathbb{Z}[x]$ and
-      $\tau := \frac{d + \sqrt d}{2}$ (taking $\sqrt d$ in the upper half-plane).
-      Then $g$ is the minimal polynomial of $\tau$, with $\operatorname{disc}(g) = d$.
-      The order of discriminant $d$ is
-      $\mathcal{O}_d := \mathbb{Z}[\tau] \cong \mathbb{Z}[x]/(g(x))$, a free
-      $\mathbb{Z}$-module with basis $(1, \tau)$. When $d = D f^2$, we have
-      $\tau = f\omega + \frac{Df(f - 1)}{2}$, so $\mathcal{O}_d = \mathbb{Z} + f\mathcal{O}_K$
-      and $[\mathcal{O}_K : \mathcal{O}_d] = f$. We write $\mathcal{O}$ for
-      $\mathcal{O}_d$ when $d$ is fixed, and $g_d$ for $g$ when several discriminants
-      appear together.
-    \item[(N4)] \textbf{Conjugation and norm.} Write $\bar\tau := d - \tau$ for the
-      second root of $g$, and let $\alpha \mapsto \bar\alpha$ be the ring involution of
-      $\mathcal{O}_d$ fixing $\mathbb{Z}$ with $\tau \mapsto \bar\tau$. Vieta's
-      relations give $\tau + \bar\tau = d$, $\tau\bar\tau = \frac{d^2 - d}{4}$, and
-      $(\tau - \bar\tau)^2 = d$. The \emph{norm} $N(\alpha) := \alpha\bar\alpha$ takes
-      the coordinate form
+      $\mathcal{O}_K := \mathbb{Z}[\omega]$ with $\omega := \frac{D + \sqrt D}{2}$.
+    \item[(N2)] \textbf{The order $\mathcal{O}_d$.} Put
+      $g_d(x) := x^2 - dx + \frac{d^2 - d}{4} \in \mathbb{Z}[x]$ (written $g$ when $d$ is fixed)
+      and $\tau := \frac{d + \sqrt d}{2}$ (with $\operatorname{Im}\sqrt d > 0$). Then $g_d$ is
+      the minimal polynomial of $\tau$ of discriminant $d$, and
+      $\mathcal{O}_d := \mathbb{Z}[\tau] \cong \mathbb{Z}[x]/(g_d)$ is a free $\mathbb{Z}$-module
+      with basis $(1, \tau)$. Setting $c_0 := \frac{Df(f - 1)}{2} \in \mathbb{Z}$, we have
+      $\tau = f\omega + c_0$, $\mathcal{O}_d = \mathbb{Z} + f\mathcal{O}_K$, and
+      $[\mathcal{O}_K : \mathcal{O}_d] = f$. We write $\mathcal{O}$ for $\mathcal{O}_d$ when $d$
+      is fixed.
+    \item[(N3)] \textbf{Conjugation and norm.} Write $\bar\tau := d - \tau$ for the second root
+      of $g_d$, and let $\alpha \mapsto \bar\alpha$ be the involution of $\mathcal{O}_d$ fixing
+      $\mathbb{Z}$ with $\tau \mapsto \bar\tau$. The \emph{norm} $N(\alpha) := \alpha\bar\alpha$
+      has coordinate form
       \[
         N(x + y\tau) = x^2 + d\,xy + \frac{d^2 - d}{4}\,y^2,
       \]
-      so $N(x - \tau) = g(x)$ and $N(x + y\tau) = y^2 g(-x/y)$ for $y \neq 0$. The norm
-      is multiplicative and, since $d < 0$, positive definite ($N(\alpha) > 0$ for
-      $\alpha \neq 0$).
-    \item[(N5)] \textbf{Ideal index and norm.} For an ideal $\mathfrak{a} \subseteq \mathcal{O}_d$,
-      its \emph{index} is
-      $[\mathcal{O}_d : \mathfrak{a}] := \#(\mathcal{O}_d/\mathfrak{a})$, taken to be
-      $0$ when the quotient is infinite (which happens only for $\mathfrak{a} = (0)$).
-      The \emph{norm} of a nonzero ideal $\mathfrak{a}$ is its index,
-      $N(\mathfrak{a}) := [\mathcal{O}_d : \mathfrak{a}]$. On principal ideals this
-      agrees with the element norm: $[\mathcal{O}_d : \alpha\mathcal{O}_d] = N(\alpha)$
-      for $\alpha \neq 0$.
-    \item[(N6)] \textbf{Invertible ideals and class group.} An ideal
-      $\mathfrak{a} \subseteq \mathcal{O}_d$ is \emph{invertible} if
-      $\mathfrak{a}\mathfrak{b} = x\mathcal{O}_d$ for some ideal
-      $\mathfrak{b} \subseteq \mathcal{O}_d$ and nonzero $x \in \mathcal{O}_d$.
-      Theorem~\ref{infra-invertibility} proves that this condition is equivalent to
-      local principality. We write
-      $\operatorname{Cl}(\mathcal{O}_d) = \operatorname{Pic}(\mathcal{O}_d)$ for the
-      group of invertible ideals modulo nonzero principal ideals,
-      $h_d := \#\operatorname{Cl}(\mathcal{O}_d)$ for the class number, and
-      $W(d) := \#\mathcal{O}_d^\times$ for the unit count.
-    \item[(N7)] \textbf{Ideal counting functions.} For each integer $n \geq 1$, set
+      so $N(x - \tau) = g_d(x)$.
+    \item[(N4)] \textbf{Ideal index, invertibility, and counts.} For an ideal
+      $\mathfrak{a} \subseteq \mathcal{O}_d$, its \emph{index} (or \emph{norm}) is
+      $[\mathcal{O}_d : \mathfrak{a}] := \#(\mathcal{O}_d/\mathfrak{a})$ (taken to be $0$ when
+      infinite). An ideal $\mathfrak{a}$ is \emph{invertible} if $\mathfrak{a}\mathfrak{b} =
+      x\mathcal{O}_d$ for some ideal $\mathfrak{b} \subseteq \mathcal{O}_d$ and nonzero
+      $x \in \mathcal{O}_d$. Write $\operatorname{Cl}(\mathcal{O}_d) =
+      \operatorname{Pic}(\mathcal{O}_d)$ for the group of invertible ideals modulo nonzero
+      principal ideals, $h_d := \#\operatorname{Cl}(\mathcal{O}_d)$ for the class number, and
+      $W(d) := \#\mathcal{O}_d^\times$ for the unit count. For each integer $n \ge 1$, define
       \begin{align*}
         r_d(n) &:= \#\{\mathfrak{a} \subseteq \mathcal{O}_d \text{ ideal} :
           [\mathcal{O}_d : \mathfrak{a}] = n\}, \\
         R_d(n) &:= \#\{\mathfrak{a} \subseteq \mathcal{O}_d \text{ invertible ideal} :
           [\mathcal{O}_d : \mathfrak{a}] = n\}.
       \end{align*}
-    \item[(N8)] \textbf{Primes dividing the conductor.} Fix $d=Df^2$ as in (N2)
-      and a prime $p\mid f$. Write $w=v_p(f)$ for the exponent of $p$ in $f$.
-      We count ideals of index $p^m$, where $m\geq 0$ and $w\geq 1$.
-    \item[(N9)] \textbf{The adjusted valuation $v$.} Completing the square gives
-      $(x-d/2)^2=g(x)+d/4$. At a conductor prime $p$, the valuation that matters is
+    \item[(N5)] \textbf{Kronecker symbol and polynomial root counts.} For a fundamental
+      discriminant $D$ and prime $p$, the \emph{Kronecker symbol} $\chi_p(D) =
+      \left(\frac{D}{p}\right)$ is the Legendre symbol for odd $p$, while for $p = 2$ it equals
+      $1$, $-1$, or $0$ according as $D \equiv 1 \pmod 8$, $D \equiv 5 \pmod 8$, or $4 \mid D$.
+      Thus $p$ splits, is inert, or ramifies in $\mathcal{O}_K$ according as $\chi_p(D) = 1$,
+      $-1$, or $0$. For $N \ge 1$, set
       \[
-        v := v_p(d/4) :=
-        \begin{cases}
-          v_p(d), & p \text{ odd},\\
-          v_2(d) - 2, & p = 2.
-        \end{cases}
+        \rho_d(N) := \#\{A \in \mathbb{Z}/N\mathbb{Z} : g_d(A) \equiv 0 \pmod N\},
       \]
-      When $p = 2$ and $2 \mid f$, we have $v_2(d) = v_2(D) + 2w \geq 2$, so $v$ is a
-      nonnegative integer in all cases: $v = v_p(D) + 2w$ for odd $p$ (with
-      $v_p(D) \in \{0, 1\}$) and $v = v_2(D) + 2w - 2$ for $p = 2$ (with
-      $v_2(D) \in \{0, 2, 3\}$).
-    \item[(N10)] \textbf{Parity indicator.} For an integer $m \geq 0$, write
-      $\varepsilon = \varepsilon(m) := m \bmod 2$, so $\varepsilon(m) = 0$ if $m$ is
-      even and $\varepsilon(m) = 1$ if $m$ is odd.
-    \item[(N11)] \textbf{Kronecker symbol.} For a fundamental discriminant $D$ and a
-      prime $p$, write $\chi_p(D) = \left(\frac{D}{p}\right)$ for the Kronecker symbol:
-      \[
-        \chi_p(D) :=
-        \begin{cases}
-          \left(\frac{D}{p}\right) \text{ (Legendre symbol)}, & p \text{ odd},\\[2pt]
-          1, & p = 2,\ D \equiv 1 \pmod 8,\\
-          -1, & p = 2,\ D \equiv 5 \pmod 8,\\
-          0, & p = 2,\ 4 \mid D.
-        \end{cases}
-      \]
-      Every odd fundamental discriminant satisfies $D \equiv 1 \pmod 4$, so the $p = 2$
-      cases partition all possibilities. The prime $p$ splits in $\mathcal{O}_K$ if and
-      only if $\chi_p(D) = 1$, is inert if and only if $\chi_p(D) = -1$, and ramifies
-      if and only if $\chi_p(D) = 0$ (equivalently $p \mid D$).
-    \item[(N12)] \textbf{Square-root and polynomial-root counts.} For $n \geq 1$ and
-      $c \in \mathbb{Z}$, define
-      \begin{align*}
-        \eta_n(c) &:= \#\{x \in \mathbb{Z}/n\mathbb{Z} : x^2 \equiv c \pmod n\}, \\
-        \rho_d(n) &:= \#\{A \in \mathbb{Z}/n\mathbb{Z} : g_d(A) \equiv 0 \pmod n\}.
-      \end{align*}
-      In particular, $\rho_d(1) = 1$, and $\rho_D(n)$ denotes the root count for the
-      maximal order $\mathcal{O}_D$.
+      so $\rho_d(1) = 1$ and $\rho_D(N)$ counts roots of $g_D$ modulo $N$.
   \end{enumerate}
-
-  The congruence in (N1) makes $(d^2-d)/4$ an integer. We can recover both
-  factors in (N2) from the order, since $D$ is the discriminant of its field of
-  fractions and $f$ is its index in $\mathcal O_K$.
-
-  To see that (N7) gives finite counts, take a nonzero $\alpha\in\mathfrak a$.
-  Then $\mathfrak a$ contains $N(\alpha)\mathcal O_d$, so it has finite index.
-  Conversely, if the index is $n$, multiplication by $n$ kills the quotient.
-  Thus every ideal we count contains $n\mathcal O_d$ and is determined by its
-  image in the finite ring $\mathcal O_d/n\mathcal O_d$.
 \end{definition}

@@ -1,191 +1,137 @@
 % thm-3-1-2: all ideals of norm p^m at a conductor prime p | f.
 
-Fix a prime $p$ dividing the conductor and write $w=v_p(f)$. How far up the powers of $p$ must we go before the splitting of $p$ in the field affects the count? Through modulus $p^{2w}$, every splitting type gives the same number of roots. Modulo $p^{2w+1}$ the counts separate. An inert prime gives no roots, a ramified prime gives $p^w$, and a split prime gives $2p^w$.
+Fix a prime $p \mid f$ and write $w := v_p(f) \ge 1$. How far up the powers of $p$ must we look
+before the splitting of $p$ in $\mathcal{O}_K$ affects $\rho_d(p^i)$? The shifted polynomial
+$g_d(X + c_0) = X^2 - DfX + f^2\frac{D^2 - D}{4}$ from Lemma~\ref{infra-glue-shift} gives the
+answer uniformly for every prime, including $p = 2$: up to $i = 2w$, the quadratic term
+dominates and yields $p^{\lfloor i/2 \rfloor}$ roots regardless of splitting; past $2w$,
+factoring out $p^w$ from $X$ divides the equation by $p^{2w}$ and reduces directly to
+$\rho_D(p^{i - 2w})$.
 
-Theorem~\ref{lem-3-2-4} tells us which root counts to add. To compute each one we complete the square and apply Lemma~\ref{lem-3-2-6}. The delicate case is $p=2$. Dividing $d$ by $4$ can lower the valuation to $2w-2$, so we must account for the next two powers separately.
-
-Throughout this section, $d = Df^2 < 0$ is an imaginary quadratic discriminant with $D$ fundamental, $p \mid f$ is prime with $w := v_p(f) \ge 1$, $m \ge 0$, and $\varepsilon := \varepsilon(m) = m \bmod 2 \in \{0, 1\}$. Put
-\[
-  v := v_p(d/4) =
-  \begin{cases}
-    v_p(d) & \text{if } p \text{ is odd},\\
-    v_2(d) - 2 & \text{if } p = 2,
-  \end{cases}
-  \qquad
-  q :=
-  \begin{cases}
-    d & \text{if } p \text{ is odd},\\
-    d/4 & \text{if } p = 2.
-  \end{cases}
-\]
-Since $2 \mid f$ implies $4 \mid d$, $q$ is an integer with $v = v_p(q) \ge 0$ in both cases.
-
-\begin{lemma}[Reindexed summation formula]
-  \label{thm-3-1-2-reindex}
-  \lean{QuadraticOrder.idealCount_prime_pow_eq_sum_range}
+\begin{proposition}[$p$-uniform root counts at a conductor prime]\label{thm-3-1-2-uniform}
+  \lean{QuadraticOrder.ConductorPrimeSetup,
+    QuadraticOrder.RootTable.up_to_threshold,
+    QuadraticOrder.RootTable.Ramified.at_threshold_succ,
+    QuadraticOrder.RootTable.Ramified.above,
+    QuadraticOrder.RootTable.Inert.above,
+    QuadraticOrder.RootTable.Split.above}
   \leanok
-  \uses{lem-3-2-4, notation}
-  For every prime $p$, every discriminant $d$, and every $m \ge 0$ with $\varepsilon = m \bmod 2$,
+  \uses{infra-glue-shift, prop-3-1-1-roots}
+  Let $d = Df^2 < 0$ be an imaginary quadratic discriminant with $D$ fundamental, and let
+  $p \mid f$ be prime with $w := v_p(f) \ge 1$. For every integer $i \ge 0$,
   \[
-    r_d(p^m) = \sum_{j=0}^{\lfloor m/2 \rfloor} \rho_d\bigl(p^{\varepsilon + 2j}\bigr),
-    \qquad\text{where}\qquad
-    \Bigl\lfloor \frac{\varepsilon + 2j}{2} \Bigr\rfloor = j.
+    \rho_d(p^i) =
+    \begin{cases}
+      p^{\lfloor i/2 \rfloor} & \text{if } i \le 2w,\\
+      p^w\,\rho_D\bigl(p^{i - 2w}\bigr) & \text{if } i > 2w.
+    \end{cases}
   \]
-\end{lemma}
-
-\begin{proof}
-  \uses{lem-3-2-4}
-  In Theorem~\ref{lem-3-2-4}, substitute $k = \lceil m/2 \rceil + j$ with $0 \le j \le m - \lceil m/2 \rceil = \lfloor m/2 \rfloor$. Then $2k - m = (2\lceil m/2 \rceil - m) + 2j = \varepsilon + 2j$.
-\end{proof}
-
-\begin{lemma}[Completing the square]
-  \label{thm-3-1-2-complete-square}
-  \lean{QuadraticOrder.rootCountMod_eq_cardSqrts_of_odd, QuadraticOrder.rootCountMod_eq_cardSqrts_of_four_dvd, QuadraticOrder.rootCountMod_prime_pow_eq_cardSqrts, QuadraticOrder.rootCountMod_two_pow_eq_cardSqrts, QuadraticOrder.rootCountMod_eq_card_filter, QuadraticOrder.rootCountMod_one, QuadraticOrder.ConductorPrimeSetup.emod_four, QuadraticOrder.ConductorPrimeSetup.four_dvd_of_two, QuadraticOrder.valD4_of_ne_two, QuadraticOrder.valD4_two, QuadraticOrder.exists_eq_pow_valD4_mul_of_ne_two, QuadraticOrder.exists_div_four_eq_pow_valD4_mul, QuadraticOrder.exists_rootCountMod_eq_cardSqrts_pow_valD4_mul}
-  \leanok
-  \uses{notation, lem-3-2-6-cardSqrts}
-  Let $d$ be a discriminant and $N \ge 1$.
-  \begin{enumerate}
-    \item[(i)] If $N$ is odd, then $\rho_d(N) = \eta_N(d)$.
-    \item[(ii)] If $4 \mid d$, then $\rho_d(N) = \eta_N(d/4)$ for every $N \ge 1$.
-  \end{enumerate}
-  Consequently, for $p \mid f$ and every $i \ge 1$, $\rho_d(p^i) = \eta_{p^i}(q)$, where $q = p^v u_0$ with $p \nmid u_0$.
-\end{lemma}
-
-\begin{proof}
-  Since $4 \mid d^2 - d$, we have $4\,g(x) = (2x - d)^2 - d$ in $\mathbb{Z}[x]$. For odd $N$, $2$ and $4$ are units modulo $N$, so $A \mapsto 2A - d$ permutes $\mathbb{Z}/N\mathbb{Z}$ and maps roots of $g$ onto square roots of $d$, proving~(i). For~(ii), writing $d = 4e$ gives $g(x) = (x - 2e)^2 - e$, so the shift $A \mapsto A - 2e$ maps roots of $g$ onto square roots of $e = d/4$. Applying~(i) at $N = p^i$ for odd $p$ and~(ii) for $p = 2$ (where $2 \mid f$ ensures $4 \mid d$) yields $\rho_d(p^i) = \eta_{p^i}(q)$ with $v = v_p(q)$.
-\end{proof}
-
-\begin{lemma}[Valuation and unit part of $q$]
-  \label{thm-3-1-2-unit-part}
-  \lean{QuadraticOrder.ConductorPrimeSetup.exists_eq_pow_mul, QuadraticOrder.ConductorPrimeSetup.padicValNat_pos, QuadraticOrder.exists_eq_pow_mul_of_not_dvd, QuadraticOrder.exists_eq_pow_mul_of_ne_two_of_dvd, QuadraticOrder.exists_div_four_eq_pow_mul, QuadraticOrder.exists_div_four_eq_pow_mul_of_four_mod_eight, QuadraticOrder.exists_div_four_eq_pow_mul_of_zero_mod_eight, QuadraticOrder.valD4_of_ne_two_of_not_dvd, QuadraticOrder.valD4_of_ne_two_of_dvd, QuadraticOrder.valD4_two_of_odd, QuadraticOrder.valD4_two_of_four_mod_eight, QuadraticOrder.valD4_two_of_zero_mod_eight, QuadraticOrder.two_mul_padicValNat_le_valD4_add_two, QuadraticOrder.two_mul_padicValNat_le_valD4_of_ramified, QuadraticOrder.IsRamified, QuadraticOrder.IsInert, QuadraticOrder.IsSplit, QuadraticOrder.kroneckerAtPrime_of_ne_two, QuadraticOrder.kroneckerAtPrime_eq_zero_iff_of_ne_two, QuadraticOrder.kroneckerAtPrime_two_eq_one_iff, QuadraticOrder.kroneckerAtPrime_two_eq_neg_one_iff, QuadraticOrder.kroneckerAtPrime_two_eq_zero_iff, QuadraticOrder.kroneckerAtPrime_two_eq_zero_iff_of_emod_four, QuadraticOrder.not_dvd_of_kroneckerAtPrime_ne_zero, QuadraticOrder.IsFundamentalDiscriminant.not_sq_dvd_of_ne_two, QuadraticOrder.IsFundamentalDiscriminant.emod_eight_cases}
-  \leanok
-  \uses{notation}
-  Write $f = p^w f'$ with $p \nmid f'$. Exactly one of the following five cases holds, with $q = p^v u$ and $p \nmid u$:
-  \begin{center}
-  \small
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{llllll}
-   & case & splitting in $\mathcal{O}_K$ & $v$ & $u$ & property of $u$\\ \hline
-  (E1) & $p$ odd, $p \nmid D$ & split or inert & $2w$ & $D f'^2$ & $\legendre{u}{p} = \legendre{D}{p}$\\
-  (E2) & $p$ odd, $p \mid D$ & ramified & $2w + 1$ & $(D/p) f'^2$ & $p \nmid u$\\
-  (E3) & $p = 2$, $D$ odd & split or inert & $2w - 2$ & $D f'^2$ & $u \equiv D \bmod 8$\\
-  (E4) & $p = 2$, $D \equiv 4 \bmod 8$ & ramified & $2w$ & $(D/4) f'^2$ & $u \equiv 3 \bmod 4$\\
-  (E5) & $p = 2$, $D \equiv 0 \bmod 8$ & ramified & $2w + 1$ & $(D/8) f'^2$ & $u$ odd
-  \end{tabular}
-  \end{center}
-  In particular, $v - 2w \in \{0, 1, -2\}$, and $v \ge 2w$ whenever $p$ ramifies in $\mathcal{O}_K$.
-\end{lemma}
-
-\begin{proof}
-  \uses{notation}
-  Because $D$ is fundamental, $D \equiv 0$ or $1 \pmod 4$, so the five cases partition all possibilities. For odd $p$, we have $q = d = p^{2w} D f'^2$ with $p \nmid f'$; when $p \nmid D$, this gives $v = 2w$ and $\legendre{u}{p} = \legendre{D}{p}\legendre{f'^2}{p} = \legendre{D}{p}$, while when $p \mid D$, fundamentality prevents $p^2 \mid D$ and gives $v = 2w + 1$.
-
-  For $p = 2$, oddness of $f'$ implies $f'^2 \equiv 1 \pmod 8$ and $q = d/4 = D\,2^{2w - 2} f'^2$ (using $w \ge 1$). When $D$ is odd, $u := D f'^2$ satisfies $u \equiv D \pmod 8$ and $v = 2w - 2$. When $D$ is even, write $D = 4D_0$ with $D_0 \equiv 2$ or $3 \pmod 4$, giving $q = 2^{2w} D_0 f'^2$: if $D \equiv 4 \pmod 8$, then $D_0 \equiv 3 \pmod 4$, so $u := D_0 f'^2 \equiv 3 \pmod 4$ and $v = 2w$; if $D \equiv 0 \pmod 8$, then $D_0 = 2D_1$ with $D_1$ odd, giving $u := D_1 f'^2$ odd and $v = 2w + 1$.
-\end{proof}
-
-Evaluating $\rho_d(p^i) = \eta_{p^i}(p^v u)$ via Lemma~\ref{lem-3-2-6} against the five rows of Lemma~\ref{thm-3-1-2-unit-part} produces the root-count table below.
-
-\begin{lemma}[Root-count table]
-  \label{thm-3-1-2-root-table}
-  \lean{QuadraticOrder.rootCountMod_prime_pow_of_le_valD4, QuadraticOrder.rootCountMod_prime_pow_eq_zero_of_odd_valD4, QuadraticOrder.rootCountMod_prime_pow_eq_zero_of_ne_two_of_inert, QuadraticOrder.rootCountMod_prime_pow_of_ne_two_of_split, QuadraticOrder.rootCountMod_two_pow_valD4_add_one_of_four_mod_eight, QuadraticOrder.rootCountMod_two_pow_eq_zero_of_four_mod_eight, QuadraticOrder.rootCountMod_two_pow_valD4_add_one_of_odd, QuadraticOrder.rootCountMod_two_pow_valD4_add_two_of_odd, QuadraticOrder.rootCountMod_two_pow_eq_zero_of_five_mod_eight, QuadraticOrder.rootCountMod_two_pow_of_one_mod_eight}
-  \leanok
-  \uses{thm-3-1-2-complete-square, thm-3-1-2-unit-part, lem-3-2-6}
-  For every $i \ge 0$, the root count $\rho_d(p^i)$ in each case of Lemma~\ref{thm-3-1-2-unit-part} equals the corresponding entry below:
-  \begin{center}
-  \begin{tabular}{llll}
-  line & range of $i$ & case & $\rho_d(p^i)$\\ \hline
-  T1 & $i \le v$ & any & $p^{\lfloor i/2 \rfloor}$\\
-  T2 & $i > v$ & $v$ odd: (E2), (E5) & $0$\\
-  T3 & $i > v$ & $p$ odd, $\legendre{D}{p} = -1$ & $0$\\
-  T4 & $i > v$ & $p$ odd, $\legendre{D}{p} = 1$ & $2p^w$\\
-  T5 & $i = v + 1$ & $p = 2$, $D \equiv 4 \bmod 8$ & $2^w$\\
-  T6 & $i \ge v + 2$ & $p = 2$, $D \equiv 4 \bmod 8$ & $0$\\
-  T7 & $i = v + 1$;\ $i = v + 2$ & $p = 2$, $D$ odd & $2^{w-1}$;\ $2^w$\\
-  T8 & $i \ge v + 3$ & $p = 2$, $D \equiv 5 \bmod 8$ & $0$\\
-  T9 & $i \ge v + 3$ & $p = 2$, $D \equiv 1 \bmod 8$ & $2^{w+1}$
-  \end{tabular}
-  \end{center}
-\end{lemma}
-
-\begin{proof}
-  \uses{thm-3-1-2-complete-square, thm-3-1-2-unit-part, lem-3-2-6}
-  Lemma~\ref{thm-3-1-2-complete-square} gives $\rho_d(p^i) = \eta_{p^i}(q)$ for $i \ge 1$, and $\rho_d(1) = 1 = p^0$. For $1 \le i \le v$, $q \equiv 0 \pmod{p^i}$ so Lemma~\ref{lem-3-2-6}(iii) yields~T1. When $i > v$ and $v$ is odd, Lemma~\ref{lem-3-2-6}(ii) gives~T2.
-
-  For even $v$ with $i > v$, apply Lemma~\ref{lem-3-2-6}(i) with $r = v/2$ and residual exponent $i - v$. For odd $p \nmid D$, we have $r = w$ and $\legendre{u}{p} = \legendre{D}{p}$, giving~T3 and~T4. For $p = 2$ and $D \equiv 4 \pmod 8$, we have $v = 2w$, $r = w$, and $u \equiv 3 \pmod 4$, yielding $2^w$ at $i - v = 1$ (T5) and $0$ for $i - v \ge 2$ (T6). For $p = 2$ and odd $D$, we have $v = 2w - 2$, $r = w - 1$, and $u \equiv D \equiv 1 \pmod 4$, yielding $2^{w-1}$ at $i - v = 1$, $2^w$ at $i - v = 2$ (T7), and for $i - v \ge 3$ either $0$ when $D \equiv 5 \pmod 8$ (T8) or $2^{w+1}$ when $D \equiv 1 \pmod 8$ (T9).
-\end{proof}
-
-Why does the answer simplify at $2w$ even when $v\ne 2w$? Recall that $\tau=f\omega+c$ with $c=Df(f-1)/2$. In the coordinate $X=x-c$ we have
-\[
-  g(x) = X^2 - Df\,X + f^2\,\frac{D^2 - D}{4}.
-\]
-If $X\ne0$ and $v_p(X)=a<w$, the first term has valuation $2a$, while the other two have valuations at least $w+a$ and $2w$. Neither can cancel the first. Hence for $i\le 2w$ a root must satisfy $p^{\lceil i/2\rceil}\mid X$. Conversely this divisibility makes all three terms vanish modulo $p^i$, giving $p^{\lfloor i/2\rfloor}$ roots.
-
-For $i>2w$ we must have $p^w\mid X$. Write $f=p^w f'$ and $X=p^w Y$. After division by $p^{2w}$ the congruence becomes $f'^2g_D(Y/f')\equiv0\pmod{p^{i-2w}}$. Division by $f'$ is legitimate because $p\nmid f'$. Each root at this smaller modulus gives $p^w$ choices of $Y$ modulo $p^{i-w}$. Thus the count beyond $2w$ is $p^w\rho_D(p^{i-2w})$. The following calculation checks the same conclusion directly in the five cases of Lemma~\ref{thm-3-1-2-unit-part} using Lemma~\ref{thm-3-1-2-root-table}.
-
-\begin{corollary}[$p$-uniform root counts]
-  \label{thm-3-1-2-uniform}
-  \lean{QuadraticOrder.RootTable.up_to_threshold, QuadraticOrder.RootTable.Ramified.at_threshold_succ, QuadraticOrder.RootTable.Ramified.above, QuadraticOrder.RootTable.Inert.above, QuadraticOrder.RootTable.Split.above}
-  \leanok
-  \uses{thm-3-1-2-root-table, thm-3-1-2-unit-part}
-  For every prime $p \mid f$ with $w = v_p(f)$, the root count $\rho_d(p^i)$ depends only on $w$, $i$, and the splitting of $p$ in $\mathcal{O}_K$:
+  Explicitly, $\rho_d(p^i)$ depends only on $w$, $i$, and the splitting of $p$ in
+  $\mathcal{O}_K$:
   \begin{center}
   \begin{tabular}{llll}
    & $i \le 2w$ & $i = 2w + 1$ & $i \ge 2w + 2$\\ \hline
-  $p$ ramified, $\legendre{D}{p} = 0$ & $p^{\lfloor i/2 \rfloor}$ & $p^w$ & $0$\\
-  $p$ inert, $\legendre{D}{p} = -1$ & $p^{\lfloor i/2 \rfloor}$ & $0$ & $0$\\
-  $p$ split, $\legendre{D}{p} = 1$ & $p^{\lfloor i/2 \rfloor}$ & $2p^w$ & $2p^w$
+  $p$ ramified, $\chi_p(D) = 0$ & $p^{\lfloor i/2 \rfloor}$ & $p^w$ & $0$\\
+  $p$ inert, $\chi_p(D) = -1$ & $p^{\lfloor i/2 \rfloor}$ & $0$ & $0$\\
+  $p$ split, $\chi_p(D) = 1$ & $p^{\lfloor i/2 \rfloor}$ & $2p^w$ & $2p^w$
   \end{tabular}
   \end{center}
-\end{corollary}
+\end{proposition}
 
 \begin{proof}
-  \uses{thm-3-1-2-root-table, thm-3-1-2-unit-part}
-  For $i \le 2w$, line~T1 of Lemma~\ref{thm-3-1-2-root-table} covers every case with $v \ge 2w$; in the remaining case ($p = 2$, $D$ odd, $v = 2w - 2$), line~T1 covers $i \le 2w - 2$, while line~T7 gives $2^{w-1} = 2^{\lfloor(2w-1)/2\rfloor}$ at $i = 2w - 1$ and $2^w = 2^{\lfloor 2w/2\rfloor}$ at $i = 2w$.
+  \uses{infra-glue-shift, prop-3-1-1-roots}
+  Set $c_0 := \frac{Df(f - 1)}{2} \in \mathbb{Z}$. Shifting $x = X + c_0$ permutes
+  $\mathbb{Z}/p^i\mathbb{Z}$, so $\rho_d(p^i)$ counts residue classes $X \in \mathbb{Z}/p^i\mathbb{Z}$
+  for which $p^i$ divides
+  \[
+    g_d(X + c_0) = X^2 - Df\,X + f^2\,\frac{D^2 - D}{4}
+  \]
+  (Lemma~\ref{infra-glue-shift}). At $i = 0$ both formulas give $1$.
 
-  For $i \ge 2w + 1$, check the three splitting types. If $p$ ramifies with $v = 2w + 1$ (cases (E2) and (E5)), line~T1 gives $\rho_d(p^{2w+1}) = p^w$ and line~T2 gives $0$ for $i \ge 2w + 2$; if $p = 2$ and $D \equiv 4 \pmod 8$ ($v = 2w$), line~T5 gives $\rho_d(2^{2w+1}) = 2^w$ and line~T6 gives $0$ for $i \ge 2w + 2$. If $p$ is inert, lines~T3 and~T8 give $0$. If $p$ splits, lines~T4 and~T9 give $2p^w$.
+  Suppose $1 \le i \le 2w$, and set $\kappa := \lceil i/2 \rceil \le w$. Because
+  $\frac{D^2 - D}{4} \in \mathbb{Z}$, every $X$ divisible by $p^\kappa$ satisfies
+  $v_p(X^2) \ge 2\kappa \ge i$, $v_p(DfX) \ge w + \kappa \ge 2\kappa \ge i$, and
+  $v_p(f^2\frac{D^2 - D}{4}) \ge 2w \ge i$, so $p^i \mid g_d(X + c_0)$. Conversely, if
+  $a := v_p(X) < \kappa$, then $2a \le 2\kappa - 2 < i \le 2w$ forces $a < w$; hence
+  $v_p(DfX) \ge w + a > 2a$ and $v_p(f^2\frac{D^2 - D}{4}) \ge 2w > 2a$, giving
+  $v_p(g_d(X + c_0)) = 2a < i$. Thus $p^i \mid g_d(X + c_0) \iff p^\kappa \mid X$, which selects
+  $p^{i - \kappa} = p^{\lfloor i/2 \rfloor}$ residue classes modulo $p^i$.
+
+  Now suppose $i > 2w$. Any root modulo $p^i$ is also a root modulo $p^{2w}$, so the $i = 2w$
+  case forces $X = p^w Y$ with $Y$ determined modulo $p^{i - w}$. Writing $f = p^w f'$ with
+  $p \nmid f'$, we obtain
+  \[
+    g_d(p^w Y + c_0) = p^{2w}\!\left(Y^2 - Df'\,Y + f'^2\,\frac{D^2 - D}{4}\right),
+  \]
+  so $p^i \mid g_d(p^w Y + c_0)$ if and only if $p^{i - 2w}$ divides the parenthesized factor.
+  Because $p \nmid f'$, substituting $Y \equiv f' Z \pmod{p^{i - 2w}}$ permutes
+  $\mathbb{Z}/p^{i - 2w}\mathbb{Z}$ and transforms the congruence into
+  $f'^2 g_D(Z) \equiv 0 \pmod{p^{i - 2w}}$, equivalently $g_D(Z) \equiv 0 \pmod{p^{i - 2w}}$.
+  Each of the $\rho_D(p^{i - 2w})$ solutions modulo $p^{i - 2w}$ has $p^{(i - w) - (i - 2w)} = p^w$
+  lifts to $Y \bmod p^{i - w}$, yielding $\rho_d(p^i) = p^w \rho_D(p^{i - 2w})$. Substituting
+  Lemma~\ref{prop-3-1-1-roots} produces the table.
 \end{proof}
 
-\begin{theorem}[Ideals of norm $p^m$ at a conductor prime]
-  \label{thm-3-1-2}
-  \lean{QuadraticOrder.idealCount_prime_pow_of_le, QuadraticOrder.idealCount_prime_pow_ramified, QuadraticOrder.idealCount_prime_pow_inert, QuadraticOrder.idealCount_prime_pow_split}
+\begin{theorem}[Ideals of norm $p^m$ at a conductor prime]\label{thm-3-1-2}
+  \lean{QuadraticOrder.epsilonEven,
+    QuadraticOrder.idealCount_prime_pow_eq_sum_range,
+    QuadraticOrder.idealCount_prime_pow_of_le, QuadraticOrder.idealCount_prime_pow_ramified,
+    QuadraticOrder.idealCount_prime_pow_inert, QuadraticOrder.idealCount_prime_pow_split}
   \leanok
-  \uses{notation, infra-index, thm-3-1-2-reindex, thm-3-1-2-root-table, thm-3-1-2-uniform, thm-3-1-2-unit-part}
-  Let $d = Df^2 < 0$ be an imaginary quadratic discriminant with $D$ fundamental, let $p \mid f$ be a rational prime with $w := v_p(f) \ge 1$, and let $m \ge 0$ with parity indicator $\varepsilon := m \bmod 2 \in \{0, 1\}$. Then the number $r_d(p^m)$ of all ideals of $\mathcal{O}_d$ of norm $p^m$ is given as follows:
+  \uses{lem-3-2-4, thm-3-1-2-uniform}
+  Let $d = Df^2 < 0$ be an imaginary quadratic discriminant with $D$ fundamental, let $p \mid f$
+  be a rational prime with $w := v_p(f) \ge 1$, and let $m \ge 0$ with parity indicator
+  $\varepsilon := m \bmod 2 \in \{0, 1\}$. Then the number $r_d(p^m)$ of all ideals of
+  $\mathcal{O}_d$ of norm $p^m$ is given as follows:
   \begin{itemize}
     \item if $m \le 2w$, then
       \[
-        r_d(p^m) = \sum_{i=0}^{\lfloor m/2 \rfloor} p^i = \frac{p^{\lfloor m/2 \rfloor + 1} - 1}{p - 1};
+        r_d(p^m) = \sum_{j=0}^{\lfloor m/2 \rfloor} p^j = \frac{p^{\lfloor m/2 \rfloor + 1} - 1}{p - 1};
       \]
     \item if $m > 2w$, then
       \[
         r_d(p^m) =
         \begin{cases}
-          \displaystyle\sum_{i=0}^{w} p^i = \frac{p^{w+1} - 1}{p - 1}
-            & \text{if } p \text{ ramifies in } \mathcal{O}_K \ (p \mid D),\\[2.8ex]
-          \displaystyle\sum_{i=0}^{w - \varepsilon} p^i = \frac{p^{w + 1 - \varepsilon} - 1}{p - 1}
-            & \text{if } p \text{ is inert in } \mathcal{O}_K,\\[2.8ex]
-          \displaystyle\sum_{i=0}^{w - \varepsilon} p^i + p^w\,(m - 2w + \varepsilon)
-            & \text{if } p \text{ splits in } \mathcal{O}_K.
+          \displaystyle\sum_{j=0}^{w} p^j = \frac{p^{w+1} - 1}{p - 1}
+            & \text{if } \chi_p(D) = 0 \text{ ($p$ ramified)},\\[2.6ex]
+          \displaystyle\sum_{j=0}^{w - \varepsilon} p^j = \frac{p^{w + 1 - \varepsilon} - 1}{p - 1}
+            & \text{if } \chi_p(D) = -1 \text{ ($p$ inert)},\\[2.6ex]
+          \displaystyle\sum_{j=0}^{w - \varepsilon} p^j + p^w\,(m - 2w + \varepsilon)
+            & \text{if } \chi_p(D) = 1 \text{ ($p$ split)}.
         \end{cases}
       \]
   \end{itemize}
-  Equivalently, the threshold $2w$ may be replaced by $v := v_p(d/4)$ in both regimes (the first formula holds for $m \le v$, and the second holds for $m > v$).
 \end{theorem}
 
 \begin{proof}
-  \uses{thm-3-1-2-reindex, thm-3-1-2-root-table, thm-3-1-2-uniform, thm-3-1-2-unit-part}
-  By Lemma~\ref{thm-3-1-2-reindex}, $r_d(p^m) = \sum_{j=0}^{\lfloor m/2 \rfloor} \rho_d(p^{\varepsilon + 2j})$ with $\lfloor (\varepsilon + 2j)/2 \rfloor = j$. When $m \le 2w$, every exponent satisfies $\varepsilon + 2j \le m \le 2w$, so Corollary~\ref{thm-3-1-2-uniform} gives $\rho_d(p^{\varepsilon + 2j}) = p^j$ and hence $r_d(p^m) = \sum_{j=0}^{\lfloor m/2 \rfloor} p^j$.
-
-For $m>2w$, the exponents in the sum jump by two. If $m$ is even, we visit $2w$ and skip $2w+1$. If $m$ is odd, we visit $2w+1$ and skip $2w$. This is the source of the parity term. By Corollary~\ref{thm-3-1-2-uniform}, the summands are $p^j$ up to some first index $J$ at which we use a constant value $c$ for the rest. Allowing $J=\lfloor m/2\rfloor+1$ for an empty final sum, we get
+  \uses{lem-3-2-4, thm-3-1-2-uniform}
+  Substituting $k = \lceil m/2 \rceil + j$ ($0 \le j \le \lfloor m/2 \rfloor$) into
+  Theorem~\ref{lem-3-2-4}(3) gives $2k - m = \varepsilon + 2j$ with
+  $\lfloor (\varepsilon + 2j)/2 \rfloor = j$, so
   \[
-    r_d(p^m) = \sum_{j=0}^{J-1} p^j + \bigl(\lfloor m/2 \rfloor + 1 - J\bigr)\,c.
+    r_d(p^m) = \sum_{j=0}^{\lfloor m/2 \rfloor} \rho_d\bigl(p^{\varepsilon + 2j}\bigr).
   \]
-  We read off $J$ and $c$ in the three cases:
-  \begin{itemize}
-    \item If $p$ ramifies, set $J = w + 1$ and $c = 0$. For $j \le w$, either $\varepsilon + 2j \le 2w$ (giving $p^j$) or $\varepsilon + 2j = 2w + 1$ with $j = w$ (giving $\rho_d(p^{2w+1}) = p^w$); for $j \ge w + 1$, $\varepsilon + 2j \ge 2w + 2$ gives $0$. Thus $r_d(p^m) = \sum_{j=0}^{w} p^j$.
-    \item If $p$ is inert, set $J = w + 1 - \varepsilon$ and $c = 0$. For $j < J$ (i.e., $j \le w - \varepsilon$), we have $\varepsilon + 2j \le 2w - \varepsilon \le 2w$, giving $p^j$; for $j \ge J$, we have $\varepsilon + 2j \ge 2w + 2 - \varepsilon \ge 2w + 1$, giving $0$. Since $J \le w + 1 \le \lfloor m/2 \rfloor + 1$, this leaves $r_d(p^m) = \sum_{j=0}^{w - \varepsilon} p^j$.
-    \item If $p$ splits, set $J = w + 1 - \varepsilon$ and $c = 2p^w$. The prefix $j < J$ matches the inert case, and each of the $T := \lfloor m/2 \rfloor + 1 - J = \lfloor m/2 \rfloor - w + \varepsilon \ge 0$ remaining terms contributes $2p^w$. Using $2\lfloor m/2 \rfloor = m - \varepsilon$, we obtain $2T = m - 2w + \varepsilon$, so $T \cdot 2p^w = p^w(m - 2w + \varepsilon)$.
-  \end{itemize}
+  When $m \le 2w$, every exponent satisfies $\varepsilon + 2j \le m \le 2w$, so
+  Proposition~\ref{thm-3-1-2-uniform} gives $\rho_d(p^{\varepsilon + 2j}) = p^j$ and hence
+  $r_d(p^m) = \sum_{j=0}^{\lfloor m/2 \rfloor} p^j$.
 
-  Finally, to replace $2w$ with $v = v_p(d/4)$, recall from Lemma~\ref{thm-3-1-2-unit-part} that $v - 2w \in \{0, 1, -2\}$. When $v = 2w$, the thresholds coincide. When $v = 2w + 1$, $p$ is ramified and the only integer caught between $2w$ and $v$ is $m = 2w + 1$, where $\lfloor m/2 \rfloor = w$ so both branches equal $\sum_{i=0}^{w} p^i$. When $v = 2w - 2$ ($p = 2$, $D$ odd), the integers satisfying $v < m \le 2w$ are $m = 2w - 1$ ($\varepsilon = 1$, $\lfloor m/2 \rfloor = w - 1$) and $m = 2w$ ($\varepsilon = 0$, $\lfloor m/2 \rfloor = w$); at both values, $w - \varepsilon = \lfloor m/2 \rfloor$ and $m - 2w + \varepsilon = 0$, so both the inert and split formulas agree with $\sum_{i=0}^{\lfloor m/2 \rfloor} 2^i$.
+  When $m > 2w$, the exponents $\varepsilon + 2j$ step by $2$, visiting $2w$ (and skipping
+  $2w + 1$) if $m$ is even, and visiting $2w + 1$ (and skipping $2w$) if $m$ is odd. By
+  Proposition~\ref{thm-3-1-2-uniform}, the summand equals $p^j$ for $0 \le j < J$ and a constant
+  $c$ for $J \le j \le \lfloor m/2 \rfloor$, giving
+  \[
+    r_d(p^m) = \sum_{j=0}^{J-1} p^j + \bigl(\lfloor m/2 \rfloor + 1 - J\bigr)\,c,
+  \]
+  with $(J, c)$ determined by the three rows of the table:
+  \begin{itemize}
+    \item If $\chi_p(D) = 0$, take $J = w + 1$ and $c = 0$: for $j \le w$, either
+      $\varepsilon + 2j \le 2w$ or $\varepsilon + 2j = 2w + 1$ with $j = w$ (both contributing
+      $p^j$), while for $j > w$ we have $\varepsilon + 2j \ge 2w + 2$ (contributing $0$).
+    \item If $\chi_p(D) = -1$, take $J = w + 1 - \varepsilon$ and $c = 0$: $\varepsilon + 2j \le 2w$
+      holds precisely for $j \le w - \varepsilon$, and all subsequent terms vanish.
+    \item If $\chi_p(D) = 1$, take $J = w + 1 - \varepsilon$ and $c = 2p^w$: the prefix matches
+      the inert case, and the remaining $T := \lfloor m/2 \rfloor - w + \varepsilon \ge 0$ terms
+      satisfy $2T = (m - \varepsilon) - 2w + 2\varepsilon = m - 2w + \varepsilon$, contributing
+      $2p^w T = p^w(m - 2w + \varepsilon)$.\qedhere
+  \end{itemize}
 \end{proof}

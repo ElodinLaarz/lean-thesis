@@ -1,196 +1,83 @@
-% infra-glue: ideal counts r_d(n) and R_d(n) for arbitrary norm n.
+% infra-glue: change of variables between O_K and O_d, and ideal counts away from the conductor.
 
-Suppose $n=2^a3^b$ and only $2$ divides the conductor among these primes. An ideal of index $n$ determines two ideals, of indices $2^a$ and $3^b$. We can choose them independently, and the second is automatically invertible. Thus the entire difference between the two counting problems comes from the choice at $2$.
+Because $\tau = f\omega + c_0$ with $c_0 = \frac{Df(f - 1)}{2}$, the minimal polynomials of
+$\mathcal{O}_d$ and $\mathcal{O}_K$ are related by a single affine shift. This single identity
+both transfers all ideal counts to $\mathcal{O}_K$ at primes $p \nmid f$ (below) and delivers
+the $p$-uniform root counts at conductor primes $p \mid f$ (Section~\ref{sec:conductor-primes}).
 
-For general $n$, Proposition~\ref{prop-3-1-1} supplies the count away from the conductor. At the primes dividing the conductor we use Theorem~\ref{thm-3-1-2} and Proposition~\ref{cor-3-1-3-uniform}. We prove first that these local counts multiply and then explain why passing to the maximal order preserves the count away from the conductor.
-
-\begin{lemma}[Prime-power factorization of $r_d(n)$]
-  \label{infra-glue-primary-total}
-  \lean{QuadraticOrder.idealCount_one, QuadraticOrder.idealCount_eq_prod_primeFactors_of_pos,
-        QuadraticOrder.idealCount_eq_prod_primeFactors}
-  \leanok
-  \uses{notation, infra-index, infra-index-count}
-  For any integer $d$ and $\mathcal{O}_d = \mathbb{Z}[x]/(g_d)$ with $g_d(x) = x^2 - dx + \lfloor (d^2 - d)/4 \rfloor$, we have $r_d(1) = 1$, and for every integer $n \ge 1$,
-  \[
-    r_d(n) = \prod_{p \mid n} r_d\bigl(p^{v_p(n)}\bigr).
-  \]
-\end{lemma}
-
-\begin{proof}
-  \uses{infra-index, infra-index-count}
-  The only ideal of index~$1$ is $\mathcal{O}_d$, giving $r_d(1) = 1$. By Theorem~\ref{infra-index-count}, $r_d(n_1 n_2) = r_d(n_1)\,r_d(n_2)$ for coprime $n_1, n_2 \ge 1$. Inducting on the number of distinct prime divisors of $n$ yields the product formula.
-\end{proof}
-
-\begin{lemma}[Prime-power factorization of $R_d(n)$]
-  \label{infra-glue-primary-inv}
-  \lean{QuadraticOrder.invertibleIdealCount_one,
-        QuadraticOrder.isInvertibleIdeal_iff_sup_span_natCast,
-        QuadraticOrder.invertibleIdealCount_multiplicative,
-        QuadraticOrder.invertibleIdealCount_eq_prod_primeFactors_of_pos}
-  \leanok
-  \uses{notation, infra-index, infra-index-split, infra-invertibility-def,
-    infra-invertibility-witness}
-  Let $d$ be an integer for which $\mathcal{O} = \mathcal{O}_d$ is an integral domain (in particular, any imaginary quadratic discriminant). Then:
-  \begin{enumerate}
-    \item[(U$^\times$)] $R_d(1) = 1$;
-    \item[(I)] if $n_1, n_2 \ge 1$ are coprime and $[\mathcal{O} : \mathfrak{a}] = n_1 n_2$, then $\mathfrak{a}$ is invertible if and only if both $\mathfrak{a} + n_1\mathcal{O}$ and $\mathfrak{a} + n_2\mathcal{O}$ are invertible;
-    \item[(M$^\times$)] $R_d(n_1 n_2) = R_d(n_1)\,R_d(n_2)$ for coprime $n_1, n_2 \ge 1$.
-  \end{enumerate}
-  Consequently, for every integer $n \ge 1$,
-  \[
-    R_d(n) = \prod_{p \mid n} R_d\bigl(p^{v_p(n)}\bigr).
-  \]
-\end{lemma}
-
-\begin{proof}
-  \uses{infra-index-split, infra-invertibility-witness, infra-glue-primary-total}
-  The unit ideal $\mathcal{O}$ is invertible, proving~(U$^\times$). For~(I), Proposition~\ref{infra-index-split} factors $\mathfrak{a} = (\mathfrak{a} + n_1\mathcal{O})(\mathfrak{a} + n_2\mathcal{O})$, and in an integral domain a product of two ideals is invertible if and only if both factors are (Proposition~\ref{infra-invertibility-witness}(d)). Thus the bijection of Proposition~\ref{infra-index-split} restricts to invertible ideals, giving~(M$^\times$), and induction on the prime divisors of $n$ gives the product formula.
-\end{proof}
-
-\begin{proposition}[Primary-component bijection for ideal counts]
-  \label{infra-glue-primary}
-  \lean{QuadraticOrder.invertibleIdealCount_eq_prod_primeFactors}
-  \leanok
-  \uses{notation, infra-index, infra-glue-primary-total, infra-glue-primary-inv}
-  Let $d$ be an imaginary quadratic discriminant and $n \ge 1$. Sending an ideal to its $p$-primary components induces a bijection
-  \[
-    \{\mathfrak{a} \subseteq \mathcal{O}_d : [\mathcal{O}_d : \mathfrak{a}] = n\}
-    \longleftrightarrow
-    \prod_{p \mid n} \{\mathfrak{b} \subseteq \mathcal{O}_d : [\mathcal{O}_d : \mathfrak{b}] = p^{v_p(n)}\},
-  \]
-  under which $\mathfrak{a}$ is invertible if and only if every component is invertible. Hence
-  \[
-    r_d(n) = \prod_{p \mid n} r_d\bigl(p^{v_p(n)}\bigr),
-    \qquad
-    R_d(n) = \prod_{p \mid n} R_d\bigl(p^{v_p(n)}\bigr).
-  \]
-\end{proposition}
-
-\begin{proof}
-  \uses{notation, infra-index}
-  Theorem~\ref{infra-index-count} establishes the bijection $\mathfrak{a} \mapsto (\mathfrak{a} + p^{v_p(n)}\mathcal{O}_d)_{p \mid n}$ with inverse $(\mathfrak{b}_p)_p \mapsto \prod_p \mathfrak{b}_p$. Since $\mathcal{O}_d$ is an integral domain, Proposition~\ref{infra-invertibility-witness}(d) shows by induction on the number of prime divisors of $n$ that $\prod_p \mathfrak{a}_p$ is invertible if and only if each $\mathfrak{a}_p$ is invertible. Taking cardinalities yields both product formulas.
-\end{proof}
-
-Away from the conductor, a linear change of variables matches the roots of $g_d$ and $g_D$ modulo any integer coprime to $f$, and Theorem~\ref{lem-3-2-4} converts that bijection into equal ideal counts.
-
-\begin{lemma}[The substitution $x = fy + c_0$]
-  \label{infra-glue-shift}
+\begin{lemma}[Change of variables between $g_d$ and $g_D$]\label{infra-glue-shift}
   \lean{QuadraticOrder.emod_four_mul_sq, QuadraticOrder.normEval_mul_sq_conductor}
   \leanok
-  \uses{notation, prop-3-1-1-identities}
-  Let $D \equiv 0$ or $1 \pmod 4$, let $f \in \mathbb{Z}$, and set $d := Df^2$ and $c_0 := \frac{Df(f - 1)}{2} \in \mathbb{Z}$. Then $d \equiv 0$ or $1 \pmod 4$, and for every integer $y$,
-  \[
-    g_d(fy + c_0) = f^2\,g_D(y).
-  \]
-\end{lemma}
-
-\begin{proof}
-  \uses{prop-3-1-1-identities}
-  Checking $D \equiv 0$ or $1 \pmod 4$ gives $d = Df^2 \equiv 0$ or $1 \pmod 4$, so $4g_e(a) = (2a - e)^2 - e$ holds for both $d$ and $D$ (Lemma~\ref{prop-3-1-1-identities}). Since $2(fy + c_0) - d = 2fy + Df(f - 1) - Df^2 = f(2y - D)$, we obtain
-  \[
-    4\,g_d(fy + c_0) = f^2(2y - D)^2 - Df^2 = f^2\bigl((2y - D)^2 - D\bigr) = 4f^2\,g_D(y),
-  \]
-  and dividing by $4$ gives the identity (reflecting $\tau_d = f\tau_D + c_0$ and norm multiplicativity on $f(y - \tau_D)$).
-\end{proof}
-
-\begin{lemma}[Root bijection away from the conductor]
-  \label{infra-glue-roots}
-  \lean{QuadraticOrder.rootCountMod_eq_of_coprime_conductor}
-  \leanok
-  \uses{infra-glue-shift, notation}
-  In the setting of Lemma~\ref{infra-glue-shift}, let $N \ge 1$ satisfy $\gcd(N, f) = 1$. Then $\varphi(y) := fy + c_0$ permutes $\mathbb{Z}/N\mathbb{Z}$ and restricts to a bijection between the roots of $g_D$ modulo $N$ and those of $g_d$ modulo $N$; in particular, $\rho_d(N) = \rho_D(N)$.
-\end{lemma}
-
-\begin{proof}
-  \uses{infra-glue-shift}
-  Since $\gcd(N, f) = 1$, $f$ is a unit modulo $N$, so $\varphi$ permutes $\mathbb{Z}/N\mathbb{Z}$. For any integer representative $\tilde y$ of $y$, Lemma~\ref{infra-glue-shift} gives $N \mid g_d(f\tilde y + c_0) = f^2 g_D(\tilde y) \iff N \mid g_D(\tilde y)$ because $\gcd(N, f^2) = 1$.
-\end{proof}
-
-\begin{theorem}[Transfer to the maximal order away from the conductor]
-  \label{infra-glue-coprime}
-  \lean{QuadraticOrder.idealCount_eq_of_coprime_of_eq_mul_sq,
-        QuadraticOrder.idealCount_eq_of_coprime_conductor}
-  \leanok
-  \uses{notation, infra-glue-primary-total, infra-glue-roots, lem-3-2-4}
-  Let $d = Df^2$ with $D \equiv 0$ or $1 \pmod 4$ and $f \ge 1$, and let $n \ge 1$ satisfy $\gcd(n, f) = 1$. Then $r_d(n) = r_D(n)$.
-\end{theorem}
-
-\begin{proof}
-  \uses{infra-glue-primary-total, infra-glue-roots, lem-3-2-4}
-  By Lemma~\ref{infra-glue-primary-total} applied to $d$ and $D$, it suffices to check $r_d(p^m) = r_D(p^m)$ for each prime $p \mid n$ and $m \ge 0$. Theorem~\ref{lem-3-2-4} writes both counts as $\sum_{k = \lceil m/2 \rceil}^{m} \rho(p^{2k - m})$. Because $p \nmid f$, each modulus $p^{2k - m}$ is coprime to $f$, so Lemma~\ref{infra-glue-roots} gives $\rho_d(p^{2k - m}) = \rho_D(p^{2k - m})$ term by term.
-\end{proof}
-
-\begin{corollary}[Total and invertible counts away from the conductor]
-  \label{infra-glue-coprime-inv}
-  \uses{infra-glue-coprime, infra-invertibility-coprime}
-  Let $d = Df^2 < 0$ be an imaginary quadratic discriminant with $D$ fundamental, and let $n \ge 1$ satisfy $\gcd(n, f) = 1$. Then every ideal of $\mathcal{O}_d$ of index $n$ is invertible, and
-  \[
-    r_d(n) = R_d(n) = r_D(n) = R_D(n).
-  \]
-\end{corollary}
-
-\begin{proof}
-  \uses{infra-glue-coprime, infra-invertibility-coprime}
-  Every ideal of index coprime to $f$ is invertible by Theorem~\ref{infra-invertibility-coprime} (for both $\mathcal{O}_d$ and $\mathcal{O}_D$), and Theorem~\ref{infra-glue-coprime} gives $r_d(n) = r_D(n)$.
-\end{proof}
-
-\begin{remark}[Extension and contraction away from the conductor]
-  \label{infra-glue-classical}
-  \uses{infra-glue-coprime, infra-index}
-For $\gcd(n,f)=1$, choose $\alpha n+\beta f=1$ in $\mathbb Z$. The inclusion of orders induces an isomorphism $\mathcal O_d/n\mathcal O_d\to\mathcal O_K/n\mathcal O_K$. Indeed, every $x\in\mathcal O_K$ is congruent to $\beta f x\in\mathcal O_d$ modulo $n\mathcal O_K$. If $nx\in\mathcal O_d$, then $x=\alpha(nx)+\beta f x\in\mathcal O_d$, proving injectivity. Every ideal of index $n$ contains the corresponding multiple of $n$, so extension $\mathfrak{a} \mapsto \mathfrak{a}\mathcal{O}_K$ and contraction $\mathfrak{A} \mapsto \mathfrak{A} \cap \mathcal{O}_d$ are inverse, index-preserving bijections on ideals of index $n$. In the normal form of Theorem~\ref{lem-3-2-4}, extension sends $(k, [fy + c_0])$ to $(k, [y])$, inverting the root bijection of Lemma~\ref{infra-glue-roots}.
-\end{remark}
-
-\begin{theorem}[Ideal counts for arbitrary norm]
-  \label{infra-glue}
-  \uses{notation}
-  Let $d = Df^2 < 0$ be an imaginary quadratic discriminant with $D$ fundamental. For each rational prime $p$ and integer $m \ge 0$, define local factors $t_p(m)$ and $u_p(m)$ as follows. When $p \nmid f$:
-  \[
-    t_p(m) = u_p(m) =
-    \begin{cases}
-      m + 1 & \text{if } p \text{ splits in } \mathcal{O}_K,\\
-      1 & \text{if } p \text{ is inert in } \mathcal{O}_K \text{ and } m \text{ is even, or } p \mid D,\\
-      0 & \text{if } p \text{ is inert in } \mathcal{O}_K \text{ and } m \text{ is odd.}
-    \end{cases}
-  \]
-  When $p \mid f$, put $w := v_p(f) \ge 1$ and $\varepsilon := m \bmod 2$:
-  \[
-    t_p(m) =
-    \begin{cases}
-      \dfrac{p^{\lfloor m/2 \rfloor + 1} - 1}{p - 1} & \text{if } m \le 2w,\\[2ex]
-      \dfrac{p^{w+1} - 1}{p - 1} & \text{if } m > 2w,\ p \mid D,\\[2ex]
-      \dfrac{p^{w + 1 - \varepsilon} - 1}{p - 1} & \text{if } m > 2w,\ p \text{ inert},\\[2ex]
-      \dfrac{p^{w + 1 - \varepsilon} - 1}{p - 1} + p^w(m - 2w + \varepsilon) & \text{if } m > 2w,\ p \text{ split},
-    \end{cases}
-  \]
-  and
-  \[
-    u_p(m) =
-    \begin{cases}
-      p^{m/2} & \text{if } m < 2w,\ m \text{ even},\\
-      0 & \text{if } m < 2w,\ m \text{ odd},\\
-      p^w & \text{if } m \ge 2w,\ p \mid D,\\
-      p^w + p^{w-1} & \text{if } m \ge 2w,\ p \text{ inert},\ m \text{ even},\\
-      0 & \text{if } m \ge 2w,\ p \text{ inert},\ m \text{ odd},\\
-      (p^w - p^{w-1})(m + 1 - 2w) & \text{if } m \ge 2w,\ p \text{ split.}
-    \end{cases}
-  \]
-  Then for every integer $n \ge 1$,
-  \[
-    r_d(n) = \prod_{p \mid n} t_p\bigl(v_p(n)\bigr),
+  \uses{notation, prop-3-1-1-roots}
+  Let $D \equiv 0$ or $1 \pmod 4$, let $f \ge 1$, and set $d := Df^2$ and
+  $c_0 := \frac{Df(f - 1)}{2} \in \mathbb{Z}$. Then $d \equiv 0$ or $1 \pmod 4$, and for all
+  integers $y$ and $X$,
+  \begin{equation}\label{eq:gd-shift}
+    g_d(fy + c_0) = f^2\,g_D(y),
     \qquad
-    R_d(n) = \prod_{p \mid n} u_p\bigl(v_p(n)\bigr),
+    g_d(X + c_0) = X^2 - Df\,X + f^2\,\frac{D^2 - D}{4}.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  \uses{prop-3-1-1-roots}
+  Since $D \equiv 0$ or $1 \pmod 4$ and $f^2 \equiv 0$ or $1 \pmod 4$, we have $d \equiv 0$ or
+  $1 \pmod 4$, so $4g_e(a) = (2a - e)^2 - e$ holds for both $d$ and $D$. For any integer $X$,
+  $2(X + c_0) - d = 2X + Df(f - 1) - Df^2 = 2X - Df$, so
+  \[
+    4g_d(X + c_0) = (2X - Df)^2 - Df^2 = 4X^2 - 4Df\,X + f^2(D^2 - D),
   \]
-  and both products may run over all primes since $t_p(0) = u_p(0) = 1$.
+  and dividing by $4$ gives the second identity of~\eqref{eq:gd-shift}. Setting $X = fy$ yields
+  the first.
+\end{proof}
+
+\begin{theorem}[Ideals of index coprime to the conductor]\label{infra-glue-coprime}
+  \lean{QuadraticOrder.rootCountMod_eq_of_coprime_conductor,
+    QuadraticOrder.idealCount_eq_of_coprime_of_eq_mul_sq,
+    QuadraticOrder.idealCount_eq_of_coprime_conductor,
+    QuadraticOrder.not_sq_dvd_normEval_of_not_dvd_conductor,
+    QuadraticOrder.isInvertibleIdeal_of_coprime_conductor,
+    QuadraticOrder.exists_mul_eq_span_natCast_of_coprime_conductor,
+    QuadraticOrder.exists_mul_eq_span_natCast_of_idealIndex_prime_pow}
+  \leanok
+  \uses{infra-glue-shift, infra-index-count, infra-invertibility-arith,
+    infra-invertibility-criterion, lem-3-2-4, prop-3-1-1}
+  Let $d = Df^2 < 0$ be an imaginary quadratic discriminant with $D$ fundamental, and let
+  $n \ge 1$ satisfy $\gcd(n, f) = 1$. Then every ideal of $\mathcal{O}_d$ of index $n$ is
+  invertible (in fact an integer divisor), and
+  \[
+    r_d(n) = R_d(n) = r_D(n) = \prod_{p \mid n} r_D\bigl(p^{v_p(n)}\bigr),
+  \]
+  where each factor $r_D(p^m) = \sum_{j=0}^m \chi_p(D)^j$ is given by
+  Proposition~\ref{prop-3-1-1}.
 \end{theorem}
 
 \begin{proof}
-  \uses{infra-glue-primary, infra-glue-primary-total, infra-glue-coprime,
-        infra-glue-coprime-inv, prop-3-1-1, thm-3-1-2, cor-3-1-3, cor-3-1-3-uniform}
-  Set $m_p := v_p(n)$. Proposition~\ref{infra-glue-primary} factors $r_d(n) = \prod_{p \mid n} r_d(p^{m_p})$ and $R_d(n) = \prod_{p \mid n} R_d(p^{m_p})$. When $p \nmid f$, Corollary~\ref{infra-glue-coprime-inv} and Proposition~\ref{prop-3-1-1} give $r_d(p^{m_p}) = R_d(p^{m_p}) = t_p(m_p) = u_p(m_p)$. When $p \mid f$, Theorem~\ref{thm-3-1-2} yields $r_d(p^{m_p}) = t_p(m_p)$ and Proposition~\ref{cor-3-1-3-uniform} yields $R_d(p^{m_p}) = u_p(m_p)$. At $m = 0$, $t_p(0) = u_p(0) = 1$ in every branch (for $p \mid f$, $w \ge 1$ places $0 < 2w$).
-\end{proof}
+  \uses{infra-glue-shift, infra-index-count, infra-invertibility-arith,
+    infra-invertibility-criterion, lem-3-2-4, prop-3-1-1-roots, prop-3-1-1}
+  For any integer $N \ge 1$ coprime to $f$, multiplication by $f$ is invertible modulo $N$, so
+  $y \mapsto fy + c_0$ permutes $\mathbb{Z}/N\mathbb{Z}$. By the first identity
+  of~\eqref{eq:gd-shift}, $N \mid g_d(fy + c_0) = f^2 g_D(y)$ if and only if $N \mid g_D(y)$,
+  whence $\rho_d(N) = \rho_D(N)$.
 
-\begin{remark}[Coprimality and the divisor-sum identity]
-  \label{infra-glue-remarks}
-  \uses{infra-glue}
-  Because ideal index fails to be multiplicative on non-invertible ideals (Remark~\ref{infra-index-warning}), Proposition~\ref{infra-glue-primary} relies on the comaximal Chinese remainder decomposition. The coprimality hypothesis in Theorem~\ref{infra-glue-coprime} is sharp: $r_{-12}(2) = 1$ while $r_{-3}(2) = 0$, since $x \mapsto 2x + c_0$ collapses modulo $2$. When $\gcd(n, f) = 1$, Theorem~\ref{infra-glue} recovers the divisor-sum identity $r_d(n) = \sum_{c \mid n} \left(\frac{D}{c}\right)$.
-\end{remark}
+  Let $q \mid n$ be a prime (so $q \nmid f$) and $m \ge 0$. Applying $\rho_d(q^{2k-m}) =
+  \rho_D(q^{2k-m})$ term by term in Theorem~\ref{lem-3-2-4}(3) gives $r_d(q^m) = r_D(q^m)$.
+  Furthermore, if $q \mid d$ (hence $q \mid D$), then $q^2 \nmid g_d(A)$ for every integer $A$:
+  otherwise, choosing $y \in \mathbb{Z}$ with $fy + c_0 \equiv A \pmod{q^2}$ would give
+  $q^2 \mid g_d(fy + c_0) = f^2 g_D(y)$ and hence $q^2 \mid g_D(y)$, contradicting
+  Lemma~\ref{prop-3-1-1-roots}.
+
+  Now let $\mathfrak{a} \subseteq \mathcal{O}_d$ have index $q^m$, and write
+  $\mathfrak{a} = \mathfrak{a}_{k,A}$ with $s = 2k - m \ge 0$ via Theorem~\ref{lem-3-2-4}(2).
+  If $s = 0$, then $\mathfrak{a} = q^k\mathcal{O}_d$. If $s \ge 1$, the joint divisibilities
+  $q \mid 2A - d$ and $q^{s+1} \mid g_d(A)$ cannot both hold, because $(2A - d)^2 - 4g_d(A) = d$
+  would force $q \mid d$ and $q^2 \mid g_d(A)$, impossible by the previous paragraph. Thus
+  Theorem~\ref{infra-invertibility-criterion}(b) gives $\mathfrak{a}\cdot(q^s, \bar\tau - A) =
+  q^k\mathcal{O}_d$, so every ideal of index $q^m$ is an integer divisor and hence invertible.
+
+  Finally, for arbitrary $n \ge 1$ coprime to $f$, Theorem~\ref{infra-index-count} factors each
+  ideal $\mathfrak{a}$ of index $n$ into a product of prime-power components of indices
+  $q^{v_q(n)}$ ($q \nmid f$). Since each component is an integer divisor, so is their product,
+  yielding $R_d(n) = r_d(n) = \prod_{q \mid n} r_d(q^{v_q(n)}) = \prod_{q \mid n} r_D(q^{v_q(n)})
+  = r_D(n)$.
+\end{proof}

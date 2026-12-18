@@ -1,180 +1,101 @@
 % lem-3-2-4: normal-form bijection and prime-power ideal counting formula.
 
-Fix a prime $p$ and $m\ge 0$. We allow any discriminant $d\equiv 0$ or $1\pmod 4$, of either sign. Put $q=(d^2-d)/4$, $g(x)=x^2-dx+q$ and $\mathcal O=\mathbb Z[x]/(g)=\mathbb Z\oplus\mathbb Z\tau$, so that $\tau^2=d\tau-q$.
-
-Which sublattices of index $p^m$ are ideals? A lattice in Hermite normal form has generators $p^k$ and $b+p^{m-k}\tau$ with $0\le k\le m$. To be an ideal it must contain $p^k\tau$. Comparing $\tau$-coordinates forces $k\ge m-k$. Subtracting $p^k\tau$ from $p^{2k-m}(b+p^{m-k}\tau)$ then shows that $p^k$ divides $p^{2k-m}b$. Thus $b=-p^{m-k}A$ for some integer $A$.
-
-It remains to multiply the second generator by $\tau$. The identity
+Fix a prime $p$ and an integer $m \ge 0$. Every sublattice of $\mathcal{O}_d = \mathbb{Z} \oplus
+\mathbb{Z}\tau$ of index $p^m$ has a Hermite normal form $\mathbb{Z}p^k \oplus \mathbb{Z}(b +
+p^{m-k}\tau)$ with $0 \le k \le m$. Closure under multiplication by $\tau$ imposes two
+conditions: containing $p^k\tau$ forces $p^{m-k} \mid p^k$ (so $m \le 2k$) and subtracting
+$p^k\tau$ from $p^{2k-m}(b + p^{m-k}\tau)$ forces $p^{m-k} \mid b$, allowing us to write
+$b = -p^{m-k}A$. Stability of the second generator then follows from
 \[
-  \tau(\tau-A)=(d-A)(\tau-A)-g(A)
+  \tau(\tau - A) = (d - A)(\tau - A) - g_d(A),
 \]
-leaves just one integer to test. We need $p^k\mid p^{m-k}g(A)$, or equivalently $p^{2k-m}\mid g(A)$. This explains both conditions in the definition below.
+which places $p^{m-k}g_d(A) \in p^k\mathbb{Z}$, i.e., $p^{2k-m} \mid g_d(A)$.
 
-\begin{definition}[Canonical ideal and admissible pair]
-  \label{lem-3-2-4-def}
-  \lean{QuadraticOrder.canonicalIdeal, QuadraticOrder.CanonicalAdmissible, QuadraticOrder.canonicalZSpan}
+\begin{definition}[Canonical ideal and admissible pair]\label{lem-3-2-4-def}
+  \lean{QuadraticOrder.canonicalIdeal, QuadraticOrder.CanonicalAdmissible,
+    QuadraticOrder.canonicalZSpan}
   \leanok
   \uses{notation}
-  For integers $0 \le k \le m$ and $A$, the \emph{canonical ideal} attached to $(p, m, k, A)$ is
+  For a prime $p$ and integers $m \ge 0$, $0 \le k \le m$, and $A \in \mathbb{Z}$, set
   \[
-    \mathfrak{a}_{k,A} := \bigl(p^k,\; p^{m-k}(\tau - A)\bigr) \subseteq \mathcal{O}.
+    \mathfrak{a}_{k,A} := \bigl(p^k,\; p^{m-k}(\tau - A)\bigr) \subseteq \mathcal{O}_d.
   \]
-  We call the pair $(k, A)$ \emph{admissible} (for $p$ and $m$) if
-  \[
-    \lceil m/2 \rceil \le k \le m
-    \qquad\text{and}\qquad
-    p^{2k - m} \mid g(A).
-  \]
-  For integer $k$, the bound $\lceil m/2 \rceil \le k$ is equivalent to $m \le 2k$, so both $2k - m$ and $m - k$ are nonnegative. Since $g(A + t p^{2k - m}) \equiv g(A) \pmod{p^{2k - m}}$, admissibility depends only on the residue class $[A] \in \mathbb{Z}/p^{2k - m}\mathbb{Z}$. We write $L_{k,A} := \mathbb{Z}\,p^k + \mathbb{Z}\,p^{m-k}(\tau - A)$ for the $\mathbb{Z}$-span of the two generators.
+  The pair $(k, A)$ is \emph{admissible} (for $p$ and $m$) if $\lceil m/2 \rceil \le k \le m$
+  and $p^{2k - m} \mid g_d(A)$. Since $g_d(A + tp^{2k-m}) \equiv g_d(A) \pmod{p^{2k-m}}$,
+  admissibility depends only on the residue class $[A] \in \mathbb{Z}/p^{2k-m}\mathbb{Z}$.
 \end{definition}
 
-\begin{lemma}[$\mathbb{Z}$-spans suffice]
-  \label{lem-3-2-4-zspan}
-  \lean{QuadraticOrder.canonicalIdeal_eq_zSpan}
-  \leanok
-  \uses{lem-3-2-4-def}
-  If $(k, A)$ is admissible, then $\mathfrak{a}_{k,A} = L_{k,A}$.
-\end{lemma}
-
-\begin{proof}
-  \uses{lem-3-2-4-def, notation}
-  Since $L_{k,A}$ is the $\mathbb{Z}$-span of the generators of $\mathfrak{a}_{k,A}$, we have $L_{k,A} \subseteq \mathfrak{a}_{k,A}$, and it suffices to verify that $L_{k,A}$ is closed under multiplication by $\tau$. Write $g(A) = C\,p^{2k - m}$ with $C \in \mathbb{Z}$. Because $2k - m \ge 0$, the first generator satisfies
-  \[
-    \tau \cdot p^k = A\,p^k + p^{2k - m}\cdot\bigl[p^{m-k}(\tau - A)\bigr] \in L_{k,A}.
-  \]
-  For the second generator, substituting $\tau^2 = d\tau - q$ and $(d - A)\tau - q = (d - A)(\tau - A) - g(A)$ yields
-  \[
-    \tau \cdot p^{m-k}(\tau - A) = (d - A)\cdot\bigl[p^{m-k}(\tau - A)\bigr] - C\,p^k \in L_{k,A},
-  \]
-  since $p^{m-k}g(A) = C\,p^k$.
-\end{proof}
-
-\begin{lemma}[Membership criterion]
-  \label{lem-3-2-4-mem}
-  \lean{QuadraticOrder.add_smul_tau_mem_canonicalIdeal_iff}
-  \leanok
-  \uses{lem-3-2-4-def, lem-3-2-4-zspan, infra-units-coords}
-  Let $(k, A)$ be admissible. For all $x, y \in \mathbb{Z}$,
-  \[
-    x + y\tau \in \mathfrak{a}_{k,A}
-    \iff
-    p^{m-k} \mid y \ \text{ and } \ p^k \mid x + Ay.
-  \]
-\end{lemma}
-
-\begin{proof}
-  \uses{lem-3-2-4-zspan, infra-units-coords}
-  By Lemma~\ref{lem-3-2-4-zspan}, $x + y\tau \in \mathfrak{a}_{k,A}$ holds if and only if there exist $a, b \in \mathbb{Z}$ such that
-  \[
-    x + y\tau = a\,p^k + b\,p^{m-k}(\tau - A) = (a\,p^k - Ab\,p^{m-k}) + (b\,p^{m-k})\,\tau.
-  \]
-  By uniqueness of coordinates in the basis $(1, \tau)$ (Lemma~\ref{infra-units-coords}), this holds if and only if $y = b\,p^{m-k}$ and $x = a\,p^k - Ab\,p^{m-k}$, which is equivalent to $p^{m-k} \mid y$ and $x + Ay = a\,p^k$.
-\end{proof}
-
-\begin{lemma}[Index of the canonical ideal]
-  \label{lem-3-2-4-index}
-  \lean{QuadraticOrder.idealIndex_canonicalIdeal_eq_pow, QuadraticOrder.idealIndex_canonicalIdeal}
-  \leanok
-  \uses{lem-3-2-4-def, lem-3-2-4-mem, infra-index}
-  If $(k, A)$ is admissible, then $[\mathcal{O} : \mathfrak{a}_{k,A}] = p^m$.
-\end{lemma}
-
-\begin{proof}
-  \uses{lem-3-2-4-mem, infra-index, infra-units-coords}
-  Define an additive homomorphism $\varphi \colon \mathcal{O} \to \mathbb{Z}/p^k\mathbb{Z} \times \mathbb{Z}/p^{m-k}\mathbb{Z}$ by $x + y\tau \mapsto (x + Ay \bmod p^k,\ y \bmod p^{m-k})$. It is surjective because $(u - Av) + v\tau$ maps to $(u \bmod p^k,\ v \bmod p^{m-k})$, and Lemma~\ref{lem-3-2-4-mem} identifies its kernel as $\mathfrak{a}_{k,A}$. Hence $\mathcal{O}/\mathfrak{a}_{k,A} \cong \mathbb{Z}/p^k\mathbb{Z} \times \mathbb{Z}/p^{m-k}\mathbb{Z}$, of cardinality $p^k \cdot p^{m-k} = p^m$.
-\end{proof}
-
-\begin{lemma}[Minimal $p$-power in a canonical ideal]
-  \label{lem-3-2-4-minpow}
-  \lean{QuadraticOrder.intCast_mem_canonicalIdeal_iff,
+\begin{theorem}[Normal-form bijection and prime-power ideal count]\label{lem-3-2-4}
+  \lean{QuadraticOrder.canonicalIdeal_eq_zSpan,
+    QuadraticOrder.add_smul_tau_mem_canonicalIdeal_iff,
+    QuadraticOrder.idealIndex_canonicalIdeal_eq_pow, QuadraticOrder.idealIndex_canonicalIdeal,
+    QuadraticOrder.intCast_mem_canonicalIdeal_iff,
     QuadraticOrder.natCast_pow_mem_canonicalIdeal_iff_of_prime,
-    QuadraticOrder.canonicalIdeal_minimal_pow_of_prime, QuadraticOrder.canonicalIdeal_minimal_pow}
-  \leanok
-  \uses{lem-3-2-4-def, lem-3-2-4-mem}
-  Let $(k, A)$ be admissible. Then $\mathfrak{a}_{k,A} \cap \mathbb{Z} = p^k\mathbb{Z}$; in particular,
-  \[
-    k = \min\{\, j \ge 0 : p^j \in \mathfrak{a}_{k,A} \,\}.
-  \]
-\end{lemma}
-
-\begin{proof}
-  \uses{lem-3-2-4-mem}
-  Applying Lemma~\ref{lem-3-2-4-mem} to $n + 0\cdot\tau$ yields $n \in \mathfrak{a}_{k,A} \iff p^k \mid n$. In particular, $p^j \in \mathfrak{a}_{k,A}$ forces $p^k \mid p^j$, hence $k \le j$.
-\end{proof}
-
-\begin{proposition}[Existence of the normal form]
-  \label{lem-3-2-4-exists}
-  \lean{QuadraticOrder.exists_canonicalIdeal_eq_of_prime, QuadraticOrder.exists_canonicalIdeal_eq}
-  \leanok
-  \uses{lem-3-2-4-def, lem-3-2-4-mem, lem-3-2-4-index, infra-index-basic, infra-units-coords}
-  Every ideal $\mathfrak{a} \subseteq \mathcal{O}$ with $[\mathcal{O} : \mathfrak{a}] = p^m$ equals $\mathfrak{a}_{k,A}$ for some admissible pair $(k, A)$, with $k = \min\{\, j \ge 0 : p^j \in \mathfrak{a}\,\}$.
-\end{proposition}
-
-\begin{proof}
-  \uses{lem-3-2-4-mem, lem-3-2-4-index, infra-index-basic, infra-units-coords}
-  By Lemma~\ref{infra-index-basic}(3), $p^m \in \mathfrak{a}$. Every subgroup of $\mathbb{Z}$ containing $p^m$ has the form $p^k\mathbb{Z}$ for a unique $0 \le k \le m$, giving $\mathfrak{a} \cap \mathbb{Z} = p^k\mathbb{Z}$.
-
-Next project $\mathfrak a$ onto the $\tau$-coordinate. The image $H_1$ contains $p^k$ because $p^k\tau\in\mathfrak a$. Write $H_1=p^j\mathbb Z$ with $0\le j\le k$ and choose $b+p^j\tau\in\mathfrak a$.
-
-We need to divide both coordinates by $p^j$. To see why this is possible, match the $\tau$-coordinates of two elements of $\mathfrak a$. Their difference
-$p^{k-j}(b+p^j\tau)-p^k\tau=p^{k-j}b$ lies in $\mathfrak a\cap\mathbb Z=p^k\mathbb Z$. Hence $p^j\mid b$, and writing $b=-p^j A$ gives $p^j(\tau-A)\in\mathfrak a$.
-
-  We verify that $x + y\tau \in \mathfrak{a}$ holds if and only if $p^j \mid y$ and $p^k \mid x + Ay$. If $x + y\tau \in \mathfrak{a}$, then $y = s\,p^j$ for some $s \in \mathbb{Z}$, and subtracting $s\,p^j(\tau - A) \in \mathfrak{a}$ leaves $x + Ay \in \mathfrak{a} \cap \mathbb{Z} = p^k\mathbb{Z}$. Conversely, $y = s\,p^j$ and $x + Ay = a\,p^k$ yield $x + y\tau = a\,p^k + s\,p^j(\tau - A) \in \mathfrak{a}$.
-
-We have used stability under $\tau$ on the first generator. Applying it to the second gives the promised congruence, since
-  \[
-    \tau\cdot p^j(\tau - A) = (d - A)\cdot p^j(\tau - A) - p^j g(A).
-  \]
-  Both $\tau\cdot p^j(\tau - A)$ and $(d - A)\cdot p^j(\tau - A)$ lie in $\mathfrak{a}$, so $p^j g(A) \in \mathfrak{a} \cap \mathbb{Z} = p^k\mathbb{Z}$, giving $p^{k-j} \mid g(A)$.
-
-  Put $m' := k + j$. Since $0 \le j \le k$, we have $k \le m' \le 2k$ with $m' - k = j$ and $2k - m' = k - j$, so $(k, A)$ is admissible for $m'$. Comparing Lemma~\ref{lem-3-2-4-mem} for $\mathfrak{a}' := (p^k, p^{m'-k}(\tau - A))$ with the membership criterion above gives $\mathfrak{a} = \mathfrak{a}'$. By Lemma~\ref{lem-3-2-4-index}, $p^{m'} = [\mathcal{O} : \mathfrak{a}'] = p^m$, forcing $j = m - k$. Thus $(k, A)$ is admissible for $m$ and $\mathfrak{a} = \mathfrak{a}_{k,A}$.
-\end{proof}
-
-\begin{proposition}[Uniqueness of the parameters]
-  \label{lem-3-2-4-inj}
-  \lean{QuadraticOrder.canonicalIdeal_eq_iff_of_prime, QuadraticOrder.canonicalIdeal_eq_of_modEq,
-    QuadraticOrder.canonicalAdmissible_congr, QuadraticOrder.canonicalIdeal_inj}
-  \leanok
-  \uses{lem-3-2-4-def, lem-3-2-4-mem, lem-3-2-4-minpow}
-  Let $(k, A)$ and $(k', A')$ be admissible for the same $p$ and $m$. Then
-  \[
-    \mathfrak{a}_{k,A} = \mathfrak{a}_{k',A'}
-    \iff
-    k = k' \ \text{ and } \ A \equiv A' \pmod{p^{2k - m}}.
-  \]
-\end{proposition}
-
-\begin{proof}
-  \uses{lem-3-2-4-mem, lem-3-2-4-minpow}
-  Suppose $k = k'$ and $p^{2k - m} \mid A' - A$. Whenever $p^{m-k} \mid y$, the difference $(x + A'y) - (x + Ay) = (A' - A)y$ is divisible by $p^{2k - m} p^{m-k} = p^k$, so the membership conditions of Lemma~\ref{lem-3-2-4-mem} match and $\mathfrak{a}_{k,A} = \mathfrak{a}_{k',A'}$.
-
-  Conversely, if $\mathfrak{a} := \mathfrak{a}_{k,A} = \mathfrak{a}_{k',A'}$, then Lemma~\ref{lem-3-2-4-minpow} forces $k = \min\{j : p^j \in \mathfrak{a}\} = k'$. Since the generator $p^{m-k}(\tau - A') = -A' p^{m-k} + p^{m-k}\tau$ belongs to $\mathfrak{a}_{k,A}$, Lemma~\ref{lem-3-2-4-mem} requires $p^k \mid p^{m-k}(A - A')$, giving $p^{2k - m} \mid A - A'$.
-\end{proof}
-
-\begin{theorem}[Normal-form bijection and counting formula]
-  \label{lem-3-2-4}
-  \lean{QuadraticOrder.idealCount_prime_pow_eq_sum_rootCount_of_prime,
+    QuadraticOrder.canonicalIdeal_minimal_pow_of_prime, QuadraticOrder.canonicalIdeal_minimal_pow,
+    QuadraticOrder.exists_canonicalIdeal_eq_of_prime, QuadraticOrder.exists_canonicalIdeal_eq,
+    QuadraticOrder.canonicalIdeal_eq_iff_of_prime, QuadraticOrder.canonicalIdeal_eq_of_modEq,
+    QuadraticOrder.canonicalAdmissible_congr, QuadraticOrder.canonicalIdeal_inj,
+    QuadraticOrder.idealCount_prime_pow_eq_sum_rootCount_of_prime,
     QuadraticOrder.idealCount_prime_pow_eq_sum_rootCount,
     QuadraticOrder.canonicalParamIdeal_bijective, QuadraticOrder.canonicalIdealEquiv,
     QuadraticOrder.canonicalAdmissible_iff_eval_eq_zero}
   \leanok
-  \uses{lem-3-2-4-def, lem-3-2-4-index, lem-3-2-4-minpow, lem-3-2-4-exists, lem-3-2-4-inj, infra-index, infra-index-primary}
-  For every rational prime $p$ and every integer $m \ge 0$, the map $(k, [A]) \mapsto \mathfrak{a}_{k,A}$ is a bijection
-  \[
-    \begin{aligned}
-      &\bigl\{\,(k, [A]) : \lceil m/2 \rceil \le k \le m,\ [A] \in \mathbb{Z}/p^{2k - m}\mathbb{Z},\ g(A) \equiv 0 \pmod{p^{2k - m}}\,\bigr\} \\
-      &\qquad \xrightarrow{\sim}
-      \bigl\{\,\mathfrak{a} \subseteq \mathcal{O} : [\mathcal{O} : \mathfrak{a}] = p^m\,\bigr\},
-    \end{aligned}
-  \]
-  under which $k = \min\{j \ge 0 : p^j \in \mathfrak{a}_{k,A}\}$. Consequently,
-  \[
-    r_d(p^m) = \sum_{k = \lceil m/2 \rceil}^{m} \rho_d\bigl(p^{2k - m}\bigr).
-  \]
-  When $d = Df^2 < 0$ and $p \mid f$, the target set for $m \ge 1$ consists of the $\mathfrak{p}$-primary ideals of norm $p^m$, where $\mathfrak{p}$ is the unique prime of $\mathcal{O}$ above $p$.
+  \uses{lem-3-2-4-def, infra-index, infra-units-coords}
+  Let $d$ be any discriminant (of either sign), $p$ a rational prime, and $m \ge 0$.
+  \begin{enumerate}
+    \item If $(k, A)$ is admissible, then $\mathfrak{a}_{k,A}$ equals the $\mathbb{Z}$-span
+      $L_{k,A} := \mathbb{Z}p^k \oplus \mathbb{Z}p^{m-k}(\tau - A)$, has membership criterion
+      $x + y\tau \in \mathfrak{a}_{k,A} \iff (p^{m-k} \mid y \text{ and } p^k \mid x + Ay)$,
+      satisfies $\mathfrak{a}_{k,A} \cap \mathbb{Z} = p^k\mathbb{Z}$, and has index
+      $[\mathcal{O}_d : \mathfrak{a}_{k,A}] = p^m$.
+    \item The map $(k, [A]) \mapsto \mathfrak{a}_{k,A}$ is a bijection from admissible pairs
+      $(k, [A])$ (with $[A] \in \mathbb{Z}/p^{2k-m}\mathbb{Z}$) onto the set of ideals of
+      $\mathcal{O}_d$ of index $p^m$, with $k = \min\{j \ge 0 : p^j \in \mathfrak{a}_{k,A}\}$.
+    \item Consequently,
+      \[
+        r_d(p^m) = \sum_{k = \lceil m/2 \rceil}^{m} \rho_d\bigl(p^{2k - m}\bigr).
+      \]
+  \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-  \uses{lem-3-2-4-index, lem-3-2-4-minpow, lem-3-2-4-exists, lem-3-2-4-inj, infra-index, infra-index-primary}
-  By Proposition~\ref{lem-3-2-4-inj} and Lemma~\ref{lem-3-2-4-index}, the assignment $(k, [A]) \mapsto \mathfrak{a}_{k,A}$ is well defined on classes modulo $p^{2k - m}$, lands in ideals of index $p^m$, and is injective; Proposition~\ref{lem-3-2-4-exists} gives surjectivity. Taking cardinalities of both finite sets produces the sum (when $2k = m$, the modulus is $1$ and the sole class gives $p^k\mathcal{O}$). Under the additional assumptions $d = Df^2 < 0$ and $p \mid f$, Lemma~\ref{infra-index-primary} identifies ideals of index $p^m$ ($m \ge 1$) with $\mathfrak{p}$-primary ideals of norm $p^m$.
+  \uses{lem-3-2-4-def, infra-index, infra-units-coords}
+  Fix an admissible pair $(k, A)$ and write $g_d(A) = C\,p^{2k-m}$. To prove
+  $\mathfrak{a}_{k,A} = L_{k,A}$, check that $L_{k,A}$ is stable under multiplication by $\tau$:
+  because $2k - m \ge 0$ and $\tau(\tau - A) = (d - A)(\tau - A) - g_d(A)$,
+  \begin{align*}
+    \tau \cdot p^k &= A\,p^k + p^{2k-m}\cdot p^{m-k}(\tau - A) \in L_{k,A}, \\
+    \tau \cdot p^{m-k}(\tau - A) &= (d - A)\cdot p^{m-k}(\tau - A) - C\,p^k \in L_{k,A}.
+  \end{align*}
+  Comparing coordinates in $x + y\tau = a\,p^k + b\,p^{m-k}(\tau - A)$ via
+  Lemma~\ref{infra-units-coords}(1) gives the membership criterion; setting $y = 0$ yields
+  $\mathfrak{a}_{k,A} \cap \mathbb{Z} = p^k\mathbb{Z}$. The surjective additive map
+  $\mathcal{O}_d \to \mathbb{Z}/p^k\mathbb{Z} \times \mathbb{Z}/p^{m-k}\mathbb{Z}$ sending
+  $x + y\tau \mapsto (x + Ay \bmod p^k,\, y \bmod p^{m-k})$ has kernel $\mathfrak{a}_{k,A}$,
+  giving $[\mathcal{O}_d : \mathfrak{a}_{k,A}] = p^k \cdot p^{m-k} = p^m$ and establishing~(1).
+
+  For well-definedness and injectivity in~(2), let $(k, A)$ and $(k', A')$ be admissible. If
+  $k = k'$ and $p^{2k-m} \mid A' - A$, then $(A' - A)y$ is divisible by $p^k$ whenever
+  $p^{m-k} \mid y$, so the membership criteria of~(1) coincide and
+  $\mathfrak{a}_{k,A} = \mathfrak{a}_{k',A'}$. Conversely, if $\mathfrak{a}_{k,A} =
+  \mathfrak{a}_{k',A'}$, intersecting with $\mathbb{Z}$ forces $k = k'$, and the membership of
+  $p^{m-k}(\tau - A')$ in $\mathfrak{a}_{k,A}$ forces $p^k \mid p^{m-k}(A - A')$, i.e.,
+  $A \equiv A' \pmod{p^{2k-m}}$.
+
+  For surjectivity, let $\mathfrak{a} \subseteq \mathcal{O}_d$ have index $p^m$. By
+  Lemma~\ref{infra-index}(2), $p^m \in \mathfrak{a}$, so $\mathfrak{a} \cap \mathbb{Z} =
+  p^k\mathbb{Z}$ for a unique $0 \le k \le m$. The image of $\mathfrak{a}$ under the
+  $\tau$-coordinate projection contains $p^k$ (from $p^k\tau \in \mathfrak{a}$) and therefore
+  equals $p^j\mathbb{Z}$ for some $0 \le j \le k$. Pick $b + p^j\tau \in \mathfrak{a}$; then
+  $p^{k-j}(b + p^j\tau) - p^k\tau = p^{k-j}b \in \mathfrak{a} \cap \mathbb{Z} = p^k\mathbb{Z}$,
+  forcing $b = -p^j A$ for some $A \in \mathbb{Z}$ and giving $p^j(\tau - A) \in \mathfrak{a}$.
+  Subtracting multiples of $p^j(\tau - A)$ shows that $x + y\tau \in \mathfrak{a}$ holds if and
+  only if $p^j \mid y$ and $p^k \mid x + Ay$. Stability under $\tau$ places
+  $p^j g_d(A) = (d - A)p^j(\tau - A) - \tau p^j(\tau - A) \in \mathfrak{a} \cap \mathbb{Z} =
+  p^k\mathbb{Z}$, so $p^{k-j} \mid g_d(A)$. Setting $m' := k + j$ makes $(k, A)$ admissible for
+  $m'$ with $\mathfrak{a} = \mathfrak{a}_{k,A}$, and~(1) forces $p^{m'} = [\mathcal{O}_d :
+  \mathfrak{a}] = p^m$, hence $j = m - k$ and $m \le 2k$.
+
+  Taking cardinalities of the finite sets in~(2) gives~(3) (at $2k = m$, the modulus is $1$ and
+  the unique class yields $p^k\mathcal{O}_d$).
 \end{proof}

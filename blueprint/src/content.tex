@@ -1,72 +1,91 @@
 % Blueprint content assembled from per-result fragments in results/.
 
-\chapter{Notation and standing conventions}\label{ch:notation}
+\chapter{Overview and standing setup}\label{ch:notation}
 
+Our goal is an explicit formula for the $\ell$-adic valuation $v_\ell(J(d_1, d_2))$ of the
+product of differences of singular moduli for any two distinct imaginary quadratic
+discriminants $d_1, d_2$ and every rational prime $\ell$, removing the coprimality restrictions
+on the conductors $f_1, f_2$ in the work of Lauter and Viray.
+
+In their formula, the local factors away from $\ell$ are expressed by counting invertible
+ideals of $\mathcal{O}_{d_1}$ of norm coprime to $f_1$. Chapter~\ref{ch:counting} therefore
+solves the ideal counting problem completely for every imaginary quadratic order, determining
+both the total ideal count $r_d(n)$ and the invertible ideal count $R_d(n)$ for every $n \ge 1$.
+Already at $d = -12$, the noninvertible ideal $\mathfrak{P} = (2, 1 + \sqrt{-3})$ satisfies
+$\mathfrak{P}^2 = 2\mathfrak{P}$, showing that index fails to be multiplicative and that the
+conductor $f$ governs where $r_d$ and $R_d$ diverge.
+
+Chapter~\ref{ch:extensions} then confronts the surprise at conductor primes: for $d_1 = -75$,
+$d_2 = -4$, and $x = 0$, the order $\mathcal{O}_{-75}$ has $R_{-75}(5^2) = 6$ invertible ideals
+of norm $25$, yet the true local factor at $p = 5$ in $v_3(J(-75, -4))$ is only $2$. What the
+valuation formula actually counts at each prime $p \neq \ell$ is the number of maximal orders
+in $M_2(\mathbb{Q}_p)$ at which both quadratic orders embed optimally. Realizing maximal
+orders as vertices of the Bruhat--Tits tree $T_p$ turns simultaneous optimal embeddings into a
+two-distance counting problem, while the contribution at $\ell$ is evaluated by the
+Gross--Keating intersection formula for quasi-canonical liftings.
+
+\section{Quadratic orders, norms, and units}
 \input{results/notation.tex}
-
-\chapter{Algebraic preliminaries}\label{ch:infrastructure}
-
-In a nonmaximal order we can lose unique factorization of ideals. Even the index of a product can differ from the product of the indices. How, then, can we count ideals one prime at a time?
-
-For an ideal $\mathfrak a$ of index $n$, the additive group $\mathcal O_d/\mathfrak a$ still has order $n$. Its decomposition into primary components will give us the factorization we need. We then ask which factors are invertible and finish by computing the units of $\mathcal O_d$.
-
-\section{Recovering an ideal from its prime parts}
-\input{results/infra-index.tex}
-\section{When is an ideal invertible?}
-\input{results/infra-invertibility.tex}
-\section{The norm and the units of the order}
 \input{results/infra-units.tex}
 
-\chapter{Ideal counting in imaginary quadratic orders}\label{ch:counting}
+\chapter{Ideal counts in imaginary quadratic orders}\label{ch:counting}
 
-An ideal of index $p$ gives a quotient with $p$ elements. In this quotient the image of $\tau$ must be a root of its defining polynomial $g$ modulo $p$. Conversely, each such root gives a map onto $\mathbb F_p$ whose kernel is an ideal of index $p$.
+To determine $r_d(n)$ and $R_d(n)$ for every imaginary quadratic order $\mathcal{O}_d$, we first
+decompose ideals into comaximal prime-power components, reducing both counts to index $p^m$. We
+then put every ideal of index $p^m$ into a unique Hermite normal form parameterized by roots of
+$g_d$ modulo $p^{2k - m}$, and test invertibility directly by multiplying by the conjugate
+ideal. A single affine change of variables $\tau = f\omega + c_0$ relates $g_d$ to the
+maximal-order polynomial $g_D$: away from the conductor it identifies $r_d(p^m) = R_d(p^m) =
+r_D(p^m)$, while at a conductor prime $p \mid f$ it yields the $p$-uniform root counts
+$\rho_d(p^i)$ in one valuation step for every prime including $p = 2$.
 
-What changes at index $p^2$? A root modulo $p^2$ still gives a quotient, now cyclic of order $p^2$. But the ideal $p\mathcal O_d$ also has index $p^2$, and its quotient is $(\mathbb Z/p\mathbb Z)^2$ as an additive group. A count of roots modulo $p^2$ alone misses this ideal.
-
-The normal form in Theorem~\ref{lem-3-2-4} accounts for both possibilities. At index $p^m$ it tells us which powers of $p$ to use as moduli. We can then count all ideals by counting roots, and, at a conductor prime, test invertibility by asking which roots lift one power further.
-
-\section{Primes above a rational prime}
-\input{results/prop-3-2-1.tex}
-\section{Square roots modulo prime powers}
-\input{results/lem-3-2-6.tex}
-\section{Localization at a conductor prime}
-\input{results/lem-3-2-2.tex}
-\section{From ideals to polynomial roots}
+\section{Prime-power factorization}
+\input{results/infra-index.tex}
+\section{Normal form and the invertibility criterion}
 \input{results/lem-3-2-4.tex}
-\section{The least power of a prime in a local ideal}
-\input{results/lem-3-2-7.tex}
-\section{When do two generators give the same ideal?}
-\input{results/lem-3-2-8.tex}
-\section{Counting ideals in the maximal order}
+\input{results/infra-invertibility.tex}
+\section{Maximal orders and primes away from the conductor}
 \input{results/prop-3-1-1.tex}
-\section{Counting all ideals at a conductor prime}
-\input{results/thm-3-1-2.tex}
-\section{Counting the invertible ideals}
-\input{results/cor-3-1-3.tex}
-\section{From prime powers to arbitrary norms}
 \input{results/infra-glue.tex}
+\section{Conductor primes and torus factorization}\label{sec:conductor-primes}
+\input{results/thm-3-1-2.tex}
+\input{results/cor-3-1-3.tex}
 
 \chapter{Optimal embeddings and differences of singular moduli}\label{ch:extensions}
 
-The ideal counts of Chapter~\ref{ch:counting} suggest a way to extend the formula of Lauter and Viray for differences of singular moduli. At a prime dividing the conductor, could we simply count all the invertible ideals of the required norm? Even when the second order is maximal at that prime, this can give many ideals where the formula needs at most two local choices.
+This chapter establishes the general valuation formula for $v_\ell(J(d_1, d_2))$ across all
+pairs of imaginary quadratic discriminants and all primes $\ell$. We begin by stating the
+formula and its local factors in Section~\ref{sec:valuation-statement}, then prove each piece
+in turn: the closed-form vertex count in an abstract $(p + 1)$-regular tree, the dictionary
+linking optimal embeddings in $M_2(\mathbb{Z}_p)$ to distances and resultants on the lattice
+tree $T_p$, the Hilbert symbol criterion for the existence of local matrix pairs, and finally
+the Gross--Keating intersection invariants at $\ell$ and global assembly.
 
-To see what the norm misses, fix the two quadratic algebras inside $M_2(\mathbb Q_p)$. For $p\ne\ell$ we ask which maximal orders meet each algebra in exactly the prescribed quadratic order. A maximal order is a vertex of the Bruhat--Tits tree, and each conductor prescribes a distance. We first solve the problem of counting vertices at two given distances. We then prove why these distances describe optimal embeddings.
-
-At $\ell$ itself the contribution is an intersection multiplicity. The last two sections explain how the local counts and the Gross--Keating intersection formula enter $v_\ell(J(d_1,d_2))$, and which results from arithmetic geometry this argument assumes.
-
-\section{Paths and projections in a tree}
-\input{results/infra-tree.tex}
-\section{Counting vertices at two prescribed distances}
-\input{results/thm-tree-count.tex}
-\section{Recognizing a distance function}
-\input{results/infra-tree-potential.tex}
-\section{The tree of lattices}
-\input{results/infra-lattice-tree.tex}
-\section{How conductors determine distances}
-\input{results/thm-tree-dictionary.tex}
-\section{When do the two embeddings exist?}
-\input{results/thm-local-pair.tex}
-\section{Local data and the valuation formula}
-\input{results/thm-global-count.tex}
-\section{Question 3.0.1 and the local factors}
+\section{The valuation formula and local counting problem}\label{sec:valuation-statement}
 \input{results/q-3-0-1.tex}
+\section{Counting vertices in a regular tree}\label{sec:tree-counting}
+\input{results/infra-tree.tex}
+\input{results/thm-tree-count.tex}
+\section{The lattice tree and optimal-embedding dictionary}\label{sec:lattice-dictionary}
+\input{results/infra-tree-potential.tex}
+\input{results/infra-lattice-tree.tex}
+\input{results/thm-tree-dictionary.tex}
+\section{Existence of local matrix pairs}\label{sec:local-existence}
+\input{results/thm-local-pair.tex}
+\section{Intersection multiplicities at \texorpdfstring{$\ell$}{l} and global assembly}\label{sec:global-assembly}
+\input{results/thm-global-count.tex}
+
+\appendix
+\chapter{Alternative routes}\label{app:alt-routes}
+
+This appendix records two classical alternative derivations of the ideal counts of
+Chapter~\ref{ch:counting}: testing invertibility by localization at the unique prime above a
+conductor prime, and deriving the root-count table by completing the square modulo prime powers.
+
+\section{The localization route to invertibility}
+\input{results/prop-3-2-1.tex}
+\input{results/lem-3-2-2.tex}
+\input{results/lem-3-2-7.tex}
+\input{results/lem-3-2-8.tex}
+\section{The square-root route via \texorpdfstring{$v_p(d/4)$}{vp(d/4)}}
+\input{results/lem-3-2-6.tex}

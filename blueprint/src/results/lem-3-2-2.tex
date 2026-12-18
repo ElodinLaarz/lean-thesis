@@ -1,62 +1,81 @@
-% lem-3-2-2: localization at the unique prime over a conductor prime p | f.
+% lem-3-2-2: local principality equivalence and localization at the unique prime over p | f.
 
-Let $\mathfrak P$ be the unique prime above a conductor prime $p$. Given a fraction $\alpha/\beta$ with $\beta\notin\mathfrak P$, we can make its denominator an integer by multiplying top and bottom by $\bar\beta$. The question is whether $p$ might divide the new denominator $N(\beta)$.
+\begin{theorem}[Invertible if and only if locally principal]\label{infra-invertibility}
+  \lean{QuadraticOrder.IsLocallyPrincipal,
+    QuadraticOrder.isInvertibleIdeal_iff_isLocallyPrincipal,
+    Ideal.isPrincipal_of_mul_eq_span_singleton,
+    Ideal.exists_mem_forall_mul_mem_of_fg,
+    Ideal.isPrincipal_map_of_mul_eq_span_singleton,
+    Ideal.mul_colon_eq_span_singleton_of_isPrincipal_map,
+    Ideal.exists_mul_eq_span_singleton_iff_isPrincipal_map}
+  \leanok
+  \uses{infra-invertibility-arith, infra-index}
+  Let $R$ be an integral domain and $I \subseteq R$ a nonzero finitely generated ideal. Then
+  $I$ is invertible if and only if $I R_{\mathfrak{m}}$ is principal for every maximal ideal
+  $\mathfrak{m} \subseteq R$ (equivalently, every maximal ideal containing $I$). When this
+  holds, $I \cdot (aR : I) = aR$ for every $a \in I$. In particular, an ideal
+  $\mathfrak{a} \subseteq \mathcal{O}_d$ of index $p^m$ ($m \ge 0$) is invertible if and only
+  if $\mathfrak{a}\,\mathcal{O}_{\mathfrak{p}}$ is principal at every maximal ideal
+  $\mathfrak{p}$ lying over $p$.
+\end{theorem}
 
-This is where uniqueness enters. Conjugation must fix $\mathfrak P$, so both $\beta$ and $\bar\beta$ lie outside it. Their product lies outside it as well, and hence is prime to $p$.
+\begin{proof}
+  \uses{infra-invertibility-arith, infra-index}
+  If $IJ = xR$ ($x \neq 0$), then $(I R_{\mathfrak{m}})(J R_{\mathfrak{m}}) = x R_{\mathfrak{m}}$
+  at every maximal ideal $\mathfrak{m}$. If every product $ab$ ($a \in I R_{\mathfrak{m}}$,
+  $b \in J R_{\mathfrak{m}}$) lay in $\mathfrak{m} x R_{\mathfrak{m}}$, then $x = mx$ for some
+  $m \in \mathfrak{m} R_{\mathfrak{m}}$, forcing $x = 0$ since $1 - m$ is a unit. Thus some
+  $a_0 \in I R_{\mathfrak{m}}$ and $b_0 \in J R_{\mathfrak{m}}$ satisfy $a_0 b_0 = ux$ with
+  $u \in R_{\mathfrak{m}}^\times$; for any $a \in I R_{\mathfrak{m}}$, writing $ab_0 = ex =
+  e u^{-1} a_0 b_0$ and cancelling $b_0$ gives $I R_{\mathfrak{m}} = a_0 R_{\mathfrak{m}}$.
 
-\begin{lemma}[The norm detects the prime over $p$]
-  \label{lem-3-2-2-norm}
+  Conversely, fix $a \in I$ and set $J := (aR : I) = \{r \in R : rI \subseteq aR\}$, so
+  $IJ \subseteq aR$. Fix any maximal ideal $\mathfrak{m}$. Clearing denominators writes
+  $I R_{\mathfrak{m}} = i_0 R_{\mathfrak{m}}$ with $i_0 \in I$. Because $I$ is finitely
+  generated, multiplying the denominators of a finite generating set yields a single
+  $t \notin \mathfrak{m}$ with $tI \subseteq i_0 R$. Write $ta = c\,i_0$; for every $y \in I$,
+  writing $ty = e\,i_0$ gives $(tc)y = ce\,i_0 = eta \in aR$, placing $tc \in J$ and
+  $t^2 a = i_0(tc) \in IJ$ with $t^2 \notin \mathfrak{m}$. Since this holds for every maximal
+  ideal $\mathfrak{m}$, the colon ideal $\{s \in R : sa \in IJ\}$ equals $R$, giving $a \in IJ$
+  and $IJ = aR$. Choosing $a \neq 0$ makes $I$ invertible. Finally, for
+  $[\mathcal{O}_d : \mathfrak{a}] = p^m$, we have $p^m \in \mathfrak{a}$
+  (Lemma~\ref{infra-index}(2)), so every maximal ideal containing $\mathfrak{a}$ lies over $p$,
+  while $\mathfrak{a}\,\mathcal{O}_{\mathfrak{q}} = \mathcal{O}_{\mathfrak{q}}$ at every other
+  maximal ideal $\mathfrak{q}$.
+\end{proof}
+
+\begin{lemma}[Localization at the unique prime over a conductor prime]\label{lem-3-2-2}
   \lean{QuadraticOrder.intCast_mem_iff_dvd_of_natCast_mem,
     QuadraticOrder.conj_mem_iff_of_natCast_mem,
     QuadraticOrder.add_smul_tau_mem_iff_dvd_normForm,
-    QuadraticOrder.exists_mul_conj_eq_intCast_of_notMem}
-  \leanok
-  \uses{notation, infra-units-conj, prop-3-2-1-unique-prime}
-  Let $d = Df^2 < 0$ be an imaginary quadratic discriminant, fix a rational prime $p \mid f$, and let $\mathfrak{P}$ be the unique prime ideal of $\mathcal{O} = \mathcal{O}_d$ containing $p$ (Proposition~\ref{prop-3-2-1-unique-prime}). Then:
-  \begin{enumerate}
-    \item an integer $n$ lies in $\mathfrak{P}$ if and only if $p \mid n$;
-    \item $\mathfrak{P}$ is stable under conjugation: $\bar\alpha \in \mathfrak{P}$ if and only if $\alpha \in \mathfrak{P}$;
-    \item for every $\alpha \in \mathcal{O}$,
-      \[
-        \alpha \in \mathfrak{P} \iff p \mid N(\alpha).
-      \]
-  \end{enumerate}
-\end{lemma}
-
-\begin{proof}
-  \uses{infra-units-conj, prop-3-2-1-unique-prime}
-  For~(1), $p \mid n$ places $n \in p\mathcal{O} \subseteq \mathfrak{P}$; conversely, if $p \nmid n$, choosing $u, v \in \mathbb{Z}$ with $un + vp = 1$ shows $n \notin \mathfrak{P}$ because $\mathfrak{P}$ is proper.
-
-For~(2), conjugation is a ring automorphism of $\mathcal{O}$ (Lemma~\ref{infra-units-conj}) fixing $p$, so $\overline{\mathfrak{P}}$ is a prime ideal containing $p$ and hence equals $\mathfrak{P}$ by uniqueness.
-
-For~(3), if $\alpha \in \mathfrak{P}$, then $N(\alpha) = \alpha\bar\alpha \in \mathfrak{P} \cap \mathbb{Z}$, giving $p \mid N(\alpha)$ by~(1). Conversely, if $p \mid N(\alpha)$, then $\alpha\bar\alpha \in \mathfrak{P}$; primality forces $\alpha \in \mathfrak{P}$ or $\bar\alpha \in \mathfrak{P}$, and~(2) reduces the second alternative to the first.
-\end{proof}
-
-\begin{lemma}[Localization at the unique prime over $p$]
-  \label{lem-3-2-2}
-  \lean{QuadraticOrder.exists_int_denominator,
+    QuadraticOrder.exists_mul_conj_eq_intCast_of_notMem,
+    QuadraticOrder.exists_int_denominator,
     QuadraticOrder.isUnit_algebraMap_atPrime_iff_not_dvd_norm}
   \leanok
-  \uses{notation, lem-3-2-2-norm}
-  Under the hypotheses of Lemma~\ref{lem-3-2-2-norm}, write $\mathbb{Z}_{(p)} := \{a/t : a, t \in \mathbb{Z},\ p \nmid t\}$.
+  \uses{prop-3-2-1, infra-units-coords}
+  Let $d = Df^2 < 0$, let $p \mid f$ be prime, and let $\mathfrak{P}$ be the unique prime of
+  $\mathcal{O} = \mathcal{O}_d$ containing $p$ (Proposition~\ref{prop-3-2-1}(3)). Then:
   \begin{enumerate}
-    \item[(i)] Every element $z \in \mathcal{O}_{\mathfrak{P}}$ can be written as $z = \alpha/t$ with $\alpha \in \mathcal{O}$, $t \in \mathbb{Z}$, and $p \nmid t$, and every such fraction lies in $\mathcal{O}_{\mathfrak{P}}$. Hence
-      \[
-        \mathcal{O}_{\mathfrak{P}} = \mathbb{Z}_{(p)}[\tau] = \mathbb{Z}_{(p)} + \mathbb{Z}_{(p)}\tau.
-      \]
-    \item[(ii)] For $x, y \in \mathbb{Z}$, the image of $x + y\tau$ in $\mathcal{O}_{\mathfrak{P}}$ is a unit if and only if $p \nmid N(x + y\tau) = x^2 + dxy + \frac{d^2 - d}{4}y^2$.
+    \item $\mathfrak{P} \cap \mathbb{Z} = p\mathbb{Z}$, $\overline{\mathfrak{P}} = \mathfrak{P}$,
+      and for every $\alpha \in \mathcal{O}$, $\alpha \in \mathfrak{P} \iff p \mid N(\alpha)$;
+    \item every element of $\mathcal{O}_{\mathfrak{P}}$ has the form $\alpha/t$ with
+      $\alpha \in \mathcal{O}$, $t \in \mathbb{Z}$, and $p \nmid t$, giving
+      $\mathcal{O}_{\mathfrak{P}} = \mathbb{Z}_{(p)}[\tau] = \mathbb{Z}_{(p)} +
+      \mathbb{Z}_{(p)}\tau$;
+    \item an element $x + y\tau \in \mathcal{O}$ maps to a unit of $\mathcal{O}_{\mathfrak{P}}$
+      if and only if $p \nmid N(x + y\tau)$.
   \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-  \uses{lem-3-2-2-norm}
-  An element $\alpha \in \mathcal{O}$ maps to a unit of $\mathcal{O}_{\mathfrak{P}}$ if and only if $\alpha \notin \mathfrak{P}$, which by Lemma~\ref{lem-3-2-2-norm}(3) holds if and only if $p \nmid N(\alpha)$, proving~(ii).
-
-  For~(i), given $z = \alpha/\beta$ with $\alpha \in \mathcal{O}$ and $\beta \notin \mathfrak{P}$, set $t := N(\beta) = \beta\bar\beta \in \mathbb{Z}$. Lemma~\ref{lem-3-2-2-norm}(3) ensures $p \nmid t$, and writing $z = (\alpha\bar\beta)/t$ yields an integer denominator coprime to $p$. Conversely, any integer $t$ with $p \nmid t$ lies outside $\mathfrak{P}$ by Lemma~\ref{lem-3-2-2-norm}(1), so $\alpha/t \in \mathcal{O}_{\mathfrak{P}}$ for every $\alpha \in \mathcal{O}$. Bringing the coordinates in $\mathcal{O} = \mathbb{Z} \oplus \mathbb{Z}\tau$ to a common denominator identifies these fractions with $\mathbb{Z}_{(p)} + \mathbb{Z}_{(p)}\tau$, which equals $\mathbb{Z}_{(p)}[\tau]$ since $\tau^2 = d\tau - \frac{d^2 - d}{4}$.
+  \uses{prop-3-2-1, infra-units-coords}
+  Because $\mathfrak{P}$ is proper and contains $p$, we have $\mathfrak{P} \cap \mathbb{Z} =
+  p\mathbb{Z}$. Conjugation fixes $p$ (Lemma~\ref{infra-units-coords}(2)), so
+  $\overline{\mathfrak{P}}$ is a prime containing $p$ and hence equals $\mathfrak{P}$ by
+  uniqueness. Thus $\alpha \in \mathfrak{P} \implies N(\alpha) = \alpha\bar\alpha \in
+  \mathfrak{P} \cap \mathbb{Z} = p\mathbb{Z}$, and conversely $p \mid \alpha\bar\alpha$ forces
+  $\alpha \in \mathfrak{P}$ or $\bar\alpha \in \mathfrak{P}$, proving~(1) and~(3). For~(2), any
+  fraction $\alpha/\beta$ with $\beta \notin \mathfrak{P}$ rewrites as $(\alpha\bar\beta)/
+  N(\beta)$ with $p \nmid N(\beta)$ by~(1), and conversely every $t \in \mathbb{Z}$ with
+  $p \nmid t$ lies outside $\mathfrak{P}$.
 \end{proof}
-
-\begin{remark}[Scope of the non-splitting hypothesis]
-  \label{lem-3-2-2-split}
-  \uses{lem-3-2-2}
-  The proof uses $p \mid f$ only to guarantee that $\mathfrak{P}$ is the unique prime over $p$, so Lemmas~\ref{lem-3-2-2-norm} and~\ref{lem-3-2-2} hold for every prime $p$ that does not split in $\mathcal{O}$. When $p$ splits, conjugation swaps the two primes above $p$ and both conclusions fail: for $d = -4$ ($\mathcal{O} = \mathbb{Z}[i]$), $p = 5$, and $\mathfrak{P} = (2 + i)$, the element $2 - i \notin \mathfrak{P}$ is a unit in $\mathcal{O}_{\mathfrak{P}}$ even though $5 \mid N(2 - i) = 5$, and its inverse $(2 + i)/5$ cannot be written with an integer denominator coprime to $5$ (since $t(2 + i) = 5\alpha$ forces $t^2 = 5N(\alpha)$).
-\end{remark}
