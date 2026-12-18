@@ -1,5 +1,7 @@
 % lem-3-2-8: equality criterion for principal local ideals at a conductor prime.
 
+Different generators can give the same principal ideal. To avoid counting it twice, first compare the least powers of $p$ in the two ideals. For generators $p^r(\tau-\alpha)$ and $p^r(\tau-\beta)$ this forces $v_p(g(\alpha))=v_p(g(\beta))$. Call the common value $\nu$. The difference of the generators is the integer $p^r(\beta-\alpha)$, so the remaining test is a congruence modulo $p^\nu$.
+
 \begin{lemma}[Equality criterion for principal local ideals]
   \label{lem-3-2-8}
   \lean{QuadraticOrder.map_span_tau_sub_eq_iff_canonicalIdeal_eq,
@@ -28,7 +30,7 @@
     \qquad
     \mathfrak{a}_\beta := \bigl(p^{r+\mu},\; p^r(\tau - \beta)\bigr).
   \]
-  In any localization, an ideal $L \subseteq \mathcal{O}_{\mathfrak{P}}$ is recovered by extending its contraction $L \cap \mathcal{O}$ (every $b/s \in L$ equals $s^{-1}\cdot b$ with $b = s(b/s) \in L \cap \mathcal{O}$), so two ideals of $\mathcal{O}_{\mathfrak{P}}$ coincide if and only if their contractions to $\mathcal{O}$ coincide. By Lemma~\ref{lem-3-2-7}, the contractions of $p^r(\tau - \alpha)\mathcal{O}_{\mathfrak{P}}$ and $p^r(\tau - \beta)\mathcal{O}_{\mathfrak{P}}$ are $\mathfrak{a}_\alpha$ and $\mathfrak{a}_\beta$, reducing the local equality to $\mathfrak{a}_\alpha = \mathfrak{a}_\beta$.
+A local ideal $L$ is determined by its contraction. Indeed, $b/s\in L$ if and only if $b\in L\cap\mathcal O$, since $s$ is a unit. By Lemma~\ref{lem-3-2-7}, the contractions of $p^r(\tau - \alpha)\mathcal{O}_{\mathfrak{P}}$ and $p^r(\tau - \beta)\mathcal{O}_{\mathfrak{P}}$ are $\mathfrak{a}_\alpha$ and $\mathfrak{a}_\beta$, reducing the local equality to $\mathfrak{a}_\alpha = \mathfrak{a}_\beta$.
 
   The pair $(r + \nu, \alpha)$ is admissible for $m_\alpha := 2r + \nu$, so Lemma~\ref{lem-3-2-4-index} gives $[\mathcal{O} : \mathfrak{a}_\alpha] = p^{2r+\nu}$, and likewise $[\mathcal{O} : \mathfrak{a}_\beta] = p^{2r+\mu}$. If $\mathfrak{a}_\alpha = \mathfrak{a}_\beta$, comparing indices forces $\nu = \mu$, giving both ideals the same parameters $k = r + \nu$ and $m = 2r + \nu$; Proposition~\ref{lem-3-2-4-inj} then yields $\alpha \equiv \beta \pmod{p^\nu}$. Conversely, if $\nu = \mu$ and $\alpha \equiv \beta \pmod{p^\nu}$, then $\mathfrak{a}_\alpha$ and $\mathfrak{a}_\beta$ share the same $k$, $m$, and residue class modulo $p^{2k - m} = p^\nu$, so Proposition~\ref{lem-3-2-4-inj} gives $\mathfrak{a}_\alpha = \mathfrak{a}_\beta$.
 \end{proof}
@@ -36,5 +38,5 @@
 \begin{remark}[Necessity of non-splitting]
   \label{lem-3-2-8-remarks}
   \uses{lem-3-2-8}
-  The hypothesis $p \mid f$ is necessary. For $d = -4$, $p = 5$, and $\mathfrak{p} = (5, \tau)$ with $\tau = -2 + i$, both $\tau - 1$ and $\tau - 2$ are units in $\mathcal{O}_{\mathfrak{p}}$, so $(\tau - 1)\mathcal{O}_{\mathfrak{p}} = (\tau - 2)\mathcal{O}_{\mathfrak{p}} = \mathcal{O}_{\mathfrak{p}}$, yet $v_5(g(1)) = 1 \neq 0 = v_5(g(2))$. In the larger localization $\mathbb{Z}_{(p)}[\tau]$, the same proof holds for every prime $p$.
+  The criterion can fail if we localize at just one of two primes above $p$. For $d = -4$, $p = 5$, and $\mathfrak{p} = (5, \tau)$ with $\tau = -2 + i$, both $\tau - 1$ and $\tau - 2$ are units in $\mathcal{O}_{\mathfrak{p}}$, so $(\tau - 1)\mathcal{O}_{\mathfrak{p}} = (\tau - 2)\mathcal{O}_{\mathfrak{p}} = \mathcal{O}_{\mathfrak{p}}$, yet $v_5(g(1)) = 1 \neq 0 = v_5(g(2))$. Here the factor of $5$ in $g(1)$ comes from the other prime, $(5,\tau-1)$. If we invert only integers prime to $p$, we retain both primes. The same proof works in $\mathbb Z_{(p)}[\tau]$ for every $p$.
 \end{remark}

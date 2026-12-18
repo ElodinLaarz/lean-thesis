@@ -1,6 +1,8 @@
 % infra-glue: ideal counts r_d(n) and R_d(n) for arbitrary norm n.
 
-We now assemble the prime-power counts of Proposition~\ref{prop-3-1-1}, Theorem~\ref{thm-3-1-2}, and Proposition~\ref{cor-3-1-3-uniform} into multiplicative formulas for $r_d(n)$ and $R_d(n)$ at arbitrary positive integers $n$. Although ideal index fails to be multiplicative on non-invertible ideals, the Chinese remainder theorem factors both counts across coprime norms, and away from the conductor an affine shift on polynomial roots identifies the counts in $\mathcal{O}_d$ with those in $\mathcal{O}_K$.
+Suppose $n=2^a3^b$ and only $2$ divides the conductor among these primes. An ideal of index $n$ determines two ideals, of indices $2^a$ and $3^b$. We can choose them independently, and the second is automatically invertible. Thus the entire difference between the two counting problems comes from the choice at $2$.
+
+For general $n$, Proposition~\ref{prop-3-1-1} supplies the count away from the conductor. At the primes dividing the conductor we use Theorem~\ref{thm-3-1-2} and Proposition~\ref{cor-3-1-3-uniform}. We prove first that these local counts multiply and then explain why passing to the maximal order preserves the count away from the conductor.
 
 \begin{lemma}[Prime-power factorization of $r_d(n)$]
   \label{infra-glue-primary-total}
@@ -135,7 +137,7 @@ Away from the conductor, a linear change of variables matches the roots of $g_d$
 \begin{remark}[Extension and contraction away from the conductor]
   \label{infra-glue-classical}
   \uses{infra-glue-coprime, infra-index}
-  When $\gcd(n, f) = 1$, choosing $1 = \alpha n + \beta f$ induces a ring isomorphism $\mathcal{O}_d/n\mathcal{O}_d \xrightarrow{\sim} \mathcal{O}_K/n\mathcal{O}_K$, so extension $\mathfrak{a} \mapsto \mathfrak{a}\mathcal{O}_K$ and contraction $\mathfrak{A} \mapsto \mathfrak{A} \cap \mathcal{O}_d$ are inverse, index-preserving bijections on ideals of index $n$. In the normal form of Theorem~\ref{lem-3-2-4}, extension sends $(k, [fy + c_0])$ to $(k, [y])$, inverting the root bijection of Lemma~\ref{infra-glue-roots}.
+For $\gcd(n,f)=1$, choose $\alpha n+\beta f=1$ in $\mathbb Z$. The inclusion of orders induces an isomorphism $\mathcal O_d/n\mathcal O_d\to\mathcal O_K/n\mathcal O_K$. Indeed, every $x\in\mathcal O_K$ is congruent to $\beta f x\in\mathcal O_d$ modulo $n\mathcal O_K$. If $nx\in\mathcal O_d$, then $x=\alpha(nx)+\beta f x\in\mathcal O_d$, proving injectivity. Every ideal of index $n$ contains the corresponding multiple of $n$, so extension $\mathfrak{a} \mapsto \mathfrak{a}\mathcal{O}_K$ and contraction $\mathfrak{A} \mapsto \mathfrak{A} \cap \mathcal{O}_d$ are inverse, index-preserving bijections on ideals of index $n$. In the normal form of Theorem~\ref{lem-3-2-4}, extension sends $(k, [fy + c_0])$ to $(k, [y])$, inverting the root bijection of Lemma~\ref{infra-glue-roots}.
 \end{remark}
 
 \begin{theorem}[Ideal counts for arbitrary norm]

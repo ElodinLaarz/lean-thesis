@@ -1,5 +1,9 @@
 % notation: standing conventions and definitions.
 
+How many ideals of a given index does an imaginary quadratic order have, and how many of them are invertible? Write $r_d(n)$ for the first count and $R_d(n)$ for the second. The distinction already matters at index $2$. In $\mathcal O_{-12}=\mathbb Z[\sqrt{-3}]$ the ideal $\mathfrak P=(2,1+\sqrt{-3})$ has index $2$ and satisfies $\mathfrak P^2=2\mathfrak P$. If we could cancel $\mathfrak P$, we would get $\mathfrak P=2\mathcal O_{-12}$, an ideal of index $4$.
+
+The integer that tells us where to expect this difficulty is the conductor $f$. It measures the index of our order in the full ring of integers. Only primes dividing $f$ can distinguish the two counts.
+
 \begin{definition}[Notation and standing conventions]
   \label{notation}
   \lean{QuadraticOrder.IsDiscriminant, QuadraticOrder.IsFundamentalDiscriminant,
@@ -71,11 +75,11 @@
         R_d(n) &:= \#\{\mathfrak{a} \subseteq \mathcal{O}_d \text{ invertible ideal} :
           [\mathcal{O}_d : \mathfrak{a}] = n\}.
       \end{align*}
-    \item[(N8)] \textbf{Conductor-prime setup.} In the local counting results of
-      Chapter~\ref{ch:counting}, we fix an imaginary quadratic discriminant $d = D f^2$
-      with $D$ fundamental, a rational prime $p \mid f$ with $w := v_p(f) \geq 1$ (where
-      $v_p$ is the $p$-adic valuation), and a norm exponent $m \in \mathbb{Z}_{\geq 0}$.
-    \item[(N9)] \textbf{The adjusted valuation $v$.} For a prime $p \mid f$, define
+    \item[(N8)] \textbf{Primes dividing the conductor.} Fix $d=Df^2$ as in (N2)
+      and a prime $p\mid f$. Write $w=v_p(f)$ for the exponent of $p$ in $f$.
+      We count ideals of index $p^m$, where $m\geq 0$ and $w\geq 1$.
+    \item[(N9)] \textbf{The adjusted valuation $v$.} Completing the square gives
+      $(x-d/2)^2=g(x)+d/4$. At a conductor prime $p$, the valuation that matters is
       \[
         v := v_p(d/4) :=
         \begin{cases}
@@ -115,11 +119,13 @@
       maximal order $\mathcal{O}_D$.
   \end{enumerate}
 
-  Well-definedness follows from three elementary checks: $\frac{d^2 - d}{4}$ is an
-  integer because $d \equiv 0$ or $1 \pmod 4$; the pair $(D, f)$ is uniquely determined
-  as $D = \operatorname{disc}(K)$ and $f = [\mathcal{O}_K : \mathcal{O}_d]$; and every
-  nonzero ideal $\mathfrak{a}$ contains the positive integer $N(\alpha) = \alpha\bar\alpha$
-  for any nonzero $\alpha \in \mathfrak{a}$, so $\mathfrak{a} \supseteq N(\alpha)\mathcal{O}_d$
-  has finite index and both sets in (N7) are finite subsets of the index-$n$ subgroups of
-  $\mathbb{Z}^2$.
+  The congruence in (N1) makes $(d^2-d)/4$ an integer. We can recover both
+  factors in (N2) from the order, since $D$ is the discriminant of its field of
+  fractions and $f$ is its index in $\mathcal O_K$.
+
+  To see that (N7) gives finite counts, take a nonzero $\alpha\in\mathfrak a$.
+  Then $\mathfrak a$ contains $N(\alpha)\mathcal O_d$, so it has finite index.
+  Conversely, if the index is $n$, multiplication by $n$ kills the quotient.
+  Thus every ideal we count contains $n\mathcal O_d$ and is determined by its
+  image in the finite ring $\mathcal O_d/n\mathcal O_d$.
 \end{definition}

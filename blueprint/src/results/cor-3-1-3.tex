@@ -2,13 +2,17 @@
 
 We now isolate the invertible ideals among the ideals of norm $p^m$ counted in Theorem~\ref{thm-3-1-2}. By Theorem~\ref{lem-3-2-4}, every ideal of index $p^m$ has a unique normal form $\mathfrak{a}_{k,A} = (p^k, p^{m-k}(\tau - A))$ with $\lceil m/2 \rceil \le k \le m$ and $p^s \mid g(A)$, where $s = 2k - m$.
 
-Multiplying $\mathfrak{a}_{k,A} = p^{m-k}(p^s, \tau - A)$ by the conjugate ideal $(p^s, \bar\tau - A)$ gives
+To test invertibility, write $\mathfrak a_{k,A}=p^{m-k}(p^s,\tau-A)$. Multiplying the second factor by its conjugate gives
 \[
   (p^s, \tau - A)(p^s, \bar\tau - A) = p^s \cdot \bigl(p^s,\ \tau - A,\ \bar\tau - A,\ g(A)/p^s\bigr).
 \]
-Whenever $p \nmid g(A)/p^s$ or $p \nmid (\tau - A) + (\bar\tau - A) = d - 2A$, the ideal on the right contains $1$, so $\mathfrak{a}_{k,A}$ is invertible. Heuristically, when both $p \mid 2A - d$ and $p^{s+1} \mid g(A)$, the element $(\tau - A)/p \notin \mathcal{O}_d$ still maps $\mathfrak{a}_{k,A}$ into itself, obstructing invertibility.
+After removing $p^s$, the remaining ideal contains both $g(A)/p^s$ and $(\tau-A)+(\bar\tau-A)=d-2A$. If either is prime to $p$, it generates the unit ideal together with $p^s$. If both are divisible by $p$ and $s\ge 1$, multiplication by $(\tau-A)/p$ preserves $\mathfrak a_{k,A}$. This is impossible for an invertible ideal, since $(\tau-A)/p$ lies outside the order.
 
-To make this precise, Theorem~\ref{infra-invertibility-criterion} shows that for $s \ge 1$, $\mathfrak{a}_{k,A}$ is invertible if and only if $p \nmid 2A - d$ or $p^{s+1} \nmid g(A)$. Write $E_s$ for the number of residue classes $[A] \in \mathbb{Z}/p^s\mathbb{Z}$ with $p^s \mid g(A)$ satisfying this condition, and set $E_0 := 1$ (corresponding to the principal ideal $p^{m/2}\mathcal{O}_d$ at $s = 0$). Shifting $A$ by $p^s t$ preserves $2A - d \pmod p$, and whenever $p \mid 2A - d$ it shifts $g(A)$ by $(2A - d)p^s t + p^{2s} t^2 \equiv 0 \pmod{p^{s+1}}$, so $E_s$ is well defined. When $p \mid d$, the identity $(2A - d)^2 = 4g(A) + d$ forces $p \mid 2A - d$ at every root modulo $p$, reducing $E_s$ to the count of roots of exact valuation $s$:
+By Theorem~\ref{infra-invertibility-criterion}, for $s\ge 1$ we therefore count precisely the roots $[A]$ modulo $p^s$ for which $p\nmid 2A-d$ or $p^{s+1}\nmid g(A)$. Denote their number by $E_s$. Put $E_0=1$ for the principal ideal $p^{m/2}\mathcal O_d$ that occurs when $m$ is even.
+
+Does the test depend on the representative $A$? Replacing $A$ by $A+p^s t$ leaves $2A-d$ unchanged modulo $p$. If $p\mid 2A-d$, the change in $g(A)$ is $(2A-d)p^s t+p^{2s}t^2$, a multiple of $p^{s+1}$. Thus both parts of the test make sense on the classes where we use them.
+
+When $p\mid d$, every root satisfies $p\mid 2A-d$ by $(2A-d)^2=4g(A)+d$. Only the second test remains, so
 \[
   E_s = \#\bigl\{[A] \in \mathbb{Z}/p^s\mathbb{Z} : v_p(g(A)) = s\bigr\} \qquad (p \mid d,\ s \ge 1).
 \]
@@ -34,7 +38,9 @@ To make this precise, Theorem~\ref{infra-invertibility-criterion} shows that for
   By Theorem~\ref{lem-3-2-4}, ideals of index $p^m$ are indexed bijectively by integers $k$ with $\lceil m/2 \rceil \le k \le m$ and roots $[A] \in \mathbb{Z}/p^{2k - m}\mathbb{Z}$ of $g$. At $2k = m$, the unique ideal $p^k\mathcal{O}_d$ is invertible, contributing $1 = E_0$; at $2k > m$, Theorem~\ref{infra-invertibility-criterion} selects the $E_{2k - m}$ invertible ideals in that stratum. Substituting $k = \lceil m/2 \rceil + j$ reindexes $2k - m$ as $\varepsilon + 2j$.
 \end{proof}
 
-We evaluate $E_s$ from the root counts $\rho_d(p^s)$ and $\rho_d(p^{s+1})$ already computed. Because every root modulo $p$ is a double root when $p \mid d$, its $p$ lifts modulo $p^{s+1}$ move together: either all $p$ lifts remain roots, or none does.
+For example, take $d=-48$, $p=2$ and $m=2$. Here $g(x)=x^2+48x+588$. Modulo $4$ the roots are $0$ and $2$. Since $g(0)=588$ is divisible by $4$ but not by $8$, the ideal $(4,\tau)$ is invertible. Since $g(2)=688$ is divisible by $8$, the ideal $(4,\tau-2)$ is not. The third ideal, $2\mathcal O_d$, is principal. Thus $r_{-48}(4)=3$ and $R_{-48}(4)=2$.
+
+We can make this distinction without testing roots one by one. When $p\mid d$, each root modulo $p^s$ has either $p$ lifts that are roots modulo $p^{s+1}$ or none. The roots with no lift are exactly the ones counted by $E_s$.
 
 \begin{lemma}[The lifting lemma]
   \label{cor-3-1-3-lift}
@@ -154,7 +160,9 @@ We evaluate $E_s$ from the root counts $\rho_d(p^s)$ and $\rho_d(p^{s+1})$ alrea
 
 \begin{proof}
   \uses{cor-3-1-3-uniform, thm-3-1-2-unit-part}
-  By Lemma~\ref{thm-3-1-2-unit-part}, $v - 2w \in \{0, 1, -2\}$. When $v = 2w$, the two regimes coincide with $m < 2w$ and $m \ge 2w$. When $v = 2w + 1$, $p$ ramifies and the only index between $2w$ and $v$ is $m = 2w < v$; here $m$ is even and $p^{m/2} = p^w$, so both formulas agree. When $v = 2w - 2$ ($p = 2$, $D$ odd), the two indices below $2w$ at or above $v$ are $m = 2w - 1$ (odd, where both the below-threshold count $0$ and the inert/split formulas evaluate to $0$) and $m = v = 2w - 2$ (even, where the two formulas differ, keeping $m = v = 2w - 2$ in the first regime).
+Lemma~\ref{thm-3-1-2-unit-part} gives $v-2w\in\{0,1,-2\}$. For $v=2w$ there is nothing to change. For $v=2w+1$ the prime ramifies. The only exponent that changes sides is $m=2w$, where both formulas give $p^w$.
+
+Suppose $v=2w-2$, so $p=2$ and $D$ is odd. At $m=2w-1$ both formulas give zero. At $m=v=2w-2$ the first formula gives $2^{w-1}$. The inert formula would give $3\cdot 2^{w-1}$ and the split formula would give $-2^{w-1}$. Thus the equality $m=v$ belongs in the first case here, including $w=1$ and $m=0$.
 \end{proof}
 
 \begin{remark}[Relation to local principality]\label{cor-3-1-3-local-route}

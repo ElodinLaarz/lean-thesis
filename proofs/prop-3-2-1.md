@@ -2,7 +2,9 @@
 
 ## Statement
 
-Throughout this document, $d = D f^2$ is a non-square discriminant ($D$ fundamental, $f \ge 1$; $d$ may have either sign), $\mathcal{O} = \mathcal{O}_d = \mathbb{Z}[\tau] \cong \mathbb{Z}[X]/(g)$ with $g(X) = X^2 - dX + \frac{d^2 - d}{4}$ (see [notation.md](notation.md)), and $\bar g \in \mathbb{F}_p[X]$ is the reduction of $g$ modulo a rational prime $p$. Because $\mathcal{O}$ fails to be a Dedekind domain when $f > 1$, we define the splitting type of $p$ directly in terms of the ideal $p\mathcal{O}$.
+Let $d=Df^2$ be a nonsquare discriminant of either sign, with $D$ fundamental and $f\ge 1$. Write $\mathcal O=\mathcal O_d=\mathbb Z[\tau]\cong\mathbb Z[X]/(g)$, where $g(X)=X^2-dX+(d^2-d)/4$ (see [notation.md](notation.md)). Fix a rational prime $p$ and let $\bar g$ denote the reduction of $g$ in $\mathbb F_p[X]$.
+
+When $p$ divides $f$, there is a unique prime $\mathfrak p$ above $p$. It is tempting to conclude that $p\mathcal O=\mathfrak p^2$, as at a ramified prime in the maximal order. In fact the inclusion $\mathfrak p^2\subseteq p\mathcal O$ can be strict. We therefore describe splitting in terms of the quotient by $p\mathcal O$.
 
 > **Definition 1 (Splitting type in a quadratic order).** Let $p$ be a rational prime. We say that:
 > * $p$ is *inert* in $\mathcal{O}$ if $p\mathcal{O}$ is a maximal ideal of $\mathcal{O}$;
@@ -11,7 +13,7 @@ Throughout this document, $d = D f^2$ is a non-square discriminant ($D$ fundamen
 >
 > Every maximal ideal is radical, so these three conditions partition the rational primes.
 
-Because $\mathcal{O} = \mathbb{Z}[X]/(g)$ is monogenic, reducing modulo $p$ turns ideal-theoretic questions about $p\mathcal{O}$ into polynomial arithmetic over $\mathbb{F}_p$.
+Every prime ideal above $p$ contains $p\mathcal O$, so we can find all of them in $\mathcal O/p\mathcal O$. In that quotient the relation $g(\tau)=0$ becomes $\bar g(\tau)=0$. The next lemma checks that this is the only relation we need.
 
 > **Lemma 2 (Quotient presentation of $\mathcal{O}/p\mathcal{O}$).** For every rational prime $p$, there is a ring isomorphism
 > $$\Phi \colon \mathcal{O}/p\mathcal{O} \xrightarrow{\sim} \mathbb{F}_p[X]/(\bar g)$$
@@ -36,7 +38,7 @@ Because $\mathcal{O} = \mathbb{Z}[X]/(g)$ is monogenic, reducing modulo $p$ turn
 
 ## Role in the development
 
-Proposition 3 and Theorem 4 establish the Kummer–Dedekind classification of primes above $p$ in the monogenic order $\mathbb{Z}[\tau]$, including primes dividing the conductor $f$. Proposition 6 guarantees the unique prime ideal $\mathfrak{p}$ above a conductor prime $p \mid f$ used in the localization results ([lem-3-2-2.md](lem-3-2-2.md), [lem-3-2-7.md](lem-3-2-7.md), [lem-3-2-8.md](lem-3-2-8.md)) and in the $\mathfrak{p}$-primary interpretation of the normal-form bijection ([lem-3-2-4.md](lem-3-2-4.md), [infra-index.md](infra-index.md)). Lemma 5 compares splitting in $\mathcal{O}_d$ with splitting in the maximal order $\mathcal{O}_K = \mathcal{O}_D$.
+A prime can split in the field and still have only one prime above it in the smaller order. Lemma 5 explains where the two splitting tests agree. For $p\mid f$, Proposition 6 gives the uniqueness needed to [clear denominators](lem-3-2-2.md), [contract local ideals](lem-3-2-7.md) and [compare their generators](lem-3-2-8.md). It also explains why the [ideals of index $p^m$](lem-3-2-4.md) with $m>0$ are [primary](infra-index.md) in this case.
 
 ## Proof
 
@@ -102,6 +104,6 @@ Notes: The Lean formalization defines $\mathcal{O}_d := \mathbb{Z}[X]/(g)$ (`Adj
 
 ## References
 
-* C. Geiger, *Singular Moduli and the Ideal Class Group*, University of Washington, 2020: §3.2, Proposition 3.2.1 and Remark 3.2.3 (pp. 14–15).
+* C. Geiger, *Singular Moduli and the Ideal Class Group*, University of Washington, 2020: §3.2, Proposition 3.2.1 and Remark 3.2.3 (pp. 14-15).
 * D. A. Cox, *Primes of the Form* $x^2 + ny^2$, 2nd ed., Wiley, 2013: §7 (orders in imaginary quadratic fields).
-* J. Neukirch, *Algebraic Number Theory*, Springer, 1999: Proposition I.8.3 (Kummer–Dedekind factorization).
+* J. Neukirch, *Algebraic Number Theory*, Springer, 1999: Proposition I.8.3 (Kummer-Dedekind factorization).

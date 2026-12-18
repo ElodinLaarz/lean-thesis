@@ -1,8 +1,10 @@
 % thm-tree-count: closed-form vertex count in an abstract (p+1)-regular tree.
 
-We now prove that the closed form $N^{\mathrm{cl}}_p$ of Definition~\ref{q-3-0-1-closed-def} equals the vertex count of Definition~\ref{q-3-0-1-def} in every $(p+1)$-regular tree. For any vertex set $S$, write $\deg_S(c)$ for the number of neighbors of $c$ lying in $S$.
+We now replace each endpoint of a path by a vertex, an edge or a whole line. Where can the gate of a solution lie? If the two sets are disjoint, their convex hull consists of the two sets and the shortest path joining them. A gate can lie on either set or in the interior of that path. If the sets meet, their union is already convex, and the difference $w_2-w_1$ tells us how far the gate lies from the intersection.
 
-\begin{lemma}[Complements on convex sets]\label{thm-tree-count-glue}
+We will use this description to show that the closed form $N^{\mathrm{cl}}_p$ of Definition~\ref{q-3-0-1-closed-def} equals the vertex count of Definition~\ref{q-3-0-1-def} in any $(p+1)$-regular tree. Write $\deg_S(c)$ for the number of neighbors of $c$ in $S$.
+
+\begin{lemma}[Distances and degrees in unions of convex sets]\label{thm-tree-count-glue}
   \lean{SimpleGraph.IsTree.isConvex_inter, SimpleGraph.IsTree.exists_gate_mem_inter,
     SimpleGraph.IsTree.distTo_eq_distTo_inter, SimpleGraph.IsTree.mem_of_adj_of_notMem,
     SimpleGraph.IsTree.neighborSet_inter_union_of_notMem,
@@ -90,7 +92,7 @@ We now prove that the closed form $N^{\mathrm{cl}}_p$ of Definition~\ref{q-3-0-1
   Part~(a) is Theorem~\ref{infra-tree-count} with $C = T$. For~(b), every $c \in X_1$ has $d(c, X_1) = 0$ and $d(c, X_2) = d(c, X_1 \cap X_2)$ by Lemma~\ref{thm-tree-count-glue}(b), and the case $c \in X_2$ is symmetric.
 \end{proof}
 
-Write $N(A_1, w_1; A_2, w_2) := \#\{v : d(v, A_1) = w_1,\ d(v, A_2) = w_2\}$ and $a_i := a(t_i)$. We treat disjoint loci joined by a bridge and intersecting loci in turn.
+Write $N(A_1,w_1;A_2,w_2)$ for the number of vertices $v$ with $d(v,A_i)=w_i$ for both $i$. We use $a_i=a(t_i)$ for the degree inside $A_i$ and $u_i$ for the endpoint in $A_i$ of the shortest path between disjoint loci.
 
 \begin{theorem}[Disjoint loci]\label{thm-tree-count-apart}
   \lean{QuadraticOrder.apartCount, QuadraticOrder.IsBridge,
@@ -107,7 +109,7 @@ Write $N(A_1, w_1; A_2, w_2) := \#\{v : d(v, A_1) = w_1,\ d(v, A_2) = w_2\}$ and
     QuadraticOrder.ncard_setOf_distTo_of_forall_dist_le}
   \leanok
   \uses{thm-tree-count-locus-facts, thm-tree-count-skeleton, thm-tree-count-glue}
-  In a $(p+1)$-regular tree, let $A_1, A_2$ be loci of types $t_1, t_2$, and choose $a_i \in A_i$ with $D := d(a_1, a_2) \ge 1$ minimal among all distances $d(b_1, b_2)$ ($b_i \in A_i$). Then $N(A_1, w_1; A_2, w_2)$ equals
+  In a $(p+1)$-regular tree, let $A_1, A_2$ be loci of types $t_1, t_2$, and choose $u_i \in A_i$ with $D := d(u_1, u_2) \ge 1$ minimal among all distances $d(b_1, b_2)$ ($b_i \in A_i$). Then $N(A_1, w_1; A_2, w_2)$ equals
   \[
     \begin{cases}
       \sigma_{a_1 + 1}(w_1) & w_2 = w_1 + D,\\
@@ -124,9 +126,21 @@ Write $N(A_1, w_1; A_2, w_2) := \#\{v : d(v, A_1) = w_1,\ d(v, A_2) = w_2\}$ and
   \leanok
   \uses{thm-tree-count-locus-facts, thm-tree-count-skeleton, thm-tree-count-glue,
     infra-tree-union, infra-tree-gate}
-  Set $B := [a_1, a_2]$ and $S := A_1 \cup B \cup A_2$. Lemma~\ref{thm-tree-count-glue}(d) gives $d(b_1, b_2) = d(b_1, a_1) + D + d(a_2, b_2)$ for $b_i \in A_i$, forcing $A_1 \cap (B \cup A_2) = \{a_1\}$ and $(A_1 \cup B) \cap A_2 = \{a_2\}$, so $S$ is convex by Proposition~\ref{infra-tree-union}(a). The same identity gives $d(c, A_1) = 0$ and $d(c, A_2) = d(c, a_1) + D$ for $c \in A_1$, while on $B$ the triangle inequality gives $d(c, A_1) = d(a_1, c)$ and $d(c, A_2) = d(c, a_2)$. By Lemma~\ref{thm-tree-count-glue}(c), (e) and Lemma~\ref{thm-tree-count-locus-facts}(b), $\deg_S$ equals $a_1$ on $A_1 \setminus \{a_1\}$, $a_1 + 1$ at $a_1$, and $2$ on the interior of $B$.
+Let $B=[u_1,u_2]$ and $S=A_1\cup B\cup A_2$. By Lemma~\ref{thm-tree-count-glue}(d), every path from $b_1\in A_1$ to $b_2\in A_2$ passes through both endpoints of $B$. In particular,
+\[
+  d(b_1,b_2)=d(b_1,u_1)+D+d(u_2,b_2).
+\]
+Thus $B$ meets each $A_i$ only at $u_i$, and $S$ is convex by Proposition~\ref{infra-tree-union}(a). A gate $c\in A_1$ has distances $0$ and $d(c,u_1)+D$ to the two loci. A gate on $B$ at distance $j$ from $u_1$ has distances $j$ and $D-j$.
 
-  When $w_1 + D \le w_2$, only vertices $c \in A_1$ with $d(c, a_1) = w_2 - w_1 - D$ contribute: $a_1$ alone if $w_2 = w_1 + D$, or $\pi_{t_1}(w_2 - w_1 - D)$ vertices of degree $a_1$ by Lemma~\ref{thm-tree-count-locus-facts}(d) if $w_2 > w_1 + D$. The case $w_2 + D \le w_1$ is symmetric. When $|w_1 - w_2| < D$, the sole candidate is the interior vertex of $B$ at distance $j = (w_1 + D - w_2)/2$ from $a_1$, which has integer height $w_1 - j = \frac{1}{2}(w_1 + w_2 - D) \ge 0$ if and only if $D \le w_1 + w_2$ and $w_1 + w_2 - D$ is even. Lemma~\ref{thm-tree-count-skeleton}(a) yields each branch.
+The path $B$ adds just one neighbor at each endpoint. Hence $\deg_S$ is $a_i$ on $A_i\setminus\{u_i\}$, $a_i+1$ at $u_i$ and $2$ in the interior of $B$, by Lemmas~\ref{thm-tree-count-glue}(c),(e) and~\ref{thm-tree-count-locus-facts}(b).
+
+Suppose $w_2\ge w_1+D$. Only gates in $A_1$ can contribute. We need $d(c,u_1)=w_2-w_1-D$. Equality $w_2=w_1+D$ leaves just $u_1$. Otherwise Lemma~\ref{thm-tree-count-locus-facts}(d) gives $\pi_{t_1}(w_2-w_1-D)$ gates. In both cases the height is $w_1$. Interchanging the indices covers $w_1\ge w_2+D$.
+
+If $|w_1-w_2|<D$, the gate must lie inside $B$. Solving $w_1=h+j$ and $w_2=h+D-j$ gives
+\[
+  j=\frac{w_1+D-w_2}{2},\qquad h=\frac{w_1+w_2-D}{2}.
+\]
+The strict inequality gives $0<j<D$. We have a gate at an integral position and a nonnegative integral height precisely when $w_1+w_2-D$ is even and nonnegative. Applying Lemma~\ref{thm-tree-count-skeleton}(a) in each case gives the formula.
 \end{proof}
 
 \begin{theorem}[Intersecting loci]\label{thm-tree-count-meet}
@@ -148,7 +162,11 @@ Write $N(A_1, w_1; A_2, w_2) := \#\{v : d(v, A_1) = w_1,\ d(v, A_2) = w_2\}$ and
   \leanok
   \uses{thm-tree-count-locus-facts, thm-tree-count-skeleton, thm-tree-count-glue,
     infra-tree-union}
-  The union $S := A_1 \cup A_2$ is convex, and Lemma~\ref{thm-tree-count-skeleton}(b) identifies the contributing points. For $w_1 < w_2$, these are the vertices $c \in A_1$ with $d(c, I) = w_2 - w_1$; since $c \notin A_2$, Lemma~\ref{thm-tree-count-glue}(c) gives $\deg_S(c) = a_1$, and Lemma~\ref{thm-tree-count-locus-facts}(d) counts them (with $w_2 < w_1$ symmetric). For $w_1 = w_2$, the contributing set is $I = [x, y]$ with $d(x, y) = m$ (Lemma~\ref{thm-tree-count-locus-facts}(c)), and each $c \in I$ has degree $\deg_S(c) = a_1 + a_2 - \deg_I(c)$ by Lemma~\ref{thm-tree-count-glue}(c), where $\deg_I(c)$ is $0$ for $m = 0$, $1$ at the two endpoints, and $2$ at the $m - 1$ interior vertices for $m \ge 1$ by Lemma~\ref{thm-tree-count-glue}(e).
+  The union $S := A_1 \cup A_2$ is convex, and Lemma~\ref{thm-tree-count-skeleton}(b) identifies the contributing points.
+
+For $w_1 < w_2$, these are the vertices $c \in A_1$ with $d(c, I) = w_2 - w_1$; since $c \notin A_2$, Lemma~\ref{thm-tree-count-glue}(c) gives $\deg_S(c) = a_1$, and Lemma~\ref{thm-tree-count-locus-facts}(d) counts them (with $w_2 < w_1$ symmetric).
+
+For $w_1 = w_2$, the contributing set is $I = [x, y]$ with $d(x, y) = m$ (Lemma~\ref{thm-tree-count-locus-facts}(c)), and each $c \in I$ has degree $\deg_S(c) = a_1 + a_2 - \deg_I(c)$ by Lemma~\ref{thm-tree-count-glue}(c), where $\deg_I(c)$ is $0$ for $m = 0$, $1$ at the two endpoints, and $2$ at the $m - 1$ interior vertices for $m \ge 1$ by Lemma~\ref{thm-tree-count-glue}(e). The subtraction removes the neighbors counted in both loci. Thus the two endpoints contribute equally, and the interior contributes $m-1$ copies of the same term when $m\ge 1$.
 \end{proof}
 
 \begin{lemma}[Matching the closed form]\label{thm-tree-count-arith}

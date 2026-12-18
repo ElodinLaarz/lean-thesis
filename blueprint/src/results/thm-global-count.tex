@@ -1,6 +1,8 @@
 % thm-global-count: local discriminant data, supersingular indices, and the global valuation assembly.
 
-We next extract the local parameters $(w_p(d), t_p(d))$ directly from an integer discriminant $d \equiv 0$ or $1 \pmod 4$, characterize the supersingular indices in the sum of Theorem~\ref{q-3-0-1-ell}, and assemble the global valuation formula from its four arithmetic-geometric inputs.
+The local count uses a conductor exponent and a splitting type at each prime. Both can be read from the discriminant $d$. The only subtlety is that removing the largest square power of $p$ need not leave a discriminant. For example, dividing $-12$ by $4$ leaves $-3$, but dividing $-4$ by $4$ leaves $-1$, which is $3$ modulo $4$. The congruence in the definition of $w_p(d)$ distinguishes these cases.
+
+We then use the local counts to derive the valuation formula of Theorem~\ref{q-3-0-1-ell} under four geometric hypotheses. We will keep track of which primes occur in the product and show why one Hilbert symbol condition suffices to select the terms of the sum.
 
 For a nonzero integer $d \equiv 0$ or $1 \pmod 4$ and a prime $p$, put as in Definition~\ref{q-3-0-1-formula-def}:
 \begin{align*}
@@ -95,7 +97,14 @@ and let $t_p(d)$ be $\mathsf{V}$, $\mathsf{E}$, or $\mathsf{L}$ according as $\c
   Write $a = p^\alpha u$, $b = p^\beta v$, and $c = p^\gamma c'$ with $p \nmid uv c'$. Parts~(1) and~(3) follow from the defining exponents and symmetry in $(a, b)$. Part~(2) holds because shifting $\alpha \mapsto \alpha + 2\gamma$ preserves parity, while multiplying $u$ by $c'^2$ preserves $\legendre{u}{p}$ (odd $p$) and $u \bmod 8$ ($p = 2$).
 \end{proof}
 
-Fix discriminants $d_1, d_2$ and a prime $\ell$, and set $s_i := w_\ell(d_i)$, $\tilde d_i := d_i \ell^{-2 s_i}$, and $\delta_i := [t_\ell(d_i) = \mathsf{E}]$. Let $\tilde X$ be the finite set of integers $\tilde x$ satisfying $\tilde x^2 < \tilde d_1 \tilde d_2$ and $\tilde x \equiv \tilde d_1 \tilde d_2 \pmod 2$. For each $\tilde x \in \tilde X$, set $\tilde m := (\tilde d_1 \tilde d_2 - \tilde x^2)/4$, $x := \ell^{s_1 + s_2}\tilde x$, and $m := (d_1 d_2 - x^2)/4$. We package the four geometric inputs used in Theorem~\ref{q-3-0-1-ell} into the following hypotheses.
+Fix discriminants $d_1,d_2$ and a prime $\ell$. We need two sets of discriminants. The original $d_i$ determine the orders to embed away from $\ell$. At $\ell$ we first remove the $\ell$-part of each conductor, recording the removed exponents $s_i=w_\ell(d_i)$ as the levels of the liftings. Put $\tilde d_i=d_i\ell^{-2s_i}$ and $\delta_i=[t_\ell(d_i)=\mathsf E]$.
+
+Let $\tilde X$ consist of the integers $\tilde x$ with $\tilde x^2<\tilde d_1\tilde d_2$ and $\tilde x\equiv\tilde d_1\tilde d_2\pmod 2$. For each such integer define
+\[
+  \tilde m=\frac{\tilde d_1\tilde d_2-\tilde x^2}{4},\qquad
+  x=\ell^{s_1+s_2}\tilde x,\qquad m=\frac{d_1d_2-x^2}{4}.
+\]
+We can now state the four hypotheses used in Theorem~\ref{q-3-0-1-ell}.
 
 \begin{definition}[Inputs for the formula at $\ell$]\label{thm-global-count-inputs}
   \lean{QuadraticOrder.factPrimeOfPrimes, QuadraticOrder.LocalPair,
@@ -114,7 +123,9 @@ Fix discriminants $d_1, d_2$ and a prime $\ell$, and set $s_i := w_\ell(d_i)$, $
 \end{definition}
 
 \begin{remark}[Geometric meaning of the inputs]\label{thm-global-count-inputs-remark}
-  In Theorem~\ref{q-3-0-1-ell}, $\nu$ represents $v_\ell(J(d_1, d_2)^{8/(W_1 W_2)})$, $n(\tilde x)$ counts maximal orders in a definite quaternion algebra, and $\iota(\tilde x)$ is the intersection multiplicity of two divisors of quasi-canonical liftings: (F1) decomposes the resultant valuation into local intersection numbers, (F2) selects the quaternion algebra ramified only at $\ell$ and $\infty$, (F3) gives the local--global decomposition of maximal orders, and (F4) evaluates the intersection via Gross--Keating and Lemma~\ref{q-3-0-1-gk}. Theorem~\ref{thm-global-count-main} isolates the algebraic and combinatorial assembly of Theorem~\ref{q-3-0-1-ell} from these four geometric ingredients.
+The four hypotheses separate two questions. How many maximal orders contribute at a given index $\tilde x$? This is $n(\tilde x)$. How much does each contribute? This is the intersection multiplicity $\iota(\tilde x)$ of two divisors of quasi-canonical liftings.
+
+In the application, $\nu=v_\ell(J(d_1,d_2)^{8/(W_1W_2)})$. Hypothesis (F1) writes this valuation as a sum of intersection numbers and a separate term $H$. Hypothesis (F2) restricts the sum to the quaternion algebra ramified at $\ell$ and $\infty$. Hypothesis (F3) counts maximal orders by independent choices away from $\ell$. Finally (F4) evaluates the intersection at $\ell$ by the Gross--Keating formula and Lemma~\ref{q-3-0-1-gk}. Theorem~\ref{thm-global-count-main} proves the implication from these hypotheses to the formula in Theorem~\ref{q-3-0-1-ell}.
 \end{remark}
 
 In Proposition~\ref{thm-global-count-index} and Corollaries~\ref{thm-global-count-symmetry}--\ref{thm-global-count-valuation}, $d_1$ and $d_2$ may be arbitrary nonzero integers congruent to $0$ or $1 \pmod 4$.
@@ -156,7 +167,13 @@ In Proposition~\ref{thm-global-count-index} and Corollaries~\ref{thm-global-coun
 
   For~(1), if $\tilde d_1$ is a square then Lemma~\ref{thm-local-pair-formal}(4) applies; if $\tilde d_2 = t^2$, then $\tilde x^2 = \tilde d_1 t^2 - \tilde m \cdot 2^2$ gives the nonzero solution $(t, 2, \tilde x)$.
 
-  For~(2) with odd $\ell$, if $\ell \nmid \tilde d_1$ then Proposition~\ref{thm-global-count-hilbert}(3) gives~$1$, while if $\ell \mid \tilde d_1$ then $-4\tilde m \equiv \tilde x^2 \pmod \ell$ makes $-\tilde m$ a nonzero square modulo $\ell$, hence a square in $\mathbb{Z}_\ell$. For $\ell = 2$ with $\tilde m$ odd: $\tilde d_1 \equiv 1 \pmod 8$ reduces to~(1); $\tilde d_1 \equiv 5 \pmod 8$ follows from Proposition~\ref{thm-local-pair-two}(1); and if $\tilde d_1 = 4e$ ($e \equiv 2$ or $3 \pmod 4$), writing $\tilde x = 2y$ gives $\tilde m = e\tilde d_2 - y^2$, making $-\tilde m \equiv 1 \pmod 4$ when $e \equiv 3 \pmod 4$ (Proposition~\ref{thm-local-pair-two}(1)) and $-\tilde m \equiv 1$ or $1 - 2u \pmod 8$ when $e = 2u$ with $u$ odd (Proposition~\ref{thm-local-pair-two}(2)). Combining~(1) and~(2) with Definition~\ref{thm-global-count-inputs} proves~(3).
+For (2), suppose $\ell\nmid\tilde m$. If $\ell$ is odd and $\ell\nmid\tilde d_1$, both entries are units and Proposition~\ref{thm-global-count-hilbert}(3) applies. If $\ell$ is odd and divides $\tilde d_1$, then $-4\tilde m\equiv\tilde x^2\pmod\ell$. Thus $-\tilde m$ is a nonzero square modulo $\ell$, so it lifts to a square in $\mathbb Z_\ell$.
+
+Now let $\ell=2$. If $\tilde d_1\equiv1\pmod8$, use (1). If $\tilde d_1\equiv5\pmod8$, use Proposition~\ref{thm-local-pair-two}(1). Otherwise write $\tilde d_1=4e$ and $\tilde x=2y$. Removing the square factor $4$ leaves the pair $(e,-\tilde m)$ with $\tilde m=e\tilde d_2-y^2$.
+
+If $e\equiv3\pmod4$, the two terms $e\tilde d_2$ and $-y^2$ are each $0$ or $3$ modulo $4$. Their sum is odd, so $-\tilde m\equiv1\pmod4$. If $e=2u$ with $u$ odd, then $y$ is odd and $y^2\equiv1\pmod8$. Hence $-\tilde m\equiv1$ or $1-2u\pmod8$ according as $\tilde d_2\equiv0$ or $1\pmod4$. These are exactly the alternatives in Proposition~\ref{thm-local-pair-two}(1),(2).
+
+For (3), if the symbol at $\ell$ is $-1$, neither order can have type $\mathsf L$ by (1), and $\ell$ must divide $\tilde m$ by (2). Thus the Hilbert condition already implies all the other requirements in Definition~\ref{thm-global-count-inputs}.
 \end{proof}
 
 \begin{corollary}[Symmetry of the Hilbert symbol]\label{thm-global-count-symmetry}
@@ -230,7 +247,18 @@ In Proposition~\ref{thm-global-count-index} and Corollaries~\ref{thm-global-coun
 
 \begin{proof}
   \leanok
-  For $\tilde x \in \tilde X$ and $\lambda := \ell^{s_1 + s_2}$, Proposition~\ref{thm-global-count-local} gives $d_1 d_2 = \lambda^2 \tilde d_1 \tilde d_2$, so $x = \lambda \tilde x$ satisfies $x^2 < d_1 d_2$ and $x \equiv d_1 d_2 \pmod 2$, with $m = \lambda^2 \tilde m$. Non-supersingular terms vanish by~(F2). At a supersingular index, Theorem~\ref{thm-global-count-count} evaluates each factor $c_p$ in~(F3) as $N_p(t_p(d_1), w_p(d_1);\, t_p(d_2), w_p(d_2);\, v_p(m))$ (equal to $1$ for $p \nmid m$, leaving a finite product over $p \mid \tilde m$, $p \neq \ell$), and Proposition~\ref{thm-global-count-hilbert}(2) gives $(d_1, -m)_p = (\tilde d_1, -\tilde m)_p = 1$, matching $N_p(m)$. Substituting this product and~(F4) into~(F1) yields the formula.
+Set $\lambda=\ell^{s_1+s_2}$. For $\tilde x\in\tilde X$, the identity $d_1d_2=\lambda^2\tilde d_1\tilde d_2$ gives $x^2<d_1d_2$ and $x\equiv d_1d_2\pmod 2$, since $\lambda^2\equiv\lambda\pmod 2$. More importantly,
+\[
+  m=\lambda^2\tilde m,\qquad v_p(m)=v_p(\tilde m)\quad(p\ne\ell).
+\]
+
+By (F2) we can discard the indices that are not supersingular. Fix one of the remaining indices. By Proposition~\ref{thm-global-count-local} and Theorem~\ref{thm-global-count-count}, the matrices in (F3) give
+\[
+  c_p=N_p(t_p(d_1),w_p(d_1);\,t_p(d_2),w_p(d_2);\,v_p(m)).
+\]
+This equals $1$ when $p\nmid m$, so the only primes we need in (F3) are the divisors of $\tilde m$ other than $\ell$.
+
+There is one more check. The definition of $N_p(m)$ includes a Hilbert symbol test. Both $d_1$ and $m$ differ from their tilded versions by squares, so Proposition~\ref{thm-global-count-hilbert}(2) gives $(d_1,-m)_p=(\tilde d_1,-\tilde m)_p=1$ for $p\ne\ell$. The last equality holds because $\tilde x$ is supersingular. Thus each $c_p$ is exactly $N_p(m)$. Substituting their product and (F4) into (F1) gives the formula for $\nu$. Multiplying by $W(d_1)W(d_2)$ gives the stated normalization.
 \end{proof}
 
 \begin{proposition}[Mutual consistency of (F1)--(F4)]\label{thm-global-count-consistent}

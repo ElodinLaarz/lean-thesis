@@ -6,36 +6,67 @@
 
 \chapter{Algebraic preliminaries}\label{ch:infrastructure}
 
-Non-maximal imaginary quadratic orders fail to be Dedekind domains, so ideal counting cannot rest on unique factorization into prime ideals. This chapter establishes the elementary algebra used throughout the paper: the additive index of an ideal and its coprime factorization, invertibility and local principality, and the coordinate description and unit groups of $\mathcal{O}_d$.
+In a nonmaximal order we can lose unique factorization of ideals. Even the index of a product can differ from the product of the indices. How, then, can we count ideals one prime at a time?
 
+For an ideal $\mathfrak a$ of index $n$, the additive group $\mathcal O_d/\mathfrak a$ still has order $n$. Its decomposition into primary components will give us the factorization we need. We then ask which factors are invertible and finish by computing the units of $\mathcal O_d$.
+
+\section{Recovering an ideal from its prime parts}
 \input{results/infra-index.tex}
+\section{When is an ideal invertible?}
 \input{results/infra-invertibility.tex}
+\section{The norm and the units of the order}
 \input{results/infra-units.tex}
 
 \chapter{Ideal counting in imaginary quadratic orders}\label{ch:counting}
 
-We count ideals of fixed norm in an imaginary quadratic order $\mathcal{O}_d$ of arbitrary discriminant $d = D f^2$. At primes dividing the conductor $f$, unique factorization breaks down, and the ideal counts depend on both $p$ and the splitting of $p$ in the maximal order $\mathcal{O}_K$. We classify the prime ideals lying over a rational prime, establish localization properties at a conductor prime, and put every ideal of $p$-power norm into a canonical normal form parametrized by roots of the defining polynomial modulo powers of $p$. Counting square roots modulo $p^s$ then yields closed formulas for the total ideal count $r_d(n)$ and the invertible ideal count $R_d(n)$ for every positive integer $n$.
+An ideal of index $p$ gives a quotient with $p$ elements. In this quotient the image of $\tau$ must be a root of its defining polynomial $g$ modulo $p$. Conversely, each such root gives a map onto $\mathbb F_p$ whose kernel is an ideal of index $p$.
 
+What changes at index $p^2$? A root modulo $p^2$ still gives a quotient, now cyclic of order $p^2$. But the ideal $p\mathcal O_d$ also has index $p^2$, and its quotient is $(\mathbb Z/p\mathbb Z)^2$ as an additive group. A count of roots modulo $p^2$ alone misses this ideal.
+
+The normal form in Theorem~\ref{lem-3-2-4} accounts for both possibilities. At index $p^m$ it tells us which powers of $p$ to use as moduli. We can then count all ideals by counting roots, and, at a conductor prime, test invertibility by asking which roots lift one power further.
+
+\section{Primes above a rational prime}
 \input{results/prop-3-2-1.tex}
+\section{Square roots modulo prime powers}
 \input{results/lem-3-2-6.tex}
+\section{Localization at a conductor prime}
 \input{results/lem-3-2-2.tex}
+\section{From ideals to polynomial roots}
 \input{results/lem-3-2-4.tex}
+\section{The least power of a prime in a local ideal}
 \input{results/lem-3-2-7.tex}
+\section{When do two generators give the same ideal?}
 \input{results/lem-3-2-8.tex}
+\section{Counting ideals in the maximal order}
 \input{results/prop-3-1-1.tex}
+\section{Counting all ideals at a conductor prime}
 \input{results/thm-3-1-2.tex}
+\section{Counting the invertible ideals}
 \input{results/cor-3-1-3.tex}
+\section{From prime powers to arbitrary norms}
 \input{results/infra-glue.tex}
 
 \chapter{Optimal embeddings and differences of singular moduli}\label{ch:extensions}
 
-Lauter and Viray express the $\ell$-adic valuation of differences of singular moduli $J(d_1, d_2)$ through weighted counts of invertible ideals in $\mathcal{O}_{d_1}$ of norm $m$, assuming $\gcd(m, f_1) = 1$ and $\ell \nmid f_1$. Extending their formula without coprimality restrictions requires passing from ideals of $\mathcal{O}_{d_1}$ to maximal orders of $M_2(\mathbb{Q}_p)$. At each prime $p \neq \ell$, the local factor counts vertices of the Bruhat--Tits tree of $M_2(\mathbb{Q}_p)$ at prescribed distances from the loci of the two maximal orders; at $\ell$ itself, the local factor is the intersection multiplicity of two divisors of quasi-canonical liftings, computed by the Gross--Keating formula. The same local viewpoint also accounts for the ratio between invertible ideal counts in $\mathcal{O}_d$ and in $\mathcal{O}_K$ via the finite groups $\mathbb{G}_a$, $\mathbb{G}_m$, and $\mathbb{P}^1$.
+The ideal counts of Chapter~\ref{ch:counting} suggest a way to extend the formula of Lauter and Viray for differences of singular moduli. At a prime dividing the conductor, could we simply count all the invertible ideals of the required norm? Even when the second order is maximal at that prime, this can give many ideals where the formula needs at most two local choices.
 
+To see what the norm misses, fix the two quadratic algebras inside $M_2(\mathbb Q_p)$. For $p\ne\ell$ we ask which maximal orders meet each algebra in exactly the prescribed quadratic order. A maximal order is a vertex of the Bruhat--Tits tree, and each conductor prescribes a distance. We first solve the problem of counting vertices at two given distances. We then prove why these distances describe optimal embeddings.
+
+At $\ell$ itself the contribution is an intersection multiplicity. The last two sections explain how the local counts and the Gross--Keating intersection formula enter $v_\ell(J(d_1,d_2))$, and which results from arithmetic geometry this argument assumes.
+
+\section{Paths and projections in a tree}
 \input{results/infra-tree.tex}
+\section{Counting vertices at two prescribed distances}
 \input{results/thm-tree-count.tex}
+\section{Recognizing a distance function}
 \input{results/infra-tree-potential.tex}
+\section{The tree of lattices}
 \input{results/infra-lattice-tree.tex}
+\section{How conductors determine distances}
 \input{results/thm-tree-dictionary.tex}
+\section{When do the two embeddings exist?}
 \input{results/thm-local-pair.tex}
+\section{Local data and the valuation formula}
 \input{results/thm-global-count.tex}
+\section{Question 3.0.1 and the local factors}
 \input{results/q-3-0-1.tex}

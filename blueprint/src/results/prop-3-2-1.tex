@@ -1,6 +1,8 @@
 % prop-3-2-1: primes of O_d above p, splitting trichotomy, and unique prime above a conductor prime.
 
-Throughout this section, $d = Df^2$ is a non-square discriminant ($D$ fundamental, $f \ge 1$; $d$ may have either sign), $\mathcal{O} = \mathcal{O}_d = \mathbb{Z}[\tau] \cong \mathbb{Z}[X]/(g)$ with $g(X) = X^2 - dX + \frac{d^2 - d}{4}$, and $\bar g \in \mathbb{F}_p[X]$ is the reduction of $g$ modulo a rational prime $p$. Because $\mathcal{O}$ fails to be a Dedekind domain when $f > 1$, we define the splitting type of $p$ directly in terms of the ideal $p\mathcal{O}$.
+Let $d=Df^2$ be a nonsquare discriminant of either sign, with $D$ fundamental and $f\ge 1$. Write $\mathcal O=\mathcal O_d=\mathbb Z[\tau]\cong\mathbb Z[X]/(g)$, where $g(X)=X^2-dX+(d^2-d)/4$. Fix a rational prime $p$ and let $\bar g$ denote the reduction of $g$ in $\mathbb F_p[X]$.
+
+When $p$ divides $f$, there is a unique prime $\mathfrak p$ above $p$. It is tempting to conclude that $p\mathcal O=\mathfrak p^2$, as at a ramified prime in the maximal order. In fact the inclusion $\mathfrak p^2\subseteq p\mathcal O$ can be strict. We therefore describe splitting in terms of the quotient by $p\mathcal O$.
 
 \begin{definition}[Splitting type in a quadratic order]
   \label{prop-3-2-1-splitting-def}
@@ -14,7 +16,7 @@ Throughout this section, $d = Df^2$ is a non-square discriminant ($D$ fundamenta
   Every maximal ideal is radical, so these three conditions partition the rational primes.
 \end{definition}
 
-Because $\mathcal{O} = \mathbb{Z}[X]/(g)$ is monogenic, reducing modulo $p$ turns ideal-theoretic questions about $p\mathcal{O}$ into polynomial arithmetic over $\mathbb{F}_p$.
+Every prime ideal above $p$ contains $p\mathcal O$, so we can find all of them in $\mathcal O/p\mathcal O$. In that quotient the relation $g(\tau)=0$ becomes $\bar g(\tau)=0$. The next lemma checks that this is the only relation we need.
 
 \begin{lemma}[Quotient presentation of $\mathcal{O}/p\mathcal{O}$]
   \label{prop-3-2-1-quot-iso}
@@ -87,7 +89,7 @@ Because $\mathcal{O} = \mathbb{Z}[X]/(g)$ is monogenic, reducing modulo $p$ turn
   It remains to translate the factorization of $\bar g$ into congruences on $d$. For odd $p$, completing the square in $\mathbb{F}_p[X]$ gives $\bar g(X) = (X - \bar d/2)^2 - \bar d/4$, which is irreducible, split, or a square according as $\left(\frac{d}{p}\right) = -1, 1, 0$. For $p = 2$, set $q = \frac{d(d - 1)}{4} \in \mathbb{Z}$. If $4 \mid d$, then $\bar g = X^2 + \bar q = (X + \bar q)^2$ is a square in $\mathbb{F}_2[X]$. If $d \equiv 1 \pmod 4$, then $\bar g = X^2 + X + \bar q$ with $\bar q = \overline{(d - 1)/4}$: when $d \equiv 1 \pmod 8$ we have $\bar g = X(X + 1)$ (split), and when $d \equiv 5 \pmod 8$ we have $\bar g = X^2 + X + 1$ (irreducible).
 \end{proof}
 
-We now compare splitting in $\mathcal{O}_d$ with splitting in the maximal order $\mathcal{O}_K = \mathcal{O}_D$, isolating the behavior at primes dividing the conductor $f$.
+There are two splitting questions here. One concerns the field, hence $D$, and the other concerns the order of discriminant $d$. The change of generator from $\omega$ to $\tau$ has slope $f$. Modulo $p$ it is reversible exactly when $p\nmid f$.
 
 \begin{lemma}[Split criterion]
   \label{prop-3-2-1-split-criterion}

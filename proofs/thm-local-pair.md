@@ -2,10 +2,7 @@
 
 ## Statement
 
-This note complements `proofs/thm-tree-dictionary.md`: while the tree dictionary counts
-common optimal vertices once a matrix pair with invariants $(d_1, d_2, x)$ is given,
-Theorem 3 below determines when such a pair exists over $\mathbb{Z}_p$ (if and only if
-$(d_1, -m)_p = 1$), yielding the intrinsic formulation of $N_p(m_x)$ in Corollary 4.
+The tree count starts with two matrices. The valuation formula starts with three integers $d_1,d_2,x$. Can we find two integral matrices with those discriminants and that trace invariant? Put $4m=d_1d_2-x^2$. Under the hypotheses below, the answer is yes exactly when $(d_1,-m)_p=1$. Theorem 3 proves the criterion, and Corollary 4 uses it to turn the [tree count](thm-tree-dictionary.md) into a function of the three integers alone.
 
 Let $p$ be a prime. For $\tau \in M_2(\mathbb{Z}_p)$, set
 $\operatorname{disc}\tau := (\operatorname{tr}\tau)^2 - 4\det\tau$, and for
@@ -39,7 +36,7 @@ $x(\tau_1, \tau_2) = x$.
 > **Corollary 4 (the local factor is the count).** Let $d_1, d_2 \equiv 0, 1 \pmod 4$,
 > let $x \in \mathbb{Z}$ with $x^2 < d_1 d_2$ and $x \equiv d_1 d_2 \pmod 2$, and set
 > $m = (d_1 d_2 - x^2)/4$. Write $N_p(m)$ for the factor of Definition 1 in
-> `proofs/q-3-0-1.md` ($0$ if $(d_1, -m)_p = -1$, otherwise
+> [Question 3.0.1](q-3-0-1.md) ($0$ if $(d_1, -m)_p = -1$, otherwise
 > $N_p(t_1, w_1;\, t_2, w_2;\, v_p(m))$), and let $c_p(d_1, d_2, x)$ be the number of
 > common optimal vertices in $T_p$ of a pair with invariants $(d_1, d_2, x)$ (or $0$ if
 > none exists). Then:
@@ -50,13 +47,9 @@ $x(\tau_1, \tau_2) = x$.
 
 ## Role in the development
 
-Definition 1 of `proofs/q-3-0-1.md` inserts $(d_1, -m_x)_p = 1$ alongside the tree count
-$N_p(t_1, w_1;\, t_2, w_2;\, v_p(m_x))$. Theorem 3 combines with Theorem 2 of
-`proofs/thm-global-count.md` to form Corollary 4: $N_p(m_x)$ is unconditionally the
-common optimal vertex count of every integral matrix pair with invariants $(d_1, d_2, x)$
-(and $0$ whenever no pair exists), turning the closed-form formula into a structural count.
-Theorem 1 verifies the classical Hilbert-symbol criterion ([Se], Ch. III, Thm. 1) directly
-from the explicit formulas evaluated in Theorem F.
+The Hilbert symbol and the tree answer different questions. The first decides whether there is a pair at all. For a pair that exists, the [common vertex theorem](thm-global-count.md) counts the vertices where both embeddings are optimal. This explains the two steps in [Definition 1](q-3-0-1.md), including the zero assigned when the pair does not exist.
+
+Theorem 1 checks Serre's ternary criterion ([Se], Ch. III, Thm. 1) for the explicit symbol used in Theorem F. We then have to turn a solution into two integral matrices. Dividing a scaled pair by powers of $p$ might introduce denominators. The descent in Section 7 changes the lattice so that both matrices stay integral.
 
 ## Proof
 
@@ -71,7 +64,7 @@ $\mathbb{Z}_p^3$.
   for $(ac^2, b)$ to $(cx, y, z)$, and $(x, y, z)$ for $(a, b)$ to $(x, cy, cz)$.
 - **(1.3)** For $a \neq 0$, $(a, b)$ has a zero iff $(a, -ab)$ has one: $z^2 = ax^2 + by^2$
   rewrites as $(ax)^2 = az^2 + (-ab)y^2$, sending $(x, y, z)$ to $(z, y, ax)$; applying
-  this twice lands in $(a, a^2 b)$, reducing to $(a, b)$ via (1.1)–(1.2).
+  this twice lands in $(a, a^2 b)$, reducing to $(a, b)$ via (1.1)-(1.2).
 - **(1.4)** If $a = t^2$ is a square in $\mathbb{Z}_p$, take $(1, 0, t)$.
 - **(1.5)** Any zero $(x, y, z)$ can be made *primitive* ($p$ does not divide all three
   coordinates) by dividing by the maximal $p^n$ dividing $x, y, z$.
@@ -118,13 +111,13 @@ and $4 \mid 2ux^2$, hence $x$ even (impossible); thus $y$ and $z$ are units, giv
 $1 \equiv 2ux^2 + v \pmod 8$ with $2ux^2 \equiv 0$ or $2u \pmod 8$.
 
 **(4.3)** *$(2u, 2v)$ has a zero iff $-uv \equiv 1$ or $-uv \equiv 1 - 2u \pmod 8$.*
-Reduce to $(2u, -uv)$ via (1.1)–(1.3) and apply (4.2).
+Reduce to $(2u, -uv)$ via (1.1)-(1.3) and apply (4.2).
 
 ### 5. Proof of Theorem 1
 
 Writing $a = p^\alpha u$ and $b = p^\beta v$ with $p \nmid uv$, let $i, j \in \{0, 1\}$
-be the parities of $\alpha, \beta$. By (1.1)–(1.2), $(a, b)$ has a zero iff $(p^i u, p^j v)$
-has one, and the symbol depends only on $i, j, u, v$. For odd $p$, (3.1)–(3.3) match the
+be the parities of $\alpha, \beta$. By (1.1)-(1.2), $(a, b)$ has a zero iff $(p^i u, p^j v)$
+has one, and the symbol depends only on $i, j, u, v$. For odd $p$, (3.1)-(3.3) match the
 Legendre-symbol formula directly across the four cases of $(i, j)$ (using
 $\bigl(\frac{-1}{p}\bigr) = (-1)^{(p-1)/2}$ for $i = j = 1$). For $p = 2$,
 $\epsilon(u)$ is even iff $u \equiv 1 \pmod 4$ and $\omega(u)$ is even iff
@@ -161,10 +154,9 @@ using the symmetry $x(\tau_1, \tau_2) = x(\tau_2, \tau_1)$, transposition invari
 scaling $\operatorname{disc}(s\tau) = s^2\operatorname{disc}\tau$,
 $x(s\tau_1, \tau_2) = s\,x(\tau_1, \tau_2)$.
 
-**(7.1) A pair with invariants $(c_1^2 d_1, c_2^2 d_2, c_1 c_2 x)$.** Given
-$Z^2 = d_1 X^2 - m Y^2$, take $(r, s, c) = (2d_1 X, 2Z, Y)$ if $Y \neq 0$, and
-$(r, s, c) = (Z^2(1 + m), XZ(m - 1), XZ)$ if $Y = 0$ ($X, Z \neq 0$), solving
-$r^2 - d_1 s^2 = 4m d_1 c^2$ ($c \neq 0$). Setting
+**(7.1) A pair with invariants $(c_1^2 d_1, c_2^2 d_2, c_1c_2x)$.** The first step is to find $r,s,c$ with $r^2-d_1s^2=4md_1c^2$ and $c\ne 0$. If $Y\ne 0$, multiplying $d_1X^2-Z^2=mY^2$ by $4d_1$ gives $(r,s,c)=(2d_1X,2Z,Y)$. If $Y=0$, that choice would give $c=0$. Instead use $Z^2=d_1X^2\ne 0$ and $(1+m)^2-(m-1)^2=4m$. Taking $(r,s,c)=(Z^2(1+m),XZ(m-1),XZ)$ gives the required identity.
+
+With this choice, setting
 $$\tau_1 = \begin{pmatrix} 0 & d_1 \\ 1 & 0 \end{pmatrix}, \qquad
   \tau_2 = \begin{pmatrix} r & d_1(cx - s) \\ cx + s & -r \end{pmatrix}$$
 yields invariants $(4d_1, (2c d_1)^2 d_2, 4c d_1 x)$ by (6.1).
@@ -173,23 +165,26 @@ yields invariants $(4d_1, (2c d_1)^2 d_2, 4c d_1 x)$ by (6.1).
 $x \equiv dD \pmod{2\mathbb{Z}_p}$ (vacuous for odd $p$). Whenever $C(d, D, x)$ holds,
 $C(p^2 d, D, px)$ and $C(d, p^2 D, px)$ hold as well.
 
-**(7.3) The descent step.** Suppose $\operatorname{disc}\tau_1 = p^2 d$,
-$x(\tau_1, \tau_2) = px$, and $C(d, \operatorname{disc}\tau_2, x)$. Either $\tau_1$ is
-scalar mod $p$ and its traceless part divides by $p$, or conjugating by a determinant-$p$
-matrix along its mod-$p$ eigenline achieves this. In coordinates
-$(A - D)^2 + 4BC = p^2 d$, $(A - D)(a - e) + 2(Bc + Cb) = px$, and $h'^2 + 4bc = d_2$
-($h' = a - e$):
+**(7.3) The descent step.** Suppose $\operatorname{disc}\tau_1=p^2d$, $x(\tau_1,\tau_2)=px$ and $C(d,\operatorname{disc}\tau_2,x)$. A scalar shift of either matrix leaves all three invariants unchanged. Thus we may divide the first matrix by $p$ as soon as its off-diagonal entries and the difference of its diagonal entries are multiples of $p$. The difficulty is to arrange this by a change of basis that keeps the second matrix integral. Write $h=A-D$ and $h'=a-e$. The given identities are
+$$h^2+4BC=p^2d,\qquad hh'+2(Bc+Cb)=px,\qquad h'^2+4bc=d_2.$$
 
 - *Case 1 ($p \mid B, C$):* $p \mid A - D$, and $\tau_1' = \begin{pmatrix} (A - D)/p & B/p \\ C/p & 0 \end{pmatrix}$,
   $\tau_2' = \tau_2$ give $(d, d_2, x)$.
-- *Case 2 ($C \in \mathbb{Z}_p^\times$):* Pick $\rho \in \{0, 1\}$ with $4 \mid \rho^2 - d$,
-  and solve $2C\mu = A - D + p\rho$, $4Ck = \rho^2 - d$, $2w = x + \rho(a - e)$ (at
-  $p = 2$, $2 \mid A - D$ and $d \equiv \rho \pmod 2$ give $x + \rho h' \equiv \rho h'(h' + 1) \equiv 0 \pmod 2$).
-  Then $B = C\mu^2 - (A - D)\mu - p^2 k$; putting $G = C^{-1}(w - c\rho\mu + cpk)$
-  satisfies $pG = b + (a - e)\mu - c\mu^2$, and
-  $$\tau_1' = \begin{pmatrix} -\rho & -k \\ C & 0 \end{pmatrix}, \qquad
-    \tau_2' = \begin{pmatrix} a - \mu c & G \\ pc & c\mu + e \end{pmatrix}$$
-  have invariants $(d, d_2, x)$ by direct expansion.
+- *Case 2.* Suppose $C$ is a unit. Conjugate both matrices by $U=\bigl(\begin{smallmatrix}p&\mu\\0&1\end{smallmatrix}\bigr)$, replacing each $\tau$ by $U^{-1}\tau U$. For the first matrix the three entries of interest become
+  $$
+    h-2C\mu,\qquad (B+h\mu-C\mu^2)/p,\qquad pC.
+  $$
+  To make the first of these divisible by $p$, choose $\rho\in\{0,1\}$ with $4\mid\rho^2-d$ and solve $2C\mu=h+p\rho$. Set $4Ck=\rho^2-d$. The discriminant identity then gives $B+h\mu-C\mu^2=-p^2 k$. A scalar shift followed by division by $p$ now gives the triple $(-\rho,-k,C)$.
+
+  The only possible denominator in the second matrix occurs in $G=(b+h'\mu-c\mu^2)/p$. Substituting the expression for $B$ into the mixed identity gives
+  $$
+    2C(b+h'\mu-c\mu^2)=p(x+\rho h'-2c\rho\mu+2cpk).
+  $$
+  Thus $G=C^{-1}(w-c\rho\mu+cpk)$ with $2w=x+\rho h'$. At $p=2$ we need to check both divisions by $2$. The first discriminant identity makes $h$ even, and $x\equiv d d_2\equiv\rho h'^2\pmod 2$ gives $x+\rho h'\equiv0\pmod 2$. Hence $\mu,w$ and $G$ are integral at every prime.
+
+  The second triple is $(h'-2\mu c,G,pc)$. Simultaneous conjugation and the scalar shift preserve the invariants. Dividing the first matrix by $p$ changes them to $(d,d_2,x)$ as required. The corresponding matrices are
+  $$\tau_1'=\begin{pmatrix}-\rho&-k\\ C&0\end{pmatrix},\qquad
+    \tau_2'=\begin{pmatrix}a-\mu c&G\\pc&c\mu+e\end{pmatrix}.$$
 - *Case 3 ($B \in \mathbb{Z}_p^\times$):* Transpose, apply Case 2, and transpose back.
 
 **(7.4) Removing the squares.** Given invariants $(c_1^2 d_1, c_2^2 d_2, c_1 c_2 x)$ with
@@ -206,14 +201,14 @@ and $C(d_2, d_1, x)$ so (7.4) finishes the proof. $\square$
 Because $x^2 < d_1 d_2$ and $x \equiv d_1 d_2 \pmod 2$, $m = (d_1 d_2 - x^2)/4$ is a positive
 integer and $d_1 \neq 0$, so Theorems 2 and 3 apply. Part (2) is Theorem 3. For any pair
 $(\tau_1, \tau_2)$ with invariants $(d_1, d_2, x)$, we get $(d_1, -m)_p = 1$, and
-Theorem 2 of `proofs/thm-global-count.md` identifies its common optimal vertex count with
+Theorem 2 of the [global valuation formula](thm-global-count.md) identifies its common optimal vertex count with
 $N_p(m)$ independently of the pair; when no pair exists, both $c_p$ and $N_p(m)$ vanish.
 $\square$
 
 Applied at every $p \neq \ell$ for a supersingular index $\tilde x$ (where
 $(d_1, -m)_p = 1$), Corollary 4(2) supplies the matrices requested by `(F3)` in
-`proofs/thm-global-count.md`, proving unconditionally that a consistent system of inputs
-satisfying `(F1)`–`(F4)` exists for all $d_1, d_2 \equiv 0, 1 \pmod 4$ and every prime
+the [global valuation formula](thm-global-count.md), proving unconditionally that a consistent system of inputs
+satisfying `(F1)`-`(F4)` exists for all $d_1, d_2 \equiv 0, 1 \pmod 4$ and every prime
 $\ell$ (without saying anything about $J(d_1, d_2)$).
 
 ## Remarks
@@ -252,16 +247,16 @@ All declarations below are proved in namespace `QuadraticOrder` under
 
 | Statement | Lean | File |
 |---|---|---|
-| "$(a, b)$ has a zero", (1.1)–(1.5) | `HasZero`, `hasZero_comm`, `hasZero_mul_sq_left`, `hasZero_mul_sq_right`, `HasZero.neg_mul`, `hasZero_neg_mul_iff`, `HasZero.of_isSquare_left`, `HasZero.of_isSquare_right`, `HasZero.exists_primitive`, `HasZero.exists_primitive_two` | `HilbertSymbol/Zero.lean`, `HilbertSymbol/Two.lean` |
-| (2.1)–(2.2) squares in $\mathbb{Z}_p$ | `isSquare_of_isSquare_toZMod`, `isSquare_of_eight_dvd_sub_one` | `HilbertSymbol/Zero.lean` |
+| "$(a, b)$ has a zero", (1.1)-(1.5) | `HasZero`, `hasZero_comm`, `hasZero_mul_sq_left`, `hasZero_mul_sq_right`, `HasZero.neg_mul`, `hasZero_neg_mul_iff`, `HasZero.of_isSquare_left`, `HasZero.of_isSquare_right`, `HasZero.exists_primitive`, `HasZero.exists_primitive_two` | `HilbertSymbol/Zero.lean`, `HilbertSymbol/Two.lean` |
+| (2.1)-(2.2) squares in $\mathbb{Z}_p$ | `isSquare_of_isSquare_toZMod`, `isSquare_of_eight_dvd_sub_one` | `HilbertSymbol/Zero.lean` |
 | Section 3 (odd $p$) | `hasZero_of_isUnit`, `hasZero_p_mul_iff`, `hasZero_p_mul_p_mul_iff`, `hilbertSym_eq_one_iff_of_ne_two`, `hilbertSym_of_ne_two` | `HilbertSymbol/Odd.lean` |
 | Section 4 ($p = 2$) | `exists_sq_residue`, `four_dvd_add_one_of_isUnit`, `HasZero.of_four_dvd_sub_one`, `hasZero_iff_of_isUnit`, `hasZero_two_mul_iff`, `hasZero_two_mul_two_mul_iff`, `eps_even_iff`, `omega_even_iff`, `exponent_even_iff`, `hilbertSym_two`, `hilbertSym_two_eq_one_iff` | `HilbertSymbol/Two.lean` |
 | **Theorem 1** | `hilbertSym_eq_one_iff`, `hilbertSym_eq_one_iff_hasZero` (`eq_pow_primeVal_mul`, `not_dvd_div_pow_primeVal`, `hasZero_intCast_iff`) | `HilbertSymbol.lean`, `HilbertSymbol/Zero.lean` |
 | (6.1), (6.3), (6.4), **Theorem 2** | `matrixDisc_eq_entries`, `pairInvariant_eq_entries`, `sq_eq_of_entries`, `HasInvariants.exists_zero`, `hilbertSym_eq_one_of_hasInvariants` | `LatticeTree/PairDescent.lean`, `LatticeTree/LocalPair.lean` |
-| `ExistsPair` and descent (7.1)–(7.4) | `ExistsPair`, `existsPair_iff`, `existsPair_intCast_iff`, `ExistsPair.symm`, `ExistsPair.of_isUnit_mul`, `exists_sq_sub_eq`, `existsPair_of_zero`, `two_dvd_of_ne_two`, `four_dvd_of_ne_two`, `two_dvd_natCast_mul`, `four_dvd_natCast_sq_mul`, `two_dvd_of_two_dvd_sq`, `two_dvd_sq_add_self`, `exists_coords_of_isUnit`, `ExistsPair.descent`, `ExistsPair.descent_pow`, `ExistsPair.of_mul_sq` | `LatticeTree/PairDescent.lean` |
+| `ExistsPair` and descent (7.1)-(7.4) | `ExistsPair`, `existsPair_iff`, `existsPair_intCast_iff`, `ExistsPair.symm`, `ExistsPair.of_isUnit_mul`, `exists_sq_sub_eq`, `existsPair_of_zero`, `two_dvd_of_ne_two`, `four_dvd_of_ne_two`, `two_dvd_natCast_mul`, `four_dvd_natCast_sq_mul`, `two_dvd_of_two_dvd_sq`, `two_dvd_sq_add_self`, `exists_coords_of_isUnit`, `ExistsPair.descent`, `ExistsPair.descent_pow`, `ExistsPair.of_mul_sq` | `LatticeTree/PairDescent.lean` |
 | **Theorem 3** | `exists_hasInvariants_of_exists_zero`, `exists_hasInvariants_iff` | `LatticeTree/LocalPair.lean` |
 | **Corollary 4** | `HasInvariants.hilbertSym_eq_one`, `exists_hasInvariants_iff_of_mem_admissibleX`, `nonempty_localPair_iff`, `HasInvariants.ncard_setOf_isOptimalAt_eq_localFactorAt_of_mem_admissibleX`, `LocalPair.optimalCount_eq_localFactorAt_of_mem_admissibleX`, `localFactorAt_eq_zero_of_isEmpty`, `localCount`, `LocalPair.optimalCount_eq_localCount`, `localCount_eq_localFactorAt` | `LocalCount.lean` |
-| `(F1)`–`(F4)` consistency | `TheoremFInputs.nonempty` | `LocalCount.lean` |
+| `(F1)`-`(F4)` consistency | `TheoremFInputs.nonempty` | `LocalCount.lean` |
 
 ## References
 

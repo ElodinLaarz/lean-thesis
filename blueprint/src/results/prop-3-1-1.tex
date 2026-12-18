@@ -1,6 +1,8 @@
 % prop-3-1-1: ideal counts in the maximal order O_D via polynomial root counts.
 
-We first settle the maximal order $\mathcal{O}_D = \mathbb{Z}[x]/(g_D)$, where $D \equiv 0$ or $1 \pmod 4$ is a fundamental discriminant and $g_D(x) = x^2 - Dx + \frac{D^2 - D}{4}$. Combining the counting formula of Theorem~\ref{lem-3-2-4} with a direct root count for $g_D$ modulo $p^i$ handles every prime $p$ uniformly, and applies to fundamental discriminants of either sign, including $D = 1$ (where $\mathcal{O}_1 \cong \mathbb{Z} \times \mathbb{Z}$). Throughout this section, an integer $a$ is called a root of $g_D$ modulo $N$ when $N \mid g_D(a)$, and $\left(\frac{D}{p}\right) = \chi_p(D)$ is the Kronecker symbol of Definition~\ref{notation}.
+Take $D$ fundamental of either sign and put $\mathcal O_D=\mathbb Z[x]/(g_D)$, where $g_D(x)=x^2-Dx+(D^2-D)/4$. We include $D=1$, for which $\mathcal O_1\cong\mathbb Z\times\mathbb Z$. Write $\chi_p(D)=\left(\frac Dp\right)$ for the Kronecker symbol of Definition~\ref{notation}.
+
+At index $p$, we count roots of $g_D$ modulo $p$. To use Theorem~\ref{lem-3-2-4} at every higher index, we need to know which of these roots lift. Each simple root lifts uniquely through all powers of $p$. A double root stops at the first power, and this is the step that uses the fundamentality of $D$. We call an integer $a$ a root modulo $N$ when $N\mid g_D(a)$.
 
 \begin{lemma}[Counting roots through integer representatives]
   \label{prop-3-1-1-count}
@@ -82,7 +84,9 @@ We first settle the maximal order $\mathcal{O}_D = \mathbb{Z}[x]/(g_D)$, where $
 
 \begin{proof}
   \uses{prop-3-1-1-identities, prop-3-1-1-count}
-  If $p$ divided both $g_D(a)$ and $2a - D$, then~(I1) would yield $p \mid D$, proving~(a). For~(b), since $p \nmid 2a - D$, choose integers $s, r$ with $sp + r(2a - D) = 1$, write $g_D(a) = p^i u$, and set $t := -ur$ and $b := a + t p^i$. Identity~(I3) gives
+If $p$ divided both $g_D(a)$ and $2a-D$, then (I1) would give $p\mid D$, proving (a).
+
+For (b), write $g_D(a)=p^i u$. Every candidate for a lift is $b=a+t p^i$ with $t$ taken modulo $p$. By (I3), we need $u+t(2a-D)\equiv 0\pmod p$, since $2i\ge i+1$. Part (a) gives a unique choice of $t$ modulo $p$. Explicitly, choose $s,r\in\mathbb Z$ with $sp+r(2a-D)=1$ and take $t=-ur$. Then
   \[
     g_D(b) = p^i u\bigl(1 - r(2a - D)\bigr) + t^2 p^{2i} = p^{i+1} u s + t^2 p^{2i},
   \]

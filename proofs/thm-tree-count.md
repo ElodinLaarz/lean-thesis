@@ -2,12 +2,12 @@
 
 ## Statement
 
-We prove the tree-counting theorem (`proofs/q-3-0-1.md`, Theorem B) for any
-$(p+1)$-regular tree and any pair of loci in the prescribed position, with no arithmetic
-assumptions on $p$.
+We now replace each endpoint of a path by a vertex, an edge or a whole line. Where can the gate of a solution lie? If the two sets are disjoint, their convex hull consists of the two sets and the shortest path joining them. A gate can lie on either set or in the interior of that path. If the sets meet, their union is already convex, and the difference $w_2-w_1$ tells us how far the gate lies from the intersection.
+
+This proves [Theorem B](q-3-0-1.md) in any $(p+1)$-regular tree for loci in the prescribed position. We need no arithmetic assumptions on $p$.
 
 > **Setting.** Let $T$ be a tree on a vertex set $V$ whose every vertex has exactly $p + 1$
-> neighbors ($p \ge 0$ an integer). Notation follows `proofs/infra-tree.md`: $x \sim y$,
+> neighbors ($p \ge 0$ an integer). Notation follows the [lemmas on trees](infra-tree.md): $x \sim y$,
 > $d(x, y)$, $d(v, A)$, convex sets, gates, segments $[a, b]$, and
 > $\sigma_k(h) = 1$ for $h = 0$, $\sigma_k(h) = (p + 1 - k)\,p^{h-1}$ for $h \ge 1$.
 >
@@ -29,10 +29,10 @@ assumptions on $p$.
 >   $\mathsf{L}/\mathsf{E}$; $A_1 \cap A_2$ has $n + 1$ points for $\mathsf{L}/\mathsf{L}$;
 >   and no configuration is defined otherwise.
 >
-> Write $a_i = a(t_i)$ and $N(A_1, w_1; A_2, w_2) := \#\{v : d(v, A_1) = w_1,\ d(v, A_2) = w_2\}$.
+> Write $a_i = a(t_i)$ and $N(A_1, w_1; A_2, w_2) := \#\{v : d(v, A_1) = w_1,\ d(v, A_2) = w_2\}$. For disjoint loci, $u_i$ denotes the endpoint of the shortest joining path in $A_i$.
 >
-> **Theorem 1 (loci apart).** Suppose $a_1 \in A_1$ and $a_2 \in A_2$ satisfy
-> $D := d(a_1, a_2) \ge 1$ and $D \le d(b_1, b_2)$ for all $b_i \in A_i$. Then
+> **Theorem 1 (loci apart).** Suppose $u_1 \in A_1$ and $u_2 \in A_2$ satisfy
+> $D := d(u_1, u_2) \ge 1$ and $D \le d(b_1, b_2)$ for all $b_i \in A_i$. Then
 > $$N(A_1, w_1; A_2, w_2) = \begin{cases}
 > \sigma_{a_1 + 1}(w_1) & w_2 = w_1 + D,\\
 > \pi_{t_1}(w_2 - w_1 - D)\,\sigma_{a_1}(w_1) & w_2 > w_1 + D,\\
@@ -50,26 +50,21 @@ assumptions on $p$.
 > \pi^{(m)}_{t_1}(w_2 - w_1)\,\sigma_{a_1}(w_1) & w_1 < w_2,\\
 > \pi^{(m)}_{t_2}(w_1 - w_2)\,\sigma_{a_2}(w_2) & w_2 < w_1.\end{cases}$$
 >
-> **Theorem 3 (Theorem B of `proofs/q-3-0-1.md` in an abstract tree).** Whenever $A_1, A_2$
+> **Theorem 3 (Theorem B of [Question 3.0.1](q-3-0-1.md) in an abstract tree).** Whenever $A_1, A_2$
 > stand in the position prescribed by $\mu$,
 > $$N(A_1, w_1; A_2, w_2) = N_p(t_1, w_1;\, t_2, w_2;\, \mu),$$
-> where the right-hand side is the closed form of `proofs/q-3-0-1.md`, Theorem B.
+> where the right-hand side is the closed form of [Question 3.0.1](q-3-0-1.md), Theorem B.
 
 ## Role in the development
 
-Whereas Definition 1 and Theorem B of `proofs/q-3-0-1.md` are phrased inside the
-Bruhat–Tits tree, the counting step uses only $(p+1)$-regularity. Theorem 3 proves that
-evaluation uniformly for all regular trees, separating disjoint loci joined by a bridge
-(Theorem 1) from intersecting loci (Theorem 2). Both rest directly on the general counting
-formula (9) of `proofs/infra-tree.md`, after which `proofs/thm-tree-dictionary.md` supplies
-the arithmetic bridge from quadratic orders to loci in the lattice tree.
+The [gate formula](infra-tree.md) counts vertices once we know how many edges at each gate stay inside the convex hull. Theorems 1 and 2 compute those degrees for disjoint and intersecting loci. Theorem 3 expresses the result in terms of $\mu$, the parameter that the [matrix calculation](thm-tree-dictionary.md) will supply.
 
 ## Proof
 
-Statements (1)–(9) and fact (M) are cited from `proofs/infra-tree.md`. For a convex set
+Statements (1)-(9) and fact (M) are cited from the [lemmas on trees](infra-tree.md). For a convex set
 $S$ and $c \in S$, write $\deg_S(c)$ for the number of neighbors of $c$ inside $S$.
 
-### Part 0: five complements on convex sets
+### Part 0. Distances and degrees in unions of convex sets
 
 **(10) Intersection.** *The intersection of two convex sets $X, Y$ is convex.* For
 $c \neq t$ in $X \cap Y$, the neighbor of $c$ toward $t$ belongs to both $X$ and $Y$.
@@ -85,7 +80,7 @@ of $c \in X \setminus Y$ belonging to $Y$ also belongs to $X$, so $\deg_{X \cup 
 For any vertex $c$ of finite degree, $\deg_{X \cup Y}(c) + \deg_{X \cap Y}(c) = \deg_X(c) + \deg_Y(c)$.*
 If $c' \in Y$ is adjacent to $c \in X \setminus Y$ and $g$ is the gate of $c$ in $Y$, then
 $1 = d(c, c') = d(c, g) + d(g, c')$ with $d(c, g) \ge 1$ forces $c' = g \in X$ by (11); the
-second identity is inclusion–exclusion on the neighbor set of $c$.
+second identity is inclusion-exclusion on the neighbor set of $c$.
 
 **(13) The bridge.** *Let $X_1, X_2$ be convex, with $a_i \in X_i$ minimizing distance at
 $D := d(a_1, a_2) \ge 1$ ($D \le d(b_1, b_2)$ for all $b_i \in X_i$). Then*
@@ -143,39 +138,33 @@ $\#\{c \in A : d(c, a) = k\} = \pi_t(k)$.
 
 ### Part 2: proof of Theorem 1
 
-Put $B = [a_1, a_2]$ and $S = A_1 \cup B \cup A_2$. By (13),
-$$d(b_1, b_2) = d(b_1, a_1) + D + d(a_2, b_2) \qquad (b_1 \in A_1,\ b_2 \in A_2). \tag{B}$$
+Put $B = [u_1, u_2]$ and $S = A_1 \cup B \cup A_2$. By (13),
+$$d(b_1, b_2) = d(b_1, u_1) + D + d(u_2, b_2) \qquad (b_1 \in A_1,\ b_2 \in A_2). \tag{B}$$
 
-*The skeleton.* For $c \in A_1 \cap B$, (B) gives $d(c, a_2) = d(c, a_1) + D$ while
-$d(a_1, c) + d(c, a_2) = D$, forcing $c = a_1$; meanwhile $A_1 \cap A_2 = \emptyset$ since
-$D \ge 1$. Thus $A_1 \cap (B \cup A_2) = \{a_1\}$ and symmetrically
-$(A_1 \cup B) \cap A_2 = \{a_2\}$, so $S$ is convex by applying (5) twice.
+*The skeleton.* For $c \in A_1 \cap B$, (B) gives $d(c, u_2) = d(c, u_1) + D$ while
+$d(u_1, c) + d(c, u_2) = D$, forcing $c = u_1$; meanwhile $A_1 \cap A_2 = \emptyset$ since
+$D \ge 1$. Thus $A_1 \cap (B \cup A_2) = \{u_1\}$ and symmetrically
+$(A_1 \cup B) \cap A_2 = \{u_2\}$, so $S$ is convex by applying (5) twice.
 
-*Distances.* On $A_1$, (B) shows $d(c, A_1) = 0$ and $d(c, A_2) = d(c, a_1) + D$. On $B$,
+*Distances.* On $A_1$, (B) shows $d(c, A_1) = 0$ and $d(c, A_2) = d(c, u_1) + D$. On $B$,
 for any $b_1 \in A_1$ the triangle inequality gives
-$d(b_1, a_1) + D = d(b_1, a_2) \le d(b_1, c) + d(c, a_2)$, so
-$d(b_1, c) \ge d(b_1, a_1) + d(a_1, c)$, and reversing the inequality shows $a_1$ is the
-gate of $c$ in $A_1$; hence $d(c, A_1) = d(a_1, c)$ and symmetrically
-$d(c, A_2) = d(c, a_2) = D - d(a_1, c)$. Points on $A_2$ behave symmetrically.
+$d(b_1, u_1) + D = d(b_1, u_2) \le d(b_1, c) + d(c, u_2)$, so
+$d(b_1, c) \ge d(b_1, u_1) + d(u_1, c)$, and the triangle inequality gives the reverse bound. Thus $u_1$ is the
+gate of $c$ in $A_1$; hence $d(c, A_1) = d(u_1, c)$ and symmetrically
+$d(c, A_2) = d(c, u_2) = D - d(u_1, c)$. Points on $A_2$ behave symmetrically.
 
-*Degrees.* By (12) and (L3), any $c \in A_1 \setminus \{a_1\}$ has
-$\deg_S(c) = \deg_{A_1}(c) = a_1$. At $c = a_1$, applying (12) twice gives
-$\deg_S(a_1) = \deg_{A_1 \cup B}(a_1) = \deg_{A_1}(a_1) + \deg_B(a_1) - \deg_{\{a_1\}}(a_1) = a_1 + 1$
-by (L3) and (14). Every interior vertex $c \in B \setminus \{a_1, a_2\}$ lies outside
-$A_1 \cup A_2$, so (12) and (14) give $\deg_S(c) = \deg_B(c) = 2$.
+*Degrees.* The path adds just one edge at $u_i$ and none elsewhere on $A_i$. Thus (12) and (L3) give $\deg_S(c)=a_i$ for $c\in A_i\setminus\{u_i\}$ and $\deg_S(u_i)=a_i+1$. Each interior vertex of $B$ has degree $2$ in $S$ by (14).
 
 *Contributing points.* Apply the counting formula (9). When $w_1 + D \le w_2$, write
 $k = w_2 - w_1 - D \ge 0$. A point $c \in A_1$ contributes if and only if
-$d(c, a_1) = k$ (at height $w_1$), whereas no interior point of $B$ (which would need
-$2j = D + w_1 - w_2 \le 0$) and no point of $A_2$ contributes. Hence $a_1$ (degree
+$d(c, u_1) = k$ (at height $w_1$), whereas no interior point of $B$ (which would need
+$2j = D + w_1 - w_2 \le 0$) and no point of $A_2$ contributes. Hence $u_1$ (degree
 $a_1 + 1$) contributes when $k = 0$, and $\pi_{t_1}(k)$ points of degree $a_1$ contribute
 when $k \ge 1$ by (L5). Exchanging indices handles $w_2 + D \le w_1$.
 
-When $|w_1 - w_2| < D$, neither $A_1$ nor $A_2$ has contributing points, and a point on
-$B$ at distance $j$ from $a_1$ contributes if and only if $j \le w_1$, $D - j \le w_2$, and
-$w_1 - j = w_2 - D + j$, meaning $2j = w_1 + D - w_2$ and $D \le w_1 + w_2$. Such an
-interior point exists if and only if $D \le w_1 + w_2$ and $w_1 + w_2 - D$ is even,
-giving degree $2$ and height $w_1 - j = \tfrac12(w_1 + w_2 - D)$. $\square$
+When $|w_1-w_2|<D$, the gate must lie inside $B$. Write $j$ for its distance from $u_1$ and $h$ for the height above it. Solving $w_1=h+j$ and $w_2=h+D-j$ gives
+$$j=\frac{w_1+D-w_2}{2},\qquad h=\frac{w_1+w_2-D}{2}.$$
+The strict inequality gives $0<j<D$. Both $j$ and $h$ are integers with $h\ge 0$ precisely when $w_1+w_2-D$ is even and nonnegative. The unique gate then has degree $2$ and contributes $\sigma_2(h)$. $\square$
 
 ### Part 3: proof of Theorem 2
 
@@ -197,7 +186,7 @@ $\deg_I = 1$ at the $2$ endpoints and $\deg_I = 2$ at the $m - 1$ interior verti
 
 For $n < 0$, write $\mu = 2\xi$; then $A_1, A_2$ are disjoint at minimal distance
 $D = w_1 + w_2 - \xi \ge 1$, and substituting into Theorem 1 reproduces case (I) of
-Theorem B in `proofs/q-3-0-1.md`: $w_2 = w_1 + D$ corresponds to $\xi = 2w_1$
+Theorem B in [Question 3.0.1](q-3-0-1.md): $w_2 = w_1 + D$ corresponds to $\xi = 2w_1$
 ($B = \sigma_{1 + a_1}(w_1)$, $S_1 = S_2 = 0$), $w_2 > w_1 + D$ corresponds to $\xi > 2w_1$
 ($B = 0$, $S_2 = 0$, $S_1 = \pi_{t_1}(\xi - 2w_1)\sigma_{a_1}(w_1)$ using
 $\sigma_1(w) = p^w$), and $|w_1 - w_2| < D$ corresponds to $\xi < 2\min(w_1, w_2)$
@@ -213,11 +202,11 @@ produces each row of table (III) in Theorem B. $\square$
 
 ## Remarks
 
-**Remark 1 (organization).** Unlike `proofs/q-3-0-1.md`, Part 2, which separates cases (II)
+**Remark 1 (organization).** Unlike [Question 3.0.1](q-3-0-1.md), Part 2, which separates cases (II)
 and (III), every position with $n \ge 0$ is unified here under Theorem 2, parametrized solely
 by the edge length $m$ of $A_1 \cap A_2$ ($m = 0, 1, 1, n$).
 
-**Remark 2 (arbitrary degree $p + 1$).** Theorems 1–3 hold for all integers $p \ge 0$.
+**Remark 2 (arbitrary degree $p + 1$).** Theorems 1-3 hold for all integers $p \ge 0$.
 In valid tree configurations, the truncated subtraction $p + 1 - k$ inside $\sigma_k$
 never sees $k > p + 1$, because $k$ counts neighbors of a vertex inside a subset; two
 crossing lines cannot occur unless $p \ge 3$.
@@ -262,5 +251,5 @@ is `QuadraticOrder.sphere p k h`, and $a(t)$ is `QuadraticOrder.LocusType.deg` i
 ## References
 
 - `proofs/q-3-0-1.md` (this repository): Definition 1, Theorem B, Part 2.
-- `proofs/infra-tree.md` (this repository): statements (1)–(9).
+- `proofs/infra-tree.md` (this repository): statements (1)-(9).
 - J.-P. Serre, *Trees*, Springer 1980, Chapter I, §2.
