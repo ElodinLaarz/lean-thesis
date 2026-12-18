@@ -33,7 +33,13 @@ Throughout, $d$ is an imaginary quadratic discriminant ($d < 0$ and $d \equiv 0$
 
 ## Role in the development
 
-Coordinates, conjugation, and the integral-domain property underpin every calculation in $\mathcal{O}_d$, supplying element cancellation in the invertibility criteria of [infra-invertibility.md](infra-invertibility.md) and norm-based denominator clearing in [lem-3-2-2.md](lem-3-2-2.md). The unit-count trichotomy $W(d) \in \{2, 4, 6\}$ enters the normalization factors $W(d_1)\,W(d_2)$ in factorization formulas for differences of singular moduli.
+Why do the discriminants $-3$ and $-4$ keep appearing as exceptions? A unit $x+y\tau$ has norm $1$. Completing the square will give
+$$
+  (2x+dy)^2+|d|y^2=4.
+$$
+As soon as $|d|>4$, the second term alone rules out every $y\ne 0$. We first justify the norm test and then solve this equation in the two exceptional orders.
+
+The unit counts give the factors $W(d_1)$ and $W(d_2)$ in the singular moduli formula. We also use conjugation to [clear local denominators](lem-3-2-2.md), and the domain property to [cancel nonzero elements](infra-invertibility.md).
 
 ## Proof
 
@@ -115,7 +121,7 @@ Implementation notes: In Lean, `QuadraticOrder d` is defined for every integer $
 
 ## References
 
-- B. Gross, D. Zagier, *On singular moduli*, J. reine angew. Math. 355 (1985), 191–220.
-- D. Dorman, *Special values of the elliptic modular function and factorization formulae*, J. reine angew. Math. 383 (1988), 207–220.
-- K. Lauter, B. Viray, *On singular moduli for arbitrary discriminants*, IMRN 2015, no. 19, 9206–9250.
+- B. Gross, D. Zagier, *On singular moduli*, J. reine angew. Math. 355 (1985), 191-220.
+- D. Dorman, *Special values of the elliptic modular function and factorization formulae*, J. reine angew. Math. 383 (1988), 207-220.
+- K. Lauter, B. Viray, *On singular moduli for arbitrary discriminants*, IMRN 2015, no. 19, 9206-9250.
 - D. A. Cox, *Primes of the Form* $x^2 + ny^2$, 2nd ed., Wiley, 2013, §7 (orders in imaginary quadratic fields and their unit groups).

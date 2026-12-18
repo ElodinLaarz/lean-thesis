@@ -1,6 +1,8 @@
 % infra-lattice-tree: the rooted tree of sublattices of Z_p^2 with cyclic quotient.
 
-We construct the standard $(p+1)$-regular tree realizing the Bruhat--Tits tree of $\mathrm{PGL}_2(\mathbb{Q}_p)$: the rooted tree of sublattices $L \subseteq \mathbb{Z}_p^2$ with cyclic quotient $\mathbb{Z}_p^2/L$, anchored at $\mathbb{Z}_p^2$.
+Multiplying a lattice $L\subset\mathbb Q_p^2$ by a nonzero scalar leaves $\operatorname{End}(L)$ unchanged. We therefore want one lattice from each homothety class. Scale $L$ until it lies in $\mathbb Z_p^2$ but no longer lies in $p\mathbb Z_p^2$. This determines the lattice uniquely, since scaling by a unit does nothing. In Smith normal form its elementary divisors are now $1$ and $p^n$ for some $n\ge 0$, so the quotient is cyclic of order $p^n$.
+
+This gives a natural level $n$. Level zero consists of $\mathbb Z_p^2$ alone. At each higher level we will specify the parent by reducing a congruence by one power of $p$. The resulting tree $T_p$ is the Bruhat--Tits tree of $\mathrm{PGL}_2(\mathbb Q_p)$.
 
 \begin{lemma}[A graph defined by a parent map is a tree]\label{infra-lattice-tree-rooted}
   \lean{SimpleGraph.ofParent, SimpleGraph.IsRooted, SimpleGraph.isRooted_ofParent,
@@ -24,7 +26,7 @@ We construct the standard $(p+1)$-regular tree realizing the Bruhat--Tits tree o
   Adjacent vertices differ in level by~$1$, and if $v \sim w$ with $\ell(w) \le \ell(v)$, then $\ell(v) \ge 1$ and $w = \pi(v)$ (since $\pi(w) = v$ forces $\ell(w) = \ell(v) + 1$). Inducting on $\ell(v)$, the path $v, \pi(v), \pi^2(v), \dots$ reaches $r$ in $\ell(v)$ steps, proving connectedness and $d(r, v) \le \ell(v)$; the reverse bound holds because each edge shifts $\ell$ by at most~$1$. Any cycle $x_0, \dots, x_k = x_0$ ($k \ge 3$) contains a vertex $x_i$ of maximal level whose two distinct neighbors $x_{i-1}, x_{i+1}$ on the cycle have level at most $\ell(x_i)$ and hence both equal $\pi(x_i)$, a contradiction. This proves~(a) and~(b). Part~(c) follows because every child of $v$ has level $\ell(v) + 1$ while $\pi(v)$ has level $\ell(v) - 1$.
 \end{proof}
 
-Sublattices $L \subseteq \mathbb{Z}_p^2$ with $\mathbb{Z}_p^2/L \cong \mathbb{Z}/p^n\mathbb{Z}$ are preimages of free rank-$1$ direct summands of $(\mathbb{Z}/p^n\mathbb{Z})^2$, parametrized by points $[a : 1]$ and $[1 : pb]$ of $\mathbb{P}^1(\mathbb{Z}/p^n\mathbb{Z})$.
+For $n\ge 1$, a lattice with cyclic quotient of order $p^n$ is the kernel of a surjection from $\mathbb Z_p^2$ onto $\mathbb Z/p^n\mathbb Z$. Modulo $p^n$ the kernel is a free rank-one summand. Choose a generator $(x,y)$ of this summand. At least one coordinate is a unit. If $y$ is a unit we can scale to $(a,1)$. Otherwise $x$ is a unit and we can scale to $(1,pb)$. This explains why $a$ is taken modulo $p^n$ and $b$ only modulo $p^{n-1}$.
 
 \begin{definition}[The lattice tree]\label{infra-lattice-tree-def}
   \lean{QuadraticOrder.LatticeVertex, QuadraticOrder.LatticeVertex.level,
@@ -74,7 +76,9 @@ Sublattices $L \subseteq \mathbb{Z}_p^2$ with $\mathbb{Z}_p^2/L \cong \mathbb{Z}
 \begin{proof}
   \leanok
   \uses{infra-lattice-tree-rooted}
-  By definition, $\ell(\pi(v)) = \ell(v) - 1$ for $\ell(v) \ge 1$ and $V_0 = \{r\}$ (since $\mathbb{Z}/p^0\mathbb{Z}$ has one element), so Lemma~\ref{infra-lattice-tree-rooted} makes $T_p$ a tree with $d(r, v) = \ell(v)$. Reduction $\mathbb{Z}/p^{n+1}\mathbb{Z} \to \mathbb{Z}/p^n\mathbb{Z}$ is a surjective homomorphism with fibers of size $p$, so every $\mathrm{fin}_n(a)$ and $\mathrm{inf}_n(b)$ ($n \ge 1$) has $p$ children, while $r$ has the $p + 1$ children $\mathrm{fin}_1(a)$ ($a \in \mathbb{Z}/p\mathbb{Z}$) and $\mathrm{inf}_1(0)$. Lemma~\ref{infra-lattice-tree-rooted}(c) gives degree $p + 1$ at every vertex, and $\#V_n = p^n + p^{n-1}$.
+  By definition, $\ell(\pi(v)) = \ell(v) - 1$ for $\ell(v) \ge 1$ and $V_0 = \{r\}$ (since $\mathbb{Z}/p^0\mathbb{Z}$ has one element), so Lemma~\ref{infra-lattice-tree-rooted} makes $T_p$ a tree with $d(r, v) = \ell(v)$.
+
+Reduction $\mathbb{Z}/p^{n+1}\mathbb{Z} \to \mathbb{Z}/p^n\mathbb{Z}$ is a surjective homomorphism with fibers of size $p$, so every $\mathrm{fin}_n(a)$ and $\mathrm{inf}_n(b)$ ($n \ge 1$) has $p$ children, whereas $r$ has the $p + 1$ children $\mathrm{fin}_1(a)$ ($a \in \mathbb{Z}/p\mathbb{Z}$) and $\mathrm{inf}_1(0)$. Lemma~\ref{infra-lattice-tree-rooted}(c) gives degree $p + 1$ at every vertex, and $\#V_n = p^n + p^{n-1}$.
 \end{proof}
 
 \begin{proposition}[Lattices along an edge]\label{infra-lattice-tree-lattice}

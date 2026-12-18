@@ -1,6 +1,8 @@
 % lem-3-2-6: counting square roots modulo a prime power p^s.
 
-Counting ideals of index $p^m$ reduces via Theorem~\ref{lem-3-2-4} to counting roots of $g(x) \equiv 0 \pmod{p^i}$, and completing the square turns those roots into square roots modulo $p^i$. When $c = p^{2r} u$ with $p \nmid u$ and $2r < s$, every solution to $x^2 \equiv c \pmod{p^s}$ is divisible by $p^r$, so the count scales down to counting square roots of the unit $u$ modulo the residual modulus $p^{s - 2r}$.
+Consider $x^2\equiv p^2u\pmod{p^5}$ with $p\nmid u$. We must have $x=py$. Cancelling $p^2$ leaves $y^2\equiv u\pmod{p^3}$, but to recover $x$ modulo $p^5$ we need $y$ modulo $p^4$. Each root modulo $p^3$ therefore gives $p$ choices for $x$. This extra factor becomes $p^r$ when we remove a square factor $p^{2r}$.
+
+We will use this count at conductor primes, where completing the square turns the polynomial congruences of Theorem~\ref{lem-3-2-4} into square-root problems.
 
 \begin{definition}[Square-root count modulo a prime power]\label{lem-3-2-6-cardSqrts}
   \lean{QuadraticOrder.cardSqrts}
@@ -48,11 +50,18 @@ Counting ideals of index $p^m$ reduces via Theorem~\ref{lem-3-2-4} to counting r
 
 \begin{proof}
   \uses{lem-3-2-6-cardSqrts}
-  We first prove~\eqref{eq:sqrt-reduction} for $2r < s$ and $\gcd(u, p) = 1$. Set $t := s - 2r \ge 1$, let $\rho \colon \mathbb{Z}/p^{s-r}\mathbb{Z} \twoheadrightarrow \mathbb{Z}/p^t\mathbb{Z}$ be reduction modulo $p^t$, and define $\mu \colon \mathbb{Z}/p^{s-r}\mathbb{Z} \to \mathbb{Z}/p^s\mathbb{Z}$ by $\mu(b) := p^r \tilde b \bmod p^s$ for any integer lift $\tilde b$ of $b$. Changing $\tilde b$ by a multiple of $p^{s-r}$ changes $p^r \tilde b$ by a multiple of $p^s$, and $p^s \mid p^r(\tilde b - \tilde b')$ implies $p^{s-r} \mid \tilde b - \tilde b'$, so $\mu$ is well defined and injective.
+Suppose $2r<s$ and $p\nmid u$. If $a^2\equiv p^{2r}u\pmod{p^s}$, then $a^2$ has valuation exactly $2r$, since $a^2=p^{2r}(u+p^{s-2r}z)$ for some integer $z$. Thus $a=p^r b$. Two such integers $p^r b$ and $p^r b'$ represent the same solution precisely when $b\equiv b'\pmod{p^{s-r}}$.
 
-  Every solution $x \in \mathbb{Z}/p^s\mathbb{Z}$ of $x^2 = p^{2r} u$ lies in the image of $\mu$: if an integer lift $a$ had $v_p(a) < r$, then $v_p(a^2) \le 2r - 2 < 2r = v_p(p^{2r} u)$, giving $v_p(a^2 - p^{2r} u) = 2v_p(a) < s$, which contradicts $p^s \mid a^2 - p^{2r} u$. Hence $a = p^r \tilde b$ for some $\tilde b \in \mathbb{Z}$, so $x = \mu(b)$. Moreover, $\mu(b)^2 \equiv p^{2r} u \pmod{p^s}$ holds if and only if $p^t \mid \tilde b^2 - u$, i.e., $\rho(b)^2 = u$ in $\mathbb{Z}/p^t\mathbb{Z}$. Thus $\mu$ bijects $\rho^{-1}\bigl(\{y \in \mathbb{Z}/p^t\mathbb{Z} : y^2 = u\}\bigr)$ onto $\{x \in \mathbb{Z}/p^s\mathbb{Z} : x^2 = p^{2r} u\}$. Because $\rho$ is a surjective homomorphism between cyclic groups of orders $p^{s-r}$ and $p^t$, every fiber has size $p^{(s-r)-t} = p^r$, establishing~\eqref{eq:sqrt-reduction}.
+Put $t=s-2r$. Substitution gives
+\[
+  (p^r b)^2\equiv p^{2r}u\pmod{p^s}
+  \quad\Longleftrightarrow\quad b^2\equiv u\pmod{p^t}.
+\]
+Each root on the right has exactly $p^{(s-r)-t}=p^r$ lifts modulo $p^{s-r}$. They give distinct solutions on the left, and the valuation argument shows that we have found them all. This proves~\eqref{eq:sqrt-reduction}.
 
-  Next we compute $\eta_{p^t}(u)$ for $t \ge 1$ and $\gcd(u, p) = 1$. Any root of $y^2 = u$ modulo $p^t$ is a unit, so solutions lie in $G := (\mathbb{Z}/p^t\mathbb{Z})^\times$, of order $\varphi(p^t) = p^{t-1}(p - 1)$. For the squaring homomorphism $\sigma(y) = y^2$ on $G$, every nonempty fiber is a coset of $\ker\sigma$, giving $\eta_{p^t}(u) = |\ker\sigma|$ when $u \in \sigma(G)$ and $0$ otherwise, with $|\sigma(G)| = |G|/|\ker\sigma|$.
+It remains to count square roots of a unit $u$ modulo $p^t$. If $y_0$ is one root, then $y$ is another precisely when $(y/y_0)^2=1$. Thus two questions suffice. Which units are squares, and how many square roots does $1$ have?
+
+Let $G=(\mathbb Z/p^t\mathbb Z)^\times$ and $\sigma(y)=y^2$. We have $|G|=p^{t-1}(p-1)$. Every nonempty fiber of $\sigma$ has size $|\ker\sigma|$, so the number of squares is $|G|/|\ker\sigma|$. This will let us prove sufficiency of the congruence tests by counting.
 
   When $p$ is odd, any integer lift $\tilde y$ of $y \in \ker\sigma$ satisfies $p^t \mid (\tilde y - 1)(\tilde y + 1)$. Since $\gcd(\tilde y - 1, \tilde y + 1) \mid 2$ and $p$ is odd, $p^t$ divides one factor, giving the two distinct solutions $y = \pm 1$ and $|\ker\sigma| = 2$. Consider the reduction homomorphism $\pi \colon (\mathbb{Z}/p^t\mathbb{Z})^\times \twoheadrightarrow (\mathbb{Z}/p\mathbb{Z})^\times$, whose kernel has odd order $q = p^{t-1}$. Every element $h \in \ker\pi$ is a square via $h = (h^{(q+1)/2})^2$, so $\ker\pi \subseteq \sigma(G)$. Since $\pi$ is a homomorphism, every square in $G$ reduces to a square modulo $p$; conversely, if $\pi(u) = \bar w^2$ for some $w \in G$, then $u w^{-2} \in \ker\pi \subseteq \sigma(G)$, placing $u \in \sigma(G)$. Thus $\eta_{p^t}(u) = 2$ if $\left(\frac{u}{p}\right) = 1$ and $0$ otherwise, completing the odd-$p$ case via~\eqref{eq:sqrt-reduction}.
 

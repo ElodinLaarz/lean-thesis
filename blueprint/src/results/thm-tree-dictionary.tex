@@ -1,13 +1,19 @@
 % thm-tree-dictionary: optimal embeddings of quadratic orders in the lattice tree T_p.
 
-Theorem~\ref{thm-tree-count} turns into a count of maximal orders once ``optimally embedded with conductor $p^w$'' becomes ``lying at distance $w$ from a locus.'' We establish that dictionary in the lattice tree $T_p$ of Definition~\ref{infra-lattice-tree-def} for pairs of matrices in $M_2(\mathbb{Z}_p)$.
+Fix a matrix $\tau\in M_2(\mathbb Z_p)$. At which vertices $v$ does $\mathbb Z_p[\tau]$ embed optimally in $\operatorname{End}(L(v))$? First $\tau$ must preserve the lattice. Even then the intersection with $\mathbb Q_p[\tau]$ may be too large. For instance, if $\tau$ is nonscalar and acts as a scalar $s$ modulo $p$ on $L(v)$, then $(\tau-s)/p$ also preserves $L(v)$ and lies outside $\mathbb Z_p[\tau]$.
+
+We will measure how close $\tau$ is to acting as a scalar. The resulting height is zero exactly at the optimal vertices. Its maximum is the conductor exponent $w$, and moving away from the set of maxima lowers the height by one per edge. Thus optimality becomes the distance condition $d(v,A)=w$. For two matrices this gives the counting problem of Theorem~\ref{thm-tree-count} on the lattice tree of Definition~\ref{infra-lattice-tree-def}.
 
 \begin{definition}[Optimal embedding, discriminant, and type]\label{thm-tree-dictionary-def}
   \lean{QuadraticOrder.IsOptimalAt, QuadraticOrder.matrixDisc,
     QuadraticOrder.IsFundamentalAt, QuadraticOrder.HasLocus}
   \leanok
   \uses{infra-lattice-tree-def}
-  A matrix $\tau \in M_2(\mathbb{Z}_p)$ is \emph{optimally embedded at} a vertex $v$ of $T_p$ if $\tau L(v) \subseteq L(v)$ and no $s \in \mathbb{Z}_p$ satisfies $(\tau - s)L(v) \subseteq p L(v)$. For non-scalar $\tau$, this condition means $\operatorname{End}(L(v)) \cap \mathbb{Q}_p[\tau] = \mathbb{Z}_p[\tau]$; a scalar matrix is optimal at no vertex. The \emph{discriminant} of $\tau$ is $\operatorname{disc}\tau := (\operatorname{tr}\tau)^2 - 4\det\tau$. An element $D \in \mathbb{Z}_p$ is \emph{fundamental at $p$ of type} $\mathsf{V}$, $\mathsf{L}$, or $\mathsf{E}$ if, for odd $p$, it is a non-square unit, a square unit, or has valuation~$1$; and for $p = 2$, if $D \equiv 5 \pmod 8$, $D \equiv 1 \pmod 8$, or $D \equiv 8, 12 \pmod{16}$. We say $\tau$ \emph{has locus $A$ of type $t$ at distance $w$} if $A$ is a locus of type $t$ in $T_p$ and $\tau$ is optimally embedded at $v$ if and only if $d(v, A) = w$.
+  A matrix $\tau \in M_2(\mathbb{Z}_p)$ is \emph{optimally embedded at} a vertex $v$ of $T_p$ if $\tau L(v) \subseteq L(v)$ and no $s \in \mathbb{Z}_p$ satisfies $(\tau - s)L(v) \subseteq p L(v)$. For non-scalar $\tau$, this condition means $\operatorname{End}(L(v)) \cap \mathbb{Q}_p[\tau] = \mathbb{Z}_p[\tau]$; a scalar matrix is optimal at no vertex.
+
+The \emph{discriminant} of $\tau$ is $\operatorname{disc}\tau := (\operatorname{tr}\tau)^2 - 4\det\tau$. An element $D \in \mathbb{Z}_p$ is \emph{fundamental at $p$ of type} $\mathsf{V}$, $\mathsf{L}$, or $\mathsf{E}$ if, for odd $p$, it is a non-square unit, a square unit, or has valuation~$1$; and for $p = 2$, if $D \equiv 5 \pmod 8$, $D \equiv 1 \pmod 8$, or $D \equiv 8, 12 \pmod{16}$.
+
+We say $\tau$ \emph{has locus $A$ of type $t$ at distance $w$} if $A$ is a locus of type $t$ in $T_p$ and $\tau$ is optimally embedded at $v$ if and only if $d(v, A) = w$.
 \end{definition}
 
 \begin{theorem}[The count given the loci]\label{thm-tree-dictionary-count}
@@ -22,7 +28,9 @@ Theorem~\ref{thm-tree-count} turns into a count of maximal orders once ``optimal
   The common optimal vertices form $\{v : d(v, A_1) = w_1,\ d(v, A_2) = w_2\}$. Since $T_p$ is $(p+1)$-regular (Proposition~\ref{infra-lattice-tree}), Theorem~\ref{thm-tree-count} applies.
 \end{proof}
 
-To prove that any pair of non-commuting matrices has loci in the position determined by $v_p(\det(\tau_1\tau_2 - \tau_2\tau_1))$ (Theorem~\ref{thm-tree-dictionary-final}), we attach to each $\tau$ an integer height function $h_\tau(v)$ measuring how close $\tau$ is to a scalar on a basis of $L(v)$, relate its change across an edge to roots of a binary quadratic form modulo $p$, and show that optimal embedding corresponds to $h_\tau(v) = 0$. Throughout, divisibility takes place in $\mathbb{Z}_p$, $\operatorname{adj}(g)$ denotes the adjugate matrix, a matrix over $\mathbb{Z}_p$ is \emph{unimodular} if its determinant is a unit, and $\tilde a \in \{0, \dots, p^n - 1\}$ denotes the canonical representative of $a \bmod p^n$.
+We have two tasks. For one matrix we need only compute what happens to the height at neighboring vertices. The potential lemma then gives the whole locus. For two matrices we must also place the loci relative to one another. We will do this by testing whether the two matrices have a common direction modulo $p$ after a suitable change of basis. The invariant that records the answer in Theorem~\ref{thm-tree-dictionary-final} is the valuation of the nonzero determinant $\det(\tau_1\tau_2-\tau_2\tau_1)$.
+
+Throughout, divisibility takes place in $\mathbb{Z}_p$, $\operatorname{adj}(g)$ denotes the adjugate matrix, a matrix over $\mathbb{Z}_p$ is \emph{unimodular} if its determinant is a unit, and $\tilde a \in \{0, \dots, p^n - 1\}$ denotes the canonical representative of $a \bmod p^n$.
 
 \begin{definition}[Bases, directions, and neighbors]\label{thm-tree-dictionary-basis-def}
   \lean{QuadraticOrder.LatticeVertex.basis, QuadraticOrder.dirMatrix,
@@ -62,13 +70,30 @@ To prove that any pair of non-commuting matrices has loci in the position determ
   For~(1), evaluating $g_v(u_0, u_1)$ produces $(\tilde a u_0 + p^n u_1, u_0)$ or $(u_0, p\tilde b u_0 + p^n u_1)$, matching the defining congruences of $L(v)$. For~(2), each $\nu_\xi(v)$ is a child of $v$ while $\nu_\infty(v)$ is $\pi(v)$ (or $\mathrm{inf}_1(0)$ at $r$); these $p + 1$ vertices are distinct and exhaust the neighbors of $v$ by Proposition~\ref{infra-lattice-tree}. For~(3), multiplication gives $g_v E_\xi = g_{\nu_\xi(v)}$ ($e = 0$, $U = I$). At $v = r$ and $P = \infty$, $g_r E_\infty = g_{\mathrm{inf}_1(0)} \bigl(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\bigr)$; for $v \neq r$, factoring $g_v = g_{\pi(v)} \bigl(\begin{smallmatrix} 1 & 0 \\ \xi & p \end{smallmatrix}\bigr)$ via the last base-$p$ digit $\xi$ of $v$'s label gives $g_v E_\infty = p\,g_{\pi(v)} \bigl(\begin{smallmatrix} 1 & 0 \\ \xi & 1 \end{smallmatrix}\bigr)$ ($e = 1$). For~(4), given $k = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr)$, take $P = \infty$ and $k' = \bigl(\begin{smallmatrix} a & b/p \\ pc & d \end{smallmatrix}\bigr)$ when $p \mid b$, or $\xi \equiv d/b \pmod p$ and $k' = \bigl(\begin{smallmatrix} pa & b \\[1pt] c - \tilde\xi a & (d - \tilde\xi b)/p \end{smallmatrix}\bigr)$ when $p \nmid b$, then apply~(3).
 \end{proof}
 
+In the basis $g_v$, the matrix of $\tau$ is $g_v^{-1}\tau g_v$. Its entries need not be integral. Multiplying by $\det g_v$ clears the denominators and gives $N_v=\operatorname{adj}(g_v)\tau g_v$. Since $v_p(\det g_v)=\ell(v)$, we must subtract $\ell(v)$ when we measure divisibility in $N_v$.
+
+Which entries should we measure? Adding a scalar matrix leaves both off-diagonal entries and the difference of the diagonal entries unchanged. These three quantities are precisely the coefficients of $\det(z\mid N_v z)$. This form also detects directions, since its vanishing modulo $p$ on a nonzero vector means that the line spanned by that vector is stable.
+
 \begin{definition}[Forms, content, and height]\label{thm-tree-dictionary-height-def}
   \lean{QuadraticOrder.IsScalarMod, QuadraticOrder.content, QuadraticOrder.localMatrix,
     QuadraticOrder.height, QuadraticOrder.HasForm, QuadraticOrder.dirVal,
     QuadraticOrder.dirDer, QuadraticOrder.dirThd}
   \leanok
   \uses{thm-tree-dictionary-basis-def}
-  The \emph{form} of $N \in M_2(\mathbb{Z}_p)$ is $q_N(x, y) := \det(z \mid Nz) = Ax^2 + Bxy + Cy^2$ ($z = (x, y)$), with coefficients $(A, B, C) = (N_{10},\, N_{11} - N_{00},\, -N_{01})$. A matrix $N$ is \emph{scalar modulo $p^k$} if $p^k$ divides $A, B, C$ (equivalently, $N \in \mathbb{Z}_p + p^k M_2(\mathbb{Z}_p)$); for non-scalar $N$, its \emph{content} $\operatorname{cont}(N)$ is the largest such $k$. For non-scalar $\tau$ and a vertex $v$, set $N_v := \operatorname{adj}(g_v)\,\tau\,g_v$; the \emph{height} of $\tau$ at $v$ is $h_\tau(v) := \operatorname{cont}(N_v) - \ell(v)$, and the \emph{primitive form of $\tau$ at $v$} is $(A, B, C)$ satisfying $q_{N_v} = p^{\operatorname{cont}(N_v)}(A, B, C)$. For a form $(A, B, C)$, put $f(x) := A + Bx + Cx^2$ and define $(\mathrm{val}_P, \mathrm{der}_P, \mathrm{thd}_P)$ to be $(f(\tilde\xi), f'(\tilde\xi), C)$ for $P = \xi$ and $(C, B, A)$ for $P = \infty$.
+  The \emph{form} of $N \in M_2(\mathbb{Z}_p)$ is $q_N(x, y) := \det(z \mid Nz) = Ax^2 + Bxy + Cy^2$ ($z = (x, y)$), with coefficients $(A, B, C) = (N_{10},\, N_{11} - N_{00},\, -N_{01})$.
+
+A matrix $N$ is \emph{scalar modulo $p^k$} if $p^k$ divides $A, B, C$ (equivalently, $N \in \mathbb{Z}_p + p^k M_2(\mathbb{Z}_p)$); for non-scalar $N$, its \emph{content} $\operatorname{cont}(N)$ is the largest such $k$.
+
+For non-scalar $\tau$ and a vertex $v$, set $N_v := \operatorname{adj}(g_v)\,\tau\,g_v$; the \emph{height} of $\tau$ at $v$ is $h_\tau(v) := \operatorname{cont}(N_v) - \ell(v)$, and the \emph{primitive form of $\tau$ at $v$} is $(A, B, C)$ satisfying $q_{N_v} = p^{\operatorname{cont}(N_v)}(A, B, C)$.
+
+For the form $(A,B,C)$ put $f(x)=A+Bx+Cx^2$. In a direction $P$, use the coefficients
+\[
+  (\mathrm{val}_P,\mathrm{der}_P,\mathrm{thd}_P)=
+  \begin{cases}
+    (f(\tilde\xi),f'(\tilde\xi),C) & P=\xi,\\
+    (C,B,A) & P=\infty.
+  \end{cases}
+\]
 \end{definition}
 
 \begin{lemma}[Change of basis]\label{thm-tree-dictionary-conj}
@@ -108,7 +133,16 @@ To prove that any pair of non-commuting matrices has loci in the position determ
 
 \begin{proof}
   \leanok
-  Set $k := \operatorname{cont}(N_v)$. By Lemma~\ref{thm-tree-dictionary-conj}(1), $\operatorname{adj}(E_P)N_v E_P$ has form $q_{N_v} \circ E_P$ with coefficients $p^k(\mathrm{val}_P,\, p\,\mathrm{der}_P,\, p^2\,\mathrm{thd}_P)$, whose largest common $p$-power factor beyond $p^k$ is $p^{e_P}$ (since $p$ cannot divide all three entries by Lemma~\ref{thm-tree-dictionary-conj}(4)). Thus $\operatorname{cont}(\operatorname{adj}(E_P)N_v E_P) = k + e_P$. Matching this with $\operatorname{adj}(E_P)N_v E_P = p^{2e}\operatorname{adj}(U)N_u U$ at $u = \nu_P(v)$ (Lemma~\ref{thm-tree-dictionary-basis}(3)) yields $h_\tau(u) = k + e_P - 2e - \ell(u) = h_\tau(v) + e_P - 1$.
+Set $k=\operatorname{cont}(N_v)$. In the direction $P$, the change of basis adds one to the valuation of the determinant. To see how much the content changes, remove the common factor $p^k$ from the transformed form. The three coefficients left are
+\[
+  \mathrm{val}_P,\qquad p\,\mathrm{der}_P,\qquad p^2\,\mathrm{thd}_P.
+\]
+If the first is a unit we gain nothing. We gain at least two powers of $p$ precisely when $p^2\mid\mathrm{val}_P$ and $p\mid\mathrm{der}_P$. In that case primitivity forces $\mathrm{thd}_P$ to be a unit, so we gain exactly two. Every other case gives one.
+
+Thus Lemma~\ref{thm-tree-dictionary-conj}(1),(4) gives content $k+e_P$ for $\operatorname{adj}(E_P)N_v E_P$. At $u=\nu_P(v)$ this matrix is $p^{2e}\operatorname{adj}(U)N_u U$ with $U$ unimodular and $2e+\ell(u)=\ell(v)+1$ by Lemma~\ref{thm-tree-dictionary-basis}(3). Subtracting gives
+\[
+  h_\tau(u)=k+e_P-2e-\ell(u)=h_\tau(v)+e_P-1.
+\]
 \end{proof}
 
 \begin{definition}[Roots and local discriminants]\label{thm-tree-dictionary-root-def}
@@ -189,7 +223,11 @@ Proposition~\ref{thm-tree-dictionary-step} and Lemma~\ref{thm-tree-dictionary-ro
   \leanok
   For~(1), multiplying $\sigma g = c g M$ on the left by $\operatorname{adj}(g)$ gives $\operatorname{adj}(g)\sigma g = cd M$, and multiplying back by $g$ cancels $d \neq 0$. For~(2), the first row of $\operatorname{adj}(g_v)$ is $(0, -p^{\ell(v)})$ or $(p^{\ell(v)}, 0)$.
 
-  For~(3), set $n := \ell(v)$, $N := N_v$, and $\det g_v = \lambda p^n$ with $\lambda = \pm 1$. By~(1), $\tau L(v) \subseteq L(v)$ holds if and only if $p^n \mid N$, and $(\tau - s)L(v) \subseteq p L(v)$ holds if and only if $p^{n+1} \mid (N - s\lambda p^n)$. Meanwhile $h_\tau(v) = 0$ states that $N$ is scalar modulo $p^n$ and not modulo $p^{n+1}$. If $\tau$ is optimal at $v$, then $p^n \mid N$, so $N$ is scalar modulo $p^n$; if $N$ were scalar modulo $p^{n+1}$, writing $N_{00} = p^n c_0$ and setting $s = \lambda c_0$ would give $p^{n+1} \mid (N - s\lambda p^n)$, contradicting optimality. Conversely, if $N$ is scalar modulo $p^n$ and not modulo $p^{n+1}$, then~(2) gives $p^n \mid N_{00}, N_{01}$ and hence $p^n \mid N$, while any $s$ with $p^{n+1} \mid (N - s\lambda p^n)$ would make $N$ scalar modulo $p^{n+1}$. For scalar $\tau = c$, taking $s = c$ rules out optimality.
+For (3), apply (1) and (2). Put $n=\ell(v)$, $N=N_v$ and $\det g_v=\lambda p^n$ with $\lambda=\pm1$. There are two divisibility tests. The lattice is stable precisely when $p^n\mid N$. A scalar $s$ acts like $\tau$ modulo $p$ on the lattice precisely when $p^{n+1}\mid N-s\lambda p^n I$.
+
+At first sight height zero gives too little for stability. It says that $N$ is scalar modulo $p^n$, which might allow a nonzero scalar. But the top row is divisible by $p^n$, so the scalar must be zero modulo $p^n$. This is where we use the special basis of $L(v)$.
+
+Once $p^n\mid N$, the second test succeeds for some $s$ exactly when $N$ is scalar modulo $p^{n+1}$. Indeed, if $N_{00}=p^n c_0$, take $s=\lambda c_0$ to match the top left entry. Thus optimality is equivalent to $\operatorname{cont}(N)=n$, or $h_\tau(v)=0$. A scalar matrix $\tau=cI$ always fails the optimality test, by taking $s=c$.
 \end{proof}
 
 \begin{theorem}[The locus of a matrix]\label{thm-tree-dictionary-locus}
@@ -211,7 +249,7 @@ Proposition~\ref{thm-tree-dictionary-step} and Lemma~\ref{thm-tree-dictionary-ro
   Apply Theorem~\ref{infra-tree-potential} to $h_\tau$ on $T_p$ using Theorem~\ref{thm-tree-dictionary-local} and Proposition~\ref{infra-lattice-tree}; Proposition~\ref{thm-tree-dictionary-optimal}(3) gives the final equivalence.
 \end{proof}
 
-To determine the relative position of the loci $A_1, A_2$ of two matrices $\tau_1, \tau_2$, we express $\det(\tau_1\tau_2 - \tau_2\tau_1)$ at any vertex $v$ through the resultant of their primitive forms $Q_1, Q_2$.
+The shape of each locus is now known. What tells us whether the two loci meet, or how far apart they lie? A direction common to both primitive forms is a common projective root modulo $p$. The resultant is useful because it records this shared root and, before reduction, can be computed from the commutator of the original matrices. We will evaluate it at a vertex chosen to make its valuation easy to read.
 
 \begin{definition}[Resultant of two forms]\label{thm-tree-dictionary-res-def}
   \lean{QuadraticOrder.formRes}
@@ -293,7 +331,7 @@ To determine the relative position of the loci $A_1, A_2$ of two matrices $\tau_
 
 \begin{proof}
   \leanok
-  Apply Lemma~\ref{thm-tree-dictionary-res}(1)--(2) with $g = g_v$ ($\det g_v = \pm p^{\ell(v)}$) and substitute $h_{\tau_i}(v) = k_i - \ell(v)$.
+Write $n=\ell(v)$. Passing from $\tau_i$ to $N_{i,v}$ multiplies the commutator determinant by $(\det g_v)^4=p^{4n}$. In the new basis this determinant is the negative of the resultant. Each form $q_{N_{i,v}}=p^{k_i}Q_i$ occurs with degree two in the resultant, so extracting the two factors gives $-p^{2k_1+2k_2}R(Q_1,Q_2)$. These are the two identities in Lemma~\ref{thm-tree-dictionary-res}(1)--(2). Taking valuations and subtracting $4n$ leaves $2(k_1-n)+2(k_2-n)$ alongside the resultant valuation, as claimed.
 \end{proof}
 
 \begin{lemma}[Neighbors of a vertex of the locus]\label{thm-tree-dictionary-top}
@@ -325,6 +363,8 @@ To determine the relative position of the loci $A_1, A_2$ of two matrices $\tau_
 
 \begin{proof}
   \leanok
+To make the resultant a unit, stand at the endpoint of the shortest path on $A_1$ and look toward $A_2$. This direction raises the second height but leaves the first locus. It will therefore be the only root of the second form and will fail to be a root of the first.
+
   Choose closest vertices $a_i \in A_i$ at distance $\beta = d(a_1, a_2) \ge 1$, let $u = \nu_P(a_1)$ be the neighbor of $a_1$ toward $a_2$, and let $Q_1, Q_2$ be the primitive forms at $a_1$. Since $d(a_1, A_2) = \beta$ and $d(u, A_2) = \beta - 1$, Theorem~\ref{thm-tree-dictionary-locus} gives $h_{\tau_2}(u) = h_{\tau_2}(a_1) + 1$, making $P$ a double root of $Q_2$ by Lemma~\ref{thm-tree-dictionary-top}(1). Since $d(u, a_2) < \beta$, we have $u \notin A_1$, so $P$ is not a root of $Q_1$ by Lemma~\ref{thm-tree-dictionary-top}(2). Lemma~\ref{thm-tree-dictionary-res-roots}(2) therefore gives $p \nmid R(Q_1, Q_2)$, and Proposition~\ref{thm-tree-dictionary-key} at $a_1$ yields $\mu = 2(w_1 + w_2 - \beta)$.
 \end{proof}
 
@@ -365,11 +405,27 @@ To determine the relative position of the loci $A_1, A_2$ of two matrices $\tau_
 
 \begin{proof}
   \leanok
-  Set $S := \bigl(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\bigr)$ and $\Delta_j := \bigl(\begin{smallmatrix} p^j & 0 \\ 0 & 1 \end{smallmatrix}\bigr)$ ($j \ge 0$), so $\Delta_{j+1} = \Delta_j E_\infty$. Call $G$ a \emph{basis at $u$ of exponent $n$} if $G = p^e g_u U$ with $U$ unimodular and $n = \ell(u) + 2e$. By Lemma~\ref{thm-tree-dictionary-basis}(4) and Lemma~\ref{thm-tree-dictionary-conj}(2), any such $G$ generates a ray $r_0 = u, r_1, r_2, \dots$ ($r_j \sim r_{j+1}$) with $G\Delta_j$ a basis at $r_j$ of exponent $n + j$; if $\operatorname{adj}(G)\tau G$ has form $p^c(A, B, C)$ with $(A, B, C)$ primitive, then $\operatorname{adj}(G\Delta_j)\tau G\Delta_j$ has form $p^c(p^{2j}A, p^j B, C)$ and $\operatorname{adj}(GS)\tau GS$ has form $p^c(C, B, A)$. It follows that: (1)~if $p \nmid B^2 - 4AC$ and $i = \min(j, v_p(C))$, then $h_\tau(r_j) = c - n - (j - i)$; (2)~if $A = B = 0$, $h_\tau(r_j) = c - n - j$; and (3)~if $B = C = 0$, $h_\tau(r_j) = c - n + j$.
+Start at a shared vertex. How far can we walk in each direction along $A_1$ before leaving $A_2$? Choose the two coordinate axes along the eigenlines of the first matrix. Changing the scale on one axis then moves us along $A_1$. The two outer coefficients of the second form will tell us how many steps we can take to either side.
 
-  At $v \in A_1 \cap A_2$ of level $n$, the matrix $N_1 = \operatorname{adj}(g_v)\tau_1 g_v$ has content $c_1 = n + w_1$ and discriminant $p^{2c_1} D_1$ of type $\mathsf{L}$. Its primitive form has two simple roots modulo $p$ (Lemma~\ref{thm-tree-dictionary-roots}(6)), which lift by Hensel's lemma to null vectors $z_1, z_2 \in \mathbb{Z}_p^2$ forming a unimodular matrix $\kappa$ such that $\operatorname{adj}(\kappa) N_1 \kappa$ has form $p^{c_1}(0, \beta, 0)$ with $\beta \in \mathbb{Z}_p^\times$. Put $G := g_v \kappa$, $M_i := \operatorname{adj}(G)\tau_i G$, and write $p^{c_2}(A, B, C)$ ($c_2 = n + w_2$) for the form of $M_2$. Expanding $\det(M_1 M_2 - M_2 M_1)$ gives $(\det\kappa)^4 m = -p^{2(w_1 + w_2)}\beta^2 A C$, so $A, C \neq 0$ and $v_p(m) = 2(w_1 + w_2) + v_p(A) + v_p(C)$.
+Set $S := \bigl(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\bigr)$ and $\Delta_j := \bigl(\begin{smallmatrix} p^j & 0 \\ 0 & 1 \end{smallmatrix}\bigr)$ ($j \ge 0$), so $\Delta_{j+1} = \Delta_j E_\infty$. Call $G$ a \emph{basis at $u$ of exponent $n$} if $G = p^e g_u U$ with $U$ unimodular and $n = \ell(u) + 2e$. By Lemma~\ref{thm-tree-dictionary-basis}(4) and Lemma~\ref{thm-tree-dictionary-conj}(2), any such $G$ generates a ray $r_0 = u, r_1, r_2, \dots$ ($r_j \sim r_{j+1}$) with $G\Delta_j$ a basis at $r_j$ of exponent $n + j$.
 
-  Join a ray $(r_j)$ for $G$ and a ray $(r'_j)$ for $GS$ as $z_j = r_j$ and $z_{-j} = r'_j$ ($j \ge 0$). By~(1), every $z_j$ lies in $A_1$, and the vertices $z_j$ are pairwise distinct because the test matrix $\sigma := G \bigl(\begin{smallmatrix} 0 & 1 \\ 0 & 0 \end{smallmatrix}\bigr) \operatorname{adj}(G)$ has $h_\sigma(z_j) = n - j$ by~(2) and~(3). Lemma~\ref{infra-tree-potential-fill} therefore yields $A_1 = \{z_j : j \in \mathbb{Z}\}$. Applying~(1) to $\tau_2$ in $G$ and $GS$ shows $z_j \in A_2 \iff -v_p(A) \le j \le v_p(C)$, giving $\#(A_1 \cap A_2) = v_p(A) + v_p(C) + 1 = v_p(m) - 2(w_1 + w_2) + 1$.
+Suppose $\operatorname{adj}(G)\tau G$ has form $p^c(A,B,C)$ with $(A,B,C)$ primitive. On replacing $G$ by $G\Delta_j$ the coefficients become $p^c(p^{2j}A,p^jB,C)$. Swapping the axes with $S$ interchanges $A$ and $C$.
+
+(1) If $p\nmid B^2-4AC$, the extra common power of $p$ has exponent $i=\min(j,v_p(C))$, with $v_p(0)=+\infty$. Indeed, if $C$ is a unit there is no gain, and otherwise $B$ must be a unit. Subtracting the new exponent $n+j$ gives $h_\tau(r_j)=c-n-(j-i)$.
+
+We will also need two forms with a single nonzero coefficient. (2) If $A=B=0$, the content stays at $c$, so $h_\tau(r_j)=c-n-j$. (3) If $B=C=0$, the content grows by $2j$, so $h_\tau(r_j)=c-n+j$.
+
+  At $v \in A_1 \cap A_2$ of level $n$, the matrix $N_1 = \operatorname{adj}(g_v)\tau_1 g_v$ has content $c_1 = n + w_1$ and discriminant $p^{2c_1} D_1$ of type $\mathsf{L}$. Its primitive form has two simple roots modulo $p$ (Lemma~\ref{thm-tree-dictionary-roots}(6)), which lift by Hensel's lemma to null vectors $z_1, z_2 \in \mathbb{Z}_p^2$ forming a unimodular matrix $\kappa$ such that $\operatorname{adj}(\kappa) N_1 \kappa$ has form $p^{c_1}(0, \beta, 0)$ with $\beta \in \mathbb{Z}_p^\times$.
+
+Put $G := g_v \kappa$, $M_i := \operatorname{adj}(G)\tau_i G$, and write $p^{c_2}(A, B, C)$ ($c_2 = n + w_2$) for the form of $M_2$. The advantage of this basis is that only the product $AC$ survives in the resultant. Expanding $\det(M_1 M_2 - M_2 M_1)$ gives $(\det\kappa)^4 m = -p^{2(w_1 + w_2)}\beta^2 A C$, so $A, C \neq 0$ and $v_p(m) = 2(w_1 + w_2) + v_p(A) + v_p(C)$.
+
+Join the rays for $G$ and $GS$ by setting $z_j=r_j$ and $z_{-j}=r'_j$ for $j\ge 0$. The two rays stay in $A_1$ by (1). We still have to check that they never revisit a vertex. The first height is constant on both rays and cannot tell their vertices apart. We use a second matrix whose height changes by one at every step along the joined path. Take
+\[
+  \sigma=G\begin{pmatrix}0&1\\0&0\end{pmatrix}\operatorname{adj}(G).
+\]
+In the $G$ coordinates its form has only the last coefficient nonzero, with valuation $2n$. The swap $S$ moves this coefficient to the first position. Thus (2) and (3) give $h_\sigma(z_j)=n-j$ for all $j\in\mathbb Z$, proving injectivity. Lemma~\ref{infra-tree-potential-fill} gives $A_1=\{z_j:j\in\mathbb Z\}$.
+
+On the positive ray, (1) keeps the second height at $w_2$ exactly through $j=v_p(C)$. On the other ray the same argument uses $A$ instead. The common segment is therefore $-v_p(A)\le j\le v_p(C)$, with $v_p(A)+v_p(C)+1=v_p(m)-2(w_1+w_2)+1$ vertices.
 \end{proof}
 
 \begin{theorem}[Relative position of the two loci]\label{thm-tree-dictionary-position}

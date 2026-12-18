@@ -2,15 +2,15 @@
 
 ## Statement
 
-When we represent a quadratic order on the lattice tree in `proofs/thm-tree-dictionary.md`,
-it determines an integer height function $h$ whose change across an edge can be computed
-locally. The potential lemma extracts the global locus from that local information:
-where $h$ attains its ceiling $w$, its top level is a vertex, edge, or line, and away from
-that locus $h$ drops by $1$ per unit of distance.
+A matrix gives us a [height function on the lattice tree](thm-tree-dictionary.md).
+We can compute how the height changes across each edge. Can we recover the whole
+function from these local changes? Under the hypotheses below, the vertices at the
+maximum height $w$ form a single vertex, an edge or a line. A vertex at distance
+$r$ from this set has height $w-r$.
 
-> **Setting.** Let $T$ be a tree on a vertex set $V$. Notation follows `proofs/infra-tree.md`
+> **Setting.** Let $T$ be a tree on a vertex set $V$. Notation follows the [lemmas on trees](infra-tree.md)
 > ($x \sim y$, $d(x, y)$, $d(v, A)$, the neighbor toward a vertex, and convex sets), and
-> loci follow `proofs/thm-tree-count.md` ($\mathsf{V}, \mathsf{E}, \mathsf{L}$, with
+> we use the notation for loci from the [count on a regular tree](thm-tree-count.md) ($\mathsf{V}, \mathsf{E}, \mathsf{L}$, with
 > $a(\mathsf{V}) = 0$, $a(\mathsf{E}) = 1$, $a(\mathsf{L}) = 2$).
 >
 > **(1) Walks without backtracking.** Let $(x_i)$ be a walk indexed by $\mathbb{N}$ or
@@ -40,16 +40,15 @@ that locus $h$ drops by $1$ per unit of distance.
 
 ## Role in the development
 
-In `proofs/thm-tree-dictionary.md`, each matrix $\tau$ induces a height $h_\tau$ on
-lattice classes whose behavior on neighbors of a single vertex gives hypotheses (a)–(c).
-Statement (4) promotes that local calculation into the global description required by
-`proofs/thm-tree-count.md`. Statement (3) supplies the converse to properties (L2)–(L3)
-of loci, and (2) is also used directly to match an explicitly constructed line of lattices
-with a locus known only abstractly.
+Suppose we know only how an integer-valued function $h$ changes from a vertex to its neighbors. How can we tell whether $w-h(v)$ measures the distance from $v$ to a fixed set? Let $A$ be the vertices of height $w$. Two facts would suffice. No step should raise the height by more than one, and from any vertex below $w$ there should be a step that raises it by exactly one.
+
+The first fact gives a lower bound for the length of a path to $A$. The second supplies a path of that length. To determine the shape of $A$ we need more. A unique upward step below $w$ will force convexity, and the number of neighbors that stay at height $w$ will distinguish a vertex, an edge and a line.
+
+We will verify the hypotheses for the [height of a matrix](thm-tree-dictionary.md). This produces the three kinds of loci used in the [vertex count](thm-tree-count.md). We also use (2) to check that a line constructed from explicit lattices exhausts its locus.
 
 ## Proof
 
-We use uniqueness of the neighbor toward a vertex ((1) of `proofs/infra-tree.md`) and
+We use uniqueness of the neighbor toward a vertex ((1) of the [lemmas on trees](infra-tree.md)) and
 the parity relation (M): along any edge $x \sim y$, $d(z, x)$ and $d(z, y)$ differ by $1$.
 
 **(1).** A walk that never backtracks is a geodesic. For an $\mathbb{N}$-indexed
@@ -65,7 +64,7 @@ $n = 0$, $c = z_i$. If $n \ge 1$, the neighbor $c'$ of $z_i$ toward $c$ lies in 
 convexity; since $z_{i-1}$ and $z_{i+1}$ are two distinct neighbors of $z_i$ in $A$ and
 $z_i$ has only two neighbors there, $c' \in \{z_{i-1}, z_{i+1}\}$, and induction applies
 to $c'$ at distance $n - 1$ from $c$. The second assertion holds because a line is convex
-with every vertex having degree $2$ inside it ((L2), (L3) of `proofs/thm-tree-count.md`),
+with every vertex having degree $2$ inside it ((L2), (L3) of the [count on a regular tree](thm-tree-count.md)),
 while injectivity rules out $z_{i+2} = z_i$.
 
 **(3).** Treat the three types in turn.
@@ -89,26 +88,11 @@ and by (2), its image is all of $A$.
 
 **(4).** Put $A = \{v : h(v) = w\}$. Hypothesis (c) enters only in Step 4.
 
-*Step 1: $h(u) \le h(v) + d(v, u)$.* If $u \sim v$, then $h(u) \le h(v) + 1$ holds by (b)
-when $h(v) < w$ and by (a) when $h(v) = w$. Inducting on $d(v, u)$ along the neighbor of
-$v$ toward $u$ gives the general bound.
+*Step 1. A lower bound for the distance.* By (a) and (b), each step raises the height by at most one. Summing along a shortest path from $v$ to $u$ gives $h(u)\le h(v)+d(v,u)$. Reaching $A$ must therefore take at least $w-h(v)$ steps.
 
-*Step 2: $h(v) = w - d(v, A)$.* Inducting on $w - h(v) \ge 0$, every vertex $v$ can climb
-to some $a \in A$ at distance at most $w - h(v)$ by stepping repeatedly to the higher
-neighbor supplied by (b). Thus $A$ is nonempty and $d(v, A) \le w - h(v)$, while taking a
-closest $a \in A$ in Step 1 gives $w = h(a) \le h(v) + d(v, A)$.
+*Step 2. Attaining the bound.* As long as the height is below $w$, (b) supplies an upward step. Starting at $v$ we reach height $w$ in exactly $w-h(v)$ steps. Thus $A$ is nonempty and $d(v,A)=w-h(v)$.
 
-*Step 3: $A$ is convex.* First check that once a geodesic takes a downward step, it keeps
-stepping down:
-$$(*) \quad \text{if } y \sim y^-,\ h(y^-) = h(y) + 1,\ \text{and } d(y^-, b) = d(y, b) + 1, \text{ then } h(b) \le h(y) - d(y, b).$$
-Induct on $d(y, b)$: if $y \neq b$, the neighbor $y'$ of $y$ toward $b$ cannot be $y^-$,
-and since $h(y) < h(y^-) \le w$, hypothesis (b) makes $y^-$ the unique higher neighbor of
-$y$, forcing $h(y') = h(y) - 1$; the induction hypothesis then applies to $y'$ and $y$.
-
-Now take $c \neq b$ in $A$ and let $c'$ be the neighbor of $c$ toward $b$. Were
-$h(c') < w$, then by (b) at $c'$ its neighbor $c$ must satisfy $h(c) = h(c') + 1$ (since
-$h(c) = w > h(c')$); applying $(*)$ to $y = c'$, $y^- = c$ gives
-$h(b) \le h(c') - d(c', b) < w$, contradicting $b \in A$. Hence $c' \in A$.
+*Step 3. Convexity.* Why is $A$ convex? Suppose a shortest path between two of its vertices leaves $A$. At the first vertex below $w$, the unique higher neighbor is the vertex we just left. A shortest path cannot retrace an edge, so (b) forces the next step down as well. Repeating this argument, every remaining step lowers the height by one. The path cannot end in $A$, a contradiction.
 
 *Step 4: $A$ is a locus of type $t$.* Steps 2 and 3 show $A$ is nonempty and convex, and
 hypothesis (c) gives every vertex of $A$ exactly $a(t)$ neighbors in $A$, so (3) applies.
@@ -118,10 +102,10 @@ $\square$
 
 **Remark 1 (what uses acyclicity).** Only (1) (and hence type $\mathsf{L}$ in (3) and (4))
 uses that $T$ has no cycles. Statement (2), types $\mathsf{V}$ and $\mathsf{E}$ of (3),
-and Steps 1–3 of (4) hold in any connected graph (reading convexity as "some neighbor of
+and Steps 1-3 of (4) hold in any connected graph (reading convexity as "some neighbor of
 $c$ one step nearer to $t$ lies in $S$").
 
-**Remark 2 (relation to (L1)).** Statement (1) specializes to (L1) of `proofs/thm-tree-count.md`
+**Remark 2 (relation to (L1)).** Statement (1) specializes to (L1) of the [count on a regular tree](thm-tree-count.md)
 ("a line is a geodesic") when indexed by $\mathbb{Z}$ and injective.
 
 **Remark 3 (asymmetry of (b)).** Step 1 only uses that no neighbor jumps by more than $1$,

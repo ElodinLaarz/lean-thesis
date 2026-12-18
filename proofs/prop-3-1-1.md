@@ -2,7 +2,9 @@
 
 ## Statement
 
-We settle the maximal order $\mathcal{O}_D = \mathbb{Z}[x]/(g_D)$, where $D \equiv 0$ or $1 \pmod 4$ is a fundamental discriminant and $g_D(x) = x^2 - Dx + \frac{D^2 - D}{4}$. Combining the counting formula of [lem-3-2-4.md](lem-3-2-4.md) with a direct root count for $g_D$ modulo $p^i$ handles every prime $p$ uniformly, and applies to fundamental discriminants of either sign, including $D = 1$ (where $\mathcal{O}_1 \cong \mathbb{Z} \times \mathbb{Z}$). Throughout this document, an integer $a$ is called a root of $g_D$ modulo $N$ when $N \mid g_D(a)$, and $\left(\frac{D}{p}\right) = \chi_p(D)$ is the Kronecker symbol of [notation.md](notation.md).
+Take $D$ fundamental of either sign and put $\mathcal O_D=\mathbb Z[x]/(g_D)$, where $g_D(x)=x^2-Dx+(D^2-D)/4$. We include $D=1$, for which $\mathcal O_1\cong\mathbb Z\times\mathbb Z$. Write $\chi_p(D)=\left(\frac Dp\right)$ for the Kronecker symbol of [notation.md](notation.md).
+
+At index $p$, we count roots of $g_D$ modulo $p$. To use the [normal form](lem-3-2-4.md) at every higher index, we need to know which of these roots lift. Each simple root lifts uniquely through all powers of $p$. A double root stops at the first power, and this is the step that uses the fundamentality of $D$. We call an integer $a$ a root modulo $N$ when $N\mid g_D(a)$.
 
 > **Lemma 1 (Counting roots through integer representatives).** Let $N \ge 1$. A residue class $x \in \mathbb{Z}/N\mathbb{Z}$ is a root of $g_D$ if and only if $N \mid g_D(\tilde x)$ for its integer representative $\tilde x$. In particular, $\rho_D(1) = 1$, and:
 > * **(R0)** $\rho_D(N) = 0$ if $g_D$ has no integer root modulo $N$;
@@ -41,7 +43,7 @@ We settle the maximal order $\mathcal{O}_D = \mathbb{Z}[x]/(g_D)$, where $D \equ
 
 ## Role in the development
 
-Proposition 7 evaluates the prime-power ideal counts in the maximal order $\mathcal{O}_D$, and via the coprime transfer of [infra-glue.md](infra-glue.md) supplies the local factors at primes $p \nmid f$ for arbitrary orders $\mathcal{O}_d$. Deriving these counts from the normal-form formula ([lem-3-2-4.md](lem-3-2-4.md)) and polynomial root counting puts the maximal-order count on the same footing as the conductor-prime count ([thm-3-1-2.md](thm-3-1-2.md)).
+For example, at an inert prime the polynomial has no root modulo $p$, so it has none modulo any higher power. The [normal form](lem-3-2-4.md) leaves only the term of modulus $1$, which occurs exactly when $m$ is even. The sole ideal in that case is $p^{m/2}\mathcal O_D$. We use the same count [away from the conductor](infra-glue.md) of a smaller order. At a [conductor prime](thm-3-1-2.md) the roots can persist for several levels before the splitting type becomes visible.
 
 ## Proof
 
@@ -61,7 +63,9 @@ Suppose $p = 2$. For (c), $D \equiv 0$ or $1 \pmod 4$ together with $D \not\equi
 
 ### Proof of Lemma 4
 
-If $p$ divided both $g_D(a)$ and $2a - D$, then (I1) would yield $p \mid D$, proving (a). For (b), since $p \nmid 2a - D$, choose integers $s, r$ with $sp + r(2a - D) = 1$, write $g_D(a) = p^i u$, and set $t := -ur$ and $b := a + t p^i$. Identity (I3) gives
+If $p$ divided both $g_D(a)$ and $2a-D$, then (I1) would give $p\mid D$, proving (a).
+
+For (b), write $g_D(a)=p^i u$. Every candidate for a lift is $b=a+t p^i$ with $t$ taken modulo $p$. By (I3), we need $u+t(2a-D)\equiv 0\pmod p$, since $2i\ge i+1$. Part (a) gives a unique choice of $t$ modulo $p$. Explicitly, choose $s,r\in\mathbb Z$ with $sp+r(2a-D)=1$ and take $t=-ur$. Then
 $$g_D(b) = p^i u\bigl(1 - r(2a - D)\bigr) + t^2 p^{2i} = p^{i+1} u s + t^2 p^{2i},$$
 which is divisible by $p^{i+1}$ since $2i \ge i + 1$. Induction on $i$ yields (c). For (d), identity (I2) gives $p^i \mid g_D(x) \iff p^i \mid (x - a)(x - (D - a))$. The two factors differ by $D - 2a$, which is coprime to $p$ by (a), so $p$ divides at most one of them; hence $p^i$ divides one factor and $a \not\equiv D - a \pmod{p^i}$. Combining (c), (d), and Lemma 1 proves (e), since any root modulo $p^i$ reduces to a root modulo $p$. $\blacksquare$
 
@@ -73,7 +77,7 @@ For (c), suppose $p^2 \mid g_D(a)$. When $p$ is odd, $p \mid 2a - D$ by (b), so 
 
 ### Proof of Proposition 6
 
-Translate $\left(\frac{D}{p}\right)$ via Lemma 3, then apply Lemma 4(e) when $p \nmid D$ and Lemma 5(b)–(c) when $p \mid D$. $\blacksquare$
+Translate $\left(\frac{D}{p}\right)$ via Lemma 3, then apply Lemma 4(e) when $p \nmid D$ and Lemma 5(b)-(c) when $p \mid D$. $\blacksquare$
 
 ### Proof of Proposition 7
 
@@ -83,7 +87,7 @@ Substitute Proposition 6 and $\rho_D(1) = 1$. If $p$ splits, every term with pos
 
 ## Remarks
 
-**The role of fundamentality.** Lemmas 1–4 require only $D \equiv 0$ or $1 \pmod 4$. Fundamentality enters only in Lemma 5(c) to exclude roots of $g_D$ modulo $p^2$ at ramified primes. For a non-maximal order $\mathcal{O}_d$ with $p \mid f$, $g_d$ acquires roots modulo higher powers of $p$, generating the extra ideals counted in [thm-3-1-2.md](thm-3-1-2.md).
+**The role of fundamentality.** Lemmas 1-4 require only $D \equiv 0$ or $1 \pmod 4$. Fundamentality enters only in Lemma 5(c) to exclude roots of $g_D$ modulo $p^2$ at ramified primes. For a non-maximal order $\mathcal{O}_d$ with $p \mid f$, $g_d$ acquires roots modulo higher powers of $p$, generating the extra ideals counted in [thm-3-1-2.md](thm-3-1-2.md).
 
 ## Appendix: Lean correspondence
 
@@ -92,7 +96,7 @@ Abbreviations under `singular_moduli/QuadraticOrder/`: `IR` = `RootCounting/Inte
 | Statement | Lean declaration | File | Status |
 |---|---|---|---|
 | Lemma 1 (counting roots via integer representatives) | `eval_map_poly_eq_zero_iff_dvd_normEval`, `rootCountMod_eq_zero`, `rootCountMod_eq_one`, `rootCountMod_eq_two`, `rootCountMod_pow_zero` | `IR` | **Proved** |
-| Lemma 2 (identities (I1)–(I3)) | `four_mul_normEval`, `normEval_eq_mul_add`, `normEval_add` | `IR` | **Proved** |
+| Lemma 2 (identities (I1)-(I3)) | `four_mul_normEval`, `normEval_eq_mul_add`, `normEval_add` | `IR` | **Proved** |
 | Kronecker symbol bridges | `IsFundamentalDiscriminant.emod_four`, `kroneckerAtPrime_two_eq_*`, `kroneckerAtPrime_eq_zero_iff_of_ne_two`, `IsFundamentalDiscriminant.not_sq_dvd_of_ne_two` | `Sym` | **Proved** |
 | Lemma 3 (roots mod $p$ from symbol) | `not_dvd_and_exists_dvd_normEval_of_kroneckerAtPrime_eq_one`, `not_dvd_normEval_of_kroneckerAtPrime_eq_neg_one`, `dvd_of_kroneckerAtPrime_eq_zero` | `RC` | **Proved** |
 | Lemma 4 (unramified Hensel step and two roots) | `not_dvd_two_mul_sub_of_dvd_normEval`, `exists_dvd_normEval_pow_succ`, `exists_dvd_normEval_pow`, `dvd_normEval_pow_iff`, `rootCountMod_prime_pow_eq_two`, `rootCountMod_prime_pow_eq_zero` | `RC` | **Proved** |
@@ -102,6 +106,6 @@ Abbreviations under `singular_moduli/QuadraticOrder/`: `IR` = `RootCounting/Inte
 
 ## References
 
-* C. Geiger, *Singular Moduli and the Ideal Class Group*, University of Washington, 2020: §3.1, Proposition 3.1.1 (pp. 11–12).
-* D. A. Cox, *Primes of the Form* $x^2 + ny^2$, 2nd ed., Wiley, 2013: §§5.2–5.3.
+* C. Geiger, *Singular Moduli and the Ideal Class Group*, University of Washington, 2020: §3.1, Proposition 3.1.1 (pp. 11-12).
+* D. A. Cox, *Primes of the Form* $x^2 + ny^2$, 2nd ed., Wiley, 2013: §§5.2-5.3.
 * J. Neukirch, *Algebraic Number Theory*, Springer, 1999: Ch. I §§3, 6, 8.

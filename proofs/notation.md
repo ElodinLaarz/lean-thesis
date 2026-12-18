@@ -2,6 +2,10 @@
 
 ## Statement
 
+How many ideals of a given index does an imaginary quadratic order have, and how many of them are invertible? Write $r_d(n)$ for the first count and $R_d(n)$ for the second. The distinction already matters at index $2$. In $\mathcal O_{-12}=\mathbb Z[\sqrt{-3}]$ the ideal $\mathfrak P=(2,1+\sqrt{-3})$ has index $2$ and satisfies $\mathfrak P^2=2\mathfrak P$. If we could cancel $\mathfrak P$, we would get $\mathfrak P=2\mathcal O_{-12}$, an ideal of index $4$.
+
+The integer that tells us where to expect this difficulty is the conductor $f$. It measures the index of our order in the full ring of integers. Only primes dividing $f$ can distinguish the two counts.
+
 > The following conventions remain in force throughout the algebraic preliminaries and ideal counting results.
 >
 > **(N1) Discriminants.** An integer $d$ is a *discriminant* if $d \equiv 0$ or $1 \pmod 4$, and an *imaginary quadratic discriminant* if in addition $d < 0$. Unless stated otherwise, $d$ denotes an imaginary quadratic discriminant.
@@ -31,7 +35,7 @@
 >
 > **(N8) Conductor-prime setup.** In the local counting results, we fix an imaginary quadratic discriminant $d = D f^2$ with $D$ fundamental, a rational prime $p \mid f$ with $w := v_p(f) \geq 1$ (where $v_p$ is the $p$-adic valuation), and a norm exponent $m \in \mathbb{Z}_{\geq 0}$.
 >
-> **(N9) The adjusted valuation $v$.** For a prime $p \mid f$, define
+> **(N9) The adjusted valuation $v$.** Completing the square gives $(x-d/2)^2=g(x)+d/4$. At a conductor prime $p$, the valuation that matters is
 > $$v := v_p(d/4) := \begin{cases} v_p(d), & p \text{ odd}, \\ v_2(d) - 2, & p = 2. \end{cases}$$
 > When $p = 2$ and $2 \mid f$, we have $v_2(d) = v_2(D) + 2w \geq 2$, so $v$ is a nonnegative integer in all cases: $v = v_p(D) + 2w$ for odd $p$ (with $v_p(D) \in \{0, 1\}$) and $v = v_2(D) + 2w - 2$ for $p = 2$ (with $v_2(D) \in \{0, 2, 3\}$).
 >
@@ -47,11 +51,11 @@
 
 ## Role in the development
 
-Conventions (N1)–(N12) establish the standing language for the algebraic preliminaries ([infra-index.md](infra-index.md), [infra-invertibility.md](infra-invertibility.md), [infra-units.md](infra-units.md)) and the ideal counting results. Defining the ideal norm via the additive index (N5) treats invertible and non-invertible ideals uniformly, while the adjusted valuation $v$, the parity indicator $\varepsilon$, and the Kronecker symbol $\chi_p(D)$ express the local counting formulas uniformly across all primes, including $p = 2$.
+A quotient of order $n$ makes sense for every ideal of index $n$, including the ideals we cannot cancel. This is why we use the additive index in (N5). The [index formula](infra-index.md) reduces both counts to prime powers once we know how [invertibility](infra-invertibility.md) behaves under products. At a prime dividing $f$, (N8)-(N12) give the data needed to turn those counts into congruences.
 
 ## Proof
 
-We verify the elementary well-definedness assertions implicit in (N1)–(N12).
+We check that the order, its conductor and the two counts are well defined.
 
 **Integrality of $g$ and basis of $\mathcal{O}_d$ ((N1), (N3)).** The quotient $\frac{d^2 - d}{4}$ is an integer if and only if $d^2 \equiv d \pmod 4$. Testing the four residue classes modulo $4$ shows this holds if and only if $d \equiv 0$ or $1 \pmod 4$. Because $g(x) = x^2 - dx + \frac{d^2 - d}{4} \in \mathbb{Z}[x]$ is monic of degree $2$, the quotient $\mathcal{O}_d = \mathbb{Z}[\tau] \cong \mathbb{Z}[x]/(g)$ is a free $\mathbb{Z}$-module with basis $(1, \tau)$. Its discriminant is $\operatorname{disc}(g) = d^2 - 4 \cdot \frac{d^2 - d}{4} = d$, and its two roots are $\tau = \frac{d + \sqrt{d}}{2}$ and $\bar\tau = \frac{d - \sqrt{d}}{2}$, which satisfy $(\tau - \bar\tau)^2 = d$.
 
@@ -101,4 +105,4 @@ Target files: `singular_moduli/QuadraticOrder/Defs/Setup.lean` and `singular_mod
 
 - D. A. Cox, *Primes of the Form* $x^2 + ny^2$, 2nd ed., Wiley, 2013, §§5, 7 (splitting, Legendre and Kronecker symbols, orders, conductor, $\mathcal{O} = \mathbb{Z} + f\mathcal{O}_K$, class groups).
 - W. Stein, *Algebraic Number Theory: A Computational Approach*, 2012, Proposition 6.2.6 (conductor of an order).
-- K. Lauter, B. Viray, *On singular moduli for arbitrary discriminants*, IMRN 2015, no. 19, 9206–9250.
+- K. Lauter, B. Viray, *On singular moduli for arbitrary discriminants*, IMRN 2015, no. 19, 9206-9250.

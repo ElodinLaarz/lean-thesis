@@ -2,12 +2,11 @@
 
 ## Statement
 
-This note gives a direct, order-free proof of Parts 0–1 of `proofs/q-3-0-1.md`
-((T1)–(T4), Lemma 1, and Corollary 2) inside the rooted lattice tree $T_p$ of
-`proofs/infra-lattice-tree.md`. Working directly with $2 \times 2$ matrices over
-$\mathbb{Z}_p$ acting on the cyclic-quotient sublattices $L(v) \subseteq \mathbb{Z}_p^2$,
-we establish the dictionary without appealing to general Bruhat–Tits theory for maximal
-orders and quaternion algebras.
+Fix a matrix $\tau\in M_2(\mathbb Z_p)$. At which vertices $v$ does $\mathbb Z_p[\tau]$ embed optimally in $\operatorname{End}(L(v))$? First $\tau$ must preserve the lattice. Even then the intersection with $\mathbb Q_p[\tau]$ may be too large. For instance, if $\tau$ is nonscalar and acts as a scalar $s$ modulo $p$ on $L(v)$, then $(\tau-s)/p$ also preserves $L(v)$ and lies outside $\mathbb Z_p[\tau]$.
+
+We will measure how close $\tau$ is to acting as a scalar. The resulting height is zero exactly at the optimal vertices. Its maximum is the conductor exponent $w$, and moving away from the set of maxima lowers the height by one per edge. Thus optimality becomes the distance condition $d(v,A)=w$.
+
+We prove this directly in the [lattice tree](infra-lattice-tree.md). Applying the construction to two matrices proves the assertions (T1)-(T4), Lemma 1 and Corollary 2 in [Parts 0 and 1](q-3-0-1.md).
 
 > **Definition (optimal embedding).** A matrix $\tau \in M_2(\mathbb{Z}_p)$ is *optimally
 > embedded at* a vertex $v$ of $T_p$ if $\tau L(v) \subseteq L(v)$ and no $s \in \mathbb{Z}_p$
@@ -24,7 +23,7 @@ orders and quaternion algebras.
 > **Theorem 1 (counting from loci).** Let $\tau_1, \tau_2 \in M_2(\mathbb{Z}_p)$ admit
 > loci $A_1, A_2$ of types $t_1, t_2$ in $T_p$ such that $\tau_i$ is optimally embedded at
 > $v$ if and only if $d(v, A_i) = w_i$, with $A_1, A_2$ in the position prescribed by $\mu$
-> (`proofs/q-3-0-1.md`, Definition 1). Then
+> ([Question 3.0.1](q-3-0-1.md), Definition 1). Then
 > $$\#\{v \in T_p : \tau_1 \text{ and } \tau_2 \text{ are optimally embedded at } v\}
 >   = N_p(t_1, w_1;\, t_2, w_2;\, \mu).$$
 >
@@ -41,33 +40,26 @@ orders and quaternion algebras.
 
 ## Role in the development
 
-Theorem 3 realizes Corollary 2 of `proofs/q-3-0-1.md` on the rooted model $T_p$. Writing
-$e_i = 2\tau_i - \operatorname{tr}\tau_i$, the trace invariant $x$ satisfies
-$e_1 e_2 + e_2 e_1 = 2x$, while $e_1 e_2 - e_2 e_1 = 4(\tau_1\tau_2 - \tau_2\tau_1)$ gives
-$$16\det(\tau_1\tau_2 - \tau_2\tau_1) = \det(e_1 e_2 - e_2 e_1) = 4(d_1 d_2 - x^2),$$
-identifying $m = (d_1 d_2 - x^2)/4$ with the commutator determinant. Working with matrices
-over $\mathbb{Z}_p$ is harmless whenever $\tau_1, \tau_2 \in M_2(\mathbb{Q}_p)$ are integral
-over $\mathbb{Z}_p$ and $m \in \mathbb{Z}_p \setminus \{0\}$: one checks directly that
-$x \in \mathbb{Z}_p$ (and $x \equiv \operatorname{tr}\tau_1\operatorname{tr}\tau_2 \pmod 2$
-at $p = 2$), so $\mathbb{Z}_p[\tau_1, \tau_2]$ is an order in $M_2(\mathbb{Q}_p)$, hence
-contained in some maximal order $\operatorname{End}(L)$, and conjugating into a basis of
-$L$ puts both matrices in $M_2(\mathbb{Z}_p)$.
+[Corollary 2](q-3-0-1.md) uses the integer $m=(d_1d_2-x^2)/4$. The matrix invariant in Theorem 3 is the same number. Indeed, for $e_i=2\tau_i-\operatorname{tr}(\tau_i)I$ we have $e_i^2=d_iI$ and $e_1e_2+e_2e_1=2xI$. Thus $e_1e_2-e_2e_1=2(e_1e_2-xI)$, and
+$$16\det(\tau_1\tau_2-\tau_2\tau_1)=\det(e_1e_2-e_2e_1)=4(d_1d_2-x^2).$$
+
+Why may we work over $\mathbb Z_p$? Suppose the matrices initially lie in $M_2(\mathbb Q_p)$, are integral over $\mathbb Z_p$, and have $m\in\mathbb Z_p\setminus\{0\}$. Write $t_i=\operatorname{tr}\tau_i$. The identity $x^2=d_1d_2-4m$ makes $x$ integral. At $p=2$ it also gives $x\equiv t_1t_2\pmod 2$, since $d_i\equiv t_i^2\pmod 4$. Hence $\operatorname{tr}(\tau_1\tau_2)=(x+t_1t_2)/2$ is integral in every case.
+
+Cayley-Hamilton reduces each square to a linear expression. Applying it also to $\tau_1+\tau_2$ gives
+$$\tau_2\tau_1=-\tau_1\tau_2+t_1\tau_2+t_2\tau_1+(\operatorname{tr}(\tau_1\tau_2)-t_1t_2)I.$$
+Thus $R=\mathbb Z_p[\tau_1,\tau_2]$ is spanned by $I,\tau_1,\tau_2,\tau_1\tau_2$. The lattice $R\mathbb Z_p^2$ contains $\mathbb Z_p^2$ and is stable under both matrices. Choosing a basis of this lattice puts both in $M_2(\mathbb Z_p)$.
 
 ## Proof
 
 ### Theorem 1
 
 By assumption the common optimal vertices form $\{v : d(v, A_1) = w_1,\ d(v, A_2) = w_2\}$,
-and $T_p$ is $(p+1)$-regular (`proofs/infra-lattice-tree.md`, (2)), so Theorem 3 of
-`proofs/thm-tree-count.md` applies directly. $\square$
+and $T_p$ is $(p+1)$-regular ([lattice tree](infra-lattice-tree.md), (2)), so Theorem 3 of
+the [count on a regular tree](thm-tree-count.md) applies directly. $\square$
 
 ### Theorems 2 and 3
 
-The central object is the *height* $h_\tau(v)$ introduced in Step 2, which measures the
-largest power of $p$ modulo which $\tau$ acts as a scalar on $L(v)$ after subtracting
-$\ell(v)$. Steps 1–4 compute how $h_\tau$ varies along edges and show that optimal
-embedding holds if and only if $h_\tau(v) = 0$; the potential lemma (`proofs/infra-tree-potential.md`)
-then yields Theorem 2. Theorem 3 is established in Steps 5–6 and the section *Two lines*.
+We have two tasks. For one matrix we need only compute what happens to the height at neighboring vertices. The potential lemma then gives the whole locus. For two matrices we must also place the loci relative to one another. We will do this by testing whether the two matrices have a common direction modulo $p$ after a suitable change of basis. Steps 1-4 treat the first question using the [potential lemma](infra-tree-potential.md). Steps 5-6 and the case of two lines treat the second.
 
 Throughout, divisibility is in $\mathbb{Z}_p$, $\operatorname{adj}(g)$ denotes the
 adjugate of $g$, a matrix over $\mathbb{Z}_p$ is *unimodular* when $\det g \in \mathbb{Z}_p^\times$,
@@ -97,7 +89,7 @@ $$\nu_\infty(v) = \pi(v) \ (v \neq r), \qquad \nu_\infty(r) = \mathrm{inf}_1(0).
 **(1.2)** *For every vertex $v$, $P \mapsto \nu_P(v)$ bijects the $p + 1$ directions onto
 the $p + 1$ neighbors of $v$.* Each $\nu_\xi(v)$ is a child of $v$ (distinct for
 distinct $\tilde\xi$), while $\nu_\infty(v)$ is $\pi(v)$ (or $\mathrm{inf}_1(0)$ at $r$);
-all $p + 1$ vertices are distinct and exhaust the neighbors (`proofs/infra-lattice-tree.md`, (2)).
+all $p + 1$ vertices are distinct and exhaust the neighbors ([lattice tree](infra-lattice-tree.md), (2)).
 
 **(1.3) Transition.** *For every $v$ and $P$, there exist $e \in \{0, 1\}$ and a unimodular
 $U$ such that $g_v E_P = p^e g_{\nu_P(v)} U$ and $\ell(\nu_P(v)) + 2e = \ell(v) + 1$.*
@@ -121,6 +113,10 @@ $k' = \begin{pmatrix} pa & b \\ c - \tilde\xi a & (d - \tilde\xi b)/p \end{pmatr
 otherwise, then apply (1.3). $\square$
 
 #### Step 2. The height and the step formula
+
+In the basis $g_v$, the matrix of $\tau$ is $g_v^{-1}\tau g_v$. Its entries need not be integral. Multiplying by $\det g_v$ clears the denominators and gives $N_v=\operatorname{adj}(g_v)\tau g_v$. Since $v_p(\det g_v)=\ell(v)$, we must subtract $\ell(v)$ when we measure divisibility in $N_v$.
+
+Which entries should we measure? Adding a scalar matrix leaves both off-diagonal entries and the difference of the diagonal entries unchanged. These three quantities are precisely the coefficients of $\det(z\mid N_v z)$. This form also detects directions, since its vanishing modulo $p$ on a nonzero vector means that the line spanned by that vector is stable.
 
 **Forms.** Associate to $N \in M_2(\mathbb{Z}_p)$ the binary quadratic form
 $$q_N(x, y) = \det(z \mid Nz) = Ax^2 + Bxy + Cy^2, \qquad z = (x, y), \qquad
@@ -166,14 +162,14 @@ $A = f(\tilde\xi) - B\tilde\xi - C\tilde\xi^2$).
 $p \nmid \mathrm{val}_P$; $e_P = 2$ if $p^2 \mid \mathrm{val}_P$ and $p \mid \mathrm{der}_P$;
 and $e_P = 1$ otherwise. Then $h_\tau(\nu_P(v)) = h_\tau(v) + e_P - 1$.*
 
-*Proof.* By (2.1), $\operatorname{adj}(E_P) N_v E_P$ has form
-$q_{N_v} \circ E_P = p^k(\mathrm{val}_P,\, p\,\mathrm{der}_P,\, p^2\,\mathrm{thd}_P)$.
-The largest $p$-power dividing $\mathrm{val}_P$, $p\,\mathrm{der}_P$, and $p^2\,\mathrm{thd}_P$
-is $p^{e_P}$ (using primitivity of $(\mathrm{val}_P, \mathrm{der}_P, \mathrm{thd}_P)$
-to rule out $p^3$). Thus $\operatorname{cont}(\operatorname{adj}(E_P) N_v E_P) = k + e_P$.
-Comparing with $\operatorname{adj}(E_P) N_v E_P = p^{2e}\operatorname{adj}(U) N_u U$
-from (1.3) ($u = \nu_P(v)$) yields
-$h_\tau(u) = k + e_P - 2e - \ell(u) = h_\tau(v) + e_P - 1$. $\square$
+*Proof.* Set $k=\operatorname{cont}(N_v)$. In the direction $P$, the change of basis adds one to the valuation of the determinant. To see how much the content changes, remove the common factor $p^k$ from the transformed form. The three coefficients left are
+$$
+  \mathrm{val}_P,\qquad p\,\mathrm{der}_P,\qquad p^2\,\mathrm{thd}_P.
+$$
+If the first is a unit we gain nothing. We gain at least two powers of $p$ precisely when $p^2\mid\mathrm{val}_P$ and $p\mid\mathrm{der}_P$. In that case primitivity forces $\mathrm{thd}_P$ to be a unit, so we gain exactly two. Every other case gives one.
+
+Thus (2.1) gives content $k+e_P$ for $\operatorname{adj}(E_P)N_v E_P$. At $u=\nu_P(v)$ this matrix is $p^{2e}\operatorname{adj}(U)N_u U$ with $U$ unimodular and $2e+\ell(u)=\ell(v)+1$ by (1.3). Subtracting gives
+$$h_\tau(u)=k+e_P-2e-\ell(u)=h_\tau(v)+e_P-1.\qquad\square$$
 
 #### Step 3. The three local properties
 
@@ -216,7 +212,7 @@ $x \equiv 0, 1 \pmod 4$. Five checks characterize the roots of $(A, B, C)$:
 
 With these in hand, let $h = h_\tau(v)$ so $p^{2h}\Delta = p^{2w} D$ by (2.3).
 
-*Proof of (a).* $h > w$ would yield $D = p^2 \cdot p^{2(h - w - 1)}\Delta$, against (3.1)–(3.2).
+*Proof of (a).* $h > w$ would yield $D = p^2 \cdot p^{2(h - w - 1)}\Delta$, against (3.1)-(3.2).
 
 *Proof of (b).* When $h < w$, $\Delta = p^2 x$ ($x = p^{2(w - h - 1)}D$), so (3.5), (3.3),
 (3.4), and (3.6) provide a unique root $P_0$, which is double and satisfies
@@ -244,24 +240,19 @@ $\operatorname{adj}(g_v)$ is $(0, -p^{\ell(v)})$ or $(p^{\ell(v)}, 0)$.
 
 **(4.3)** *A non-scalar $\tau$ is optimally embedded at $v$ if and only if $h_\tau(v) = 0$.*
 
-*Proof.* Set $n = \ell(v)$, $g = g_v$, $N = N_v$, and $\det g = \lambda p^n$
-($\lambda = \pm 1$). By (4.1), $\tau L(v) \subseteq L(v)$ iff $p^n \mid N$, and
-$(\tau - s)L(v) \subseteq pL(v)$ iff $p^{n+1} \mid (N - s\lambda p^n)$. Meanwhile
-$h_\tau(v) = 0$ means $N$ is scalar modulo $p^n$ and not modulo $p^{n+1}$. If $\tau$ is
-optimal at $v$, then $p^n \mid N$, making $N$ scalar modulo $p^n$; if it were scalar modulo
-$p^{n+1}$, setting $N_{00} = p^n c_0$ and $s = \lambda c_0$ would make
-$N - s\lambda p^n = N - N_{00}$ divisible by $p^{n+1}$, contradiction. Conversely, if
-$N$ is scalar modulo $p^n$ and not modulo $p^{n+1}$, (4.2) ensures $p^n \mid N_{00}, N_{01}$
-so $p^n \mid N$, while any $s$ with $p^{n+1} \mid (N - s\lambda p^n)$ would force $N$
-scalar modulo $p^{n+1}$. $\square$
+*Proof.* We use (4.1) and (4.2). Put $n=\ell(v)$, $N=N_v$ and $\det g_v=\lambda p^n$ with $\lambda=\pm1$. There are two divisibility tests. The lattice is stable precisely when $p^n\mid N$. A scalar $s$ acts like $\tau$ modulo $p$ on the lattice precisely when $p^{n+1}\mid N-s\lambda p^n I$.
+
+At first sight height zero gives too little for stability. It says that $N$ is scalar modulo $p^n$, which might allow a nonzero scalar. But the top row is divisible by $p^n$, so the scalar must be zero modulo $p^n$. This is where we use the special basis of $L(v)$.
+
+Once $p^n\mid N$, the second test succeeds for some $s$ exactly when $N$ is scalar modulo $p^{n+1}$. Indeed, if $N_{00}=p^n c_0$, take $s=\lambda c_0$ to match the top left entry. Thus optimality is equivalent to $\operatorname{cont}(N)=n$, or $h_\tau(v)=0$. $\square$
 
 ### Theorem 2, conclusion, and Theorem 3
 
-By the potential lemma (`proofs/infra-tree-potential.md`), Step 3 implies that
+By the [potential lemma](infra-tree-potential.md), Step 3 implies that
 $A_\tau = \{v : h_\tau(v) = w\}$ is a locus of type $t$ satisfying
 $h_\tau(v) = w - d(v, A_\tau)$, and (4.3) proves Theorem 2.
 
-For Theorem 3 (Steps 5–6 and *Two lines*), we express $\det(\tau_1\tau_2 - \tau_2\tau_1)$
+For Theorem 3 (Steps 5-6 and *Two lines*), we express $\det(\tau_1\tau_2 - \tau_2\tau_1)$
 at any vertex $v$ through the resultant of the two primitive forms $Q_1, Q_2$ at $v$:
 $$v_p(m) = 2\bigl(h_1(v) + h_2(v)\bigr) + v_p\bigl(R(Q_1, Q_2)\bigr), \qquad v_p\bigl(R(Q_1, Q_2)\bigr) \ge 0.$$
 Since $h_i(v) = w_i - d(v, A_i)$, the valuation $v_p(R(Q_1, Q_2))$ records both the
@@ -270,6 +261,8 @@ shared neighbors in $A_1 \cap A_2$. Comparing these at closest points or common 
 resolves every case.
 
 #### Step 5. The resultant of two forms
+
+The shape of each locus is now known. What tells us whether the two loci meet, or how far apart they lie? A direction common to both primitive forms is a common projective root modulo $p$. The resultant is useful because it records this shared root and, before reduction, can be computed from the commutator of the original matrices. We will evaluate it at a vertex chosen to make its valuation easy to read.
 
 For binary forms $q_1 = (A_1, B_1, C_1)$ and $q_2 = (A_2, B_2, C_2)$ over a commutative
 ring, set
@@ -307,8 +300,7 @@ and let $Q_i$ be the primitive form of $\tau_i$ at $v$. Then*
 $$m \cdot p^{4\ell(v)} = -\,p^{2(k_1 + k_2)}\,R(Q_1, Q_2).$$
 *When $m \neq 0$, $R(Q_1, Q_2) \neq 0$ and*
 $$v_p(m) = 2\bigl(h_{\tau_1}(v) + h_{\tau_2}(v)\bigr) + v_p\bigl(R(Q_1, Q_2)\bigr).$$
-Applying (5.1) with $g = g_v$ ($\det g_v = \pm p^{\ell(v)}$) and (5.2) proves the identity;
-taking valuations with $h_{\tau_i}(v) = k_i - \ell(v)$ finishes (5.6).
+Write $n=\ell(v)$. Passing from $\tau_i$ to $N_{i,v}$ multiplies the commutator determinant by $(\det g_v)^4=p^{4n}$. In the new basis this determinant is the negative of the resultant. Each form $q_{N_{i,v}}=p^{k_i}Q_i$ occurs with degree two in the resultant, so extracting the two factors gives $-p^{2k_1+2k_2}R(Q_1,Q_2)$. These are (5.1) and (5.2). Taking valuations and subtracting $4n$ gives (5.6), since $h_{\tau_i}(v)=k_i-n$.
 
 #### Step 6. The position of the two loci
 
@@ -320,6 +312,8 @@ and $\nu_P(v) \in A_i$ iff $P$ is a root of $Q_i$ (Step 3(c)).
 
 **(6.3) Disjoint loci.** *If $A_1 \cap A_2 = \emptyset$, then $\mu$ is even,
 $\mu < 2(w_1 + w_2)$, and $\min_{a_i \in A_i} d(a_1, a_2) = w_1 + w_2 - \mu/2$.*
+To make the resultant a unit, stand at the endpoint of the shortest path on $A_1$ and look toward $A_2$. This direction raises the second height but leaves the first locus. It will therefore be the only root of the second form and will fail to be a root of the first.
+
 Pick closest points $a_i \in A_i$ at distance $\beta = d(a_1, a_2) \ge 1$, and let
 $u = \nu_P(a_1)$ be the neighbor of $a_1$ toward $a_2$. Because $d(a_1, A_2) = \beta$
 and $d(u, A_2) = \beta - 1$, Theorem 2 gives $h_2(u) = h_2(a_1) + 1$, forcing $P$ to be a
@@ -350,16 +344,20 @@ cases of Theorem 3. $\square$
 > $A_1 \cap A_2 \neq \emptyset$ we have $v_p(m) \ge 2(w_1 + w_2)$ and
 > $$\#(A_1 \cap A_2) = v_p(m) - 2(w_1 + w_2) + 1.$$
 
-*Proof.* Put $S = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ and
+*Proof.* Start at a shared vertex. How far can we walk in each direction along $A_1$ before leaving $A_2$? Choose the two coordinate axes along the eigenlines of the first matrix. Changing the scale on one axis then moves us along $A_1$. The two outer coefficients of the second form will tell us how many steps we can take to either side.
+
+Put $S = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ and
 $\Delta_j = \begin{pmatrix} p^j & 0 \\ 0 & 1 \end{pmatrix}$ ($j \ge 0$,
 $\Delta_{j+1} = \Delta_j E_\infty$). Call $G = p^e g_u U$ ($U$ unimodular) a *basis at $u$
 of exponent $n = \ell(u) + 2e$*. Repeatedly applying (1.4) and (2.2) builds a ray
 $r_0 = u, r_1, r_2, \dots$ ($r_j \sim r_{j+1}$) with $G\Delta_j$ a basis at $r_j$ of
-exponent $n + j$. If $\operatorname{adj}(G)\tau G$ has form $p^c(A, B, C)$ ($(A, B, C)$
-primitive), then $\operatorname{adj}(G\Delta_j)\tau G\Delta_j$ has form $p^c(p^{2j}A, p^j B, C)$
-and $\operatorname{adj}(GS)\tau GS$ has form $p^c(C, B, A)$, giving: (1) if
-$p \nmid B^2 - 4AC$ and $i = \min(j, v_p(C))$, $h_\tau(r_j) = c - n - (j - i)$; (2) if
-$A = B = 0$, $h_\tau(r_j) = c - n - j$; and (3) if $B = C = 0$, $h_\tau(r_j) = c - n + j$.
+exponent $n + j$.
+
+Suppose $\operatorname{adj}(G)\tau G$ has form $p^c(A,B,C)$ with $(A,B,C)$ primitive. On replacing $G$ by $G\Delta_j$ the coefficients become $p^c(p^{2j}A,p^jB,C)$. Swapping the axes with $S$ interchanges $A$ and $C$.
+
+(1) If $p\nmid B^2-4AC$, the extra common power of $p$ has exponent $i=\min(j,v_p(C))$, with $v_p(0)=+\infty$. Indeed, if $C$ is a unit there is no gain, and otherwise $B$ must be a unit. Subtracting the new exponent $n+j$ gives $h_\tau(r_j)=c-n-(j-i)$.
+
+We will also need two forms with a single nonzero coefficient. (2) If $A=B=0$, the content stays at $c$, so $h_\tau(r_j)=c-n-j$. (3) If $B=C=0$, the content grows by $2j$, so $h_\tau(r_j)=c-n+j$.
 
 Fix $v \in A_1 \cap A_2$ of level $n$, put $N_i = \operatorname{adj}(g_v)\tau_i g_v$ of
 content $c_i = n + w_i$, and pick roots $P_1 \neq P_2$ of the primitive form of $N_1$
@@ -374,14 +372,11 @@ $(\det G)^4 m = -p^{2c_1 + 2c_2}\beta^2 A C$, so
 $(\det\kappa)^4 m = -p^{2(w_1 + w_2)}\beta^2 A C$ and therefore
 $$v_p(m) = 2(w_1 + w_2) + v_p(A) + v_p(C). \tag{7.9}$$
 
-Splicing rays $(r_j)$ for $G$ and $(r'_j)$ for $GS$ via $z_j = r_j$, $z_{-j} = r'_j$
-($j \ge 0$) produces an adjacent sequence $(z_j)_{j \in \mathbb{Z}}$ along which (1) gives
-$h_{\tau_1}(z_j) = c_1 - n = w_1$, so $z_j \in A_1$. Applying (2)–(3) to
-$\sigma = G \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \operatorname{adj}(G)$ gives
-$h_\sigma(z_j) = n - j$ for all $j \in \mathbb{Z}$, proving injectivity of $z$; hence
-$A_1 = \{z_j : j \in \mathbb{Z}\}$ by `proofs/infra-tree-potential.md`, (2). Finally, (1)
-for $\tau_2$ in $G$ and $GS$ shows $z_j \in A_2$ iff $-v_p(A) \le j \le v_p(C)$, giving
-$\#(A_1 \cap A_2) = v_p(A) + v_p(C) + 1 = v_p(m) - 2(w_1 + w_2) + 1$. $\square$
+Join the rays for $G$ and $GS$ by setting $z_j=r_j$ and $z_{-j}=r'_j$ for $j\ge 0$. The two rays stay in $A_1$ by (1). We still have to check that they never revisit a vertex. The first height is constant on both rays and cannot tell their vertices apart. We use a second matrix whose height changes by one at every step along the joined path. Take
+$$\sigma=G\begin{pmatrix}0&1\\0&0\end{pmatrix}\operatorname{adj}(G).$$
+In the $G$ coordinates its form has only the last coefficient nonzero, with valuation $2n$. The swap $S$ moves this coefficient to the first position. Thus (2) and (3) give $h_\sigma(z_j)=n-j$ for all $j\in\mathbb Z$, proving injectivity. By [the line criterion](infra-tree-potential.md), (2), we have $A_1=\{z_j:j\in\mathbb Z\}$.
+
+On the positive ray, (1) keeps the second height at $w_2$ exactly through $j=v_p(C)$. On the other ray the same argument uses $A$ instead. The common segment is therefore $-v_p(A)\le j\le v_p(C)$, with $v_p(A)+v_p(C)+1=v_p(m)-2(w_1+w_2)+1$ vertices by (7.9). $\square$
 
 ### In terms of $(d_1, d_2, x)$
 
@@ -397,14 +392,14 @@ $\#(A_1 \cap A_2) = v_p(A) + v_p(C) + 1 = v_p(m) - 2(w_1 + w_2) + 1$. $\square$
 >   = N_p(t_1, w_1;\, t_2, w_2;\, v_p(m)).$$
 
 *Proof.* Set $x(\tau_1, \tau_2) = 2\operatorname{tr}(\tau_1\tau_2) - \operatorname{tr}\tau_1\operatorname{tr}\tau_2$
-and $e_i = 2\tau_i - \operatorname{tr}\tau_i$. By Cayley–Hamilton,
+and $e_i = 2\tau_i - \operatorname{tr}\tau_i$. By Cayley-Hamilton,
 $e_i^2 = \operatorname{disc}\tau_i$; trace-zero matrices satisfy $ab + ba = \operatorname{tr}(ab)$,
 giving $e_1 e_2 + e_2 e_1 = 2 x(\tau_1, \tau_2)$; and expanding
 $-4 R(q_1, q_2) = \operatorname{disc}\tau_1\,\operatorname{disc}\tau_2 - x(\tau_1, \tau_2)^2$
 gives $4\det(\tau_1\tau_2 - \tau_2\tau_1) = d_1 d_2 - x^2 = 4m$ in $\mathbb{Z}_p$ (so $4$
 cancels even at $p = 2$). Divisibility of integers by $p^n$ coincides in $\mathbb{Z}$ and
 $\mathbb{Z}_p$, translating the type conditions directly into the Kronecker symbol
-$\chi_p(D_i)$ of `proofs/notation.md`, (N11) (every fundamental discriminant admits a
+$\chi_p(D_i)$ of [notation](notation.md), (N11) (every fundamental discriminant admits a
 valid type at every prime). Theorem 3 then concludes. $\square$
 
 ## Evidence
@@ -426,7 +421,7 @@ $\bigl(J_1, \begin{smallmatrix} 1 & -2 \\ 1 & 0 \end{smallmatrix}\bigr)$
 ## Appendix: Lean correspondence
 
 All declarations below are proved under `singular_moduli/QuadraticOrder/Extensions/LatticeTree/`:
-`Optimal.lean` (rows 1–6), `Basis.lean` (Step 1), `Height.lean` (Step 2), `LocalStep.lean`
+`Optimal.lean` (rows 1-6), `Basis.lean` (Step 1), `Height.lean` (Step 2), `LocalStep.lean`
 (Step 3), `OptimalHeight.lean` (Step 4), `HeightLocus.lean` (Theorem 2), `Resultant.lean`
 (Step 5), `Position.lean` (Step 6), `Diagonal.lean` and `LineLine.lean` (*Two lines*),
 `Dictionary.lean` (Theorem 3), and `Invariants.lean` (*In terms of $(d_1, d_2, x)$*).
@@ -447,13 +442,13 @@ statement to cite is `QuadraticOrder.ncard_setOf_isOptimalAt_eq_localFactor` (pl
 | Theorems 2 and 3 packaged / count | `QuadraticOrder.TreeDictionary`, `QuadraticOrder.treeDictionary`, `QuadraticOrder.ncard_setOf_isOptimalAt_eq_localFactor_of_treeDictionary` |
 | (1.1) basis, determinant | `LatticeVertex.basis`, `LatticeVertex.mem_lattice_iff`, `det_basis_fin`, `det_basis_inf`, `exists_det_basis`, `det_basis_sq` |
 | directions, $E_P$, $\nu_P(v)$ | `Option (ZMod p)`, `QuadraticOrder.dirMatrix`, `LatticeVertex.child`, `LatticeVertex.nbr` |
-| (1.2)–(1.4) | `LatticeVertex.adj_nbr`, `nbr_injective`, `range_nbr`, `adj_iff_exists_nbr`, `basis_child`, `basis_mul_dirMatrix`, `exists_dirMatrix_mul_eq`, `exists_nbr_basis_eq` |
+| (1.2)-(1.4) | `LatticeVertex.adj_nbr`, `nbr_injective`, `range_nbr`, `adj_iff_exists_nbr`, `basis_child`, `basis_mul_dirMatrix`, `exists_dirMatrix_mul_eq`, `exists_nbr_basis_eq` |
 | scalar modulo $p^k$, content, height | `QuadraticOrder.IsScalarMod`, `content`, `content_eq_of`, `isScalarMod_content`, `localMatrix`, `height` |
-| (2.1)–(2.2) change of basis and non-scalarity | `conj_apply_one_zero`, `conj_apply_diag`, `conj_apply_zero_one`, `IsScalarMod.conj`, `isScalarMod_conj_iff`, `isScalarMod_pow_smul`, `isScalarMod_smul_conj_iff`, `matrixDisc_conj`, `eq_zero_of_forall_pow_dvd`, `exists_not_isScalarMod_of_ne_smul_one`, `exists_not_isScalarMod_of_matrixDisc_ne_zero`, `exists_not_isScalarMod_localMatrix`, `height_eq_of_basis` |
-| primitive form, (2.3)–(2.5) | `HasForm`, `exists_hasForm`, `exists_hasForm_localMatrix`, `HasForm.content_eq`, `HasForm.height_eq`, `matrixDisc_localMatrix`, `HasForm.disc_localMatrix`, `dirVal`, `dirDer`, `dirThd`, `dirDer_sq_sub`, `dvd_of_dvd_dir`, `HasForm.isScalarMod_conj_dirMatrix`, `conj_dirMatrix_localMatrix`, `height_nbr_eq`, `height_nbr_of_not_dvd`, `height_nbr_of_dvd`, `height_nbr_of_sq_dvd` |
-| (3.1)–(3.6) roots and Step 3(a)–(c) | `resVal`, `resDer`, `toZMod_dirVal`, `toZMod_dirDer`, `dvd_dirVal_iff`, `dvd_dirDer_iff`, `IsDiscAt`, `isDiscAt_disc`, `IsDiscAt.pow_mul`, `IsFundamentalAt.isDiscAt`, `IsFundamentalAt.ne_sq_mul`, `IsFundamentalAt.ne_zero`, `dvd_dirDer_of_dvd_disc`, `not_dvd_dirDer_of_not_dvd_disc`, `resVal_unique`, `eq_of_dvd_dirVal`, `exists_resVal_eq_zero`, `exists_resVal_eq_zero_two`, `exists_dvd_dirVal`, `exists_disc_eq_of_sq_dvd`, `sq_dvd_dirVal`, `two_dvd_or_two_dvd_sub_one`, `four_dvd_sq_or`, `eight_dvd_sq_sub_one`, `not_dvd_dirVal_of_vertex`, `exists_pair_resVal_of_ne_two`, `exists_pair_resVal_two`, `ncard_setOf_dvd_dirVal`, `height_le`, `exists_adj_height_eq_add_one`, `exists_setOf_adj_height_eq` |
-| (4.1)–(4.3) and Theorem 2 | `forall_exists_mulVec_eq_iff`, `LatticeVertex.forall_mem_lattice_iff`, `pow_level_dvd_localMatrix_zero`, `isOptimalAt_iff_height_eq_zero`, `not_isOptimalAt_smul_one`, `heightLocus`, `isLocus_heightLocus`, `height_eq_sub_distTo`, `height_eq_zero_iff_distTo_eq`, `hasLocus_heightLocus` |
-| (5.1)–(5.6) resultant and key identity | `formRes`, `det_comm_eq_neg_formRes`, `det_comm_swap`, `conj_mul_conj`, `det_comm_conj`, `formRes_comm`, `formRes_mul`, `formRes_swap`, `formRes_translate`, `formRes_dir`, `formRes_eq_add`, `formRes_eq_sq_add`, `dvd_formRes`, `dvd_formRes_sub_mul`, `dvd_formRes_sub_sq`, `sq_dvd_formRes`, `formRes_zero_left`, `dvd_formRes_of_dvd_dirVal`, `dvd_dirVal_of_dvd_formRes`, `sq_dvd_formRes_of_dvd_dir`, `not_dvd_eval_of_vertex`, `not_dvd_formRes_of_vertex`, `det_comm_localMatrix`, `det_comm_mul_pow_level`, `formRes_ne_zero`, `valuation_det_comm_add`, `valuation_det_comm`, `pow_dvd_formRes_iff` |
-| (6.1)–(6.5) and position | `HasForm.disc_eq_of_mem_heightLocus`, `HasForm.nbr_mem_heightLocus_iff`, `exists_forms_of_mem_inter`, `HasForm.dvd_dir_of_height_nbr`, `position_of_disjoint`, `two_mul_le_valuation_of_mem_inter`, `inter_eq_singleton_of_valuation_eq`, `IsLocus.eq_singleton_of_mem`, `IsLocus.eq_pair_of_mem`, `IsFundamentalAt.dvd_of_edge`, `exists_dvd_dirVal_of_ne_vertex`, `exists_dvd_dir_of_edge`, `false_of_vertex_of_ne_vertex`, `heightLocus_subset_of_edge`, `add_two_le_valuation_of_edge_edge`, `inPosition_heightLocus` |
+| (2.1)-(2.2) change of basis and non-scalarity | `conj_apply_one_zero`, `conj_apply_diag`, `conj_apply_zero_one`, `IsScalarMod.conj`, `isScalarMod_conj_iff`, `isScalarMod_pow_smul`, `isScalarMod_smul_conj_iff`, `matrixDisc_conj`, `eq_zero_of_forall_pow_dvd`, `exists_not_isScalarMod_of_ne_smul_one`, `exists_not_isScalarMod_of_matrixDisc_ne_zero`, `exists_not_isScalarMod_localMatrix`, `height_eq_of_basis` |
+| primitive form, (2.3)-(2.5) | `HasForm`, `exists_hasForm`, `exists_hasForm_localMatrix`, `HasForm.content_eq`, `HasForm.height_eq`, `matrixDisc_localMatrix`, `HasForm.disc_localMatrix`, `dirVal`, `dirDer`, `dirThd`, `dirDer_sq_sub`, `dvd_of_dvd_dir`, `HasForm.isScalarMod_conj_dirMatrix`, `conj_dirMatrix_localMatrix`, `height_nbr_eq`, `height_nbr_of_not_dvd`, `height_nbr_of_dvd`, `height_nbr_of_sq_dvd` |
+| (3.1)-(3.6) roots and Step 3(a)-(c) | `resVal`, `resDer`, `toZMod_dirVal`, `toZMod_dirDer`, `dvd_dirVal_iff`, `dvd_dirDer_iff`, `IsDiscAt`, `isDiscAt_disc`, `IsDiscAt.pow_mul`, `IsFundamentalAt.isDiscAt`, `IsFundamentalAt.ne_sq_mul`, `IsFundamentalAt.ne_zero`, `dvd_dirDer_of_dvd_disc`, `not_dvd_dirDer_of_not_dvd_disc`, `resVal_unique`, `eq_of_dvd_dirVal`, `exists_resVal_eq_zero`, `exists_resVal_eq_zero_two`, `exists_dvd_dirVal`, `exists_disc_eq_of_sq_dvd`, `sq_dvd_dirVal`, `two_dvd_or_two_dvd_sub_one`, `four_dvd_sq_or`, `eight_dvd_sq_sub_one`, `not_dvd_dirVal_of_vertex`, `exists_pair_resVal_of_ne_two`, `exists_pair_resVal_two`, `ncard_setOf_dvd_dirVal`, `height_le`, `exists_adj_height_eq_add_one`, `exists_setOf_adj_height_eq` |
+| (4.1)-(4.3) and Theorem 2 | `forall_exists_mulVec_eq_iff`, `LatticeVertex.forall_mem_lattice_iff`, `pow_level_dvd_localMatrix_zero`, `isOptimalAt_iff_height_eq_zero`, `not_isOptimalAt_smul_one`, `heightLocus`, `isLocus_heightLocus`, `height_eq_sub_distTo`, `height_eq_zero_iff_distTo_eq`, `hasLocus_heightLocus` |
+| (5.1)-(5.6) resultant and key identity | `formRes`, `det_comm_eq_neg_formRes`, `det_comm_swap`, `conj_mul_conj`, `det_comm_conj`, `formRes_comm`, `formRes_mul`, `formRes_swap`, `formRes_translate`, `formRes_dir`, `formRes_eq_add`, `formRes_eq_sq_add`, `dvd_formRes`, `dvd_formRes_sub_mul`, `dvd_formRes_sub_sq`, `sq_dvd_formRes`, `formRes_zero_left`, `dvd_formRes_of_dvd_dirVal`, `dvd_dirVal_of_dvd_formRes`, `sq_dvd_formRes_of_dvd_dir`, `not_dvd_eval_of_vertex`, `not_dvd_formRes_of_vertex`, `det_comm_localMatrix`, `det_comm_mul_pow_level`, `formRes_ne_zero`, `valuation_det_comm_add`, `valuation_det_comm`, `pow_dvd_formRes_iff` |
+| (6.1)-(6.5) and position | `HasForm.disc_eq_of_mem_heightLocus`, `HasForm.nbr_mem_heightLocus_iff`, `exists_forms_of_mem_inter`, `HasForm.dvd_dir_of_height_nbr`, `position_of_disjoint`, `two_mul_le_valuation_of_mem_inter`, `inter_eq_singleton_of_valuation_eq`, `IsLocus.eq_singleton_of_mem`, `IsLocus.eq_pair_of_mem`, `IsFundamentalAt.dvd_of_edge`, `exists_dvd_dirVal_of_ne_vertex`, `exists_dvd_dir_of_edge`, `false_of_vertex_of_ne_vertex`, `heightLocus_subset_of_edge`, `add_two_le_valuation_of_edge_edge`, `inPosition_heightLocus` |
 | *Two lines* and Theorem 3 | `IsBasisAt`, `isBasisAt_basis_mul`, `IsBasisAt.mul_right`, `IsBasisAt.exists_nbr`, `IsBasisAt.height_eq`, `rayMatrix`, `swapMatrix`, `rayMatrix_zero`, `rayMatrix_succ`, `isUnit_det_swapMatrix`, `conj_mul_eq_conj_conj`, `IsBasisAt.exists_ray`, `HasForm.isScalarMod_conj_rayMatrix`, `HasForm.content_conj_rayMatrix`, `content_conj_rayMatrix_of_right`, `content_conj_rayMatrix_of_left`, `IsBasisAt.height_eq_of_ray`, `height_eq_of_ray_of_right`, `height_eq_of_ray_of_left`, `height_eq_iff_of_ray`, `HasForm.conj_swapMatrix`, `isUnit_iff_not_dvd`, `pow_dvd_iff_le_valuation`, `valuation_eq_zero_of_not_dvd`, `IsFundamentalAt.not_dvd_of_line`, `dirVecX`, `dirVecY`, `form_dirVec`, `exists_dirVal_add_eq_zero`, `isUnit_det_dirVec`, `HasForm.exists_conj_diagonal`, `det_conj_mul_conj_sub`, `det_mul_sub_mul_of_diagonal`, `exists_hasForm_localMatrix_of_height_eq`, `HasForm.exists_conj_of_isUnit_det`, `exists_int_seq_of_rays`, `ncard_heightLocus_inter_of_line_line`, `inPosition_heightLocus_valuation`, `ncard_setOf_isOptimalAt_eq_localFactor` |
 | integer invariants corollary | `pairInvariant`, `pairInvariant_comm`, `two_smul_sub_trace_sq`, `two_smul_sub_trace_mul_add`, `pairInvariant_eq`, `trace_sq_sub_four_mul_det`, `neg_four_mul_formRes`, `four_mul_det_comm`, `four_mul_det_comm_matrixDisc`, `natCast_dvd_intCast_iff`, `two_pow_dvd_intCast_sub_iff`, `valuation_intCast`, `IsFundamentalAtInt`, `isFundamentalAt_intCast_iff`, `isFundamentalAtInt_vertex_iff`, `isFundamentalAtInt_line_iff`, `IsFundamentalAtInt.kroneckerAtPrime_eq_zero`, `isFundamentalAtInt_edge_iff`, `IsFundamentalDiscriminant.exists_isFundamentalAtInt`, `det_comm_eq_intCast`, `ncard_setOf_isOptimalAt_eq_localFactor_of_pairInvariant` |

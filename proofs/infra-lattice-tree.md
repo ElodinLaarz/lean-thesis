@@ -2,11 +2,9 @@
 
 ## Statement
 
-Theorem 3 of `proofs/thm-tree-count.md` applies to every $(p+1)$-regular tree. This
-document constructs a concrete model, the lattice tree $T_p$ of sublattices
-$L \subseteq \mathbb{Z}_p^2$ with cyclic quotient $\mathbb{Z}_p^2/L$, realizing the
-Bruhat–Tits tree of $\mathrm{PGL}_2(\mathbb{Q}_p)$ rooted at $\mathbb{Z}_p^2$ as the
-setting for the matrix dictionary in `proofs/thm-tree-dictionary.md`.
+Multiplying a lattice $L\subset\mathbb Q_p^2$ by a nonzero scalar leaves $\operatorname{End}(L)$ unchanged. We therefore want one lattice from each homothety class. Scale $L$ until it lies in $\mathbb Z_p^2$ but no longer lies in $p\mathbb Z_p^2$. This determines the lattice uniquely, since scaling by a unit does nothing. In Smith normal form its elementary divisors are now $1$ and $p^n$ for some $n\ge 0$, so the quotient is cyclic of order $p^n$.
+
+This gives a natural level $n$. Level zero consists of $\mathbb Z_p^2$ alone. At each higher level we will specify the parent by reducing a congruence by one power of $p$. The resulting tree $T_p$ is the Bruhat-Tits tree of $\mathrm{PGL}_2(\mathbb Q_p)$.
 
 > **(1) A graph given by a parent map is a tree.** Let $V$ be a set carrying a *level*
 > $\ell : V \to \mathbb{Z}_{\ge 0}$ and a *parent map* $\pi : V \to V$ such that
@@ -47,19 +45,15 @@ setting for the matrix dictionary in `proofs/thm-tree-dictionary.md`.
 > **(4) Spheres around the root.** For every $w \ge 0$, the number of vertices of $T_p$ at
 > distance $w$ from $r$ is
 > $$N_p(\mathsf{V}, w;\ \mathsf{V}, w;\ 4w) = \sigma_0(w),$$
-> the closed form of `proofs/q-3-0-1.md`, Theorem B, for $A_1 = A_2 = \{r\}$, equal to
+> the closed form of [Question 3.0.1](q-3-0-1.md), Theorem B, for $A_1 = A_2 = \{r\}$, equal to
 > $(p + 1)\,p^{w-1} = p^w + p^{w-1}$ for $w \ge 1$. In addition, $\gamma(i) := \mathrm{fin}_i(0)$
 > ($i \ge 0$) and $\gamma(-i) := \mathrm{inf}_i(0)$ ($i \ge 1$) form a line in $T_p$.
 
 ## Role in the development
 
-Whereas `proofs/thm-tree-count.md` proves Theorem 3 for an abstract $(p+1)$-regular tree,
-statement (2) shows that $T_p$ realizes one, and (4) cross-checks the general sphere formula
-against $\# V_w$. Each vertex represents a sublattice $L \subseteq \mathbb{Z}_p^2$ with
-cyclic quotient (Remark 1), giving one canonical representative in every homothety class
-of lattices in $\mathbb{Q}_p^2$. Statement (3) links parent-child adjacency directly to
-the congruences defining $L(v)$, which is how `proofs/thm-tree-dictionary.md` studies
-matrix stability.
+For $n\ge 1$, a lattice with cyclic quotient of order $p^n$ is the kernel of a surjection from $\mathbb Z_p^2$ onto $\mathbb Z/p^n\mathbb Z$. Modulo $p^n$ the kernel is a free rank-one summand. Choose a generator $(x,y)$ of this summand. At least one coordinate is a unit. If $y$ is a unit we can scale to $(a,1)$. Otherwise $x$ is a unit and we can scale to $(1,pb)$. This explains why $a$ is taken modulo $p^n$ and $b$ only modulo $p^{n-1}$.
+
+At level one we get $p$ choices of $a$ and one extra direction $(1,0)$. Farther out each coordinate has $p$ lifts, and the edge to the parent accounts for the remaining neighbor. Thus we can use the [regular tree count](thm-tree-count.md). The congruences for adjacent lattices let us study [how matrices act on them](thm-tree-dictionary.md).
 
 ## Proof
 
@@ -99,7 +93,7 @@ $\mathrm{inf}_1(b)$ both sides of $y \equiv 0 \pmod p$ vanish on $p\mathbb{Z}_p^
 remaining three inclusions read directly off the congruences.
 
 **(4).** Taking $A_1 = A_2 = \{r\}$ puts the loci in the position prescribed by $\mu = 4w$
-for $w_1 = w_2 = w$. By (2), Theorem 3 of `proofs/thm-tree-count.md` applies to give
+for $w_1 = w_2 = w$. By (2), Theorem 3 of the [count on a regular tree](thm-tree-count.md) applies to give
 $\#\{v : d(v, r) = w\} = N_p(\mathsf{V}, w;\ \mathsf{V}, w;\ 4w) = \sigma_0(w)$, matching
 $\#V_w = p^w + p^{w-1}$ for $w \ge 1$. The map $\gamma$ is injective because $\ell(\gamma(i)) = |i|$
 and $\gamma(i), \gamma(-i)$ lie in distinct constructors for $i \ge 1$, and consecutive
@@ -107,7 +101,7 @@ vertices are adjacent by the definition of $\pi$. $\square$
 
 ## Remarks
 
-1. *Connection with the Bruhat–Tits tree.* The lattice $L(\mathrm{fin}_n(a))$ has basis
+1. *Connection with the Bruhat-Tits tree.* The lattice $L(\mathrm{fin}_n(a))$ has basis
    $(a, 1), (p^n, 0)$ and $L(\mathrm{inf}_n(b))$ has basis $(1, pb), (0, p^n)$, so
    $\mathbb{Z}_p^2/L(v) \cong \mathbb{Z}/p^n\mathbb{Z}$. Conversely, every sublattice with
    cyclic quotient of order $p^n$ corresponds to a free rank-$1$ direct summand of
@@ -120,7 +114,7 @@ vertices are adjacent by the definition of $\pi$. $\square$
    $L(\gamma(-i)) = \mathbb{Z}_p \oplus p^i\mathbb{Z}_p$ ($i \ge 0$).
 3. Primality of $p$ is used in (2) and (4) only through $p \neq 0$ (finiteness of
    $\mathbb{Z}/p^n\mathbb{Z}$), whereas (3) requires $\mathbb{Z}_p$ and thus primes $p$.
-4. Later steps (`proofs/thm-tree-dictionary.md`) show injectivity of $v \mapsto L(v)$
+4. The [lattice tree construction](thm-tree-dictionary.md) proves injectivity of $v \mapsto L(v)$
    and construct explicit bases of each $L(v)$.
 
 ## Appendix: Lean correspondence
@@ -160,6 +154,6 @@ rotation utilities (`SimpleGraph.Walk.IsCycle.rotate`, `SimpleGraph.Walk.IsCycle
 
 ## References
 
-- J.-P. Serre, *Trees*, Springer 1980, Chapter II, §1.1 (the Bruhat–Tits tree of lattice
+- J.-P. Serre, *Trees*, Springer 1980, Chapter II, §1.1 (the Bruhat-Tits tree of lattice
   classes over a local field, with spheres identified with projective lines over $\mathcal{O}/\pi^n$).
 - `proofs/thm-tree-count.md`, `proofs/infra-tree.md` (this repository).

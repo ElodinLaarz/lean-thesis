@@ -2,10 +2,13 @@
 
 ## Statement
 
-The local factor of Definition 1 and Theorem B in `proofs/q-3-0-1.md` reduces to counting
-vertices at fixed distances from two subtrees of a $(p+1)$-regular tree. Because that
-argument uses nothing about quaternion algebras or quadratic orders, we record the metric
-geometry of trees cleanly on its own.
+Start with two vertices $x$ and $y$ of a tree. Suppose we want to count the vertices $v$ at distances $w_1$ from $x$ and $w_2$ from $y$. The paths from $v$ to $x$ and $y$ follow one another until they reach the path $[x,y]$ at a vertex $c$. If their common part has length $h$, then
+$$
+  w_1=h+d(c,x),\qquad w_2=h+d(c,y).
+$$
+Subtracting determines where $c$ lies on the path. Adding gives $2h=w_1+w_2-d(x,y)$. This explains why a negative or odd value on the right rules out every vertex.
+
+[Theorem B](q-3-0-1.md) asks the same question for two sets of vertices. We will replace the path by a convex set containing both sets and call the first point of entry the gate.
 
 > **Setting.** Let $T$ be a tree (a connected acyclic graph on a possibly infinite vertex
 > set $V$). Write $x \sim y$ for adjacent vertices, $d(x, y)$ for the graph distance, and
@@ -58,13 +61,7 @@ geometry of trees cleanly on its own.
 
 ## Role in the development
 
-Theorem B of `proofs/q-3-0-1.md` counts vertices of the $(p+1)$-regular tree at given
-distances from two loci $A_1, A_2$. Formula (9) collapses that count to a finite sum over
-the convex hull $S$ of $A_1 \cup A_2$, so proving Theorem B (carried out in
-`proofs/thm-tree-count.md`) reduces to determining the points of $S$, their internal
-degrees $k(c)$, and their distances $a_i(c)$ in each relative position. Statements (1)–(6)
-supply the convexity and projection geometry, while (7) and (8) count the tree fibers
-above each point of $S$.
+Once the gate $c$ is known, both distance conditions must give the same height $h$ above it. For $h>0$ we can leave $c$ along any edge outside the convex set. Every subsequent step has $p$ choices, since just one edge goes back. This gives the factor $\sigma_{k(c)}(h)$ in (9). The [two-locus count](thm-tree-count.md) uses this formula by finding the possible gates and their degrees.
 
 ## Proof
 
@@ -73,8 +70,7 @@ Beyond the triangle inequality, all metric arguments rely on one parity observat
 **(M)** If $x \sim y$, then for every vertex $z$, either $d(z, x) = d(z, y) + 1$ or
 $d(z, y) = d(z, x) + 1$.
 
-Indeed, $|d(z, x) - d(z, y)| \le 1$ in any connected graph, and equality $d(z, x) = d(z, y)$
-would close an odd cycle from two shortest paths together with the edge $x \sim y$.
+The triangle inequality bounds the difference in distances by $1$ in absolute value. The distances cannot be equal. If they were, the paths from $z$ to $x$ and $y$ would separate at a last common vertex. The two remaining paths, together with the edge $x\sim y$, would form an odd cycle.
 
 **(1).** *Existence* holds in any connected graph: along a shortest walk
 $v = x_0, x_1, \dots, x_n = u$ ($n = d(v, u) \ge 1$), the vertex $w := x_1$ has
@@ -173,15 +169,13 @@ $s \in S$ lie on the $c$-side by the side lemma, so (2) gives $d(v, s) = h + d(c
 $v \in F_h$. Disjointness holds because $u$ is uniquely the neighbor of $c$ toward $v$,
 and (7) counts each $B^u_{h-1}$ as $p^{h-1}$.
 
-**(9).** By (3), every vertex $v$ has a unique gate $c \in S$, with
-$d(v, A_i) = d(v, c) + a_i(c)$. Thus $v$ satisfies $d(v, A_1) = w_1$ and $d(v, A_2) = w_2$
-if and only if $c$ is contributing and $d(v, c) = w_1 - a_1(c)$. Partitioning the set of
-such vertices by their gate expresses it as the finite disjoint union of the gate fibers
-of (8) over all contributing $c \in C$, whose sizes sum to the stated formula. $\square$
+**(9).** By (3), if $v$ has gate $c$ in $S$, then $d(v,A_i)=d(v,c)+a_i(c)$. Solving both equations for the same unknown $d(v,c)$ gives
+$$d(v,c)=w_1-a_1(c)=w_2-a_2(c)\ge 0.$$
+This is exactly the test for $c$ to contribute, and it fixes the height above $c$. Each vertex has a unique gate, so we can add the counts from (8) over the contributing vertices in $C$. $\square$
 
 ## Remarks
 
-**Remark 1 ($p = 0$).** Statements (7)–(9) hold for $p = 0$ as well (a single-edge tree),
+**Remark 1 ($p = 0$).** Statements (7)-(9) hold for $p = 0$ as well (a single-edge tree),
 with $0^0 = 1$.
 
 **Remark 2 (the finite superset $C$).** Any finite subset $C \subseteq S$ containing all
@@ -193,7 +187,7 @@ consequences of the gate equation in (3), and convexity of singletons and edges 
 hold in arbitrary connected graphs.
 
 **Remark 4 (paths in a segment).** Three further properties of $[a, b]$ are used in
-`proofs/thm-tree-count.md`: $[a, b]$ has $d(a, b) + 1$ points, contains a unique point at
+the [count on a regular tree](thm-tree-count.md): $[a, b]$ has $d(a, b) + 1$ points, contains a unique point at
 distance $k$ from $a$ for each $0 \le k \le d(a, b)$, and satisfies
 $d(a, x) + d(x, y) = d(a, y)$ whenever $x, y \in [a, b]$ have $d(a, x) \le d(a, y)$. All
 three follow by induction from $[a, b] = \{a\} \cup [a', b]$ in the proof of (6), since
@@ -208,7 +202,7 @@ via `G.Adj v w` and `G.dist w u + 1 = G.dist v u`, and (1) is split into existen
 uniqueness lemmas. Distance to a set $d(v, A)$ is `G.distTo A v` (an infimum in `ℕ`,
 returning `0` when $A$ is empty, so statements assume $A$ nonempty). Cardinalities use
 `Set.ncard`, which returns `0` on infinite sets, explaining the separate finiteness
-assertions in (7)–(9). The results listed in Remark 3 are formalized in the generality of
+assertions in (7)-(9). The results listed in Remark 3 are formalized in the generality of
 `SimpleGraph.Connected`.
 
 | Statement | Lean declaration | File | Status |

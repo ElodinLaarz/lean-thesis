@@ -66,13 +66,15 @@ We use Definition 1 verbatim for $\mathcal{O}_d$, noting where the integral-doma
 
 ## Role in the development
 
-Theorem 3 and Corollary 5 identify invertible ideals of $\mathcal{O}_d$ with locally principal ideals and isolate the invertibility of a $p$-power-index ideal to the primes lying over $p$. Theorem 9 translates invertibility of a normal-form ideal $(p^k, p^{m-k}(\tau - A))$ into the congruence condition $v_p(g_d(A)) = s$ at a conductor prime, which directly drives the invertible ideal counts in [cor-3-1-3.md](cor-3-1-3.md). Theorem 11 guarantees that all ideals of index coprime to the conductor are invertible, unifying the total and invertible ideal counts away from $f$ in [infra-glue.md](infra-glue.md).
+Suppose $I$ becomes principal at every maximal ideal. The generators may vary from one localization to the next. How can we find a single ideal $J$ such that $IJ$ is principal? Fix a nonzero $a\in I$ and ask for $IJ=aR$. The inclusion $IJ\subseteq aR$ already forces $J$ to lie in the colon ideal $(aR:I)$. We will show that this largest possible choice works.
+
+For an ideal of index $p^m$, only maximal ideals above $p$ need to be checked (Corollary 5). Away from the conductor every such ideal is invertible, so [the two counts agree](infra-glue.md). At a conductor prime, Theorem 9 gives the test used in the [invertible count](cor-3-1-3.md). The level $s=0$ gives a principal ideal. For $s>0$ we need $g_d(A)$ to be divisible by $p^s$ and no higher power.
 
 ## Proof
 
 ### Proof of Proposition 2
 
-Parts (a)–(d) follow from Definition 1: $0 \cdot J = 0 \neq xR$ for $x \neq 0$; $(aR)\cdot R = aR$; if $IJ_1 = xR$ and $JJ_2 = yR$, then $(IJ)(J_1J_2) = xyR$ with $xy \neq 0$ in the domain $R$; and if $(IJ)L = xR$, then $I(JL) = xR$ and $J(IL) = xR$. For (e), multiplying $IA = IB$ by $J$ (where $IJ = xR$, $x \neq 0$) yields $xA = xB$, and cancelling $x$ in the domain $R$ gives $A = B$.
+Parts (a)-(d) follow from Definition 1: $0 \cdot J = 0 \neq xR$ for $x \neq 0$; $(aR)\cdot R = aR$; if $IJ_1 = xR$ and $JJ_2 = yR$, then $(IJ)(J_1J_2) = xyR$ with $xy \neq 0$ in the domain $R$; and if $(IJ)L = xR$, then $I(JL) = xR$ and $J(IL) = xR$. For (e), multiplying $IA = IB$ by $J$ (where $IJ = xR$, $x \neq 0$) yields $xA = xB$, and cancelling $x$ in the domain $R$ gives $A = B$.
 
 For (f), write $x = \sum_{i=1}^n a_i c_i$ with $a_i \in I$ and $c_i \in J$, and set $b_i := c_i/x \in F$. Then
 $$\sum_{i=1}^n a_i b_i = 1 \qquad\text{and}\qquad b_i I = \frac{1}{x} c_i I \subseteq \frac{1}{x} JI = R \qquad (1 \le i \le n).$$
@@ -86,8 +88,12 @@ We use three standard localization properties for an ideal $N \subseteq R$ and p
 
 From $IJ = xR$ ($x \neq 0$), extension gives $(IR_{\mathfrak{p}})(JR_{\mathfrak{p}}) = xR_{\mathfrak{p}}$, proving (i) $\Rightarrow$ (v) and, via Proposition 2(g) in the local domain $R_{\mathfrak{p}}$, both (v) $\Rightarrow$ (iii) and (i) $\Rightarrow$ (ii). The implications (ii) $\Rightarrow$ (iii) $\Rightarrow$ (iv) are specializations because every maximal ideal is prime. For (iv) $\Rightarrow$ (iii), if $I \not\subseteq \mathfrak{m}$, any $s \in I \setminus \mathfrak{m}$ becomes a unit in $IR_{\mathfrak{m}}$, so $IR_{\mathfrak{m}} = R_{\mathfrak{m}}$ is principal.
 
-For (iii) $\Rightarrow$ (i), assume $I$ is finitely generated, fix $a \in I$, and set $J := (aR : I)$. We have $IJ \subseteq aR$ by definition; showing $a \in IJ$ proves both the colon identity and, for $a \neq 0$, invertibility. By the local-to-global property above, it suffices to produce for each maximal ideal $\mathfrak{m}$ an element $s \notin \mathfrak{m}$ with $sa \in IJ$. Fix $\mathfrak{m}$. Clearing the denominator of a generator of $IR_{\mathfrak{m}}$ gives $IR_{\mathfrak{m}} = i_0 R_{\mathfrak{m}}$ for some $i_0 \in I$. Since $I$ is finitely generated, there exists $t \notin \mathfrak{m}$ with $tI \subseteq i_0 R$. Write $ta = c\,i_0$ with $c \in R$. For every $y \in I$, writing $ty = e\,i_0$ gives
-$$(tc)\,y = c\,(ty) = ce\,i_0 = e\,(c\,i_0) = eta \in aR,$$
+For (iii) $\Rightarrow$ (i), fix any $a\in I$ and take $J=(aR:I)$. We have $IJ\subseteq aR$. To prove equality, it suffices to show that $a$ belongs to $IJ$ after localization at each maximal ideal $\mathfrak m$. Choosing $a\ne 0$ will then give invertibility.
+
+Fix $\mathfrak m$. Clearing the denominator of a local generator gives $IR_{\mathfrak m}=i_0R_{\mathfrak m}$ with $i_0\in I$. Each generator $y$ of $I$ has a multiplier $t_y\notin\mathfrak m$ such that $t_y y\in i_0R$. Here we use finite generation. Taking the product of these multipliers over a finite generating set gives one $t\notin\mathfrak m$ with $tI\subseteq i_0R$.
+
+Write $ta=c\,i_0$. We would like $c$ to belong to $J$. Multiplying once more by $t$ suffices, since for each $y\in I$ we can write $ty=e\,i_0$ and obtain
+$$(tc)y=c(ty)=ce\,i_0=e(c\,i_0)=e\,t\,a\in aR,$$
 so $tc \in J$. Hence $t^2 a = t(c\,i_0) = i_0(tc) \in IJ$ with $t^2 \notin \mathfrak{m}$, completing the implication. When (i) is assumed, $I$ is finitely generated by Proposition 2(f), so the colon identity holds unconditionally for invertible ideals. $\blacksquare$
 
 ### Proof of Lemma 4
@@ -116,19 +122,21 @@ For (4), $\mathcal{O}_K$ is a Dedekind domain and $\mathfrak{M} \neq 0$ is prime
 
 ### Proof of Proposition 8
 
-Parts (a) and (d) reuse the proofs of Proposition 2(a)–(d), which cancel elements only in (c). For (b), an integer $N \ge 1$ is nonzero in $\mathcal{O}$ because $(1, \tau)$ is a $\mathbb{Z}$-basis, so $IJ = N\mathcal{O}$ witnesses invertibility. For (c), $\mathcal{O} \cdot \mathcal{O} = 1 \cdot \mathcal{O}$, and multiplying $IJ = N\mathcal{O}$ with $I'J' = N'\mathcal{O}$ yields $(II')(JJ') = NN'\mathcal{O}$ with $NN' \ge 1$. Without the domain hypothesis, part (d) can fail: in $\mathcal{O}_1 \cong \mathbb{Z} \times \mathbb{Z}$, the ideals generated by $(1, 0)$ and $(0, 1)$ are principal and invertible while their product is $0$. $\blacksquare$
+Parts (a) and (d) reuse the proofs of Proposition 2(a)-(d), which cancel elements only in (c). For (b), an integer $N \ge 1$ is nonzero in $\mathcal{O}$ because $(1, \tau)$ is a $\mathbb{Z}$-basis, so $IJ = N\mathcal{O}$ witnesses invertibility. For (c), $\mathcal{O} \cdot \mathcal{O} = 1 \cdot \mathcal{O}$, and multiplying $IJ = N\mathcal{O}$ with $I'J' = N'\mathcal{O}$ yields $(II')(JJ') = NN'\mathcal{O}$ with $NN' \ge 1$. Without the domain hypothesis, part (d) can fail: in $\mathcal{O}_1 \cong \mathbb{Z} \times \mathbb{Z}$, the ideals generated by $(1, 0)$ and $(0, 1)$ are principal and invertible while their product is $0$. $\blacksquare$
 
 ### Proof of Theorem 9
 
 Write $g = g_d$, $\gamma_1 := p^k$, and $\gamma_2 := p^{m-k}(\tau - A)$, noting that $k = (m - k) + s$. If $s = 0$, then $\gamma_2 = \gamma_1(\tau - A)$, giving $\mathfrak{a} = \gamma_1\mathcal{O}$ and proving (a).
 
-For (b), write $g(A) = p^s c$ and $\mathfrak{b} := (p^s, \bar\tau - A)$. The product $\mathfrak{a}\mathfrak{b}$ is generated by
+For (b), factor out $p^{m-k}$ from $\mathfrak a$. The remaining ideal is $(p^s,\tau-A)$. Its conjugate $\mathfrak b=(p^s,\bar\tau-A)$ is a natural candidate for a partner, since $(\tau-A)(\bar\tau-A)=g(A)$ is divisible by $p^s$. Write $g(A)=p^s c$. The four generators of $\mathfrak a\mathfrak b$ are
 $$\pi_1 = p^k p^s, \qquad \pi_2 = p^k(\bar\tau - A), \qquad \pi_3 = p^{m-k}(\tau - A)p^s = p^k(\tau - A), \qquad \pi_4 = p^k c,$$
 using (N) for $\pi_4$. Every generator is a multiple of $p^k$, so $\mathfrak{a}\mathfrak{b} \subseteq p^k\mathcal{O}$. Moreover, $\mathfrak{a}\mathfrak{b}$ contains $\pi_1 = p^k p^s$, $\pi_2 + \pi_3 = p^k(d - 2A)$, and $\pi_4 = p^k c$. If $p \nmid 2A - d$, choosing $u, v \in \mathbb{Z}$ with $up^s + v(d - 2A) = 1$ gives $p^k = u\pi_1 + v(\pi_2 + \pi_3) \in \mathfrak{a}\mathfrak{b}$. Otherwise $p \nmid c$, and choosing $u, v \in \mathbb{Z}$ with $up^s + vc = 1$ gives $p^k = u\pi_1 + v\pi_4 \in \mathfrak{a}\mathfrak{b}$. Thus $\mathfrak{a}\mathfrak{b} = p^k\mathcal{O}$, and Proposition 8(b) gives invertibility.
 
-For (c), write $d - 2A = pe$ and $g(A) = p^{s+1}c'$. We first show that for every $\alpha \in \mathfrak{a}$, there exists $\alpha' \in \mathfrak{a}$ with $(\tau - A)\alpha = p\alpha'$. Since the set of elements with this property is an ideal, it suffices to check the generators:
+For (c), suppose $d-2A=pe$ and $g(A)=p^{s+1}c'$. The obstruction to invertibility is that multiplication by $\tau-A$ takes $\mathfrak a$ into $p\mathfrak a$, even though $\tau-A\notin p\mathcal O$. An invertible ideal would cancel from this inclusion. To verify the inclusion we compute on the two generators, obtaining
 $$(\tau - A)\gamma_1 = p \cdot (p^{s-1}\gamma_2), \qquad (\tau - A)\gamma_2 = (d - 2A)\gamma_2 - p^{m-k}g(A) = p\,(e\gamma_2 - c'\gamma_1),$$
-using $(\tau - A)^2 = (d - 2A)(\tau - A) - g(A)$ from (N). By linearity, the same property transfers to every element $\zeta = \sum_i \alpha_i \beta_i$ of any product $\mathfrak{a}\mathfrak{j}$: $(\tau - A)\zeta = p\zeta'$ with $\zeta' = \sum_i \alpha_i' \beta_i \in \mathfrak{a}\mathfrak{j}$. If $\mathfrak{a}\mathfrak{j} = x\mathcal{O}$ with $x \neq 0$, then $(\tau - A)x = p\,xy$ for some $y \in \mathcal{O}$; cancelling $x$ in the domain $\mathcal{O}_d$ gives $\tau - A = py$, whose $\tau$-coordinate yields $1 = pb$ for an integer $b$ (Lemma 2 of [infra-units.md](infra-units.md)), contradicting primality of $p$.
+using $(\tau-A)^2=(d-2A)(\tau-A)-g(A)$ from (N).
+
+Suppose $\mathfrak a\mathfrak j=x\mathcal O$ with $x\ne0$. Multiplying the inclusion $(\tau-A)\mathfrak a\subseteq p\mathfrak a$ by $\mathfrak j$ gives $(\tau-A)x\in px\mathcal O$. We can cancel $x$ because $\mathcal O_d$ is a domain. But $\tau-A\in p\mathcal O$ is impossible, since its $\tau$-coordinate is $1$ ([Lemma 2](infra-units.md)).
 
 When $d$ is an imaginary quadratic discriminant, $\mathcal{O}_d$ is an integral domain (Lemma 5 of [infra-units.md](infra-units.md)), combining (b) and (c) into the equivalence. If moreover $p \mid d$ and $s \ge 1$, then $p \mid g(A)$, and the identity $(2A - d)^2 = 4g(A) + d$ ([prop-3-1-1.md](prop-3-1-1.md)) forces $p \mid 2A - d$. $\blacksquare$
 
@@ -170,7 +178,7 @@ Declarations are in the namespace `QuadraticOrder` unless they carry the prefix 
 | Theorem 3, (iii) $\Rightarrow$ (i) with $I \cdot (aR : I) = aR$ | `Ideal.mul_colon_eq_span_singleton_of_isPrincipal_map` | `FM` | **Proved**, any commutative ring, $I$ finitely generated |
 | Theorem 3, (i) $\iff$ (ii) | `Ideal.exists_mul_eq_span_singleton_iff_isPrincipal_map` | `FM` | **Proved**, for a domain, $I \neq 0$ finitely generated |
 | Theorem 3 for $\mathcal{O}_d$ | `isInvertibleIdeal_iff_isLocallyPrincipal`, `IsLocallyPrincipal` | `II` | **Proved** (frozen statement) |
-| Theorem 3(iv)–(v); Lemma 4, Corollary 5 | (none) | (none) | not mechanized |
+| Theorem 3(iv)-(v); Lemma 4, Corollary 5 | (none) | (none) | not mechanized |
 | Lemma 6, Lemma 7, localization proof of Theorem 11 | (none) | (none) | not mechanized |
 | Identity (N) | `tau_sub_mul_tauConj_sub` | `CI` | **Proved**, every $d$ |
 | Theorem 9(a) | `canonicalIdeal_eq_span_pow_of_eq_two_mul`, `isInvertibleIdeal_canonicalIdeal_of_eq_two_mul` | `CI` | **Proved**, every $d$ |
@@ -198,6 +206,6 @@ Implementation notes: In Lean, the proof of Theorem 3 uses Mathlib's `IsLocaliza
 ## References
 
 - D. A. Cox, *Primes of the Form* $x^2 + ny^2$, 2nd ed., Wiley, 2013, §7.A (orders; Lemma 7.2: $\mathcal{O} = \mathbb{Z} + f\mathcal{O}_K$; Proposition 7.4: proper versus invertible ideals) and §7.C (Lemma 7.18: ideals prime to the conductor).
-- J. Neukirch, *Algebraic Number Theory*, Springer, Grundlehren der mathematischen Wissenschaften 322, 1999, Ch. I §§11–12.
+- J. Neukirch, *Algebraic Number Theory*, Springer, Grundlehren der mathematischen Wissenschaften 322, 1999, Ch. I §§11-12.
 - M. F. Atiyah, I. G. Macdonald, *Introduction to Commutative Algebra*, Addison-Wesley, 1969, Ch. 3 and Theorem 9.3.
 - N. Bourbaki, *Commutative Algebra*, Ch. II §5 (invertible modules and local principality).

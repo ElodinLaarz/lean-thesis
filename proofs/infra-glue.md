@@ -2,7 +2,9 @@
 
 ## Statement
 
-We assemble the prime-power counts of [prop-3-1-1.md](prop-3-1-1.md), [thm-3-1-2.md](thm-3-1-2.md), and [cor-3-1-3.md](cor-3-1-3.md) into multiplicative formulas for $r_d(n)$ and $R_d(n)$ at arbitrary positive integers $n$ (see [notation.md](notation.md) for standing notation). Although ideal index fails to be multiplicative on non-invertible ideals, the Chinese remainder theorem factors both counts across coprime norms, and away from the conductor an affine shift on polynomial roots identifies the counts in $\mathcal{O}_d$ with those in $\mathcal{O}_K$.
+Suppose $n=2^a3^b$ and only $2$ divides the conductor among these primes. An ideal of index $n$ determines two ideals, of indices $2^a$ and $3^b$. We can choose them independently, and the second is automatically invertible. Thus the entire difference between the two counting problems comes from the choice at $2$.
+
+For general $n$, we use the [maximal-order count](prop-3-1-1.md) away from the conductor. At primes dividing the conductor we use the formulas for [all ideals](thm-3-1-2.md) and [invertible ideals](cor-3-1-3.md), with the conventions of [notation.md](notation.md). We prove first that these local counts multiply and then explain why passing to the maximal order preserves the count away from the conductor.
 
 > **Lemma 1 (Prime-power factorization of $r_d(n)$).** For any integer $d$ and $\mathcal{O}_d = \mathbb{Z}[x]/(g_d)$ with $g_d(x) = x^2 - dx + \lfloor (d^2 - d)/4 \rfloor$, we have $r_d(1) = 1$, and for every integer $n \ge 1$,
 > $$r_d(n) = \prod_{p \mid n} r_d\bigl(p^{v_p(n)}\bigr).$$
@@ -44,7 +46,7 @@ Away from the conductor, a linear change of variables matches the roots of $g_d$
 
 ## Role in the development
 
-Theorem 8 combines the prime-power ideal counts at unramified and conductor primes ([prop-3-1-1.md](prop-3-1-1.md), [thm-3-1-2.md](thm-3-1-2.md), [cor-3-1-3.md](cor-3-1-3.md)) with Chinese remainder decomposition ([infra-index.md](infra-index.md)) and coprime transfer to the maximal order to give closed formulas for $r_d(n)$ and $R_d(n)$ at every positive integer $n$.
+The [Chinese remainder theorem](infra-index.md) recovers an ideal by multiplying its factors of coprime index. A product is invertible exactly when each factor is invertible. These two facts let us use the same decomposition for $r_d(n)$ and $R_d(n)$, even when some ideals of index $n$ are noninvertible.
 
 ## Proof
 
@@ -84,7 +86,7 @@ Set $m_p := v_p(n)$. Proposition 3 factors $r_d(n) = \prod_{p \mid n} r_d(p^{m_p
 
 ## Remarks
 
-1. **Extension and contraction away from the conductor.** When $\gcd(n, f) = 1$, choosing $1 = \alpha n + \beta f$ induces a ring isomorphism $\mathcal{O}_d/n\mathcal{O}_d \xrightarrow{\sim} \mathcal{O}_K/n\mathcal{O}_K$, so extension $\mathfrak{a} \mapsto \mathfrak{a}\mathcal{O}_K$ and contraction $\mathfrak{A} \mapsto \mathfrak{A} \cap \mathcal{O}_d$ are inverse, index-preserving bijections on ideals of index $n$. In the normal form of [lem-3-2-4.md](lem-3-2-4.md), extension sends $(k, [fy + c_0])$ to $(k, [y])$, inverting the root bijection of Lemma 5.
+1. **Extension and contraction away from the conductor.** For $\gcd(n,f)=1$, choose $\alpha n+\beta f=1$ in $\mathbb Z$. The inclusion of orders induces an isomorphism $\mathcal O_d/n\mathcal O_d\to\mathcal O_K/n\mathcal O_K$. Indeed, every $x\in\mathcal O_K$ is congruent to $\beta f x\in\mathcal O_d$ modulo $n\mathcal O_K$. If $nx\in\mathcal O_d$, then $x=\alpha(nx)+\beta f x\in\mathcal O_d$, proving injectivity. Every ideal of index $n$ contains the corresponding multiple of $n$, so extension $\mathfrak{a} \mapsto \mathfrak{a}\mathcal{O}_K$ and contraction $\mathfrak{A} \mapsto \mathfrak{A} \cap \mathcal{O}_d$ are inverse, index-preserving bijections on ideals of index $n$. In the normal form of [lem-3-2-4.md](lem-3-2-4.md), extension sends $(k, [fy + c_0])$ to $(k, [y])$, inverting the root bijection of Lemma 5.
 2. **Coprimality and the divisor-sum identity.** Because ideal index fails to be multiplicative on non-invertible ideals ([infra-index.md](infra-index.md)), Proposition 3 relies on the comaximal Chinese remainder decomposition. The coprimality hypothesis in Theorem 6 is sharp: $r_{-12}(2) = 1$ while $r_{-3}(2) = 0$, since $x \mapsto 2x + c_0$ collapses modulo $2$. When $\gcd(n, f) = 1$, Theorem 8 recovers the divisor-sum identity $r_d(n) = \sum_{c \mid n} \left(\frac{D}{c}\right)$.
 
 ## Appendix: Lean correspondence
