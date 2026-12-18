@@ -1,137 +1,79 @@
 % infra-units: coordinates, conjugation, positive definiteness, and unit groups of O_d.
 
-Why do the discriminants $-3$ and $-4$ keep appearing as exceptions? A unit $x+y\tau$ has norm $1$. Completing the square will give
-\[
-  (2x+dy)^2+|d|y^2=4.
-\]
-As soon as $|d|>4$, the second term alone rules out every $y\ne 0$. We first justify the norm test and then solve this equation in the two exceptional orders.
-
-\begin{definition}[Unit count]\label{infra-units-w}
-  \uses{notation}
-  For an imaginary quadratic discriminant $d$, the \emph{unit count} of $\mathcal{O}_d$ is
-  \[
-    W(d) := \#\mathcal{O}_d^\times.
-  \]
-\end{definition}
-
-\begin{lemma}[Coordinates in $\mathcal{O}_d$]\label{infra-units-coords}
+\begin{lemma}[Arithmetic of $\mathcal{O}_d$]\label{infra-units-coords}
   \lean{QuadraticOrder.exists_eq_add_smul_tau, QuadraticOrder.add_smul_tau_inj,
     QuadraticOrder.add_smul_tau_mul, QuadraticOrder.intCast_dvd_add_smul_tau_iff,
-    QuadraticOrder.coordEquiv}
+    QuadraticOrder.coordEquiv, QuadraticOrder.conj, QuadraticOrder.conj_tau,
+    QuadraticOrder.conj_conj, QuadraticOrder.conj_add_smul_tau,
+    QuadraticOrder.mul_conj_add_smul_tau, QuadraticOrder.four_mul_normForm,
+    QuadraticOrder.normForm_nonneg, QuadraticOrder.normForm_eq_zero_iff,
+    QuadraticOrder.isDomain_of_isDiscriminant}
   \leanok
   \uses{notation}
-  Set $q := \frac{d^2 - d}{4}$. Every element of $\mathcal{O}_d$ can be written uniquely as $x + y\tau$ with $x, y \in \mathbb{Z}$, and multiplication is given by
-  \[
-    (x + y\tau)(x' + y'\tau) = (xx' - q\,yy') + (xy' + yx' + d\,yy')\,\tau.
-  \]
-  An integer $n$ divides $x + y\tau$ in $\mathcal{O}_d$ if and only if $n \mid x$ and $n \mid y$. In particular, $\mathcal{O}_d$ has characteristic $0$.
-\end{lemma}
-
-\begin{proof}
-  \uses{notation}
-  Since $g(x) = x^2 - dx + q$ is monic of degree~$2$, $(1, \tau)$ is a $\mathbb{Z}$-basis of $\mathcal{O}_d \cong \mathbb{Z}[x]/(g)$, giving existence and uniqueness of coordinates. Expanding $(x + y\tau)(x' + y'\tau)$ with $\tau^2 = d\tau - q$ produces the multiplication formula. Comparing coordinates in $n(a + b\tau) = na + nb\,\tau$ yields the criterion.
-\end{proof}
-
-\begin{lemma}[Conjugation]\label{infra-units-conj}
-  \lean{QuadraticOrder.conj, QuadraticOrder.conj_tau, QuadraticOrder.conj_conj,
-    QuadraticOrder.conj_add_smul_tau, QuadraticOrder.mul_conj_add_smul_tau}
-  \leanok
-  \uses{notation, infra-units-coords}
-  There is an involutive ring automorphism $\sigma$ of $\mathcal{O}_d$ fixing $\mathbb{Z}$ with $\sigma(\tau) = \bar\tau := d - \tau$, given in coordinates by $\sigma(x + y\tau) = (x + dy) - y\tau$. For every $\alpha \in \mathcal{O}_d$, $\alpha\,\sigma(\alpha) = N(\alpha)$.
-\end{lemma}
-
-\begin{proof}
-  \uses{infra-units-coords}
-  Direct expansion gives $g(\bar\tau) = (d - \tau)^2 - d(d - \tau) + q = \tau^2 - d\tau + q = 0$, so the universal property of $\mathbb{Z}[x]/(g)$ yields a ring endomorphism $\sigma$ with $\sigma(\tau) = \bar\tau$. Since $\sigma(\bar\tau) = d - \bar\tau = \tau$, we have $\sigma^2 = \mathrm{id}$, so $\sigma$ is an involutive automorphism. Vieta's relations $\tau + \bar\tau = d$ and $\tau\bar\tau = q$ give $(x + y\tau)(x + y\bar\tau) = x^2 + d\,xy + q\,y^2 = N(x + y\tau)$.
-\end{proof}
-
-\begin{lemma}[Positive definiteness of the norm]\label{infra-units-norm-pos}
-  \lean{QuadraticOrder.four_mul_normForm, QuadraticOrder.normForm_nonneg,
-    QuadraticOrder.normForm_eq_zero_iff}
-  \leanok
-  \uses{notation}
-  For every imaginary quadratic discriminant $d$ and all $x, y \in \mathbb{Z}$,
-  \[
-    4\,N(x + y\tau) = (2x + dy)^2 - d\,y^2 = (2x + dy)^2 + |d|\,y^2.
-  \]
-  Consequently, $N(\alpha) \ge 0$ for every $\alpha \in \mathcal{O}_d$, with $N(\alpha) = 0$ if and only if $\alpha = 0$; in particular, $N(\alpha) \ge 1$ for every nonzero $\alpha$.
-\end{lemma}
-
-\begin{proof}
-  \uses{notation}
-  Since $d \equiv 0$ or $1 \pmod 4$, the constant $q = \frac{d^2 - d}{4}$ satisfies $4q = d^2 - d$, so
-  \begin{align*}
-    4N(x + y\tau) &= 4x^2 + 4d\,xy + (d^2 - d)\,y^2 \\
-                  &= (2x + dy)^2 - d\,y^2 = (2x + dy)^2 + |d|\,y^2.
-  \end{align*}
-  Both summands are nonnegative, so $N(\alpha) \ge 0$. If $N(x + y\tau) = 0$, then $|d|\,y^2 = 0$ and $(2x + dy)^2 = 0$; since $|d| \ge 3$, this forces $y = 0$ and then $x = 0$, so $x + y\tau = 0$.
-\end{proof}
-
-\begin{lemma}[$\mathcal{O}_d$ is an integral domain]\label{infra-units-domain}
-  \lean{QuadraticOrder.isDomain_of_isDiscriminant}
-  \leanok
-  \uses{infra-units-coords, infra-units-norm-pos}
-  For every imaginary quadratic discriminant $d$, $\mathcal{O}_d$ is an integral domain.
-\end{lemma}
-
-\begin{proof}
-  \uses{infra-units-coords, infra-units-norm-pos}
-  Write $\alpha = x + y\tau$ and $\beta = x' + y'\tau$. Since $\sigma$ is a ring homomorphism (Lemma~\ref{infra-units-conj}), the norm is multiplicative: $N(\alpha\beta) = \alpha\beta\,\sigma(\alpha)\sigma(\beta) = N(\alpha)N(\beta)$. If $\alpha\beta = 0$, then $N(\alpha)N(\beta) = 0$ in $\mathbb{Z}$, so one factor vanishes and Lemma~\ref{infra-units-norm-pos} forces $\alpha = 0$ or $\beta = 0$. Finally, $1 \neq 0$ because $\mathcal{O}_d$ is free of rank~$2$ over $\mathbb{Z}$.
-\end{proof}
-
-\begin{lemma}[Units have norm one]\label{infra-units-norm-unit}
-  \uses{notation, infra-units-conj, infra-units-norm-pos}
-  An element $\alpha \in \mathcal{O}_d$ is a unit if and only if $N(\alpha) = 1$.
-\end{lemma}
-
-\begin{proof}
-  \uses{infra-units-conj, infra-units-norm-pos}
-  By Lemma~\ref{infra-units-conj}, $N$ is multiplicative with $N(1) = 1$. If $\alpha\beta = 1$, then $N(\alpha)N(\beta) = 1$ with both factors nonnegative integers by Lemma~\ref{infra-units-norm-pos}, forcing $N(\alpha) = 1$. Conversely, if $N(\alpha) = 1$, then $\alpha\,\sigma(\alpha) = 1$ with $\sigma(\alpha) \in \mathcal{O}_d$, so $\alpha$ is a unit.
-\end{proof}
-
-\begin{theorem}[Units of $\mathcal{O}_d$ for $d < -4$]\label{infra-units}
-  \lean{QuadraticOrder.units_eq_one_or_neg_one}
-  \leanok
-  \uses{notation}
-  If $d < -4$ is an imaginary quadratic discriminant, then $\mathcal{O}_d^\times = \{1, -1\}$.
-\end{theorem}
-
-\begin{proof}
-  \uses{infra-units-norm-pos, infra-units-norm-unit}
-  Let $\alpha = x + y\tau$ be a unit. Lemmas~\ref{infra-units-norm-unit} and~\ref{infra-units-norm-pos} give
-  \[
-    (2x + dy)^2 + |d|\,y^2 = 4\,N(\alpha) = 4.
-  \]
-  If $y \neq 0$, then $|d|\,y^2 \ge |d| \ge 5$, contradicting $(2x + dy)^2 \ge 0$. Thus $y = 0$ and $4x^2 = 4$, giving $\alpha = \pm 1$. Conversely, $N(\pm 1) = 1$, so both are units, and $1 \neq -1$ since $\mathcal{O}_d$ has characteristic $0$.
-\end{proof}
-
-\begin{corollary}[$W(d) = 2$ for $d < -4$]\label{infra-units-card}
-  \lean{QuadraticOrder.card_units_eq_two}
-  \leanok
-  \uses{infra-units, infra-units-w}
-  If $d < -4$ is an imaginary quadratic discriminant, then $W(d) = 2$.
-\end{corollary}
-
-\begin{proof}
-  \uses{infra-units}
-  By Theorem~\ref{infra-units}, $\mathcal{O}_d^\times = \{1, -1\}$, and $1 \neq -1$ in characteristic~$0$.
-\end{proof}
-
-\begin{proposition}[Exceptional discriminants and unit-count trichotomy]\label{infra-units-torsion}
-  \uses{infra-units-w, infra-units-norm-pos, infra-units-norm-unit, infra-units}
-  For the two remaining imaginary quadratic discriminants:
+  Let $d < 0$ be an imaginary quadratic discriminant and set $q := \frac{d^2 - d}{4}$.
   \begin{enumerate}
-    \item $\mathcal{O}_{-4}^\times = \{\pm 1, \pm(2 + \tau)\} \cong \mathbb{Z}/4\mathbb{Z}$, generated by $2 + \tau$ (corresponding to $i$ under $\mathcal{O}_{-4} \cong \mathbb{Z}[i]$, $\tau \mapsto -2 + i$), so $W(-4) = 4$;
-    \item $\mathcal{O}_{-3}^\times = \{\pm 1, \pm(1 + \tau), \pm(2 + \tau)\} \cong \mathbb{Z}/6\mathbb{Z}$, with $1 + \tau \mapsto \zeta_3$ and $2 + \tau \mapsto \zeta_6$ under $\tau \mapsto \frac{-3 + \sqrt{-3}}{2}$, so $W(-3) = 6$.
+    \item Every element of $\mathcal{O}_d$ has a unique coordinate representation $x + y\tau$
+      with $x, y \in \mathbb{Z}$, and
+      \[
+        (x + y\tau)(x' + y'\tau) = (xx' - q\,yy') + (xy' + yx' + d\,yy')\,\tau.
+      \]
+      An integer $n$ divides $x + y\tau$ in $\mathcal{O}_d$ if and only if $n \mid x$ and
+      $n \mid y$; in particular, $\mathcal{O}_d$ has characteristic $0$.
+    \item The map $\sigma(x + y\tau) := (x + dy) - y\tau$ is an involutive ring automorphism of
+      $\mathcal{O}_d$ sending $\tau \mapsto \bar\tau = d - \tau$, and satisfies
+      $\alpha\,\sigma(\alpha) = N(\alpha)$ and $N(\alpha\beta) = N(\alpha)N(\beta)$.
+    \item For all $x, y \in \mathbb{Z}$,
+      \[
+        4\,N(x + y\tau) = (2x + dy)^2 + |d|\,y^2.
+      \]
+      Hence $N(\alpha) \ge 0$, with $N(\alpha) = 0$ if and only if $\alpha = 0$; consequently,
+      $\mathcal{O}_d$ is an integral domain, and $\alpha \in \mathcal{O}_d^\times$ if and only if
+      $N(\alpha) = 1$.
   \end{enumerate}
-  Hence every imaginary quadratic discriminant $d$ has $W(d) \in \{2, 4, 6\}$, with $W(d) = 4$ for $d = -4$, $W(d) = 6$ for $d = -3$, and $W(d) = 2$ for $d < -4$. Moreover, every unit of $\mathcal{O}_d$ is a root of unity, so $W(d)$ equals the number of roots of unity in $\mathcal{O}_d$.
+\end{lemma}
+
+\begin{proof}
+  \uses{notation}
+  Since $g_d(x) = x^2 - dx + q$ is monic of degree $2$, $(1, \tau)$ is a $\mathbb{Z}$-basis of
+  $\mathcal{O}_d \cong \mathbb{Z}[x]/(g_d)$, giving uniqueness of coordinates, the divisibility
+  criterion, and (via $\tau^2 = d\tau - q$) the multiplication law. Direct substitution yields
+  $g_d(d - \tau) = g_d(\tau) = 0$, so $\tau \mapsto \bar\tau$ defines an involutive ring
+  automorphism $\sigma$ of $\mathcal{O}_d$. Vieta's relations $\tau + \bar\tau = d$ and
+  $\tau\bar\tau = q$ give $\alpha\,\sigma(\alpha) = N(\alpha)$, making $N$ multiplicative.
+
+  Because $4q = d^2 - d$, expanding gives
+  $4N(x + y\tau) = 4x^2 + 4d\,xy + (d^2 - d)\,y^2 = (2x + dy)^2 + |d|\,y^2$. Since $|d| \ge 3$,
+  both summands are nonnegative and vanish together only at $(x, y) = (0, 0)$. Multiplicativity
+  of $N$ then forces $\mathcal{O}_d$ to be an integral domain (with $1 \neq 0$ by rank $2$). If
+  $\alpha\beta = 1$, then $N(\alpha)N(\beta) = 1$ in $\mathbb{Z}_{\ge 0}$ forces $N(\alpha) = 1$;
+  conversely, $N(\alpha) = 1$ gives $\alpha\,\sigma(\alpha) = 1$, so $\alpha \in \mathcal{O}_d^\times$.
+\end{proof}
+
+\begin{proposition}[Unit groups of imaginary quadratic orders]\label{infra-units}
+  \lean{QuadraticOrder.units_eq_one_or_neg_one, QuadraticOrder.card_units_eq_two}
+  \leanok
+  \uses{infra-units-coords}
+  Let $d < 0$ be an imaginary quadratic discriminant.
+  \begin{enumerate}
+    \item If $d < -4$, then $\mathcal{O}_d^\times = \{\pm 1\}$ and $W(d) = 2$.
+    \item $\mathcal{O}_{-4}^\times = \{\pm 1, \pm(2 + \tau)\} \cong \mathbb{Z}/4\mathbb{Z}$, so
+      $W(-4) = 4$.
+    \item $\mathcal{O}_{-3}^\times = \{\pm 1, \pm(1 + \tau), \pm(2 + \tau)\} \cong
+      \mathbb{Z}/6\mathbb{Z}$, so $W(-3) = 6$.
+  \end{enumerate}
+  In particular, every imaginary quadratic discriminant has $W(d) \in \{2, 4, 6\}$.
 \end{proposition}
 
 \begin{proof}
-  \uses{infra-units-norm-pos, infra-units-norm-unit, infra-units}
-  For $d = -4$, we have $q = 5$ and $\tau^2 = -4\tau - 5$, so Lemma~\ref{infra-units-norm-pos} gives $N(x + y\tau) = (x - 2y)^2 + y^2$. Setting $N(x + y\tau) = 1$ yields $(x - 2y, y) \in \{(\pm 1, 0), (0, \pm 1)\}$, hence $(x, y) \in \{(\pm 1, 0), (2, 1), (-2, -1)\}$, giving the four units $\pm 1, \pm(2 + \tau)$. Since $(2 + \tau)^2 = 4 + 4\tau + \tau^2 = -1$, the element $2 + \tau$ has order $4$ and generates $\mathcal{O}_{-4}^\times$.
+  \uses{infra-units-coords}
+  By Lemma~\ref{infra-units-coords}(3), an element $x + y\tau$ is a unit if and only if
+  $(2x + dy)^2 + |d|\,y^2 = 4$. When $d < -4$, we have $|d| \ge 5$, forcing $y = 0$ and
+  $x = \pm 1$; since $\operatorname{char}\mathcal{O}_d = 0$, this gives $W(d) = 2$.
 
-  For $d = -3$, we have $q = 3$ and $\tau^2 = -3\tau - 3$, and $4N(x + y\tau) = (2x - 3y)^2 + 3y^2 = 4$. Thus $y \in \{0, \pm 1\}$: $y = 0$ gives $x = \pm 1$, $y = 1$ gives $x \in \{1, 2\}$, and $y = -1$ gives $x \in \{-1, -2\}$, yielding the six units $\pm 1, \pm(1 + \tau), \pm(2 + \tau)$. Since $(1 + \tau)^2 = -(2 + \tau)$ and $(1 + \tau)^3 = -(2 + 3\tau + \tau^2) = 1$, the element $-(1 + \tau)$ has order $6$ and generates $\mathcal{O}_{-3}^\times$.
-
-  The integers $-1, -2, -5, -6$ are congruent to $2$ or $3 \pmod 4$, so every imaginary quadratic discriminant other than $-3$ and $-4$ satisfies $d \le -7 < -4$ and falls under Theorem~\ref{infra-units}. Finally, because $\mathcal{O}_d^\times$ is finite of order $W(d)$, every unit satisfies $u^{W(d)} = 1$, and every root of unity is a unit.
+  The integers $-1, -2, -5, -6$ are congruent to $2$ or $3 \pmod 4$, leaving only $d = -4$ and
+  $d = -3$. For $d = -4$, $(x - 2y)^2 + y^2 = 1$ gives $(x, y) \in \{(\pm 1, 0), \pm(2, 1)\}$,
+  and $(2 + \tau)^2 = -1$ shows $2 + \tau$ has order $4$. For $d = -3$,
+  $(2x - 3y)^2 + 3y^2 = 4$ forces $y \in \{0, \pm 1\}$, yielding the six units
+  $\pm 1, \pm(1 + \tau), \pm(2 + \tau)$, with $-(1 + \tau)$ of order $6$ since
+  $(1 + \tau)^2 = -(2 + \tau)$ and $(1 + \tau)^3 = 1$.
 \end{proof}

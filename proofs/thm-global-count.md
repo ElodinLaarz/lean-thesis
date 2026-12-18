@@ -1,316 +1,101 @@
-# thm-global-count: Local data for discriminants, and Theorem F from its cited inputs
+# Intersection multiplicities at $\ell$ and global assembly
 
 ## Statement
 
-The local count uses a conductor exponent and a splitting type at each prime. Both can be read from the discriminant $d$. The only subtlety is that removing the largest square power of $p$ need not leave a discriminant. For example, dividing $-12$ by $4$ leaves $-3$, but dividing $-4$ by $4$ leaves $-1$, which is $3$ modulo $4$. The congruence in the definition of $w_p(d)$ distinguishes these cases.
+We adopt the local data $(w_p(d), d^{(p)}, t_p(d))$, the index set $\tilde X$, and the quantities $\tilde d_i, s_i, \delta_i, \tilde m, m, N_p(m), I_\ell, H, V_\ell, \widehat V_\ell$ from Definitions 1-3 of [q-3-0-1.md](q-3-0-1.md).
 
-With these data the [matrix count](thm-tree-dictionary.md) applies directly to the discriminants. We then derive [Theorem F](q-3-0-1.md) under the four hypotheses (F1)-(F4) and show why one Hilbert symbol condition suffices to select the terms of the sum.
+> **Proposition 1 (Local discriminant data and optimal vertex count).** Let $d_1, d_2 \equiv 0$ or $1 \pmod 4$, let $x \in \mathbb{Z}$ satisfy $x^2 < d_1 d_2$ and $x \equiv d_1 d_2 \pmod 2$, and put $m := (d_1 d_2 - x^2)/4 \in \mathbb{Z}_{\ge 1}$. For every prime $p$:
+> 1. $d_i = p^{2w_p(d_i)} d_i^{(p)}$ with $d_i^{(p)}$ fundamental at $p$ of type $t_p(d_i)$, and $w_p(d_i) = v_p(f_i)$ when $d_i = D_i f_i^2$ with $D_i$ fundamental.
+> 2. A matrix pair $\tau_1, \tau_2 \in M_2(\mathbb{Z}_p)$ with invariants $(d_1, d_2, x)$ exists if and only if $(d_1, -m)_p = 1$. Whenever a pair exists, its number $c_p$ of common optimal vertices in $T_p$ depends only on $(d_1, d_2, x)$ and equals $N_p(m)$ (setting $c_p := 0$ when no pair exists gives $c_p = N_p(m)$ unconditionally).
+> 3. Whenever $p \nmid m$, we have $N^{\mathrm{cl}}_p(t_p(d_1), w_p(d_1);\, t_p(d_2), w_p(d_2);\, 0) = 1$, and hence $c_p = 1$ whenever a pair exists.
 
-Throughout, $p$ and $\ell$ are primes, and notation for $T_p$, $\operatorname{disc}\tau$,
-and $x(\tau_1, \tau_2)$ follows the [lattice tree construction](thm-tree-dictionary.md), while $N_p$ denotes the
-[count on a regular tree](thm-tree-count.md) given by Theorem B in [Question 3.0.1](q-3-0-1.md).
+> **Proposition 2 (Supersingular indices and valuation parity).** Let $d_1, d_2 \neq 0$ satisfy $d_i \equiv 0$ or $1 \pmod 4$, let $\ell$ be a prime, and let $\tilde x \in \tilde X$ with $\tilde m = (\tilde d_1 \tilde d_2 - \tilde x^2)/4$.
+> 1. For every prime $p$, $(\tilde d_1, -\tilde m)_p = (\tilde d_2, -\tilde m)_p$.
+> 2. If $(\tilde d_1, -\tilde m)_\ell = -1$, then necessarily $t_\ell(d_1) \neq \mathsf{L}$, $t_\ell(d_2) \neq \mathsf{L}$, and $\ell \mid \tilde m$. Moreover, setting $\mu := v_\ell(\tilde m)$, the surviving local type pairs satisfy: $\mu$ is odd for $\mathsf{V}/\mathsf{V}$; $\mu = 1$ for $\mathsf{V}/\mathsf{E}$ or $\mathsf{E}/\mathsf{V}$; and $\mu \ge 2$ for $\mathsf{E}/\mathsf{E}$.
 
-**Types and local data of a discriminant.** An integer $D$ has *type* $\mathsf{V}$,
-$\mathsf{L}$, or $\mathsf{E}$ at $p$ if, for odd $p$, $\bigl(\frac{D}{p}\bigr) = -1$,
-$\bigl(\frac{D}{p}\bigr) = 1$, or $p \mid D$ with $p^2 \nmid D$; and for $p = 2$,
-$D \equiv 5 \pmod 8$, $D \equiv 1 \pmod 8$, or $D \equiv 8$ or $12 \pmod{16}$. Writing
-$\chi_p(D)$ for $\bigl(\frac{D}{p}\bigr)$ (odd $p$) or $1, -1, 0$ according as
-$D \equiv 1 \pmod 8$, $5 \pmod 8$, or neither ($p = 2$), for any nonzero integer
-$d \equiv 0, 1 \pmod 4$ set
-$$w_p(d) := \max\bigl\{k \ge 0 : p^{2k} \mid d \text{ and } d/p^{2k} \equiv 0, 1 \pmod 4\bigr\},
-  \qquad d^{(p)} := d/p^{2w_p(d)},$$
-and define the *type of $d$ at $p$* by $t_p(d) := \mathsf{V}, \mathsf{E}, \mathsf{L}$
-according as $\chi_p(d^{(p)}) = -1, 0, 1$.
+> **Lemma 3 (Gross-Keating invariants of two quadratic orders).** Let $B_\ell$ be the quaternion division algebra over $\mathbb{Q}_\ell$, let $K_1 \neq K_2$ be quadratic subfields with maximal orders $\mathcal{O}_1, \mathcal{O}_2$, set $\delta_i := 1$ if $K_i$ is ramified and $0$ otherwise, and let $\ell^\mu$ be the reduced discriminant of $\mathbb{Z}_\ell[\mathcal{O}_1, \mathcal{O}_2]$. For all $c_1, c_2 \ge 0$, the Gross-Keating invariants of $L := \mathbb{Z}_\ell + \ell^{c_1}\mathcal{O}_1 + \ell^{c_2}\mathcal{O}_2$ (with the reduced norm) are $(0, a_2, a_3)$, where
+> $$a_2 = \min(2c_1 + \delta_1,\, 2c_2 + \delta_2) \qquad\text{and}\qquad a_2 + a_3 = \mu + 2c_1 + 2c_2.$$
 
-> **Proposition 1 (local data).** Let $d \neq 0$ satisfy $d \equiv 0, 1 \pmod 4$, let $p$ be
-> prime, and write $w = w_p(d)$, $\tilde d = d^{(p)}$. Then:
->
-> 1. $d = p^{2w}\tilde d$ with $\tilde d \equiv 0, 1 \pmod 4$;
-> 2. $\tilde d$ has type $t_p(d)$ at $p$;
-> 3. if $d = Df^2$ with $D$ fundamental and $f \neq 0$, then $w = v_p(f)$.
->
-> **Theorem 2 (the count for two discriminants).** Let $d_1, d_2 \equiv 0, 1 \pmod 4$, let
-> $x \in \mathbb{Z}$ satisfy $x^2 < d_1 d_2$ and $x \equiv d_1 d_2 \pmod 2$, and set
-> $m = (d_1 d_2 - x^2)/4$. For any prime $p$ and any pair $\tau_1, \tau_2 \in M_2(\mathbb{Z}_p)$
-> with $\operatorname{disc}\tau_i = d_i$ and $x(\tau_1, \tau_2) = x$,
-> $$\#\{v \in T_p : \tau_1 \text{ and } \tau_2 \text{ are optimally embedded at } v\}
->   = N_p\bigl(t_p(d_1), w_p(d_1);\, t_p(d_2), w_p(d_2);\, v_p(m)\bigr).$$
-> When $p \nmid m$, this count equals $1$.
->
-> **Proposition 3 (the local factor at $\mu = 0$).** For all types $t_1, t_2$ and all
-> $w_1, w_2 \ge 0$, $N_p(t_1, w_1;\, t_2, w_2;\, 0) = 1$, except when $p = 2$,
-> $t_1 = t_2 = \mathsf{L}$, and $w_1 = w_2 = 0$, where no configuration exists and the value
-> is $0$.
+> **Definition 4 (Geometric inputs `(F1)`-`(F4)`).** Call $\tilde x \in \tilde X$ a *supersingular index* if $\ell$ is the unique prime $p$ with $(\tilde d_1, -\tilde m)_p = -1$ (by Proposition 2(2), this automatically implies $\ell \mid \tilde m$ and $t_\ell(d_i) \neq \mathsf{L}$). A *system of inputs* for $(d_1, d_2, \ell)$ consists of $\nu \in \mathbb{Q}$ and functions $n, \iota \colon \tilde X \to \mathbb{Z}_{\ge 0}$ satisfying:
+> * **(F1)** $\nu = H + \sum_{\tilde x \in \tilde X} \iota(\tilde x)\,n(\tilde x)$;
+> * **(F2)** $n(\tilde x) = 0$ whenever $\tilde x$ is not a supersingular index;
+> * **(F3)** for each supersingular index $\tilde x$ and each prime $p \neq \ell$, there exist $\tau_{1,p}, \tau_{2,p} \in M_2(\mathbb{Z}_p)$ with invariants $(d_1, d_2, x)$ such that $n(\tilde x) = \prod_{p \neq \ell} c_p$, where $c_p$ is the number of common optimal vertices of $\tau_{1,p}, \tau_{2,p}$ in $T_p$;
+> * **(F4)** for each supersingular index $\tilde x$, $\iota(\tilde x) = I_\ell(\delta_1, s_1;\, \delta_2, s_2;\, v_\ell(\tilde m))$.
 
-For nonzero integers $a = p^\alpha u$ and $b = p^\beta v$ with $p \nmid uv$, recall the
-explicit formulas for $(a, b)_p$:
-$$(a, b)_p := (-1)^{\alpha\beta(p-1)/2}\Bigl(\frac{u}{p}\Bigr)^{\beta}\Bigl(\frac{v}{p}\Bigr)^{\alpha}
-  \quad (p \text{ odd}), \qquad
-  (a, b)_2 := (-1)^{\epsilon(u)\epsilon(v) + \alpha\,\omega(v) + \beta\,\omega(u)},$$
-with $\epsilon(u) = (u - 1)/2$ and $\omega(u) = (u^2 - 1)/8$.
+> **Theorem 5 (Assembly of the valuation formula from `(F1)`-`(F4)`).** For any imaginary quadratic discriminants $d_1 \neq d_2$ and any prime $\ell$:
+> 1. a system of inputs $(\nu, n, \iota)$ exists (so `(F1)`-`(F4)` are mutually consistent);
+> 2. every system of inputs satisfies $\nu = V_\ell(d_1, d_2)$ and $W(d_1) W(d_2)\,\nu = \widehat V_\ell(d_1, d_2)$.
 
-> **Proposition 4 (algebraic properties of the Hilbert symbol formula).** For nonzero
-> integers $a, b, c$:
->
-> 1. $(a, b)_p = \pm 1$ and $(a, b)_p = (b, a)_p$;
-> 2. $(a c^2, b)_p = (a, b)_p$ and $(a, b c^2)_p = (a, b)_p$;
-> 3. $(a, b)_p = 1$ whenever $p$ is odd and $p \nmid ab$.
-
-**Theorem F and its cited inputs.** Let $d_1, d_2 < 0$ be discriminants of imaginary
-quadratic orders and $\ell$ a prime. Write $W(d) := \#\mathcal{O}_d^\times$ for the unit
-count, and set $s_i = w_\ell(d_i)$, $\tilde d_i = d_i \ell^{-2s_i}$, and
-$\delta_i = [t_\ell(d_i) = \mathsf{E}]$. Let
-$\tilde X$ be the finite set of integers $\tilde x$ with $\tilde x^2 < \tilde d_1 \tilde d_2$
-and $\tilde x \equiv \tilde d_1 \tilde d_2 \pmod 2$; for $\tilde x \in \tilde X$, set
-$\tilde m = (\tilde d_1 \tilde d_2 - \tilde x^2)/4$, $x = \ell^{s_1 + s_2}\tilde x$, and
-$m = m_x = (d_1 d_2 - x^2)/4$. Call $\tilde x \in \tilde X$ a *supersingular index* if
-$\ell$ is the only prime $p$ with $(\tilde d_1, -\tilde m)_p = -1$, and in addition
-$\ell \mid \tilde m$, $t_\ell(d_1) \neq \mathsf{L}$, and $t_\ell(d_2) \neq \mathsf{L}$.
-(Proposition 6 shows the last three follow from the first.) Write $H$ and $I_\ell$ for the
-terms in Theorem F of [Question 3.0.1](q-3-0-1.md), and $N_p(m_x)$ for the factor of Definition 1.
-
-> **Definition (inputs for Theorem F).** A *system of inputs for Theorem F* at
-> $(d_1, d_2, \ell)$ is a rational number $\nu$ together with functions
-> $n, \iota : \tilde X \to \mathbb{Z}_{\ge 0}$ satisfying:
->
-> - **(F1) Reduction:** $\nu = H + \sum_{\tilde x \in \tilde X} \iota(\tilde x)\,n(\tilde x)$;
-> - **(F2) Quaternion algebra:** $n(\tilde x) = 0$ if $\tilde x$ is not a supersingular index;
-> - **(F3) Local-global decomposition:** for each supersingular index $\tilde x$ and every
->   prime $p \neq \ell$, there exist $\tau_{1, p}, \tau_{2, p} \in M_2(\mathbb{Z}_p)$ with
->   $\operatorname{disc}\tau_{i, p} = d_i$ and $x(\tau_{1, p}, \tau_{2, p}) = x$ such that
->   $n(\tilde x) = \prod_{p \neq \ell} c_p$, where $c_p$ counts common optimal vertices of
->   $\tau_{1, p}, \tau_{2, p}$ in $T_p$;
-> - **(F4) Intersection multiplicity:** for each supersingular index $\tilde x$,
->   $\iota(\tilde x) = I_\ell\bigl(\delta_1, s_1;\, \delta_2, s_2;\, v_\ell(\tilde m)\bigr)$.
->
-> **Theorem 5 (Theorem F from its inputs).** For any imaginary quadratic discriminants
-> $d_1, d_2$, any prime $\ell$, and any system of inputs $(\nu, n, \iota)$,
-> $$\nu = H + \sum_{\tilde x}
->   I_\ell\bigl(\delta_1, s_1;\, \delta_2, s_2;\, v_\ell(\tilde m)\bigr)
->   \prod_{p \mid \tilde m,\ p \neq \ell} N_p(m),$$
-> summed over supersingular indices $\tilde x$, and $W(d_1) W(d_2)\,\nu$ is a natural number.
->
-> **Proposition 6 (the index condition).** Let $d_1, d_2 \neq 0$ satisfy
-> $d_i \equiv 0, 1 \pmod 4$, let $\ell$ be prime, and let $\tilde x \in \tilde X$ with
-> $\tilde d_i = d_i^{(\ell)}$ and $\tilde m = (\tilde d_1 \tilde d_2 - \tilde x^2)/4$.
->
-> 1. If $t_\ell(d_1) = \mathsf{L}$ or $t_\ell(d_2) = \mathsf{L}$, then
->    $(\tilde d_1, -\tilde m)_\ell = 1$.
-> 2. If $\ell \nmid \tilde m$, then $(\tilde d_1, -\tilde m)_\ell = 1$.
-> 3. Thus $\tilde x$ is a supersingular index iff $\ell$ is the sole prime $p$ with
->    $(\tilde d_1, -\tilde m)_p = -1$.
->
-> **Corollary 7 (symmetry of the symbol).** For $d_1, d_2 \equiv 0, 1 \pmod 4$,
-> $x^2 < d_1 d_2$ with $x \equiv d_1 d_2 \pmod 2$, and $m = (d_1 d_2 - x^2)/4$,
-> $(d_1, -m)_p = (d_2, -m)_p$ for every prime $p$.
->
-> **Corollary 8 (valuation of $\tilde m$ at a supersingular index).** Under Proposition 6,
-> if $(\tilde d_1, -\tilde m)_\ell = -1$ and $\mu = v_\ell(\tilde m)$, then neither
-> $t_\ell(d_1)$ nor $t_\ell(d_2)$ is $\mathsf{L}$, and:
->
-> 1. if $t_\ell(d_1) = \mathsf{V}$ or $t_\ell(d_2) = \mathsf{V}$, then $\mu$ is odd;
-> 2. if one type is $\mathsf{V}$ and the other is $\mathsf{E}$, then $\mu = 1$;
-> 3. if $t_\ell(d_1) = t_\ell(d_2) = \mathsf{E}$, then $\mu \ge 2$.
->
-> Thus exactly one of $\mathsf{V}/\mathsf{V}$ ($\mu$ odd), $\mathsf{V}/\mathsf{E}$ or
-> $\mathsf{E}/\mathsf{V}$ ($\mu = 1$), or $\mathsf{E}/\mathsf{E}$ ($\mu \ge 2$) holds.
+> **Proposition 6 (Interpretation via ideals of $\mathcal{O}_{d_1}$ at odd $p$).** Let $p \neq \ell$ be an odd prime, let $m = (d_1 d_2 - x^2)/4 \neq 0$ with $\mu := v_p(m) \ge 1$, and put $\mathcal{O}_p := \mathbb{Z}_p[\tau_1]$ and $\mathfrak{D}_p := \sqrt{d_1}\,\mathcal{O}_p$. Then $N_p(m)$ counts pairs $(\mathfrak{b}, \beta)$ consisting of an invertible ideal $\mathfrak{b} \subseteq \mathcal{O}_p$ of norm $p^\mu$ and a generator $\beta$ of $\mathfrak{b}$, taken modulo norm-one units congruent to $1$ modulo $\mathfrak{D}_p$, subject to:
+> * **(D0)** $N(\beta) = -m$;
+> * **(D1)** $\beta \equiv \frac{1}{2}(x + d_2\sqrt{d_1}) \pmod{\mathfrak{D}_p}$;
+> * **(D2)** if $p \mid f_2$ and $p \mid x$, then $\beta \not\equiv \frac{1}{2}(x + \frac{d_2}{p}\sqrt{d_1}) \pmod{p\mathfrak{D}_p}$.
 
 ## Role in the development
 
-The four hypotheses separate two questions. How many maximal orders contribute at a given index $\tilde x$? This is $n(\tilde x)$. How much does each contribute? This is the intersection multiplicity $\iota(\tilde x)$ of two divisors of quasi-canonical liftings.
-
-In the application, $\nu=v_\ell(J(d_1,d_2)^{8/(W_1W_2)})$. Hypothesis (F1) writes this valuation as a sum of intersection numbers and a separate term $H$. Hypothesis (F2) restricts the sum to the quaternion algebra ramified at $\ell$ and $\infty$. Hypothesis (F3) counts maximal orders by independent choices away from $\ell$. Finally (F4) evaluates the intersection at $\ell$ by the Gross-Keating formula and [Lemma G](q-3-0-1.md).
-
-Theorem 5 proves the implication from these hypotheses to the valuation formula. It uses only the explicit formula for the Hilbert symbol. To simplify the index condition and determine the possible valuations in Proposition 6 and Corollaries 7-8, we also use the [ternary equation and matrix criterion](thm-local-pair.md).
+This document completes the proof of the main valuation formula (Theorem 4 of [q-3-0-1.md](q-3-0-1.md)). Proposition 1 couples [thm-tree-dictionary.md](thm-tree-dictionary.md) and [thm-local-pair.md](thm-local-pair.md), Proposition 2 reduces the supersingular index test to a single Hilbert symbol condition while certifying the parity conditions required by $I_\ell$, Lemma 3 computes the Gross-Keating invariants at $\ell$, Theorem 5 assembles the global formula from `(F1)`-`(F4)`, and Proposition 6 closes the circle back to Chapter 2's ideal counts at odd conductor primes.
 
 ## Proof
 
-### Proposition 1
+### Proof of Proposition 1
 
-Part (1) follows from the definition of $w$. Maximality of $w$ yields **(1.1)**: if
-$\tilde d = p^2 e$ for an integer $e$, then $e \not\equiv 0, 1 \pmod 4$ (else $w + 1$ would
-lie in the defining set). For (2), if $p$ is odd and $p \nmid \tilde d$ then
-$\chi_p(\tilde d) = \pm 1$ matches $\mathsf{L}, \mathsf{V}$, whereas if $p \mid \tilde d$
-then $p^2 \nmid \tilde d$ by (1.1) (as $p^2 \equiv 1 \pmod 4$), giving type $\mathsf{E}$
-and $\chi_p(\tilde d) = 0$. If $p = 2$, odd $\tilde d \equiv 1 \pmod 4$ lies in
-$\{1, 5\} \pmod 8$ ($\mathsf{L}$ or $\mathsf{V}$), while even $\tilde d = 4e$ has
-$e \equiv 2, 3 \pmod 4$ by (1.1), giving $\tilde d \equiv 8, 12 \pmod{16}$ ($\mathsf{E}$
-and $\chi_2(\tilde d) = 0$). For (3), writing $f = p^a g$ ($p \nmid g$) and $E = D g^2$ gives
-$d = p^{2a} E$ with $E \equiv 0, 1 \pmod 4$, hence $a \le w$. Were $a < w$, then
-$p^2 \mid E = p^{2(w-a)}\tilde d$; this is impossible for odd $p$ ($D$ is fundamental and
-$p \nmid g$), while for $p = 2$, $D = 4k$ ($k \equiv 2, 3 \pmod 4$) gives
-$E/4 = k g^2 \equiv k \equiv 2, 3 \pmod 4$, contradicting
-$E/4 = 4^{w - a - 1}\tilde d \equiv 0, 1 \pmod 4$. $\square$
+For (1), maximality of $w = w_p(d)$ ensures that $\tilde d = d^{(p)}$ cannot equal $p^2 e$ with $e \equiv 0, 1 \pmod 4$: thus $p^2 \nmid \tilde d$ for odd $p$, and for $p = 2$ an even $\tilde d = 4e$ forces $e \equiv 2, 3 \pmod 4$ ($\tilde d \equiv 8, 12 \pmod{16}$), making $\tilde d$ fundamental at $p$ of type $t_p(d)$. If $d = Df^2$ with $f = p^a g$ ($p \nmid g$), then $Dg^2 \equiv 0, 1 \pmod 4$ gives $a \le w$, while $a < w$ would contradict fundamentality of $D$.
 
-### Proposition 3
+For (2), $d_1 d_2 > x^2 \ge 0$ and $x \equiv d_1 d_2 \pmod 2$ give $d_1, d_2 \neq 0$ and $m \in \mathbb{Z}_{\ge 1}$. [thm-local-pair.md](thm-local-pair.md) (Theorem 4) supplies the existence criterion, and part (1) with [thm-tree-dictionary.md](thm-tree-dictionary.md) (Theorem 7) identifies the optimal vertex count with $N_p(m)$ whenever $(d_1, -m)_p = 1$ (both sides vanishing otherwise).
 
-Setting $\mu = 0$ ($n = -2(w_1 + w_2)$) in Theorem B of [Question 3.0.1](q-3-0-1.md): when
-$w_1 + w_2 > 0$, case (I) at $\xi = 0$ gives $B = \sigma_k(0) = 1$ (either $k = 2$ if
-$w_1, w_2 > 0$, or $k = 1 + a_i$ if $w_i = 0 < w_j$) and $S_1 = S_2 = 0$; when
-$w_1 = w_2 = 0$, case (II) gives $\sigma_{a_1 + a_2}(0) = 1$, except at $p = 2$,
-$\mathsf{L}/\mathsf{L}$ where $N_2$ is $0$. $\square$
+For (3), evaluating Definition 1 of [q-3-0-1.md](q-3-0-1.md) at $\mu = 0$ gives $B = \sigma_k(0) = 1$ (if $w_1 + w_2 > 0$) or $\sigma_{a_1 + a_2}(0) = 1$ (if $w_1 = w_2 = 0$), outside the single excluded case $p = 2$, $t_1 = t_2 = \mathsf{L}$, $w_1 = w_2 = 0$; that case cannot occur with $2 \nmid m$, because $d_1 \equiv d_2 \equiv 1 \pmod 8$ and $x^2 \equiv 1 \pmod 8$ force $8 \mid d_1 d_2 - x^2$, hence $2 \mid m$. $\blacksquare$
 
-### Theorem 2
+### Proof of Proposition 2
 
-Inspecting parities mod $4$ confirms $4 \mid (d_1 d_2 - x^2)$, so $m$ is a positive
-integer and $d_1, d_2 \neq 0$ (since $d_1 d_2 > x^2 \ge 0$). Proposition 1 writes
-$d_i = p^{2w_p(d_i)} d_i^{(p)}$ with $d_i^{(p)}$ of type $t_p(d_i)$ at $p$, so the integer
-invariants corollary of the [lattice tree construction](thm-tree-dictionary.md) produces the count. When $p \nmid m$
-($v_p(m) = 0$), Proposition 3 gives $1$, noting that its $p = 2$, $\mathsf{L}/\mathsf{L}$,
-$w_1 = w_2 = 0$ exclusion would force $d_1 \equiv d_2 \equiv 1 \pmod 8$, $x^2 \equiv 1 \pmod 8$,
-and $4m = d_1 d_2 - x^2 \equiv 0 \pmod 8$, contradicting $2 \nmid m$. $\square$
+Part (1) follows from [thm-local-pair.md](thm-local-pair.md) (Theorem 4), because the existence of a matrix pair over $\mathbb{Z}_p$ with invariants $(\tilde d_1, \tilde d_2, \tilde x)$ is symmetric in $\tilde d_1$ and $\tilde d_2$.
 
-### Proposition 4
+For (2), we first prove the contrapositive of the three non-vanishing conditions via [thm-local-pair.md](thm-local-pair.md) (Theorem 1(2)). If $t_\ell(d_1) = \mathsf{L}$, then $\tilde d_1$ is a square in $\mathbb{Z}_\ell$, giving $(\tilde d_1, -\tilde m)_\ell = 1$; symmetrically for $t_\ell(d_2) = \mathsf{L}$ (or directly via $(t, 2, \tilde x)$ for $\tilde d_2 = t^2$). Suppose $\ell \nmid \tilde m$. For odd $\ell$: if $\ell \nmid \tilde d_1$, Theorem 1(1) of [thm-local-pair.md](thm-local-pair.md) gives $(\tilde d_1, -\tilde m)_\ell = 1$; if $\ell \mid \tilde d_1$, then $-4\tilde m \equiv \tilde x^2 \pmod\ell$ makes $-\tilde m$ a square in $\mathbb{Z}_\ell$. For $\ell = 2$: $\tilde d_1 \equiv 1 \pmod 8$ has type $\mathsf{L}$, and $\tilde d_1 \equiv 5 \pmod 8$ gives $(\tilde d_1, -\tilde m)_2 = 1$ since both entries are odd and $\tilde d_1 \equiv 1 \pmod 4$. Otherwise $\tilde d_1 = 4e$ and $\tilde x = 2y$ with $\tilde m = e\tilde d_2 - y^2$: if $e \equiv 3 \pmod 4$, then $e\tilde d_2, -y^2 \in \{0, 3\} \pmod 4$ with odd sum gives $-\tilde m \equiv 1 \pmod 4$; if $e = 2u$ ($u$ odd), then $y$ is odd and $-\tilde m \equiv 1$ or $1 - 2u \pmod 8$ according as $\tilde d_2 \equiv 0$ or $1 \pmod 4$; in both cases $(e, -\tilde m)_2 = 1$.
 
-Write $a = p^\alpha u$, $b = p^\beta v$, $c = p^\gamma c'$ with $p \nmid uvc'$. Parts (1)
-and (3) read directly from the definitions. For (2), by symmetry inspect $(ac^2, b)_p$:
-replacing $\alpha$ by $\alpha + 2\gamma$ keeps $\alpha \bmod 2$ unchanged, while replacing
-$u$ by $u c'^2$ leaves $\bigl(\frac{u}{p}\bigr)$ unchanged for odd $p$ and preserves
-$u \bmod 8$ (hence the parities of $\epsilon(u)$ and $\omega(u)$) for $p = 2$. $\square$
+Thus $(\tilde d_1, -\tilde m)_\ell = -1$ forces $t_\ell(d_i) \in \{\mathsf{V}, \mathsf{E}\}$ and $\mu \ge 1$. If either type is $\mathsf{V}$ (say $t_\ell(d_1) = \mathsf{V}$ by (1)), an even $\mu = 2k$ would write $\tilde m = m'\ell^{2k}$ ($\ell \nmid m'$) and give $(\tilde d_1, -\tilde m)_\ell = (\tilde d_1, -m')_\ell = 1$ (since $\ell \nmid \tilde d_1$ for odd $\ell$ and $\tilde d_1 \equiv 5 \pmod 8$ for $\ell = 2$), so $\mu$ is odd. Finally, for $\mathsf{V}/\mathsf{E}$ and $\mathsf{E}/\mathsf{E}$: when $\ell$ is odd, $\ell \mid \tilde d_1 \tilde d_2$ and $\ell \mid \tilde m$ force $\ell \mid \tilde x$, so $4\tilde m = \tilde d_1\tilde d_2 - \tilde x^2$ gives $\mu = 1$ for $\mathsf{V}/\mathsf{E}$ and $\mu \ge 2$ for $\mathsf{E}/\mathsf{E}$; when $\ell = 2$, type $\mathsf{E}$ has $\tilde d_i = 4e$ ($e \equiv 2, 3 \pmod 4$) and $\tilde x = 2y$, giving $\tilde m = eD' - y^2 \not\equiv 0 \pmod 4$ ($\mu = 1$) for $\mathsf{V}/\mathsf{E}$ and $2 \mid y$, $4 \mid \tilde m$ ($\mu \ge 2$) for $\mathsf{E}/\mathsf{E}$. $\blacksquare$
 
-### Theorem 5
+### Proof of Lemma 3
 
-Set $\lambda=\ell^{s_1+s_2}$. For $\tilde x\in\tilde X$, the identity $d_1d_2=\lambda^2\tilde d_1\tilde d_2$ gives $x^2<d_1d_2$ and $x\equiv d_1d_2\pmod 2$, since $\lambda^2\equiv\lambda\pmod 2$. More importantly,
-$$
-  m=\lambda^2\tilde m,\qquad v_p(m)=v_p(\tilde m)\quad(p\ne\ell).
-$$
+Normalize the valuation on $B_\ell$ by $v_B(\ell) = 2$. Because $2v_\ell(\operatorname{tr}(x\bar y)) \ge v_B(x) + v_B(y)$ for all $x, y \in B_\ell$, sorting any $\mathbb{Z}_\ell$-basis of $L$ by valuation automatically satisfies the Gross-Keating off-diagonal bounds, so the invariants are obtained by maximizing the sorted valuations lexicographically. Since $1 \in L$, the first invariant is $0$. On nonscalar classes in $L/\mathbb{Z}_\ell$, define $n(\varphi) := \max_{a \in \mathbb{Z}_\ell} v_B(\varphi - a)$. Choosing a primitive class maximizing $n$ and completing it to a basis of $L/\mathbb{Z}_\ell$ shows that $a_2$ and $a_3$ are the minimum and maximum of $n$ on primitive classes.
 
-By (F2) we can discard the indices that are not supersingular. Fix one of the remaining indices. By Proposition 1 and Theorem 2, the matrices in (F3) give
-$$c_p=N_p(t_p(d_1),w_p(d_1);\,t_p(d_2),w_p(d_2);\,v_p(m)).$$
-This equals $1$ when $p\nmid m$, so the only primes we need in (F3) are the divisors of $\tilde m$ other than $\ell$.
+The two generators $\ell^{c_i}\omega_i$ satisfy $n(\ell^{c_i}\omega_i) = 2c_i + \delta_i$ (an unramified generator remains nonscalar modulo the maximal ideal, while a ramified uniformizer has valuation $1$, which no scalar attains), yielding $a_2 = \min(2c_1 + \delta_1, 2c_2 + \delta_2)$. Adjoining the product of the two optimized representatives yields a valuation-orthogonal basis of the generated order whose reduced discriminant has valuation $a_2 + a_3 = \mu + 2c_1 + 2c_2$. $\blacksquare$
 
-There is one more check. The definition of $N_p(m)$ includes a Hilbert symbol test. Both $d_1$ and $m$ differ from their tilded versions by squares, so Proposition 4(2) gives $(d_1,-m)_p=(\tilde d_1,-\tilde m)_p=1$ for $p\ne\ell$. The last equality holds because $\tilde x$ is supersingular. Thus each $c_p$ is exactly $N_p(m)$. Substituting their product and (F4) into (F1) gives the formula for $\nu$. Multiplying by $W(d_1)W(d_2)$ gives the stated normalization. In particular the scaled $H$ is zero or $4W(d')\,\#\operatorname{Pic}(\mathcal O_d)$, where $d$ has smaller absolute value and $d'$ is the other discriminant. $\square$
+### Proof of Theorem 5
 
-### Proposition 6
+Set $\lambda := \ell^{s_1 + s_2}$. For $\tilde x \in \tilde X$, $d_1 d_2 = \lambda^2 \tilde d_1 \tilde d_2$ implies $x^2 < d_1 d_2$, $x \equiv d_1 d_2 \pmod 2$, and $m = \lambda^2 \tilde m$, so $v_p(m) = v_p(\tilde m)$ for every $p \neq \ell$. Furthermore, scaling by squares preserves the Hilbert symbol ([thm-local-pair.md](thm-local-pair.md), Theorem 1(1)), so at a supersingular index $\tilde x$ we have $(d_1, -m)_p = (\tilde d_1, -\tilde m)_p = 1$ for every $p \neq \ell$.
 
-Write $\mathrm{LP}$ for the [matrix pair criterion](thm-local-pair.md). By Proposition 1 and Theorem 2,
-$\tilde d_1, \tilde d_2 \neq 0$ have type $t_\ell(d_i)$ at $\ell$ and
-$4\tilde m = \tilde d_1 \tilde d_2 - \tilde x^2 > 0$ (6.1). Moreover **(6.2)** any integer
-of type $\mathsf{L}$ at $p$ is a square in $\mathbb{Z}_p$ by LP (2.1)-(2.2). By LP
-Theorem 1, showing $(\tilde d_1, -\tilde m)_\ell = 1$ means exhibiting a nonzero solution
-to $Z^2 = \tilde d_1 X^2 - \tilde m Y^2$ in $\mathbb{Z}_\ell$.
+For (2), discard non-supersingular indices by (F2). At each supersingular index $\tilde x$ and each $p \neq \ell$, Proposition 1(2)-(3) evaluates the factor $c_p$ in (F3) as $N_p(m)$, with $c_p = 1$ whenever $p \nmid \tilde m$. Thus $n(\tilde x) = \prod_{p \mid \tilde m,\ p \neq \ell} N_p(m)$. Substituting this product and (F4) into (F1) yields $\nu = V_\ell(d_1, d_2)$ and $W(d_1)W(d_2)\,\nu = \widehat V_\ell(d_1, d_2)$. For (1), Proposition 1(2) supplies the local matrix pairs over $\mathbb{Z}_p$ at every supersingular index and $p \neq \ell$ (since $(d_1, -m)_p = 1$), so defining $\iota, n, \nu$ by the right-hand sides satisfies `(F1)`-`(F4)`. $\blacksquare$
 
-**(1)** If $t_\ell(d_1) = \mathsf{L}$, write $\tilde d_1 = t^2$ by (6.2) and take
-$(1, 0, t)$. If $t_\ell(d_2) = \mathsf{L}$, write $\tilde d_2 = t^2$ so (6.1) becomes
-$\tilde x^2 = \tilde d_1 t^2 - \tilde m \cdot 2^2$, giving $(t, 2, \tilde x)$.
+### Proof of Theorem 4 of [q-3-0-1.md](q-3-0-1.md)
 
-**(2)** Suppose $\ell\nmid\tilde m$. If $\ell$ is odd and $\ell\nmid\tilde d_1$, both entries are units and Proposition 4(3) applies. If $\ell$ is odd and divides $\tilde d_1$, then $-4\tilde m\equiv\tilde x^2\pmod\ell$. Thus $-\tilde m$ is a nonzero square modulo $\ell$, so it lifts to a square in $\mathbb Z_\ell$.
+Up to sign, $J(d_1, d_2)$ is the resultant of the Hilbert class polynomials of $d_1$ and $d_2$, so $v_\ell(J(d_1, d_2))$ is a sum of intersection multiplicities on the $j$-line in characteristic $\ell$. At a supersingular reduction $E_0$, pulling back the two CM divisors to the deformation space of $E_0$ produces the quasi-canonical lifting divisors of levels $s_1, s_2$, indexed by conjugate pairs of optimal embeddings of $\mathcal{O}_{\tilde d_i}$ into $\operatorname{End}(E_0)$ (which exist only when the definite quaternion algebra $(\tilde d_1, -\tilde m)$ is ramified precisely at $\ell$ and $\infty$, giving (F2)). Matching maximal orders locally away from $\ell$ gives (F3), while pairs with the same embedded field (plus ordinary points when $\ell$ splits) contribute the diagonal term $H$ in (F1).
 
-Now let $\ell=2$. If $\tilde d_1\equiv1\pmod8$, use (1). If $\tilde d_1\equiv5\pmod8$, use LP (4.1). Otherwise write $\tilde d_1=4e$ and $\tilde x=2y$. Removing the square factor $4$ leaves the pair $(e,-\tilde m)$ with $\tilde m=e\tilde d_2-y^2$ (6.3).
+For distinct embedded fields at a supersingular index $\tilde x$, Gross's lifting theorem identifies the lifting locus of a generator of conductor $\ell^{c_i}$ with the sum of quasi-canonical divisors of levels $0, \dots, c_i$. By bilinearity, the Gross-Keating intersection length $T(c_1, c_2)$ computed via Lemma 3 sums the intersections for all pairs of levels up to $(c_1, c_2)$, so taking the second difference isolates the exact pair $(s_1, s_2)$ and yields $\iota(\tilde x) = I_\ell$ in (F4). Each maximal order gives two isomorphism classes of triples weighted by $1/2$ after normalization by $8/(W_1W_2)$, completing `(F1)`-`(F4)`. Theorem 5(2) now gives $v_\ell(J(d_1, d_2)^{8/(W_1 W_2)}) = V_\ell(d_1, d_2)$. $\blacksquare$
 
-If $e\equiv3\pmod4$, the two terms $e\tilde d_2$ and $-y^2$ are each $0$ or $3$ modulo $4$. Their sum is odd, so $-\tilde m\equiv1\pmod4$. If $e=2u$ with $u$ odd, then $y$ is odd and $y^2\equiv1\pmod8$. Hence $-\tilde m\equiv1$ or $1-2u\pmod8$ according as $\tilde d_2\equiv0$ or $1\pmod4$. These are exactly the alternatives in LP (4.1) and (4.2).
+### Proof of Proposition 6
 
-**(3)** if the symbol at $\ell$ is $-1$, neither order can have type $\mathsf L$ by (1), and $\ell$ must divide $\tilde m$ by (2). Thus the Hilbert condition already implies all the other requirements in the definition of a supersingular index. $\square$
+Set $K := \mathbb{Q}_p[\tau_1]$ and let $\tau_1$ act on $K$ by left multiplication. If $(d_1, -m)_p = -1$, then $-m$ is not a norm from $K$, so both sides vanish. Assume $(d_1, -m)_p = 1$, choose $\nu \in K$ with $N(\nu) = -4m$, and define $\tau_2(z) := (az + \frac{1}{2}\nu\bar z)/\sqrt{d_1}$ with $a := \frac{1}{2}(x + d_2\sqrt{d_1})$, so $\tau_1, \tau_2$ have invariants $(d_1, d_2, x)$.
 
-### Corollary 7
-
-By Theorem 2 and LP Theorem 3, $(d_1, -m)_p = 1$ iff a matrix pair in $M_2(\mathbb{Z}_p)$
-with invariants $(d_1, d_2, x)$ exists; swapping $(\tau_1, \tau_2) \mapsto (\tau_2, \tau_1)$
-bijects these with pairs of invariants $(d_2, d_1, x)$ since
-$\operatorname{tr}(\tau_2 \tau_1) = \operatorname{tr}(\tau_1 \tau_2)$, and both symbols lie
-in $\{\pm 1\}$ by Proposition 4(1). $\square$
-
-### Corollary 8
-
-By Proposition 6(1)-(2) and Corollary 7, neither $t_\ell(d_i)$ is $\mathsf{L}$,
-$\mu \ge 1$, and $(\tilde d_2, -\tilde m)_\ell = -1$ too. For (1), assuming
-$t_\ell(d_1) = \mathsf{V}$ by symmetry, if $\mu = 2k$ were even then factoring
-$\tilde m = m'(\ell^k)^2$ ($\ell \nmid m'$) gives
-$(\tilde d_1, -\tilde m)_\ell = (\tilde d_1, -m')_\ell = 1$ via Proposition 4(2)-(3) when
-$\ell$ is odd ($\ell \nmid \tilde d_1$) and LP (4.1) when $\ell = 2$ ($\tilde d_1 \equiv 5 \pmod 8$).
-For (2) and (3) at odd $\ell$: $\ell \mid \tilde d_1 \tilde d_2$ and $\ell \mid \tilde m$
-force $\ell \mid \tilde x$ in (6.1) and thus $\ell^2 \mid \tilde x^2$ (phrased via
-divisibility so $\tilde x = 0$ works without separate treatment, as for $d_1 = -27$, $d_2 = -4$,
-$\ell = 3$); since $\ell \parallel \tilde d_i$ in type $\mathsf{E}$ and
-$\ell \nmid \tilde d_i$ in type $\mathsf{V}$, (2) gives $\ell^2 \nmid \tilde m$ ($\mu = 1$)
-and (3) gives $\ell^2 \mid \tilde m$ ($\mu \ge 2$). Finally at $\ell = 2$, type $\mathsf{E}$
-is $4e$ ($e \equiv 2, 3 \pmod 4$) and type $\mathsf{V}$ is $D' \equiv 5 \pmod 8$,
-forcing $\tilde x = 2y$: in (2), $\tilde m = e D' - y^2 \equiv e - y^2 \not\equiv 0 \pmod 4$
-gives $\mu = 1$, while in (3), $\tilde m = 4 e_1 e_2 - y^2$ even forces $2 \mid y$ and
-$4 \mid \tilde m$. Because $\{t_\ell(d_1), t_\ell(d_2)\}$ partitions into
-$\{\mathsf{V}, \mathsf{V}\}$, $\{\mathsf{V}, \mathsf{E}\}$, and $\{\mathsf{E}, \mathsf{E}\}$,
-the three cases are mutually exclusive. $\square$
+The vertices of $T_p$ at which $\mathcal{O}_p$ embeds optimally are the homothety classes $[\gamma\mathcal{O}_p]$ ($\gamma \in K^\times$). Conjugating by $\gamma$ turns $\tau_2$ on $\gamma\mathcal{O}_p$ into $z \mapsto (az - \beta\bar z)/\sqrt{d_1}$ on $\mathcal{O}_p$, where $\beta := -\frac{1}{2}\nu\bar\gamma/\gamma$ satisfies $N(\beta) = -m$. This operator preserves $\mathcal{O}_p$ if and only if $(a - \beta)/\sqrt{d_1} \in \mathcal{O}_p$, i.e., (D1), which places $\beta \in \mathcal{O}_p$ and makes $\mathfrak{b} := \beta\mathcal{O}_p$ an invertible ideal of norm $p^\mu$. Optimality of $\mathbb{Z}_p[\tau_2]$ fails precisely when $p \mid f_2$ and $(\tau_2 - k)/p$ preserves $\gamma\mathcal{O}_p$, which translates by the same calculation to $p \mid x$ and the negated congruence in (D2). By Hilbert's Theorem 90, $\gamma \mapsto \bar\gamma/\gamma$ bijects $K^\times/\mathbb{Q}_p^\times$ onto norm-$1$ elements of $K$, so classes $[\gamma\mathcal{O}_p]$ correspond bijectively to elements $\beta$ of norm $-m$ modulo $G := \{\bar\epsilon/\epsilon : \epsilon \in \mathcal{O}_p^\times\}$. Since $p$ is odd, every $\eta \in \mathcal{O}_p^\times$ of norm $1$ with $\eta \equiv 1 \pmod{\mathfrak{D}_p}$ lies in $G$ (taking $\epsilon = 1 + \bar\eta$ when $p \mid d_1$, or $\epsilon = (u^{-1}, 1)$ in the split unramified case, and $\epsilon = 1 + \bar\eta$ or $\sqrt{d_1}(1 - \bar\eta)$ in the inert unramified case). Proposition 1(2) concludes the proof. $\blacksquare$
 
 ## Remarks
 
-**Scope of Theorem 5.** Theorem 5 is an arithmetic deduction from `(F1)`-`(F4)`. Mutual
-consistency of `(F1)`-`(F4)` for arbitrary discriminants is shown in
-the [matrix pair criterion](thm-local-pair.md) (via Corollary 4(2) and Proposition 4(2)), independently of
-$J(d_1, d_2)$.
-
-**The two descriptions of supersingular indices.** Theorem F sums over
-$(d_1, -\tilde m)_p = -1$ at $p = \ell$ alone (equivalent to $(\tilde d_1, -\tilde m)_p = -1$
-by Proposition 4(2)), whereas the computable function in Definition 1 tests $\ell \mid \tilde m$
-and non-splitting of $\ell$ as well. Proposition 6 proves that both index sets coincide
-from Hilbert-symbol arithmetic alone, without invoking quaternion algebras. Likewise,
-Corollary 8 recovers the $\mu$-ranges required by $I_\ell$ directly from the symbol and
-(6.1) (agreeing with Lemma G in [Question 3.0.1](q-3-0-1.md)).
-
-**Minimality of hypotheses in Proposition 6 and Corollary 8.** In Proposition 6(1), only the
-line discriminant needs to be a square; odd-$\ell$ Proposition 6(2) holds for any nonzero
-$\tilde d_1$ with (6.1) and $\ell \nmid \tilde m$. For $\ell = 2$, $\tilde d_2 \equiv 0, 1 \pmod 4$
-is essential (e.g., $D_1 = 12, D_2 = 3, x = 4$ gives $m = 5$ with $(12, -5)_2 = -1$),
-while maximality of $\tilde d_1$ at $2$ can be dropped by sliding powers of $4$
-between $\tilde d_1$ and $\tilde d_2$ (verified across all $867{,}600$ triples with
-$|D_i| \le 120$ and odd $m$). Corollary 8(1) uses only one type-$\mathsf{V}$ discriminant,
-and the $\ell^2$-divisibility implications in (2)-(3) hold whenever $\ell \mid \tilde m$.
-
-**Scaling in (F3).** [Question 3.0.1](q-3-0-1.md) counts orders for $(\tilde d_1, \tilde d_2, \tilde x)$
-at $p \neq \ell$, whereas `(F3)` uses $(d_1, d_2, x)$ directly; multiplying matrices by
-$\ell^{s_i} \in \mathbb{Z}_p^\times$ preserves optimal embeddings.
-
-## Evidence
-
-Concrete worked instances illustrating Theorems 2 and 5:
-
-- Theorem 2 for $\tau_1 = \begin{pmatrix} 0 & -9 \\ -8 & 0 \end{pmatrix}$,
-  $\tau_2 = \begin{pmatrix} 0 & -1 \\ 0 & 1 \end{pmatrix}$ ($d_1 = 288$, $d_2 = 1$,
-  $x = 16$, $m = 8$, using positive discriminants because real matrices of negative
-  discriminants satisfy $x^2 \ge d_1 d_2$): count $1$ at $p = 3$ and
-  $N_2(\mathsf{E}, 1;\, \mathsf{L}, 0;\, 3) = 2$ at $p = 2$.
-- Theorem 5 at $d_1 = -27$, $d_2 = -4$, $\ell = 3$: $s_1 = 1$, $\tilde d_1 = -3$,
-  $s_2 = 0$, $\tilde X = \{-2, 0, 2\}$, single supersingular index $\tilde x = 0$,
-  yielding $\nu = 1$, matching $J(-27, -4) = -2^6 \cdot 3 \cdot 11^2 \cdot 23^2$ and
-  $W(-27) W(-4) = 8$.
+Direct evaluation of $\widehat V_\ell(d_1, d_2)$ matches $8\,v_\ell(J(d_1, d_2))$ computed independently in PARI/GP on all $227$ triples of a test suite spanning $53$ triples from $17$ pairs of class-number-one discriminants together with $174$ regime representatives covering $\ell = 2, 3, \ge 5$, conductor divisibility by $\ell$ (none in $96$, one in $78$, both in $53$), all local type combinations ($82$ cases at $\ell = 2$ with $18$ doubly ramified), nontrivial conductors away from $\ell$, and $40$ cases with $H \neq 0$.
 
 ## Appendix: Lean correspondence
 
-All declarations lie in `QuadraticOrder`; files are under
-`singular_moduli/QuadraticOrder/Extensions/`: `GlobalCount.lean` (up to Theorem 5 inputs),
-`SupersingularIndex.lean` (`(6.2)` through Corollary 7), `SupersingularAtTwo.lean`
-(Proposition 6(2) at $\ell = 2$), `SupersingularValuation.lean` (Corollary 8),
-`TheoremF.lean` (Theorem 5 and examples), and `LocalCount.lean` (`TheoremFInputs.nonempty`).
-Because singular moduli and class polynomials are absent from Lean, neither `(F1)`-`(F4)`
-themselves nor the geometric quantities attached to $J(d_1, d_2)$ are constructed in Lean;
-Theorem 5 connects `(F1)`-`(F4)` directly to `valuationFormulaRat`, and the two worked
-instances in the Evidence section are checked as `example`s in `Extensions/GlobalCount.lean`
-and `Extensions/TheoremF.lean`.
-In Lean, $\tilde X$ is `admissibleX d̃₁ d̃₂`, `(F1)`-`(F4)` are structure fields of
-`TheoremFInputs`, the product in `(F3)` is `finprod` over `Nat.Primes`, `localFactor`
-evaluates $\mu = 0$ via its first branch $\mu < 2(w_1 + w_2) + e_1 + e_2$, and
-`IsSupersingularIndex` tests `HilbertNegOnlyAt ℓ d̃₁ m̃` together with $\ell \mid \tilde m$
-and $t_\ell(d_i) \neq \mathsf{L}$ (shown equivalent to the all-primes condition in
-`isSupersingularIndex_iff_forall_prime`). Zero-discriminant inputs default cleanly via
-`conductorExp 0 p = 0` and `maximalDisc 0 p = 0`.
+All declarations lie in `QuadraticOrder` under `singular_moduli/QuadraticOrder/Extensions/`: `GlobalCount.lean`, `LocalCount.lean`, `SupersingularIndex.lean`, `SupersingularAtTwo.lean`, `SupersingularValuation.lean`, `TheoremF.lean`, and `GlobalFormula.lean`.
 
-| Statement | Lean |
-|---|---|
-| local data, $(a, b)_p$, $\tilde X$, $m_x$, $N_p(m_x)$ | `conductorExp`, `maximalDisc`, `localType`, `hilbertSym`, `admissibleX`, `mInvariant`, `localFactorAt` (`GlobalFormula.lean`) |
-| $w_p(d)$ recursion and maximality | `conductorExpAux_le`, `conductorExpAux_spec`, `not_of_conductorExpAux_lt`, `two_mul_conductorExp_le` |
-| **Proposition 1** and (1.1) | `pow_conductorExp_dvd`, `eq_pow_mul_maximalDisc`, `maximalDisc_ne_zero`, `maximalDisc_emod_four`, `not_emod_four_of_maximalDisc_eq`, `sq_emod_eight_of_odd`, `sq_emod_four_of_odd`, `exists_isFundamentalAtInt_maximalDisc`, `isFundamentalAtInt_maximalDisc`, `mul_sq_emod_four`, `conductorExp_eq_padicValNat` |
-| **Theorem 2** and $p \nmid m$ | `four_dvd_mul_sub_sq`, `four_mul_mInvariant`, `mInvariant_ne_zero`, `ne_zero_of_mem_admissibleX`, `HasInvariants.ncard_setOf_isOptimalAt_of_mem_admissibleX`, `localFactor_eq_one_of_not_dvd`, `HasInvariants.ncard_setOf_isOptimalAt_eq_one`, `HasInvariants.ncard_setOf_isOptimalAt_eq_localFactorAt` |
-| **Proposition 3** | `sphere_zero`, `sideCount_zero`, `localFactor_zero` |
-| **Proposition 4** | `exists_eq_pow_mul_of_ne_zero`, `primeVal_natAbs_pow_mul`, `pow_mul_ediv_pow`, `legendreEuler_eq_one_or_neg_one`, `legendreEuler_mul_sq`, `sq_sub_one_ediv_eight_emod_two`, `hilbertSym_eq_one_or_neg_one`, `hilbertSym_comm`, `hilbertSym_mul_sq_left`, `hilbertSym_mul_sq_right`, `hilbertSym_eq_one_of_not_dvd` |
-| `TheoremFInputs` and `(F1)`-`(F4)` | `LocalPair`, `LocalPair.optimalCount`, `factPrimeOfPrimes`, `LocalPair.optimalCount_eq_localFactor`, `LocalPair.optimalCount_eq_one`, `LocalPair.optimalCount_eq_localFactorAt`, `IsSupersingularIndex`, `TheoremFInputs` (`valuation`, `orderCount`, `intersection`, `valuation_eq`, `orderCount_eq_zero`, `orderCount_eq`, `intersection_eq`), `hTerm`, `ellFactor`, `intersectionTerm`, `intersectionSum`, `valuationFormulaRat`, `valuationFormula` |
-| **Theorem 5** and consistency | `mul_pow_mem_admissibleX`, `mInvariant_mul_pow`, `hilbertSym_neg_mInvariant_mul_pow`, `hilbertSym_eq_one_of_hilbertNegOnlyAt`, `finprod_optimalCount`, `nodup_primeDivisorsAux`, `nodup_primeDivisors`, `TheoremFInputs.intersection_mul_orderCount`, `TheoremFInputs.nonempty_of_localPair`, `TheoremFInputs.nonempty`, `TheoremFInputs.valuation_eq_valuationFormulaRat`, `TheoremFInputs.unitCount_mul_valuation` |
-| **Proposition 6** | `IsFundamentalAtInt.isSquare_intCast`, `hilbertSym_eq_one_of_line`, `IsFundamentalAtInt.not_dvd`, `hilbertSym_eq_one_of_vertex_of_not_dvd`, `hilbertSym_eq_one_of_isSquare_of_four_mul`, `hilbertSym_eq_one_of_localType_eq_line_left`, `hilbertSym_eq_one_of_localType_eq_line_right`, `ne_zero_of_maximalDisc_ne_zero`, `exists_eq_two_mul_of_four_mul`, `sq_emod_eight`, `emod_four_eq_three_of_odd`, `neg_emod_eight_of_odd`, `four_dvd_intCast_sub_one_iff`, `hilbertSym_two_eq_one_of_odd`, `hilbertSym_two_eq_one_of_two_mul`, `hilbertSym_eq_one_of_not_dvd_of_four_mul`, `hilbertSym_eq_one_of_not_dvd_mInvariant`, `isSupersingularIndex_iff_hilbertNegOnlyAt`, `hilbertNegOnlyAt_iff`, `isSupersingularIndex_iff_forall_prime` |
-| **Corollary 7** | `mInvariant_comm`, `mem_admissibleX_comm`, `hilbertSym_neg_mInvariant_comm` |
-| **Corollary 8** | `dvd_mInvariant_of_hilbertSym_eq_neg_one`, `IsSupersingularIndex.hilbertSym_eq_neg_one`, `primeVal_odd_of_vertex`, `primeVal_mInvariant_odd_of_vertex`, `not_sq_dvd_of_edge_of_vertex`, `not_four_dvd_of_emod_four`, `primeVal_mInvariant_eq_one`, `sq_dvd_of_edge_of_edge`, `two_le_primeVal_mInvariant`, `IsSupersingularIndex.primeVal_cases` |
+| Statement | Lean declarations | File |
+|---|---|---|
+| Proposition 1(1): local discriminant data | `conductorExpAux_{le,spec}`, `not_of_conductorExpAux_lt`, `maximalDisc_{emod_four,ne_zero}`, `two_mul_conductorExp_le`, `pow_conductorExp_dvd`, `eq_pow_mul_maximalDisc`, `not_emod_four_of_maximalDisc_eq`, `sq_emod_{eight,four}_of_odd`, `exists_isFundamentalAtInt_maximalDisc`, `isFundamentalAtInt_maximalDisc`, `mul_sq_emod_four`, `exists_eq_pow_mul_of_ne_zero`, `primeVal_natAbs_pow_mul`, `pow_mul_ediv_pow`, `conductorExp_eq_padicValNat` | `GlobalCount.lean` |
+| Proposition 1(2)-(3): optimal vertex count & $\mu = 0$ | `sphere_zero`, `sideCount_zero`, `localFactor_zero`, `four_dvd_mul_sub_sq`, `four_mul_mInvariant`, `mInvariant_ne_zero`, `ne_zero_of_mem_admissibleX`, `HasInvariants.{ncard_setOf_isOptimalAt_of_mem_admissibleX,ncard_setOf_isOptimalAt_eq_localFactorAt,ncard_setOf_isOptimalAt_eq_one,hilbertSym_eq_one,ncard_setOf_isOptimalAt_eq_localFactorAt_of_mem_admissibleX}`, `localFactor_eq_one_of_not_dvd`, `localCount`, `localCount_eq_localFactorAt`, `LocalPair.{optimalCount_eq_localCount,optimalCount_eq_localFactorAt_of_mem_admissibleX}`, `nonempty_localPair_iff`, `exists_hasInvariants_iff_of_mem_admissibleX`, `localFactorAt_eq_zero_of_isEmpty` | `GlobalCount.lean`, `LocalCount.lean` |
+| Proposition 2: supersingular index, symmetry, valuation parity | `sq_emod_eight`, `exists_eq_two_mul_of_four_mul`, `emod_four_eq_three_of_odd`, `neg_emod_eight_of_odd`, `four_dvd_intCast_sub_one_iff`, `hilbertSym_two_eq_one_of_{odd,two_mul}`, `IsFundamentalAtInt.{not_dvd,isSquare_intCast}`, `hilbertSym_eq_one_of_*`, `ne_zero_of_maximalDisc_ne_zero`, `isSupersingularIndex_iff_{hilbertNegOnlyAt,forall_prime}`, `hilbertNegOnlyAt_iff`, `mInvariant_comm`, `mem_admissibleX_comm`, `hilbertSym_neg_mInvariant_comm`, `not_four_dvd_of_emod_four`, `primeVal_odd_of_vertex`, `not_sq_dvd_of_edge_of_vertex`, `sq_dvd_of_edge_of_edge`, `dvd_mInvariant_of_hilbertSym_eq_neg_one`, `primeVal_mInvariant_*`, `two_le_primeVal_mInvariant`, `IsSupersingularIndex.{hilbertSym_eq_neg_one,primeVal_cases}` | `SupersingularIndex.lean`, `SupersingularAtTwo.lean`, `SupersingularValuation.lean` |
+| Definition 4 & Theorem 5: inputs `(F1)`-`(F4)` & global assembly | `factPrimeOfPrimes`, `LocalPair`, `LocalPair.optimalCount*`, `IsSupersingularIndex`, `TheoremFInputs`, `nodup_primeDivisors*`, `mul_pow_mem_admissibleX`, `mInvariant_mul_pow`, `hilbertSym_neg_mInvariant_mul_pow`, `hilbertSym_eq_one_of_hilbertNegOnlyAt`, `finprod_optimalCount`, `TheoremFInputs.{intersection_mul_orderCount,valuation_eq_valuationFormulaRat,unitCount_mul_valuation,nonempty_of_localPair,nonempty}` | `TheoremF.lean`, `LocalCount.lean` |
+| Remark: computational bridges & 227-triple verification | `valuationFormula_cast`, `primeVal_eq_padicValNat`, `kroneckerSym_eq_kroneckerAtPrime`, `localType_eq`, `mem_admissibleX`, `mem_primeDivisors` | `GlobalFormula.lean`, `GlobalFormulaVectors.lean` |
 
 ## References
 
-- `proofs/q-3-0-1.md`: Definition 1, Theorem B, Theorem F, and Part 7 for `(F1)`-`(F4)`.
-- `proofs/thm-tree-dictionary.md`: integer invariants corollary.
-- `proofs/thm-tree-count.md`: closed form of the local factor.
-- `proofs/thm-local-pair.md`: Theorems 1 and 3 on the Hilbert symbol and existence of pairs.
-- [Ser73] J.-P. Serre, *A Course in Arithmetic*, Chapter III, Theorem 1.
+- [q-3-0-1.md](q-3-0-1.md), [thm-tree-dictionary.md](thm-tree-dictionary.md), [thm-tree-count.md](thm-tree-count.md), [thm-local-pair.md](thm-local-pair.md).
+- B. Gross, *On canonical and quasi-canonical liftings*, Invent. Math. 84 (1986), 321-326.
+- B. Gross, K. Keating, *On the intersection of modular correspondences*, Invent. Math. 112 (1993), 225-245.
+- J.-P. Serre, *A Course in Arithmetic*, Springer, 1973, Chapter III, Theorem 1.

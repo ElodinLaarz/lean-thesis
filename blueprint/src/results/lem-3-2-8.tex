@@ -1,42 +1,35 @@
 % lem-3-2-8: equality criterion for principal local ideals at a conductor prime.
 
-Different generators can give the same principal ideal. To avoid counting it twice, first compare the least powers of $p$ in the two ideals. For generators $p^r(\tau-\alpha)$ and $p^r(\tau-\beta)$ this forces $v_p(g(\alpha))=v_p(g(\beta))$. Call the common value $\nu$. The difference of the generators is the integer $p^r(\beta-\alpha)$, so the remaining test is a congruence modulo $p^\nu$.
-
-\begin{lemma}[Equality criterion for principal local ideals]
-  \label{lem-3-2-8}
+\begin{lemma}[Equality criterion for principal local ideals]\label{lem-3-2-8}
   \lean{QuadraticOrder.map_span_tau_sub_eq_iff_canonicalIdeal_eq,
     QuadraticOrder.canonicalAdmissible_add_padicValInt,
     QuadraticOrder.map_span_tau_sub_eq_iff}
   \leanok
-  \uses{notation, lem-3-2-7, lem-3-2-4-index, lem-3-2-4-inj}
-  Let $d = Df^2 < 0$ be an imaginary quadratic discriminant, fix a rational prime $p \mid f$, and let $\mathfrak{P}$ be the unique prime of $\mathcal{O} = \mathcal{O}_d$ containing $p$. For all integers $\alpha, \beta$ and every $r \ge 0$,
-  \[
-    \begin{aligned}
-      &p^r(\tau - \alpha)\,\mathcal{O}_{\mathfrak{P}}
-        = p^r(\tau - \beta)\,\mathcal{O}_{\mathfrak{P}} \\
-      &\qquad \iff
-        v_p\bigl(g(\alpha)\bigr) = v_p\bigl(g(\beta)\bigr)
-        \ \text{ and }\
-        \alpha \equiv \beta \pmod{p^{\,v_p(g(\alpha))}}.
-    \end{aligned}
-  \]
+  \uses{lem-3-2-7, lem-3-2-4}
+  Under the hypotheses of Lemma~\ref{lem-3-2-2}, for all integers $\alpha, \beta$ and every
+  $r \ge 0$,
+  \begin{align*}
+    &p^r(\tau - \alpha)\,\mathcal{O}_{\mathfrak{P}}
+      = p^r(\tau - \beta)\,\mathcal{O}_{\mathfrak{P}} \\
+    &\qquad \iff
+      v_p\bigl(g_d(\alpha)\bigr) = v_p\bigl(g_d(\beta)\bigr)
+      \ \text{ and }\
+      \alpha \equiv \beta \pmod{p^{\,v_p(g_d(\alpha))}}.
+  \end{align*}
 \end{lemma}
 
 \begin{proof}
-  \uses{lem-3-2-7, lem-3-2-4-index, lem-3-2-4-inj}
-  Put $\nu := v_p(g(\alpha))$ and $\mu := v_p(g(\beta))$, and define the canonical ideals
-  \[
-    \mathfrak{a}_\alpha := \bigl(p^{r+\nu},\; p^r(\tau - \alpha)\bigr),
-    \qquad
-    \mathfrak{a}_\beta := \bigl(p^{r+\mu},\; p^r(\tau - \beta)\bigr).
-  \]
-A local ideal $L$ is determined by its contraction. Indeed, $b/s\in L$ if and only if $b\in L\cap\mathcal O$, since $s$ is a unit. By Lemma~\ref{lem-3-2-7}, the contractions of $p^r(\tau - \alpha)\mathcal{O}_{\mathfrak{P}}$ and $p^r(\tau - \beta)\mathcal{O}_{\mathfrak{P}}$ are $\mathfrak{a}_\alpha$ and $\mathfrak{a}_\beta$, reducing the local equality to $\mathfrak{a}_\alpha = \mathfrak{a}_\beta$.
-
-  The pair $(r + \nu, \alpha)$ is admissible for $m_\alpha := 2r + \nu$, so Lemma~\ref{lem-3-2-4-index} gives $[\mathcal{O} : \mathfrak{a}_\alpha] = p^{2r+\nu}$, and likewise $[\mathcal{O} : \mathfrak{a}_\beta] = p^{2r+\mu}$. If $\mathfrak{a}_\alpha = \mathfrak{a}_\beta$, comparing indices forces $\nu = \mu$, giving both ideals the same parameters $k = r + \nu$ and $m = 2r + \nu$; Proposition~\ref{lem-3-2-4-inj} then yields $\alpha \equiv \beta \pmod{p^\nu}$. Conversely, if $\nu = \mu$ and $\alpha \equiv \beta \pmod{p^\nu}$, then $\mathfrak{a}_\alpha$ and $\mathfrak{a}_\beta$ share the same $k$, $m$, and residue class modulo $p^{2k - m} = p^\nu$, so Proposition~\ref{lem-3-2-4-inj} gives $\mathfrak{a}_\alpha = \mathfrak{a}_\beta$.
+  \uses{lem-3-2-7, lem-3-2-4}
+  Every ideal of $\mathcal{O}_{\mathfrak{P}}$ is determined by its contraction to $\mathcal{O}$.
+  Setting $\nu := v_p(g_d(\alpha))$ and $\mu := v_p(g_d(\beta))$, Lemma~\ref{lem-3-2-7}
+  reduces the equality to $(p^{r+\nu}, p^r(\tau - \alpha)) = (p^{r+\mu}, p^r(\tau - \beta))$.
+  Comparing indices $p^{2r+\nu} = p^{2r+\mu}$ and applying uniqueness in
+  Theorem~\ref{lem-3-2-4}(1)--(2) yields $\nu = \mu$ and $\alpha \equiv \beta \pmod{p^\nu}$.
 \end{proof}
 
-\begin{remark}[Necessity of non-splitting]
-  \label{lem-3-2-8-remarks}
-  \uses{lem-3-2-8}
-  The criterion can fail if we localize at just one of two primes above $p$. For $d = -4$, $p = 5$, and $\mathfrak{p} = (5, \tau)$ with $\tau = -2 + i$, both $\tau - 1$ and $\tau - 2$ are units in $\mathcal{O}_{\mathfrak{p}}$, so $(\tau - 1)\mathcal{O}_{\mathfrak{p}} = (\tau - 2)\mathcal{O}_{\mathfrak{p}} = \mathcal{O}_{\mathfrak{p}}$, yet $v_5(g(1)) = 1 \neq 0 = v_5(g(2))$. Here the factor of $5$ in $g(1)$ comes from the other prime, $(5,\tau-1)$. If we invert only integers prime to $p$, we retain both primes. The same proof works in $\mathbb Z_{(p)}[\tau]$ for every $p$.
-\end{remark}
+Combining Theorem~\ref{infra-invertibility} with Lemmas~\ref{lem-3-2-7} and~\ref{lem-3-2-8}
+recovers the invertibility condition $v_p(g_d(A)) = s$ for $\mathfrak{a}_{k,A}$ ($s = 2k - m \ge 1$)
+without multiplying by the conjugate ideal: $\mathfrak{a}_{k,A}$ is invertible if and only if
+$\mathfrak{a}_{k,A}\,\mathcal{O}_{\mathfrak{P}} = p^{m-k}(\tau - \alpha)\,\mathcal{O}_{\mathfrak{P}}$
+for some $\alpha$, whose contraction has parameters $(m - k + \nu,\, 2(m - k) + \nu,\, \alpha)$
+forcing $\nu = s$ and $\alpha \equiv A \pmod{p^s}$.
